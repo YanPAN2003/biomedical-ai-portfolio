@@ -4,7 +4,7 @@
 
 ## 蛋白质结构研究
 
-| 09 · 荧光蛋白预测结构验收 | 10 · rsEGFP2 多构象验收 |
+| 01 · 荧光蛋白预测结构验收 | 02 · rsEGFP2 多构象验收 |
 | --- | --- |
 | [![预测与实验坐标叠加和逐残基误差](docs/works/protein-audit/overlays.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-audit/) | [![全局基线与两路局部证据比较](docs/works/protein-state/state_evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-state/) |
 | 对照 14 条晶体链。用局部位移和全结构镜像检验评分盲区。 | 用两个公开端态、独立测量条件和已发表的 10 ns 中间态，检验全局吻合与两路局部几何何时冲突。 |
@@ -34,13 +34,13 @@ python -m projects.export group_split --out example-output/group_split
 
 | 作品 | 可复跑的检查 | 预期结果 |
 | --- | --- | --- |
-| **01 · 合成影像掩膜空间核验** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/mask/) · [代码](mask_alignment.py) · [图](docs/example/shifted.svg) · [JSON](docs/example/result.json) | 生成等面积掩膜，按网格原点差投影，逐像素计算交并比。 | 各 364 像素；偏移 12 px 后交并比由 1.000 降至 0.273。 |
-| **02 · 合成生理信号：采样与事件检出** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/pulse/) · [代码](projects/pulse.py) · [图](docs/works/pulse/figure.svg) · [JSON](docs/works/pulse/result.json) | 生成已知峰位的波形，固定峰值规则，在 ±120 ms 内逐一匹配。 | 12 Hz 完整采样平均时点误差 20.5 ms；加入缺失段后漏检 1 次。 |
-| **03 · 电容式 MEMS 加速度计建模** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/mems/) · [代码](projects/mems.py) · [图](docs/works/mems/figure.svg) · [JSON](docs/works/mems/result.json) | 差动平行板小信号模型，扫描刚度和间隙，检查单位与缩放。 | 刚度 1 → 16 N/m 时，灵敏度 72.36 → 4.52 fF/g，带宽参考值 260 → 1040 Hz。 |
-| **04 · 计算光学：角谱传播** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/optics/) · [代码](projects/optics.py) · [图](docs/works/optics/figure.svg) · [JSON](docs/works/optics/result.json) | 自制相位靶，比较全频谱与限频回传。 | 相位 RMSE 约 0 → 0.143 rad。 |
-| **05 · 器件可靠性：循环漂移与瞬时异常** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/reliability/) · [代码](projects/reliability.py) · [图](docs/works/reliability/figure.svg) · [JSON](docs/works/reliability/result.json) | 在通用合成传感器记录中注入滞后、漂移和尖峰，分开诊断。 | 找到两处尖峰；持续跨阈值的首轮为第 15 循环（零起算）。 |
-| **06 · 生物数据工程：样本表关联质控** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/biotables/) · [代码](projects/biotables.py) · [图](docs/works/biotables/figure.svg) · [JSON](docs/works/biotables/result.json) | 按主键和批次关联两张合成输入表，保留异常行号及原因。 | 6 条测量，1 条通过，5 条隔离。 |
-| **07 · 实验数据质控：空白与技术重复** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/assay/) · [代码](projects/assay.py) · [图](docs/works/assay/figure.svg) · [JSON](docs/works/assay/result.json) | 合成空白校正、超量程核验与技术重复一致性检查，按样本聚合。 | A/B 均值由 0.607/0.560 变为 0.446/0.576，组间排序翻转。 |
-| **08 · 统计验证：重复测量的分组泄漏** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/group_split/) · [代码](projects/group_split.py) · [图](docs/works/group_split/figure.svg) · [JSON](docs/works/group_split/result.json) | 固定模型和测试预算，对比逐行随机拆分与按合成对象留出。 | 对象重叠由 69 降为 0，准确率由 100% 变为 60%。 |
+| **03 · 合成影像掩膜空间核验** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/mask/) · [代码](mask_alignment.py) · [图](docs/example/shifted.svg) · [JSON](docs/example/result.json) | 生成等面积掩膜，按网格原点差投影，逐像素计算交并比。 | 各 364 像素；偏移 12 px 后交并比由 1.000 降至 0.273。 |
+| **04 · 合成生理信号：采样与事件检出** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/pulse/) · [代码](projects/pulse.py) · [图](docs/works/pulse/figure.svg) · [JSON](docs/works/pulse/result.json) | 生成已知峰位的波形，固定峰值规则，在 ±120 ms 内逐一匹配。 | 12 Hz 完整采样平均时点误差 20.5 ms；加入缺失段后漏检 1 次。 |
+| **05 · 电容式 MEMS 加速度计建模** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/mems/) · [代码](projects/mems.py) · [图](docs/works/mems/figure.svg) · [JSON](docs/works/mems/result.json) | 差动平行板小信号模型，扫描刚度和间隙，检查单位与缩放。 | 刚度 1 → 16 N/m 时，灵敏度 72.36 → 4.52 fF/g，带宽参考值 260 → 1040 Hz。 |
+| **06 · 计算光学：角谱传播** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/optics/) · [代码](projects/optics.py) · [图](docs/works/optics/figure.svg) · [JSON](docs/works/optics/result.json) | 自制相位靶，比较全频谱与限频回传。 | 相位 RMSE 约 0 → 0.143 rad。 |
+| **07 · 器件可靠性：循环漂移与瞬时异常** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/reliability/) · [代码](projects/reliability.py) · [图](docs/works/reliability/figure.svg) · [JSON](docs/works/reliability/result.json) | 在通用合成传感器记录中注入滞后、漂移和尖峰，分开诊断。 | 找到两处尖峰；持续跨阈值的首轮为第 15 循环（零起算）。 |
+| **08 · 生物数据工程：样本表关联质控** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/biotables/) · [代码](projects/biotables.py) · [图](docs/works/biotables/figure.svg) · [JSON](docs/works/biotables/result.json) | 按主键和批次关联两张合成输入表，保留异常行号及原因。 | 6 条测量，1 条通过，5 条隔离。 |
+| **09 · 实验数据质控：空白与技术重复** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/assay/) · [代码](projects/assay.py) · [图](docs/works/assay/figure.svg) · [JSON](docs/works/assay/result.json) | 合成空白校正、超量程核验与技术重复一致性检查，按样本聚合。 | A/B 均值由 0.607/0.560 变为 0.446/0.576，组间排序翻转。 |
+| **10 · 统计验证：重复测量的分组泄漏** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/group_split/) · [代码](projects/group_split.py) · [图](docs/works/group_split/figure.svg) · [JSON](docs/works/group_split/result.json) | 固定模型和测试预算，对比逐行随机拆分与按合成对象留出。 | 对象重叠由 69 降为 0，准确率由 100% 变为 60%。 |
 
 掩膜案例只支持同间距、轴对齐网格的整数平移，落在图框外的像素仍计入并集。交互页直接读取生成的 JSON 与 SVG。各案例页面说明检测窗口、模型假设、输入范围或其他适用边界。

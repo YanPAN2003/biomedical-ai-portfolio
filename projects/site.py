@@ -182,18 +182,20 @@ def main():
                      "浅色为参考掩膜，绿色为待核验掩膜。所有影像与坐标为合成数据。")
     mask_dir=ROOT/"works"/"mask"
     mask_dir.mkdir(parents=True,exist_ok=True)
-    index=[publish_case("mask",1,mask_settings,mask_data,mask_dir)]
-    for number,(slug,settings) in enumerate(CASES.items(),2):
+    index=[
+        ("荧光蛋白三维结构验收", "计算生物 · 公开结构回顾性验证", "protein-audit/",
+         "高置信度和全局吻合能否发现局部失配与镜像错误？",
+         "核对 14 条晶体链，结合逐残基误差、局部平移与镜像对照定位指标盲区。",
+         "protein-audit/overlays.png"),
+        ("rsEGFP2 多构象验收", "计算生物 · 光开关结构验证", "protein-state/",
+         "整体几何接近亮态时，可以把 10 ns 中间态归作亮态吗？",
+         "发色团轴 0.920，蛋白口袋轴 0.221。双证据在九组阈值下均保留不判定。",
+         "protein-state/state_evidence.png"),
+    ]
+    index.append(publish_case("mask",len(index)+1,mask_settings,mask_data,mask_dir))
+    for slug,settings in CASES.items():
         directory=ROOT/"works"/slug
-        index.append(publish_case(slug,number,settings,generate(slug,directory),directory))
-    index.append(("荧光蛋白三维结构验收", "计算生物 · 公开结构回顾性验证", "protein-audit/",
-                  "高置信度和全局吻合能否发现局部失配与镜像错误？",
-                  "核对 14 条晶体链，结合逐残基误差、局部平移与镜像对照定位指标盲区。",
-                  "protein-audit/overlays.png"))
-    index.append(("rsEGFP2 多构象验收","计算生物 · 光开关结构验证","protein-state/",
-                  "整体几何接近亮态时，可以把 10 ns 中间态归作亮态吗？",
-                  "发色团轴 0.920，蛋白口袋轴 0.221。双证据在九组阈值下均保留不判定。",
-                  "protein-state/state_evidence.png"))
+        index.append(publish_case(slug,len(index)+1,settings,generate(slug,directory),directory))
     result_sections={"protein-audit/":"result","protein-state/":"evidence"}
     reproduce_sections={"protein-audit/":"interview"}
     items = "".join(
