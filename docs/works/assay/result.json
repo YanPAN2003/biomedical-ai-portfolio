@@ -1,0 +1,80 @@
+{
+  "blank_mean": 0.051667,
+  "upper_limit": 1.2,
+  "max_cv": 0.12,
+  "groups": {
+    "A": {
+      "raw_group_mean": 0.60667,
+      "accepted_group_mean": 0.44583,
+      "accepted_samples": 2,
+      "input_samples": 3
+    },
+    "B": {
+      "raw_group_mean": 0.56,
+      "accepted_group_mean": 0.57583,
+      "accepted_samples": 2,
+      "input_samples": 3
+    }
+  },
+  "audit": [
+    {
+      "group": "A",
+      "sample": "A1",
+      "raw_readings": [
+        0.47,
+        0.49
+      ],
+      "flags": []
+    },
+    {
+      "group": "A",
+      "sample": "A2",
+      "raw_readings": [
+        0.52,
+        0.51
+      ],
+      "flags": []
+    },
+    {
+      "group": "A",
+      "sample": "A3",
+      "raw_readings": [
+        0.52,
+        1.44
+      ],
+      "flags": [
+        "above_calibration",
+        "replicate_cv"
+      ]
+    },
+    {
+      "group": "B",
+      "sample": "B1",
+      "raw_readings": [
+        0.64,
+        0.65
+      ],
+      "flags": []
+    },
+    {
+      "group": "B",
+      "sample": "B2",
+      "raw_readings": [
+        0.6,
+        0.62
+      ],
+      "flags": []
+    },
+    {
+      "group": "B",
+      "sample": "B3",
+      "raw_readings": [
+        0.37,
+        0.79
+      ],
+      "flags": [
+        "replicate_cv"
+      ]
+    }
+  ]
+}

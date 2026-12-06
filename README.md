@@ -1,30 +1,40 @@
-# 合成影像掩膜空间核验
+# 潘彦 · 公开技术作品集
 
-[个人网页与交互演示](https://yanpan2003.github.io/mask-alignment-demo/)
+[个人网页](https://yanpan2003.github.io/mask-alignment-demo/) · [全作品索引](https://yanpan2003.github.io/mask-alignment-demo/works/) · [可打印中文简历](https://yanpan2003.github.io/mask-alignment-demo/resume.html)
 
-![合成切片、参考坐标网格和两个部分重叠的等面积掩膜](docs/example/shifted.svg)
+![合成切片上的参考坐标网格与部分重叠的等面积掩膜](docs/example/shifted.svg)
 
-两个掩膜各有 364 个像素。把待核验网格的原点沿 X 轴移动 9.6 mm，掩膜仍然等面积，但交并比（IoU）从 1.000 降到 0.273。这是从零生成的独立演示，使用二维合成数据，无临床验证。
+八个独立技术案例使用新写代码与合成数据。MEMS 与计算光学是简化建模示例。所有数值来自演示，均无器件加工、真实实验或临床验证。
 
-## 运行
+## 在干净克隆中复跑
 
-唯一依赖是 **Python 3.10 或以上**。在仓库目录执行：
+唯一依赖是 **Python 3.10 或以上**。在仓库根目录执行：
 
 ```bash
 python -m unittest discover -s tests -v
-python mask_alignment.py --out example-output
-python -m http.server 8000 --directory docs
+python mask_alignment.py --out example-output/mask
+python -m projects.export pulse --out example-output/pulse
+python -m projects.export mems --out example-output/mems
+python -m projects.export optics --out example-output/optics
+python -m projects.export reliability --out example-output/reliability
+python -m projects.export biotables --out example-output/biotables
+python -m projects.export assay --out example-output/assay
+python -m projects.export group_split --out example-output/group_split
 ```
 
-前两条命令生成测试结果和示例文件。第三条启动本地网页，在浏览器打开 [本地演示](http://localhost:8000/) 并切换「坐标对齐」和「原点偏移」。
+影像案例生成两张叠加图和一份 JSON。其余七项各生成一张 SVG 与一份包含输入、参数或可重建规则的 JSON。下方的文件是上述程序生成的样例。使用 `python -m projects.site` 可重建案例页、索引和七项示例。运行 `python -m http.server 8000 --directory docs` 后，可在 [本地网址](http://localhost:8000/) 查看网页。
 
-## 示例结果
+## 作品与预期输出
 
-| 情形 | X 轴偏移 | 参考面积 | 待核验面积 | 交集 / 并集 | IoU |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 对齐 | 0 px | 364 px | 364 px | 364 / 364 | 1.000 |
-| 偏移 | 12 px | 364 px | 364 px | 156 / 572 | 0.273 |
+| 作品 | 可复跑的检查 | 预期结果 |
+| --- | --- | --- |
+| **合成影像掩膜空间核验** · [代码](mask_alignment.py) · [图](docs/example/shifted.svg) · [JSON](docs/example/result.json) | 生成等面积掩膜，按网格原点差投影，逐像素计算交并比。 | 各 364 像素；偏移 12 px 后交并比由 1.000 降至 0.273。 |
+| **合成生理信号：采样与事件检出** · [代码](projects/pulse.py) · [图](docs/works/pulse/figure.svg) · [JSON](docs/works/pulse/result.json) | 生成已知峰位的波形，固定峰值规则，在 ±120 ms 内逐一匹配。 | 12 Hz 完整采样平均时点误差 20.5 ms；加入缺失段后漏检 1 次。 |
+| **电容式 MEMS 加速度计建模** · [代码](projects/mems.py) · [图](docs/works/mems/figure.svg) · [JSON](docs/works/mems/result.json) | 差动平行板小信号模型，扫描刚度和间隙，检查单位与缩放。 | 刚度 1 → 16 N/m 时，灵敏度 72.36 → 4.52 fF/g，带宽参考值 260 → 1040 Hz。 |
+| **计算光学：角谱传播** · [代码](projects/optics.py) · [图](docs/works/optics/figure.svg) · [JSON](docs/works/optics/result.json) | 自制相位靶，比较全频谱与限频回传。 | 相位 RMSE 约 0 → 0.143 rad。 |
+| **器件可靠性：循环漂移与瞬时异常** · [代码](projects/reliability.py) · [图](docs/works/reliability/figure.svg) · [JSON](docs/works/reliability/result.json) | 在通用合成传感器记录中注入滞后、漂移和尖峰，分开诊断。 | 找到两处尖峰；持续跨阈值的首轮为第 15 循环（零起算）。 |
+| **生物数据工程：样本表关联质控** · [代码](projects/biotables.py) · [图](docs/works/biotables/figure.svg) · [JSON](docs/works/biotables/result.json) | 按主键和批次关联两张合成输入表，保留异常行号及原因。 | 6 条测量，1 条通过，5 条隔离。 |
+| **实验数据质控：空白与技术重复** · [代码](projects/assay.py) · [图](docs/works/assay/figure.svg) · [JSON](docs/works/assay/result.json) | 合成空白校正、超量程核验与技术重复一致性检查，按样本聚合。 | A/B 均值由 0.607/0.560 变为 0.446/0.576，组间排序翻转。 |
+| **统计验证：重复测量的分组泄漏** · [代码](projects/group_split.py) · [图](docs/works/group_split/figure.svg) · [JSON](docs/works/group_split/result.json) | 固定模型和测试预算，对比逐行随机拆分与按合成对象留出。 | 对象重叠由 69 降为 0，准确率由 100% 变为 60%。 |
 
-- [叠加图（对齐）](docs/example/aligned.svg) 和 [叠加图（偏移）](docs/example/shifted.svg) 以相同的参考网格绘制，浅色为参考掩膜，绿色为待核验掩膜。
-- [结构化结果](docs/example/result.json) 由 Python 写出，交互页面直接读取这份结果。网页使用的叠加图与交并比由相同的掩膜像素集生成。
-- 计算时用两网格的原点差除以像素间距得到平移量。像素间距不同或平移量不是整数时，脚本会报错提示需要重采样。投影落在图框外的像素仍计入并集。演示范围限于同间距、同轴向的二维网格。
+掩膜案例只支持同间距、轴对齐网格的整数平移，落在图框外的像素仍计入并集。交互页直接读取生成的 JSON 与 SVG。各案例页面说明检测窗口、模型假设、输入范围或其他适用边界。

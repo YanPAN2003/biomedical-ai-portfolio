@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生物数据工程：样本表到可追溯质控报告 · 潘彦</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast wrap">
+ <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+</header>
+<main class="wrap" id="main"><article class="work-article">
+ <header class="work-heading"><p class="eyebrow">数据工程 · 合成登记与测量表</p><h1>生物数据工程：样本表到可追溯质控报告</h1></header>
+ <section class="work-section"><h2>问题</h2><p>关联样本和批次时，如何保证重复、无对应记录和单位异常不会静默进入分析？</p></section>
+ <section class="work-section"><h2>检查</h2><p>生成两张合成输入表。先检查样本主键与测量唯一性，再检查单位、数值和关联完整性。保留源行号与全部异常标签，有异常的测量行进入隔离清单。</p></section>
+ <figure class="work-figure"><img src="figure.svg" alt="输入 6 条测量。1 条成功关联，5 条隔离并保留具体原因。"><figcaption>图逐行列出每条记录的去向，JSON 保留输入与诊断。单位异常不自动换算，此处没有生物标志物或真实样本。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
+ <section class="work-section"><h2>结果</h2><div><p>输入 6 条测量。1 条成功关联，5 条隔离并保留具体原因。</p>
+ <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/biotables.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
+ </div></section>
+</article>
+</main>
+<footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>
+</body>
+</html>

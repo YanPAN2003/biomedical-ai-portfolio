@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合成生理信号：采样与事件检出 · 潘彦</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast wrap">
+ <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+</header>
+<main class="wrap" id="main"><article class="work-article">
+ <header class="work-heading"><p class="eyebrow">信号分析 · 合成波形</p><h1>合成生理信号：采样与事件检出</h1></header>
+ <section class="work-section"><h2>问题</h2><p>采样率降低或片段缺失时，同一峰值规则还找得到已知事件吗？</p></section>
+ <section class="work-section"><h2>检查</h2><p>生成带确定峰位的合成脉搏波和固定波动，以 100 Hz 与 12 Hz 重采样。使用相同的局部峰值规则，在 ±120 ms 窗内做一对一匹配。缺失样本保持空值，计分时照样保留该区间的已知真值。</p></section>
+ <figure class="work-figure"><img src="figure.svg" alt="100 Hz 完整波形命中 7 个事件，平均时点误差为 0.0 ms。12 Hz 完整波形仍命中 7 个，但误差增至 20.5 ms；加入缺失段后漏检 1 个。"><figcaption>图中的竖线为已知峰位，绿点表示检出。只在成功匹配的事件上统计时点误差，缺失导致的漏检另计。一般合成脉搏波案例，无人体信号或临床性能验证。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
+ <section class="work-section"><h2>结果</h2><div><p>100 Hz 完整波形命中 7 个事件，平均时点误差为 0.0 ms。12 Hz 完整波形仍命中 7 个，但误差增至 20.5 ms；加入缺失段后漏检 1 个。</p>
+ <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/pulse.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
+ </div></section>
+</article>
+</main>
+<footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>
+</body>
+</html>

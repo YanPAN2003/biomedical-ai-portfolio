@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="潘彦，生物医学工程硕士。用独立的合成影像案例展示空间核验、数据分析和复算。">
+<meta name="description" content="潘彦，生物医学工程硕士。八项独立技术演示，涵盖影像质控、信号分析、器件建模和数据验证。">
 <meta name="color-scheme" content="light">
 <title>潘彦 · 生物医学工程作品集</title>
 <link rel="stylesheet" href="style.css">
@@ -13,21 +13,30 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
     <a class="wordmark" href="./">潘彦 <span>YAN PAN</span></a>
-    <nav aria-label="主导航"><a href="#case">案例</a><a href="#background">背景</a><a href="resume.html">中文简历</a></nav>
+    <nav aria-label="主导航"><a href="#case">案例</a><a href="works/">作品索引</a><a href="resume.html">中文简历</a></nav>
 </header>
 <main id="main" class="wrap">
     <section class="hero" aria-labelledby="hero-name">
         <div class="hero-copy">
             <p class="eyebrow">生物医学工程硕士</p>
             <h1 id="hero-name">潘彦</h1>
-            <p class="hero-statement">从空间坐标<br>核验影像数据。</p>
-            <p class="intro">同样面积的掩膜可能覆盖不同的位置。这个合成案例展示如何用坐标、叠加图和交并比发现偏移。</p>
-            <a class="primary" href="#case">打开交互案例 <span aria-hidden="true">↓</span></a>
+            <p class="hero-statement">影像、信号<br>与器件验证。</p>
+            <p class="intro">从影像的空间坐标、波形的事件时点到器件的响应，用可运行的对照检查测量结果。</p>
+            <a class="primary" href="#featured">浏览精选作品 <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="hero-figure">
             <img src="example/shifted.svg" alt="合成切片上的坐标网格，白色参考掩膜和绿色掩膜只部分重叠" width="760" height="596">
             <figcaption><span>图 1　合成切片与偏移掩膜</span><span class="figure-key"><i class="key reference"></i>参考 <i class="key mask"></i>待核验</span></figcaption>
         </figure>
+    </section>
+
+    <section class="featured" id="featured" aria-labelledby="featured-title">
+        <div class="featured-heading"><h2 id="featured-title">精选作品</h2><a class="text-link" href="works/">查看全部 8 项作品 ↗</a></div>
+        <ol class="work-list">
+            <li><p class="eyebrow">影像质控 · 交互演示</p><div><h3><a href="#case">合成影像掩膜空间核验 <span aria-hidden="true">↓</span></a></h3><p>用源坐标、叠加图和交并比核验等面积掩膜的偏移。</p></div></li>
+            <li><p class="eyebrow">信号分析 · 合成波形</p><div><h3><a href="works/pulse/">合成生理信号：采样与事件检出 <span aria-hidden="true">↗</span></a></h3><p>用已知峰位分别量化采样误差和缺失造成的漏检。</p></div></li>
+            <li><p class="eyebrow">器件建模 · 简化模型</p><div><h3><a href="works/mems/">电容式 MEMS 加速度计：灵敏度与带宽约束 <span aria-hidden="true">↗</span></a></h3><p>参数扫查比较刚度和间隙如何改变小信号响应。</p></div></li>
+        </ol>
     </section>
 
     <section id="case" class="case" aria-labelledby="case-title">

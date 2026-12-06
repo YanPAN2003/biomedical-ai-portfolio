@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验数据质控：空白与技术重复 · 潘彦</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast wrap">
+ <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+</header>
+<main class="wrap" id="main"><article class="work-article">
+ <header class="work-heading"><p class="eyebrow">测量质控 · 合成生化读数</p><h1>实验数据质控：空白与技术重复</h1></header>
+ <section class="work-section"><h2>问题</h2><p>超范围与重复不稳定的样本，是否足以改变组间读数排序？</p></section>
+ <section class="work-section"><h2>检查</h2><p>用合成空白的平均值校正读数。对超过校准上限或技术重复变异系数超过 12% 的样本保留审计标签。比较全部样本均值与通过检查的样本均值，技术重复先在样本内聚合。</p></section>
+ <figure class="work-figure"><img src="figure.svg" alt="纳入全部样本时，A 与 B 的均值分别为 0.607 和 0.560；剔除带异常标签的样本后，均值为 0.446 和 0.576，排序翻转。"><figcaption>样本是分析单位。两组的排除原因各自保留；特意构造的小例子展示测量决策带来的敏感性，无真实实验效果结论。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
+ <section class="work-section"><h2>结果</h2><div><p>纳入全部样本时，A 与 B 的均值分别为 0.607 和 0.560；剔除带异常标签的样本后，均值为 0.446 和 0.576，排序翻转。</p>
+ <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/assay.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
+ </div></section>
+</article>
+</main>
+<footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>
+</body>
+</html>

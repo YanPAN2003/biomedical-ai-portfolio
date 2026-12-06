@@ -1,0 +1,16 @@
+{
+  "row_split": {
+    "train_rows": 300,
+    "test_rows": 100,
+    "overlapping_groups": 69,
+    "correct": 100,
+    "accuracy": 1.0
+  },
+  "group_split": {
+    "train_rows": 300,
+    "test_rows": 100,
+    "overlapping_groups": 0,
+    "correct": 60,
+    "accuracy": 0.6
+  }
+}

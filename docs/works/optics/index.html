@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算光学：角谱传播与相位重建误差 · 潘彦</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast wrap">
+ <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+</header>
+<main class="wrap" id="main"><article class="work-article">
+ <header class="work-heading"><p class="eyebrow">计算光学 · 合成相位靶</p><h1>计算光学：角谱传播与相位重建误差</h1></header>
+ <section class="work-section"><h2>问题</h2><p>已知整个复场时可以逆传播，截去部分空间频率后还能恢复多少细节？</p></section>
+ <section class="work-section"><h2>检查</h2><p>自制相位靶，用离散傅里叶变换传播 180 µm 后反向传播。保留全部载频作为对照，再将空间频率截到 95,000 周期/米。采用圆周相位误差的均方根作为指标。</p></section>
+ <figure class="work-figure"><img src="figure.svg" alt="完整复场回传的相位误差约为 0.000 rad；限制频谱后为 0.143 rad。"><figcaption>三张图采用相同相位范围。假设单波长、周期延拓和可用复场，不涉及从强度估计相位或验证光学硬件。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
+ <section class="work-section"><h2>结果</h2><div><p>完整复场回传的相位误差约为 0.000 rad；限制频谱后为 0.143 rad。</p>
+ <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/optics.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
+ </div></section>
+</article>
+</main>
+<footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>
+</body>
+</html>

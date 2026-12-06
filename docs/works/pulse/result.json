@@ -1,0 +1,70 @@
+{
+  "truth_seconds": [
+    0.58,
+    1.38,
+    2.21,
+    3.08,
+    3.93,
+    4.78,
+    5.65
+  ],
+  "matching_window_seconds": 0.12,
+  "cases": [
+    {
+      "label": "100 Hz / complete",
+      "sample_hz": 100,
+      "missing_seconds": null,
+      "detected_seconds": [
+        0.58,
+        1.38,
+        2.21,
+        3.08,
+        3.93,
+        4.78,
+        5.65
+      ],
+      "matches": 7,
+      "misses": 0,
+      "false_detections": 0,
+      "mean_error_ms": 0.0
+    },
+    {
+      "label": "12 Hz / complete",
+      "sample_hz": 12,
+      "missing_seconds": null,
+      "detected_seconds": [
+        0.583333,
+        1.416667,
+        2.25,
+        3.083333,
+        3.916667,
+        4.75,
+        5.666667
+      ],
+      "matches": 7,
+      "misses": 0,
+      "false_detections": 0,
+      "mean_error_ms": 20.5
+    },
+    {
+      "label": "12 Hz / dropout",
+      "sample_hz": 12,
+      "missing_seconds": [
+        2.05,
+        2.36
+      ],
+      "detected_seconds": [
+        0.583333,
+        1.416667,
+        3.083333,
+        3.916667,
+        4.75,
+        5.666667
+      ],
+      "matches": 6,
+      "misses": 1,
+      "false_detections": 0,
+      "mean_error_ms": 17.2
+    }
+  ]
+}

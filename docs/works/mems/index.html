@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电容式 MEMS 加速度计：灵敏度与带宽约束 · 潘彦</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast wrap">
+ <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+</header>
+<main class="wrap" id="main"><article class="work-article">
+ <header class="work-heading"><p class="eyebrow">器件建模 · 课程背景下的独立简化模型</p><h1>电容式 MEMS 加速度计：灵敏度与带宽约束</h1></header>
+ <section class="work-section"><h2>问题</h2><p>更软的弹簧可提高小信号灵敏度，会付出多大的带宽代价？</p></section>
+ <section class="work-section"><h2>检查</h2><p>采用平行板、小位移与准静态弹簧质量模型。每 1 g 的位移为 mg₀/k，差动电容导数为 2ε₀A/d²，固有频率为 √(k/m)/(2π)。参数统一采用 SI，输出转换为 µm/g、fF/g 和 Hz；同时固定刚度扫描间隙。</p></section>
+ <figure class="work-figure"><img src="figure.svg" alt="刚度从 1 增至 16 N/m，差动灵敏度从 72.36 降至 4.52 fF/g，带宽参考值从 260 升至 1040 Hz。"><figcaption>曲线对比同一器件质量和基准间隙下的弹簧刚度。f₀/5 是为了远离共振采用的演示约束，未模拟阻尼或读出电路，也无样件加工或实测。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
+ <section class="work-section"><h2>结果</h2><div><p>刚度从 1 增至 16 N/m，差动灵敏度从 72.36 降至 4.52 fF/g，带宽参考值从 260 升至 1040 Hz。</p>
+ <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/mems.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
+ </div></section>
+</article>
+</main>
+<footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>
+</body>
+</html>

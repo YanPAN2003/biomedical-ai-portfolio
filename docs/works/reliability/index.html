@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>器件可靠性：循环加载的漂移与瞬时异常 · 潘彦</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast wrap">
+ <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+</header>
+<main class="wrap" id="main"><article class="work-article">
+ <header class="work-heading"><p class="eyebrow">可靠性 · 合成电阻读数</p><h1>器件可靠性：循环加载的漂移与瞬时异常</h1></header>
+ <section class="work-section"><h2>问题</h2><p>加载时电阻的正常变化，会不会被误当成退化？</p></section>
+ <section class="work-section"><h2>检查</h2><p>生成通用电阻传感器的完整循环记录，分别注入可逆滞后、休止态缓慢漂移和两处瞬时尖峰。用休止点估计跨循环基线，用同载荷上下行差估计滞后，再用同段邻点残差检出尖峰。</p></section>
+ <figure class="work-figure"><img src="figure.svg" alt="两处注入的尖峰均被定位。漂移从第 12 循环开始，连续三轮跨阈值的首轮为 15。若把休止阈值用于漂移前加载数据，会把 84 个加载点判成异常。"><figcaption>循环以零起算。图展示休止点跨阈值及局部尖峰；同时记录把休止阈值误用到加载数据时的错误。该例无真实器件数据，只比较现象分解。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
+ <section class="work-section"><h2>结果</h2><div><p>两处注入的尖峰均被定位。漂移从第 12 循环开始，连续三轮跨阈值的首轮为 15。若把休止阈值用于漂移前加载数据，会把 84 个加载点判成异常。</p>
+ <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/reliability.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
+ </div></section>
+</article>
+</main>
+<footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>
+</body>
+</html>

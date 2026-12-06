@@ -1,0 +1,109 @@
+{
+  "mass_kg": 1.5e-08,
+  "area_m2": 2.5e-07,
+  "baseline_gap_um": 3.0,
+  "small_motion_ratio_limit": 0.1,
+  "stiffness_sweep": [
+    {
+      "spring_n_m": 1,
+      "capacitance_pf": 0.737849,
+      "displacement_um_per_g": 0.1471,
+      "differential_ff_per_g": 72.358267,
+      "frequency_hz": 1299.494669,
+      "engineering_bandwidth_hz": 259.898934,
+      "gap_fraction_at_1g": 0.049033
+    },
+    {
+      "spring_n_m": 2,
+      "capacitance_pf": 0.737849,
+      "displacement_um_per_g": 0.07355,
+      "differential_ff_per_g": 36.179134,
+      "frequency_hz": 1837.762985,
+      "engineering_bandwidth_hz": 367.552597,
+      "gap_fraction_at_1g": 0.024517
+    },
+    {
+      "spring_n_m": 4,
+      "capacitance_pf": 0.737849,
+      "displacement_um_per_g": 0.036775,
+      "differential_ff_per_g": 18.089567,
+      "frequency_hz": 2598.989337,
+      "engineering_bandwidth_hz": 519.797867,
+      "gap_fraction_at_1g": 0.012258
+    },
+    {
+      "spring_n_m": 6,
+      "capacitance_pf": 0.737849,
+      "displacement_um_per_g": 0.024517,
+      "differential_ff_per_g": 12.059711,
+      "frequency_hz": 3183.098862,
+      "engineering_bandwidth_hz": 636.619772,
+      "gap_fraction_at_1g": 0.008172
+    },
+    {
+      "spring_n_m": 8,
+      "capacitance_pf": 0.737849,
+      "displacement_um_per_g": 0.018387,
+      "differential_ff_per_g": 9.044783,
+      "frequency_hz": 3675.525969,
+      "engineering_bandwidth_hz": 735.105194,
+      "gap_fraction_at_1g": 0.006129
+    },
+    {
+      "spring_n_m": 12,
+      "capacitance_pf": 0.737849,
+      "displacement_um_per_g": 0.012258,
+      "differential_ff_per_g": 6.029856,
+      "frequency_hz": 4501.581581,
+      "engineering_bandwidth_hz": 900.316316,
+      "gap_fraction_at_1g": 0.004086
+    },
+    {
+      "spring_n_m": 16,
+      "capacitance_pf": 0.737849,
+      "displacement_um_per_g": 0.009194,
+      "differential_ff_per_g": 4.522392,
+      "frequency_hz": 5197.978675,
+      "engineering_bandwidth_hz": 1039.595735,
+      "gap_fraction_at_1g": 0.003065
+    }
+  ],
+  "gap_sweep_at_4_n_m": [
+    {
+      "gap_um": 2,
+      "capacitance_pf": 1.106773,
+      "displacement_um_per_g": 0.036775,
+      "differential_ff_per_g": 40.701525,
+      "frequency_hz": 2598.989337,
+      "engineering_bandwidth_hz": 519.797867,
+      "gap_fraction_at_1g": 0.018387
+    },
+    {
+      "gap_um": 3,
+      "capacitance_pf": 0.737849,
+      "displacement_um_per_g": 0.036775,
+      "differential_ff_per_g": 18.089567,
+      "frequency_hz": 2598.989337,
+      "engineering_bandwidth_hz": 519.797867,
+      "gap_fraction_at_1g": 0.012258
+    },
+    {
+      "gap_um": 4,
+      "capacitance_pf": 0.553387,
+      "displacement_um_per_g": 0.036775,
+      "differential_ff_per_g": 10.175381,
+      "frequency_hz": 2598.989337,
+      "engineering_bandwidth_hz": 519.797867,
+      "gap_fraction_at_1g": 0.009194
+    },
+    {
+      "gap_um": 5,
+      "capacitance_pf": 0.442709,
+      "displacement_um_per_g": 0.036775,
+      "differential_ff_per_g": 6.512244,
+      "frequency_hz": 2598.989337,
+      "engineering_bandwidth_hz": 519.797867,
+      "gap_fraction_at_1g": 0.007355
+    }
+  ]
+}
