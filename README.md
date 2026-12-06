@@ -2,15 +2,15 @@
 
 [个人网页](https://yanpan2003.github.io/mask-alignment-demo/) · [全作品索引](https://yanpan2003.github.io/mask-alignment-demo/works/)
 
-![合成切片上的参考坐标网格与部分重叠的等面积掩膜](docs/example/shifted.svg)
+## 蛋白质结构研究
 
-八项技术案例使用合成数据。荧光蛋白结构验收使用两份公开预测与公开晶体参照，属于回顾性几何验证。MEMS 与计算光学是简化建模示例。
+| 09 · 荧光蛋白预测结构验收 | 10 · rsEGFP2 多构象验收 |
+| --- | --- |
+| [![预测与实验坐标叠加和逐残基误差](docs/works/protein-audit/overlays.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-audit/) | [![全局基线与两路局部证据比较](docs/works/protein-state/state_evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-state/) |
+| 对照 14 条晶体链。用局部位移和全结构镜像检验评分盲区。 | 用两个公开端态、独立测量条件和已发表的 10 ns 中间态，检验全局吻合与两路局部几何何时冲突。 |
+| [三维展台与完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-audit/) · [代码与逐链结果](research/protein-structure-audit/) | [三维展台与完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-state/) · [代码与阈值扫描](research/protein-state-audit/) |
 
-## 09 · 荧光蛋白三维结构验收
-
-[三维叠加和完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-audit/) · [复跑命令、代码与数据授权](research/protein-structure-audit/) · [逐链结果](research/protein-structure-audit/results/summary.csv) · [误差压力测试](research/protein-structure-audit/results/controls.csv)
-
-用两份公开预测比较 14 条实验链。局部平移后全局 lDDT-Cα 仍超过 0.95，局部窗口低于 0.70。坐标镜像保持原有距离，但限制为正确旋转的 RMSD 超过 14 Å。
+其余八项技术案例使用合成数据。两项蛋白质工作是公开结构的回顾性验证。
 
 ## 在干净克隆中复跑
 

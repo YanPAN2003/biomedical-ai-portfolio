@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rsEGFP2 多构象验收 · 潘彦</title>
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="state.css"><script src="state.js" defer></script></head>
+<body><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
+<nav aria-label="主导航"><a href="../">作品索引</a><a href="../protein-audit/">结构验收</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/protein-state-audit">GitHub</a></nav></header>
+<main class="wrap work-article">
+<header class="work-heading report-heading"><p class="eyebrow">计算生物 / 公开时分辨结构研究</p><h1>rsEGFP2 构象验收</h1>
+<p class="abstract">10 ns 时点的全局结构与发色团都更接近亮态，蛋白口袋却保留不同的几何特征。双证据规则因此保留「不判定」。</p></header>
+<section class="state-layout" aria-labelledby="scene-title">
+<div class="scene"><div class="scene-header"><h2 id="scene-title">三维构象叠加</h2><label>视野 <select id="focus"><option value="whole">全蛋白</option><option value="pocket">发色团局部</option></select></label></div>
+<canvas id="scene" role="img" aria-label="暗态主链和不同时间或状态的发色团原子位置" tabindex="0"></canvas>
+<div class="scene-controls"><label>选择叠加 <select id="overlay-state"><option>6T3A · 10 ns</option><option>5DTX · 亮态锚点</option><option>5O89 · SFX 亮态</option><option>5O8A · SFX 暗态</option><option>6T39 · SFX 主暗态</option></select></label>
+<label>旋转 <input id="yaw" type="range" min="-180" max="180" value="28"></label>
+<label>俯仰 <input id="pitch" type="range" min="-85" max="85" value="-12"></label></div>
+<p id="scene-status">浅灰为暗态 Cα 主链，冷蓝为暗态发色团，橙点为所选发色团。每个点为一个重原子，结构按共同 Cα 位点叠合。</p></div>
+<div class="state-metrics"><p class="eyebrow">6T3A / 10 ns 中间结构</p><dl>
+<div><dt>全链 Cα 最近端态</dt><dd>亮态</dd></div>
+<div><dt>发色团轴（暗 0 → 亮 1）</dt><dd>0.920</dd></div>
+<div><dt>口袋轴（暗 0 → 亮 1）</dt><dd>0.221</dd></div>
+<div><dt>双证据判定</dt><dd>不判定</dd></div></dl>
+<a href="#evidence">查看证据图与逐项数据 ↓</a></div>
+</section>
+<div class="report-layout">
+<aside class="report-nav"><nav aria-label="报告目录"><a href="#question">研究问题</a><a href="#method">方法</a><a href="#evidence">结果</a><a href="#limits">局限</a><a href="#reproduce">复跑</a></nav></aside>
+<div class="report-body">
+<section class="report-section" id="question"><h2>研究问题</h2><p>两组亮暗锚点间的公共 Cα RMSD 只有 0.191 Å。在这个尺度下，最近端态的全局比较是否会把真实中间态强行归类？</p>
+<p>用 <a href="https://www.rcsb.org/structure/5DTY">5DTY</a> 和 <a href="https://www.rcsb.org/structure/5DTX">5DTX</a> 固定暗、亮两端。用不同 SFX 数据组里的已知端态做转移核对，并用 <a href="https://www.rcsb.org/structure/6T3A">6T3A</a> 的 10 ns 差分精修中间结构和三个低占有率构象做挑战。文献已经描述了中间态。本项目对齐参照并量化了验收规则的表现。</p></section>
+<section class="report-section" id="method"><h2>方法</h2><p>固定 189 个公共 Cα。构象按沉积文件的替代标识分开，使用共同位置及同名原子。在两锚点共同定义的近邻壳层中计算 170 个口袋距离，同时用 190 个发色团内距离构造另一条轴。两个读数和垂轴残差在相应特征空间里归一化。</p>
+<p>轴值接近哪个端点是一项条件，残差小于阈值是另一项。只有两路都接近同一端点（≤0.25 或 ≥0.75）并且各自残差 ≤0.50 才输出端态。轴值允许超出 0–1，表示沿锚点方向外推。</p></section>
+<section class="report-section" id="evidence"><h2>结果与证据</h2>
+<figure class="work-figure"><a href="state_evidence.png"><img src="state_evidence.png" alt="全局 Cα 判定与发色团、口袋双轴对照，6T3A 的两路结果分离"></a>
+<figcaption>左图正值表示更接近亮态，右图圆点是发色团，方点是蛋白口袋。色带指端态轴区间。垂轴残差和最终判定见下表。</figcaption></figure>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th>结构 / 构象</th><th>沉积占有率</th><th>Cα 暗 / 亮 RMSD (Å)</th><th>发色团 轴 / 残差</th><th>口袋 轴 / 残差</th><th>双证据</th></tr></thead><tbody><tr><td>5DTY / main</td><td>100%</td><td>0.000 / 0.191</td><td>0.000 / 0.000</td><td>0.000 / 0.000</td><td>偏暗</td></tr><tr><td>5DTX / main</td><td>100%</td><td>0.191 / 0.000</td><td>1.000 / 0.000</td><td>1.000 / 0.000</td><td>偏亮</td></tr><tr><td>5O8A / A</td><td>90%</td><td>0.182 / 0.239</td><td>-0.031 / 0.103</td><td>0.092 / 0.257</td><td>偏暗</td></tr><tr><td>5O89 / C</td><td>100%</td><td>0.303 / 0.260</td><td>1.005 / 0.063</td><td>0.838 / 0.468</td><td>偏亮</td></tr><tr><td>6T39 / A</td><td>65%</td><td>0.199 / 0.225</td><td>-0.048 / 0.098</td><td>0.190 / 0.380</td><td>偏暗</td></tr><tr><td>6T3A / main</td><td>100%</td><td>0.306 / 0.293</td><td>0.920 / 0.117</td><td>0.221 / 0.573</td><td>不判定</td></tr><tr><td>5O8A / C</td><td>10%</td><td>0.292 / 0.250</td><td>0.964 / 0.188</td><td>0.696 / 0.578</td><td>不判定</td></tr><tr><td>6T39 / B</td><td>10%</td><td>0.210 / 0.213</td><td>1.044 / 0.115</td><td>0.663 / 0.457</td><td>不判定</td></tr><tr><td>6T39 / C</td><td>25%</td><td>0.210 / 0.219</td><td>0.148 / 0.338</td><td>0.374 / 0.434</td><td>不判定</td></tr></tbody></table></div><p class="work-links"><a href="state_scores.csv" download>逐结构 CSV</a><a href="method.json">距离对、范围与哈希</a></p>
+<h3>阈值敏感性</h3><p>默认阈值与 3 条有标签的 SFX 端态一致。九组阈值都保留 10 ns 不判定。端态匹配数和次要构象的拒判数会随阈值改变。</p>
+<details><summary>展开九组阈值结果</summary><div class="table-scroll" tabindex="0"><table><thead><tr><th>端态边界</th><th>残差上限</th><th>端态匹配 / 3</th><th>端态不判定</th><th>10 ns</th><th>低占有率不判定 / 3</th></tr></thead><tbody><tr><td>0.15</td><td>0.35</td><td>1</td><td>2</td><td>不判定</td><td>3</td></tr><tr><td>0.15</td><td>0.5</td><td>1</td><td>2</td><td>不判定</td><td>3</td></tr><tr><td>0.15</td><td>0.65</td><td>1</td><td>2</td><td>不判定</td><td>3</td></tr><tr><td>0.25</td><td>0.35</td><td>1</td><td>2</td><td>不判定</td><td>3</td></tr><tr><td>0.25</td><td>0.5</td><td>3</td><td>0</td><td>不判定</td><td>3</td></tr><tr><td>0.25</td><td>0.65</td><td>3</td><td>0</td><td>不判定</td><td>3</td></tr><tr><td>0.35</td><td>0.35</td><td>1</td><td>2</td><td>不判定</td><td>3</td></tr><tr><td>0.35</td><td>0.5</td><td>3</td><td>0</td><td>不判定</td><td>2</td></tr><tr><td>0.35</td><td>0.65</td><td>3</td><td>0</td><td>不判定</td><td>1</td></tr></tbody></table></div></details>
+<p class="work-links"><a href="sensitivity.csv" download>阈值扫查 CSV</a></p></section>
+<section class="report-section" id="limits"><h2>局限</h2><p>同一晶体中不同占有率的模型彼此相关，且部分 SFX 结构用早期端态启动精修。该比较没有用于估计对新蛋白的正确率。坐标轴与光谱或亮度之间没有在本项目里做校准。6T3A 是作者报道的差分精修结构，表中其原子占有率是模型字段，与实验中间态比例的解释不同。</p>
+<p class="work-links"><a href="https://doi.org/10.1038/s41467-020-14537-0">原始时分辨研究</a><a href="https://www.wwpdb.org/about/usage-policies">wwPDB CC0 数据许可</a></p></section>
+<section class="report-section" id="reproduce"><h2>复跑</h2><pre><code>python -m unittest -v
+python state_audit.py
+python plot_state.py</code></pre>
+<p class="work-links"><a href="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/protein-state-audit">GitHub 冻结输入、完整源码及复跑说明</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/protein-state-audit/test_state_audit.py">测试断言</a></p></section>
+</div></div></main></body></html>

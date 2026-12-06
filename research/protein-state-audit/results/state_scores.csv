@@ -1,0 +1,10 @@
+chromophore_model_occupancy,pdb,alt,reported,role,ca_rmsd_off,ca_rmsd_on,ca_nearest,core_axis,core_residual,shell_axis,shell_residual,core_call,shell_call,dual_call
+1.0,5DTY,main,Off,Anchor,0.0,0.19112149,Off-like,0.0,0.0,0.0,0.0,Off-like,Off-like,Off-like
+1.0,5DTX,main,On,Anchor,0.19112149,0.0,On-like,1.0,0.0,1.0,0.0,On-like,On-like,On-like
+0.9,5O8A,A,Off,SFX transfer,0.18189365,0.23906399,Off-like,-0.03054244,0.10289636,0.09224465,0.25738799,Off-like,Off-like,Off-like
+1.0,5O89,C,On,SFX transfer,0.30299486,0.26030655,On-like,1.0051793,0.06308076,0.83835199,0.46826703,On-like,On-like,On-like
+0.65,6T39,A,Off,SFX transfer,0.19916587,0.22450207,Off-like,-0.04774246,0.09819052,0.19023774,0.37972477,Off-like,Off-like,Off-like
+1.0,6T3A,main,10 ns intermediate,Intermediate challenge,0.30637272,0.29340497,On-like,0.92016741,0.11720329,0.22105598,0.57340665,On-like,Abstain,Abstain
+0.1,5O8A,C,Minor conformer,Occupancy audit,0.29203199,0.25044513,On-like,0.96370515,0.18787127,0.6955432,0.57777235,On-like,Abstain,Abstain
+0.1,6T39,B,Minor conformer,Occupancy audit,0.21007692,0.21261156,Off-like,1.04374453,0.11504071,0.663428,0.45663351,On-like,Abstain,Abstain
+0.25,6T39,C,Minor conformer,Occupancy audit,0.21025996,0.21868125,Off-like,0.14761434,0.33809984,0.37438624,0.43418242,Off-like,Abstain,Abstain
