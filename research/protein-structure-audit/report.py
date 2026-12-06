@@ -155,6 +155,6 @@ python report.py</code></pre><p>软件版本、源坐标归属、逐位点结果
 if __name__=="__main__":
     p=ArgumentParser()
     p.add_argument("--results",type=Path,default=Path("results"))
-    p.add_argument("--out",type=Path,default=Path("results/report.html"))
+    p.add_argument("--out",type=Path)
     args=p.parse_args()
-    build(args.results,args.out)
+    build(args.results,args.out or args.results/'report.html')
