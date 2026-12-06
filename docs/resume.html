@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="潘彦的公开中文简历，包含教育背景、专业能力和独立合成演示。">
+<title>潘彦 · 公开中文简历</title>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body class="resume-body">
+<div class="print-actions"><a href="./">← 个人网页</a><button type="button" data-print>打印 / 保存 PDF</button></div>
+<main class="resume-paper">
+    <header><h1>潘彦</h1><p>生物医学工程硕士</p></header>
+    <section>
+        <h2>教育背景</h2>
+        <div class="resume-row"><strong>香港城市大学</strong><span>生物医学工程硕士</span><time>2025.09 – 2026.06</time></div>
+        <div class="resume-row"><strong>武汉工程大学</strong><span>生物工程本科</span><time>2021.09 – 2025.06</time></div>
+    </section>
+    <section>
+        <h2>独立演示</h2>
+        <h3>合成影像掩膜的空间一致性核验</h3>
+        <p>用程序生成合成影像和等面积掩膜，构造对齐与原点偏移两种状态。将掩膜投影到同一网格，结合叠加图与交并比核验位置。偏移 12 像素时，两组掩膜面积均为 364 像素，交并比由 1.000 降至 0.273。</p>
+        <p>用 Python 输出可复算的叠加图和结构化检查结果，以单元测试覆盖对齐、平移及不支持的网格条件。案例使用合成数据，无临床验证。</p>
+    </section>
+    <section>
+        <h2>专业能力</h2>
+        <dl>
+            <div><dt>数据分析</dt><dd>用 Python 编写可复跑的数据处理流程，输出结构化结果和图形。</dd></div>
+            <div><dt>空间质控</dt><dd>核对栅格原点与间距，检查掩膜位置及有效重叠。</dd></div>
+            <div><dt>验证与复算</dt><dd>在控制像素面积的条件下比较偏移，测试预期结果和边界情况。</dd></div>
+        </dl>
+    </section>
+    <section class="resume-links" data-public-links hidden>
+        <h2>作品链接</h2>
+        <p><a data-website></a></p>
+        <p><a data-repository></a></p>
+    </section>
+</main>
+</body>
+</html>
