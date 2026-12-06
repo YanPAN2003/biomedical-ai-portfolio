@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>荧光蛋白三维结构验收</title>
+<link rel="stylesheet" href="viewer.css">
+<script src="viewer.js" defer></script>
+</head>
+<body>
+<header><div><p class="eyebrow">STRUCTURAL AUDIT / Cα</p><h1>荧光蛋白三维叠加</h1></div><label>蛋白 <select id="protein"><option value="0">GFP · P42212</option><option value="1">DsRed · Q9U6Y8</option></select></label></header>
+<div class="viewport">
+ <canvas id="structure" role="img" aria-label="已拟合的实验与预测 Cα 轨迹。可用下方滑块旋转。" tabindex="0"></canvas>
+ <div id="overlay-label" class="overlay-label"></div>
+ <span class="gesture">拖动旋转 · 点击残基</span>
+</div>
+<div class="options">
+ <label>着色 <select id="scheme"><option value="trace">实验 / 预测</option><option value="error">按拟合位移</option><option value="confidence">按 pLDDT</option></select></label>
+ <label class="check"><input id="reference" type="checkbox" checked> 显示实验轨迹</label>
+ <button id="reset" type="button">重置视角</button>
+</div>
+<p id="legend" class="legend"></p>
+<details class="view-controls"><summary>精细视角与键盘操作</summary>
+<div><label>旋转 <input id="yaw" type="range" min="-180" max="180" value="29"></label>
+<label>俯仰 <input id="pitch" type="range" min="-85" max="85" value="-14"></label>
+<label>缩放 <input id="zoom" type="range" min="65" max="160" value="115"></label></div>
+<p>画布聚焦时，用方向键旋转。残基可通过下方编号选择。</p></details>
+<section class="readout" aria-label="所选残基">
+ <label>UniProt 位置 <select id="position"></select></label>
+ <div><span>pLDDT</span><output id="plddt">—</output></div>
+ <div><span>观测 lDDT-Cα</span><output id="lddt">—</output></div>
+ <div><span>对齐后位移</span><output id="distance">—</output></div>
+</section>
+<p id="status" role="status">正在载入结构坐标。</p>
+</body></html>

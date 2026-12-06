@@ -183,3 +183,12 @@ pre { overflow: auto; background: #192d46; color: #edf5fb; border: 1px solid #19
     .evidence-index li { grid-template-columns: minmax(0,1fr); }
     .index-figure { width: 135px; }
 }
+
+/* The live structure is the primary figure on the portfolio cover. */
+.hero { grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr); }
+.hero-structure { width:100%; min-width:0; background:#0c1b2a; border:1px solid #36516a; }
+.hero-structure iframe { width:100%; height:615px; display:block; border:0; }
+@media(max-width:740px){
+  .hero { grid-template-columns:minmax(0,1fr); }
+  .hero-structure iframe { height:550px; }
+}

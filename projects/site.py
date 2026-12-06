@@ -186,13 +186,17 @@ def main():
     for number,(slug,settings) in enumerate(CASES.items(),2):
         directory=ROOT/"works"/slug
         index.append(publish_case(slug,number,settings,generate(slug,directory),directory))
+    index.append(("荧光蛋白三维结构验收", "计算生物 · 公开结构回顾性验证", "protein-audit/",
+                  "高置信度和全局吻合能否发现局部失配与镜像错误？",
+                  "核对 14 条晶体链，结合逐残基误差、局部平移与镜像对照定位指标盲区。",
+                  "protein-audit/overlays.png"))
     items = "".join(
         f'<li id="work-{i:02}"><a class="index-figure" href="{href}" aria-label="{title}"><img src="{figure}" alt="" loading="lazy"></a>'
         f'<div><p class="eyebrow">{i:02} / {category}</p><h2><a href="{href}">{title} <span aria-hidden="true">↗</span></a></h2>'
-        f'<p>{question}</p><p class="index-finding">{summary}</p><p class="index-links"><a href="{href}#results">核对记录</a><a href="{href}#reproduce">代码与测试</a></p></div></li>'
+        f'<p>{question}</p><p class="index-finding">{summary}</p><p class="index-links"><a href="{href}#{"result" if href=="protein-audit/" else "results"}">核对记录</a><a href="{href}#{"interview" if href=="protein-audit/" else "reproduce"}">代码与测试</a></p></div></li>'
         for i,(title,category,href,question,summary,figure) in enumerate(index,1))
     write(ROOT/"works"/"index.html",shell("作品索引",
-          f'<section class="work-index"><header class="work-heading"><h1>作品索引</h1><p>八项独立技术案例，每项均附图形证据、核对记录、复跑命令和测试。</p></header><ol class="work-list evidence-index">{items}</ol></section>',
+          f'<section class="work-index"><header class="work-heading"><h1>作品索引</h1><p>九项独立技术案例，每项附图形证据、核对记录、复跑命令和测试。</p></header><ol class="work-list evidence-index">{items}</ol></section>',
           "../"))
 
 

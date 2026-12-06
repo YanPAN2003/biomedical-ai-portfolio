@@ -1,0 +1,15 @@
+:root{color-scheme:dark;--bg:#0c1b2a;--panel:#121f31;--rule:#36516a;--ink:#eef7ff;--muted:#a7bdd1;--cyan:#6ce2f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,sans-serif;padding:15px}
+header,.options,.readout,.view-controls div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:9px}h1,p{margin:0}h1{font-size:20px;line-height:1.25}.eyebrow{color:var(--cyan);font:11px/1.4 ui-monospace,monospace;letter-spacing:.09em;margin-bottom:4px}
+select,button{font:inherit;padding:4px 6px;min-height:32px;background:var(--panel);border:1px solid var(--rule);color:var(--ink);border-radius:3px}
+button,summary,input{cursor:pointer}input{accent-color:var(--cyan)}:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.viewport{position:relative;border:1px solid var(--rule);background:radial-gradient(ellipse at 50% 46%,#223d55,#0a1727 73%);overflow:hidden}
+canvas{display:block;width:100%;height:clamp(260px,50vw,400px);cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.overlay-label,.gesture{position:absolute;pointer-events:none;color:#d7e5f0;font:11px ui-monospace,monospace}
+.overlay-label{top:8px;left:9px;max-width:calc(100% - 18px)}.gesture{bottom:8px;right:9px;color:var(--muted)}
+.options{padding-top:8px}.check{display:inline-flex;align-items:center}.legend{margin-top:5px;color:var(--muted);min-height:19px}.legend b{color:var(--cyan)}
+.view-controls{margin:7px 0;color:var(--muted)}.view-controls div{padding:5px 0}.view-controls input{width:84px}
+.readout{margin-top:7px;border-top:1px solid var(--rule);padding-top:9px;gap:8px 16px;font-variant-numeric:tabular-nums}.readout div{display:grid;gap:2px}.readout span{color:var(--muted);font-size:11px}.readout output{font-size:14px;font-weight:700}.readout label{display:grid;gap:3px}
+#status{color:var(--muted);font-size:11px;margin-top:7px}#status:empty{display:none}
+@media(max-width:450px){body{padding:9px}h1{font-size:17px}canvas{height:252px}.options{gap:4px 7px}.readout{gap:5px 11px}}

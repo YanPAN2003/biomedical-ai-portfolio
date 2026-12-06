@@ -1,0 +1,56 @@
+[
+  {
+    "file": "1GFL.cif",
+    "upstream": "https://files.rcsb.org/download/1GFL.cif",
+    "upstream_sha256": "5d5a7ce2dd7be9228907902d5cd41ec162c569234bb8bd119eb48874e1dac90b",
+    "snapshot_sha256": "b7a5510d2e1ca9957624accaf9230b18ae2e7e8e53cd0dd6f218f8bb6dae3147",
+    "license": "CC0-1.0",
+    "selection": "Model 1 C-alpha coordinate fields, polymer mapping and resolution only."
+  },
+  {
+    "file": "1W7S.cif",
+    "upstream": "https://files.rcsb.org/download/1W7S.cif",
+    "upstream_sha256": "d017fd620264cb69e2dce95a9b6b3feb1fb45b57e27d8450275015a0ab740374",
+    "snapshot_sha256": "86dc1d87d51e3b85a441d1070b47b44f3c73d5711f2d00f85d2e0e164f137506",
+    "license": "CC0-1.0",
+    "selection": "Model 1 C-alpha coordinate fields, polymer mapping and resolution only."
+  },
+  {
+    "file": "1ZGO.cif",
+    "upstream": "https://files.rcsb.org/download/1ZGO.cif",
+    "upstream_sha256": "0114f51f4f4a0ef7406f67da2a1739910d8cb0b8c55d2578c926b4518122db36",
+    "snapshot_sha256": "53aba53f67f98ab96287706a63d8ad6a36a942b87da59f69e042796bc091c1a6",
+    "license": "CC0-1.0",
+    "selection": "Model 1 C-alpha coordinate fields, polymer mapping and resolution only."
+  },
+  {
+    "file": "1G7K.cif",
+    "upstream": "https://files.rcsb.org/download/1G7K.cif",
+    "upstream_sha256": "24cc9d476abfdb4307258ffc576cb5ca86c075a816d9cbcd88d2ef05515bacbe",
+    "snapshot_sha256": "888acd33be16fb738333d1683b5f6b3bf4f448f40b1086276a9a2bc2f066146a",
+    "license": "CC0-1.0",
+    "selection": "Model 1 C-alpha coordinate fields, polymer mapping and resolution only."
+  },
+  {
+    "file": "9PQC.cif",
+    "upstream": "https://files.rcsb.org/download/9PQC.cif",
+    "upstream_sha256": "81e4fe44ee1cd9dc43f3f45087bdb69a34a53184eaba72253476c3b8edb9dc8c",
+    "snapshot_sha256": "24f0b6376467a7ead8a14d3a496b0fb8f9701267e565eddf2a5158cb6bfa321f",
+    "license": "CC0-1.0",
+    "selection": "Model 1 C-alpha coordinate fields, polymer mapping and resolution only."
+  },
+  {
+    "file": "AF-P42212.pdb",
+    "upstream": "https://alphafold.ebi.ac.uk/files/AF-P42212-F1-model_v6.pdb",
+    "snapshot_sha256": "abfe2191b8474977143b60b866077b97526fa71c9d3c657304b348e21397323f",
+    "license": "CC-BY-4.0",
+    "selection": "Unmodified AlphaFold DB prediction snapshot."
+  },
+  {
+    "file": "AF-Q9U6Y8.pdb",
+    "upstream": "https://alphafold.ebi.ac.uk/files/AF-Q9U6Y8-F1-model_v6.pdb",
+    "snapshot_sha256": "44c34bdc1ca06bbee008fda9c5f88548307d62e770aabeabbeb9444a11bb6471",
+    "license": "CC-BY-4.0",
+    "selection": "Unmodified AlphaFold DB prediction snapshot."
+  }
+]

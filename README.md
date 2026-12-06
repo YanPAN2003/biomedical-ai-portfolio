@@ -4,11 +4,17 @@
 
 ![合成切片上的参考坐标网格与部分重叠的等面积掩膜](docs/example/shifted.svg)
 
-八个独立技术案例使用新写代码与合成数据。MEMS 与计算光学是简化建模示例。所有数值来自演示，均无器件加工、真实实验或临床验证。
+八项技术案例使用合成数据。荧光蛋白结构验收使用两份公开预测与公开晶体参照，属于回顾性几何验证。MEMS 与计算光学是简化建模示例。
+
+## 09 · 荧光蛋白三维结构验收
+
+[三维叠加和完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-audit/) · [复跑命令、代码与数据授权](research/protein-structure-audit/) · [逐链结果](research/protein-structure-audit/results/summary.csv) · [误差压力测试](research/protein-structure-audit/results/controls.csv)
+
+用两份公开预测比较 14 条实验链。局部平移后全局 lDDT-Cα 仍超过 0.95，局部窗口低于 0.70。坐标镜像保持原有距离，但限制为正确旋转的 RMSD 超过 14 Å。
 
 ## 在干净克隆中复跑
 
-唯一依赖是 **Python 3.10 或以上**。在仓库根目录执行：
+以下八项合成案例只需要 **Python 3.10 或以上**。蛋白结构任务的依赖及冻结输入见其专用 README。在仓库根目录执行：
 
 ```bash
 python -m unittest discover -s tests -v
