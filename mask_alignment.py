@@ -122,7 +122,7 @@ def generate(destination: Path) -> dict:
         projection = project(mask, Grid(grid.columns, grid.rows, grid.spacing_mm, origin), grid)
         report["cases"][name] = {"origin_shift_mm": list(origin), "offset_pixels": [pixels, 0], **score(mask, projection)}
         (destination / f"{name}.svg").write_bytes(render(mask, projection, f"{name} synthetic overlay").encode("utf-8"))
-    (destination / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (destination / "result.json").write_bytes((json.dumps(report, indent=2) + chr(10)).encode("utf-8"))
     return report
 
 
