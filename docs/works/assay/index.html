@@ -10,16 +10,29 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
  <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
- <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../#background">研究背景</a></nav>
 </header>
 <main class="wrap" id="main"><article class="work-article">
- <header class="work-heading"><p class="eyebrow">测量质控 · 合成生化读数</p><h1>实验数据质控：空白与技术重复</h1></header>
- <section class="work-section"><h2>问题</h2><p>超范围与重复不稳定的样本，是否足以改变组间读数排序？</p></section>
- <section class="work-section"><h2>检查</h2><p>用合成空白的平均值校正读数。对超过校准上限或技术重复变异系数超过 12% 的样本保留审计标签。比较全部样本均值与通过检查的样本均值，技术重复先在样本内聚合。</p></section>
- <figure class="work-figure"><img src="figure.svg" alt="纳入全部样本时，A 与 B 的均值分别为 0.607 和 0.560；剔除带异常标签的样本后，均值为 0.446 和 0.576，排序翻转。"><figcaption>样本是分析单位。两组的排除原因各自保留；特意构造的小例子展示测量决策带来的敏感性，无真实实验效果结论。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
- <section class="work-section"><h2>结果</h2><div><p>纳入全部样本时，A 与 B 的均值分别为 0.607 和 0.560；剔除带异常标签的样本后，均值为 0.446 和 0.576，排序翻转。</p>
- <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/assay.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
- </div></section>
+ <header class="work-heading report-heading"><p class="eyebrow">07 / 测量质控 · 合成生化读数</p><h1>实验数据质控：空白与技术重复</h1><p class="abstract">纳入全部样本时，A 与 B 的均值分别为 0.607 和 0.560；剔除带异常标签的样本后，均值为 0.446 和 0.576，排序翻转。</p></header>
+ <div class="report-layout">
+  <aside class="report-nav"><nav aria-label="报告目录">
+   <a href="#question">问题与输入</a><a href="#protocol">检查方法</a><a href="#figure">图形证据</a>
+   <a href="#results">结果与核对记录</a><a href="#limits">误判与边界</a><a href="#reproduce">复跑</a>
+  </nav></aside>
+  <div class="report-body">
+   <section class="report-section" id="question"><h2>问题与输入</h2><p class="question">超范围与重复不稳定的样本，是否足以改变组间读数排序？</p><p>两个组各含 3 个合成样本，每个样本有两次技术重复，另有 3 个合成空白读数。用空白均值校正信号。</p></section>
+   <section class="report-section" id="protocol"><h2>检查方法</h2><p>用合成空白的平均值校正读数。对超过校准上限或技术重复变异系数超过 12% 的样本保留审计标签。比较全部样本均值与通过检查的样本均值，技术重复先在样本内聚合。</p><p>原始读数超过 1.20 或样本内校正读数 CV 超过 12% 时记录标签。每个样本先聚合两次重复，再计算组均值。</p></section>
+   <section class="report-section" id="figure"><h2>图形证据</h2><figure class="work-figure"><a href="figure.svg"><img src="figure.svg" alt="纳入全部样本时，A 与 B 的均值分别为 0.607 和 0.560；剔除带异常标签的样本后，均值为 0.446 和 0.576，排序翻转。"></a>
+          <figcaption>样本是分析单位。两组的排除原因各自保留；特意构造的小例子展示测量决策带来的敏感性，无真实实验效果结论。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure></section>
+   <section class="report-section" id="results"><h2>结果与核对记录</h2><p>空白平均值为 0.0517。A3 含超范围读数，B3 的两个读数偏离较大。下面保留全部样本的原始读数与判定。</p><div class="table-scroll" tabindex="0" role="region" aria-label="案例核对记录"><table><thead><tr><th scope='col'>组 / 样本</th><th scope='col'>原始重复读数</th><th scope='col'>判定</th></tr></thead><tbody><tr><td>A / A1</td><td>0.47 / 0.49</td><td>通过</td></tr><tr><td>A / A2</td><td>0.52 / 0.51</td><td>通过</td></tr><tr><td>A / A3</td><td>0.52 / 1.44</td><td>超过校准上限、技术重复 CV 超限</td></tr><tr><td>B / B1</td><td>0.64 / 0.65</td><td>通过</td></tr><tr><td>B / B2</td><td>0.60 / 0.62</td><td>通过</td></tr><tr><td>B / B3</td><td>0.37 / 0.79</td><td>技术重复 CV 超限</td></tr></tbody></table></div>
+    <p class="work-links"><a href="evidence.csv" download>下载核对表 CSV</a><a href="result.json">完整 JSON</a></p></section>
+   <section class="report-section" id="limits"><h2>误判与边界</h2><p>超范围与重复不稳均可改变组均值。比较全部样本与通过质控样本时，始终保留每个被排除样本和原因。小样本中的排序变化不构成组间显著性。</p></section>
+   <section class="report-section" id="reproduce"><h2>复跑</h2><p>从 GitHub 克隆仓库，在根目录用 Python 3.10 或以上执行。</p>
+    <pre><code>python -m projects.export assay --out example-output/assay
+python -m unittest discover -s tests -k AssayTests -v</code></pre>
+    <p class="work-links"><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/assay.py">实现源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/tests/test_additional_cases.py">测试断言</a></p></section>
+  </div>
+ </div>
 </article>
 </main>
 <footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>

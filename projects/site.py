@@ -1,5 +1,9 @@
 """Build the public case pages and index from the reproducible results."""
+import csv
+import json
 from html import escape
+from .evidence import NOTES, comparison, trace_notes
+from .reliability import threshold_detail
 from pathlib import Path
 from .export import generate
 
@@ -80,7 +84,7 @@ def shell(title, body, up):
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
  <a class="wordmark" href="{up}">潘彦 <span>YAN PAN</span></a>
- <nav aria-label="主导航"><a href="{up}">主页</a><a href="{up}works/">作品索引</a><a href="{up}resume.html">中文简历</a></nav>
+ <nav aria-label="主导航"><a href="{up}">主页</a><a href="{up}works/">作品索引</a><a href="{up}#background">研究背景</a></nav>
 </header>
 <main class="wrap" id="main">{body}
 </main>
@@ -94,31 +98,103 @@ def write(path, content):
     path.write_bytes(content.encode())
 
 
-def main():
-    index = [("合成影像掩膜空间核验","影像质控 · 交互演示","../#case",
-              "等面积的掩膜如何因坐标偏移而只部分重叠。")]
-    for slug,(title,category,question,method,boundary) in CASES.items():
-        directory = ROOT / "works" / slug
-        result = generate(slug,directory)
-        summary = summarize(slug,result)
-        body = f'''<article class="work-article">
- <header class="work-heading"><p class="eyebrow">{category}</p><h1>{title}</h1></header>
- <section class="work-section"><h2>问题</h2><p>{question}</p></section>
- <section class="work-section"><h2>检查</h2><p>{method}</p></section>
- <figure class="work-figure"><img src="figure.svg" alt="{escape(summary)}"><figcaption>{boundary} <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
- <section class="work-section"><h2>结果</h2><div><p>{summary}</p>
- <p class="work-links"><a href="result.json">示例数据与输出</a><a href="{REPOSITORY}/blob/main/projects/{slug}.py">Python 源码</a><a href="{REPOSITORY}/blob/main/README.md">复跑命令与测试</a></p>
- </div></section>
+def table(columns, rows):
+    header = "".join(f"<th scope='col'>{escape(str(item))}</th>" for item in columns)
+    body = "".join("<tr>" + "".join(f"<td>{escape(str(item))}</td>" for item in row) + "</tr>" for row in rows)
+    return (f'<div class="table-scroll" tabindex="0" role="region" aria-label="案例核对记录">'
+            f'<table><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table></div>')
+
+
+TESTS = {
+    "mask": ("test_mask_alignment.py", "GeometryTests"),
+    "pulse": ("test_pulse_mems.py", "PulseTests"),
+    "mems": ("test_pulse_mems.py", "MemsTests"),
+    "optics": ("test_additional_cases.py", "OpticsTests"),
+    "reliability": ("test_additional_cases.py", "ReliabilityTests"),
+    "biotables": ("test_additional_cases.py", "TablesTests"),
+    "assay": ("test_additional_cases.py", "AssayTests"),
+    "group_split": ("test_additional_cases.py", "GroupSplitTests"),
+}
+
+
+def publish_case(slug, number, settings, value, directory):
+    title, category, question, method, boundary = settings
+    if slug == "mask":
+        summary = "参考与待核验掩膜均包含 364 个像素。平移 12 个像素后，IoU 由 1.000 降至 0.273。"
+        image = "../../example/shifted.svg"
+        plot = f'''<div class="evidence-pair">
+         <figure><img src="../../example/aligned.svg" alt="对齐时参考掩膜与待核验掩膜完全重叠"><figcaption>A　坐标对齐</figcaption></figure>
+         <figure><img src="{image}" alt="偏移时两掩膜部分重叠"><figcaption>B　原点偏移 12 px</figcaption></figure>
+        </div><p class="figure-note">{boundary} <a href="../../#case">打开原交互演示 ↗</a></p>'''
+        code_file = "mask_alignment.py"
+        command = "python mask_alignment.py --out example-output/mask"
+        json_url = "../../example/result.json"
+    else:
+        summary = summarize(slug, value)
+        image = "figure.svg"
+        plot = f'''<figure class="work-figure"><a href="{image}"><img src="{image}" alt="{escape(summary)}"></a>
+          <figcaption>{boundary} <a href="{image}">查看原图 ↗</a></figcaption></figure>'''
+        code_file = f"projects/{slug}.py"
+        command = f"python -m projects.export {slug} --out example-output/{slug}"
+        json_url = "result.json"
+    if slug == "reliability":
+        write(directory/"threshold-detail.svg",threshold_detail(value))
+        plot += """<figure class="work-figure work-detail"><a href="threshold-detail.svg">
+          <img src="threshold-detail.svg" alt="第 14 轮残差 0.195 欧姆，第 15、16、17 轮连续超过阈值"></a>
+          <figcaption>阈值附近的逐轮放大图。第 15 轮首次超过 0.20 Ω，第 17 轮才满足连续三轮的判定条件。</figcaption></figure>"""
+    columns,rows = comparison(slug,value)
+    with (directory/"evidence.csv").open("w",encoding="utf-8",newline="") as output:
+        writer = csv.writer(output,lineterminator="\n")
+        writer.writerow(columns)
+        writer.writerows(rows)
+    input_note, check_note, limitations = NOTES[slug]
+    test_file, test_class = TESTS[slug]
+    test_command = f"python -m unittest discover -s tests -k {test_class} -v"
+    body = f'''<article class="work-article">
+ <header class="work-heading report-heading"><p class="eyebrow">{number:02} / {category}</p><h1>{title}</h1><p class="abstract">{summary}</p></header>
+ <div class="report-layout">
+  <aside class="report-nav"><nav aria-label="报告目录">
+   <a href="#question">问题与输入</a><a href="#protocol">检查方法</a><a href="#figure">图形证据</a>
+   <a href="#results">结果与核对记录</a><a href="#limits">误判与边界</a><a href="#reproduce">复跑</a>
+  </nav></aside>
+  <div class="report-body">
+   <section class="report-section" id="question"><h2>问题与输入</h2><p class="question">{question}</p><p>{input_note}</p></section>
+   <section class="report-section" id="protocol"><h2>检查方法</h2><p>{method}</p><p>{check_note}</p></section>
+   <section class="report-section" id="figure"><h2>图形证据</h2>{plot}</section>
+   <section class="report-section" id="results"><h2>结果与核对记录</h2><p>{trace_notes(slug,value)}</p>{table(columns,rows)}
+    <p class="work-links"><a href="evidence.csv" download>下载核对表 CSV</a><a href="{json_url}">完整 JSON</a></p></section>
+   <section class="report-section" id="limits"><h2>误判与边界</h2><p>{limitations}</p></section>
+   <section class="report-section" id="reproduce"><h2>复跑</h2><p>从 GitHub 克隆仓库，在根目录用 Python 3.10 或以上执行。</p>
+    <pre><code>{escape(command)}\n{escape(test_command)}</code></pre>
+    <p class="work-links"><a href="{REPOSITORY}/blob/main/{code_file}">实现源码</a><a href="{REPOSITORY}/blob/main/tests/{test_file}">测试断言</a></p></section>
+  </div>
+ </div>
 </article>'''
-        write(directory / "index.html", shell(title,body,"../../"))
-        index.append((title,category,slug+"/",question))
+    write(directory/"index.html",shell(title,body,"../../"))
+    return title,category,f"{slug}/",question,summary,image.replace("../../","../") if slug=="mask" else f"{slug}/{image}"
+
+
+def main():
+    mask_data = json.loads((ROOT/"example"/"result.json").read_text(encoding="utf-8"))
+    mask_settings = ("合成影像掩膜空间核验","影像质控 · 交互演示",
+                     "等面积的掩膜如何因坐标偏移而只部分重叠？",
+                     "合成一个固定形状，在相同网格间距下只改变 X 原点。对齐与偏移两种状态共用同一套计数与画图程序。",
+                     "浅色为参考掩膜，绿色为待核验掩膜。所有影像与坐标为合成数据。")
+    mask_dir=ROOT/"works"/"mask"
+    mask_dir.mkdir(parents=True,exist_ok=True)
+    index=[publish_case("mask",1,mask_settings,mask_data,mask_dir)]
+    for number,(slug,settings) in enumerate(CASES.items(),2):
+        directory=ROOT/"works"/slug
+        index.append(publish_case(slug,number,settings,generate(slug,directory),directory))
     items = "".join(
-        f'<li><p class="eyebrow">{category}</p><div><h2><a href="{href}">{title} <span aria-hidden="true">↗</span></a></h2><p>{description}</p></div></li>'
-        for title,category,href,description in index)
-    write(ROOT / "works" / "index.html",shell("作品索引",
-          f'<section class="work-index"><header class="work-heading"><h1>作品索引</h1><p>八项可复跑的技术演示，附代码、示例结果与测试。</p></header><ol class="work-list">{items}</ol></section>',
+        f'<li id="work-{i:02}"><a class="index-figure" href="{href}" aria-label="{title}"><img src="{figure}" alt="" loading="lazy"></a>'
+        f'<div><p class="eyebrow">{i:02} / {category}</p><h2><a href="{href}">{title} <span aria-hidden="true">↗</span></a></h2>'
+        f'<p>{question}</p><p class="index-finding">{summary}</p><p class="index-links"><a href="{href}#results">核对记录</a><a href="{href}#reproduce">代码与测试</a></p></div></li>'
+        for i,(title,category,href,question,summary,figure) in enumerate(index,1))
+    write(ROOT/"works"/"index.html",shell("作品索引",
+          f'<section class="work-index"><header class="work-heading"><h1>作品索引</h1><p>八项独立技术案例，每项均附图形证据、核对记录、复跑命令和测试。</p></header><ol class="work-list evidence-index">{items}</ol></section>',
           "../"))
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()

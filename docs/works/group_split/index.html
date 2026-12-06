@@ -10,16 +10,29 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
  <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
- <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../#background">研究背景</a></nav>
 </header>
 <main class="wrap" id="main"><article class="work-article">
- <header class="work-heading"><p class="eyebrow">模型评估 · 合成重复测量</p><h1>统计验证：重复测量的分组泄漏</h1></header>
- <section class="work-section"><h2>问题</h2><p>对来自同一对象的多次测量逐行随机拆分，会不会夸大对新对象的表现？</p></section>
- <section class="work-section"><h2>检查</h2><p>生成 100 个对象，每个对象四条近似重测记录。标签与合成指纹独立；固定最近邻分类器、准确率和测试行数，比较按行随机拆分与按对象完全留出。</p></section>
- <figure class="work-figure"><img src="figure.svg" alt="逐行随机拆分共享 69 个对象，准确率 100%；按对象留出后重叠为 0，准确率 60%。两种测试集均含 100 条记录。"><figcaption>分组留出强制测试对象从未进入训练。这是预先构造的身份泄漏机制，数值无外部或临床性能意义。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
- <section class="work-section"><h2>结果</h2><div><p>逐行随机拆分共享 69 个对象，准确率 100%；按对象留出后重叠为 0，准确率 60%。两种测试集均含 100 条记录。</p>
- <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/group_split.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
- </div></section>
+ <header class="work-heading report-heading"><p class="eyebrow">08 / 模型评估 · 合成重复测量</p><h1>统计验证：重复测量的分组泄漏</h1><p class="abstract">逐行随机拆分共享 69 个对象，准确率 100%；按对象留出后重叠为 0，准确率 60%。两种测试集均含 100 条记录。</p></header>
+ <div class="report-layout">
+  <aside class="report-nav"><nav aria-label="报告目录">
+   <a href="#question">问题与输入</a><a href="#protocol">检查方法</a><a href="#figure">图形证据</a>
+   <a href="#results">结果与核对记录</a><a href="#limits">误判与边界</a><a href="#reproduce">复跑</a>
+  </nav></aside>
+  <div class="report-body">
+   <section class="report-section" id="question"><h2>问题与输入</h2><p class="question">对来自同一对象的多次测量逐行随机拆分，会不会夸大对新对象的表现？</p><p>100 个合成对象各有 4 条近似重测记录，标签由与身份特征无关的过程生成。两种方案固定训练 300 行、测试 100 行。</p></section>
+   <section class="report-section" id="protocol"><h2>检查方法</h2><p>生成 100 个对象，每个对象四条近似重测记录。标签与合成指纹独立；固定最近邻分类器、准确率和测试行数，比较按行随机拆分与按对象完全留出。</p><p>最近邻模型保持不变，记录训练与测试的共享对象数。逐行随机拆分允许同一对象的重测进入两边，按对象留出时强制两边没有共享对象。</p></section>
+   <section class="report-section" id="figure"><h2>图形证据</h2><figure class="work-figure"><a href="figure.svg"><img src="figure.svg" alt="逐行随机拆分共享 69 个对象，准确率 100%；按对象留出后重叠为 0，准确率 60%。两种测试集均含 100 条记录。"></a>
+          <figcaption>分组留出强制测试对象从未进入训练。这是预先构造的身份泄漏机制，数值无外部或临床性能意义。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure></section>
+   <section class="report-section" id="results"><h2>结果与核对记录</h2><p>用准确率和共享对象数一起读结果。测试规模相同，使数据拆分的影响可以单独核对。</p><div class="table-scroll" tabindex="0" role="region" aria-label="案例核对记录"><table><thead><tr><th scope='col'>划分</th><th scope='col'>训练 / 测试记录</th><th scope='col'>共享对象</th><th scope='col'>正确预测</th><th scope='col'>准确率</th></tr></thead><tbody><tr><td>按记录</td><td>300 / 100</td><td>69</td><td>100</td><td>100%</td></tr><tr><td>按对象</td><td>300 / 100</td><td>0</td><td>60</td><td>60%</td></tr></tbody></table></div>
+    <p class="work-links"><a href="evidence.csv" download>下载核对表 CSV</a><a href="result.json">完整 JSON</a></p></section>
+   <section class="report-section" id="limits"><h2>误判与边界</h2><p>合成结果中的 100% 准确率来自身份重叠设置。分组后这条捷径失效，60% 只是一次随机样本下的演示值。测试用对象集合交集直接检查泄漏。</p></section>
+   <section class="report-section" id="reproduce"><h2>复跑</h2><p>从 GitHub 克隆仓库，在根目录用 Python 3.10 或以上执行。</p>
+    <pre><code>python -m projects.export group_split --out example-output/group_split
+python -m unittest discover -s tests -k GroupSplitTests -v</code></pre>
+    <p class="work-links"><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/group_split.py">实现源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/tests/test_additional_cases.py">测试断言</a></p></section>
+  </div>
+ </div>
 </article>
 </main>
 <footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>

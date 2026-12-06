@@ -10,16 +10,29 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
  <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
- <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../#background">研究背景</a></nav>
 </header>
 <main class="wrap" id="main"><article class="work-article">
- <header class="work-heading"><p class="eyebrow">信号分析 · 合成波形</p><h1>合成生理信号：采样与事件检出</h1></header>
- <section class="work-section"><h2>问题</h2><p>采样率降低或片段缺失时，同一峰值规则还找得到已知事件吗？</p></section>
- <section class="work-section"><h2>检查</h2><p>生成带确定峰位的合成脉搏波和固定波动，以 100 Hz 与 12 Hz 重采样。使用相同的局部峰值规则，在 ±120 ms 窗内做一对一匹配。缺失样本保持空值，计分时照样保留该区间的已知真值。</p></section>
- <figure class="work-figure"><img src="figure.svg" alt="100 Hz 完整波形命中 7 个事件，平均时点误差为 0.0 ms。12 Hz 完整波形仍命中 7 个，但误差增至 20.5 ms；加入缺失段后漏检 1 个。"><figcaption>图中的竖线为已知峰位，绿点表示检出。只在成功匹配的事件上统计时点误差，缺失导致的漏检另计。一般合成脉搏波案例，无人体信号或临床性能验证。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
- <section class="work-section"><h2>结果</h2><div><p>100 Hz 完整波形命中 7 个事件，平均时点误差为 0.0 ms。12 Hz 完整波形仍命中 7 个，但误差增至 20.5 ms；加入缺失段后漏检 1 个。</p>
- <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/pulse.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
- </div></section>
+ <header class="work-heading report-heading"><p class="eyebrow">02 / 信号分析 · 合成波形</p><h1>合成生理信号：采样与事件检出</h1><p class="abstract">100 Hz 完整波形命中 7 个事件，平均时点误差为 0.0 ms。12 Hz 完整波形仍命中 7 个，但误差增至 20.5 ms；加入缺失段后漏检 1 个。</p></header>
+ <div class="report-layout">
+  <aside class="report-nav"><nav aria-label="报告目录">
+   <a href="#question">问题与输入</a><a href="#protocol">检查方法</a><a href="#figure">图形证据</a>
+   <a href="#results">结果与核对记录</a><a href="#limits">误判与边界</a><a href="#reproduce">复跑</a>
+  </nav></aside>
+  <div class="report-body">
+   <section class="report-section" id="question"><h2>问题与输入</h2><p class="question">采样率降低或片段缺失时，同一峰值规则还找得到已知事件吗？</p><p>在同一条 6.2 秒合成波形注入 7 个已知峰位。完整与缺失条件使用相同底层信号和固定波动，原始峰位都纳入计分。</p></section>
+   <section class="report-section" id="protocol"><h2>检查方法</h2><p>生成带确定峰位的合成脉搏波和固定波动，以 100 Hz 与 12 Hz 重采样。使用相同的局部峰值规则，在 ±120 ms 窗内做一对一匹配。缺失样本保持空值，计分时照样保留该区间的已知真值。</p><p>观察每个条件的漏检、误检和匹配后的平均绝对时点误差。匹配窗为 ±120 ms，每个检出和真值各最多使用一次。</p></section>
+   <section class="report-section" id="figure"><h2>图形证据</h2><figure class="work-figure"><a href="figure.svg"><img src="figure.svg" alt="100 Hz 完整波形命中 7 个事件，平均时点误差为 0.0 ms。12 Hz 完整波形仍命中 7 个，但误差增至 20.5 ms；加入缺失段后漏检 1 个。"></a>
+          <figcaption>图中的竖线为已知峰位，绿点表示检出。只在成功匹配的事件上统计时点误差，缺失导致的漏检另计。一般合成脉搏波案例，无人体信号或临床性能验证。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure></section>
+   <section class="report-section" id="results"><h2>结果与核对记录</h2><p>缺段为 2.05–2.36 s，覆盖 2.21 s 的真值事件。对照 12 Hz 完整波形在 2.25 s 检出该峰。</p><div class="table-scroll" tabindex="0" role="region" aria-label="案例核对记录"><table><thead><tr><th scope='col'>条件</th><th scope='col'>命中</th><th scope='col'>漏检</th><th scope='col'>误检</th><th scope='col'>匹配误差 (ms)</th></tr></thead><tbody><tr><td>100 Hz 完整</td><td>7</td><td>0</td><td>0</td><td>0.0</td></tr><tr><td>12 Hz 完整</td><td>7</td><td>0</td><td>0</td><td>20.5</td></tr><tr><td>12 Hz 缺段</td><td>6</td><td>1</td><td>0</td><td>17.2</td></tr></tbody></table></div>
+    <p class="work-links"><a href="evidence.csv" download>下载核对表 CSV</a><a href="result.json">完整 JSON</a></p></section>
+   <section class="report-section" id="limits"><h2>误判与边界</h2><p>缺失条件的匹配误差可以比完整条件更小，因为漏掉的事件不参与时点均值。必须同时报告漏检。测试还检查缺失边缘不会被误当作局部峰。</p></section>
+   <section class="report-section" id="reproduce"><h2>复跑</h2><p>从 GitHub 克隆仓库，在根目录用 Python 3.10 或以上执行。</p>
+    <pre><code>python -m projects.export pulse --out example-output/pulse
+python -m unittest discover -s tests -k PulseTests -v</code></pre>
+    <p class="work-links"><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/pulse.py">实现源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/tests/test_pulse_mems.py">测试断言</a></p></section>
+  </div>
+ </div>
 </article>
 </main>
 <footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>

@@ -10,16 +10,29 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
  <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
- <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../#background">研究背景</a></nav>
 </header>
 <main class="wrap" id="main"><article class="work-article">
- <header class="work-heading"><p class="eyebrow">数据工程 · 合成登记与测量表</p><h1>生物数据工程：样本表到可追溯质控报告</h1></header>
- <section class="work-section"><h2>问题</h2><p>关联样本和批次时，如何保证重复、无对应记录和单位异常不会静默进入分析？</p></section>
- <section class="work-section"><h2>检查</h2><p>生成两张合成输入表。先检查样本主键与测量唯一性，再检查单位、数值和关联完整性。保留源行号与全部异常标签，有异常的测量行进入隔离清单。</p></section>
- <figure class="work-figure"><img src="figure.svg" alt="输入 6 条测量。1 条成功关联，5 条隔离并保留具体原因。"><figcaption>图逐行列出每条记录的去向，JSON 保留输入与诊断。单位异常不自动换算，此处没有生物标志物或真实样本。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
- <section class="work-section"><h2>结果</h2><div><p>输入 6 条测量。1 条成功关联，5 条隔离并保留具体原因。</p>
- <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/biotables.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
- </div></section>
+ <header class="work-heading report-heading"><p class="eyebrow">06 / 数据工程 · 合成登记与测量表</p><h1>生物数据工程：样本表到可追溯质控报告</h1><p class="abstract">输入 6 条测量。1 条成功关联，5 条隔离并保留具体原因。</p></header>
+ <div class="report-layout">
+  <aside class="report-nav"><nav aria-label="报告目录">
+   <a href="#question">问题与输入</a><a href="#protocol">检查方法</a><a href="#figure">图形证据</a>
+   <a href="#results">结果与核对记录</a><a href="#limits">误判与边界</a><a href="#reproduce">复跑</a>
+  </nav></aside>
+  <div class="report-body">
+   <section class="report-section" id="question"><h2>问题与输入</h2><p class="question">关联样本和批次时，如何保证重复、无对应记录和单位异常不会静默进入分析？</p><p>输入为 4 行样本登记和 6 行测量记录，合成编号保留示例来源行号。合法测量单位为 mg/L，每个样本预期只有一条测量。</p></section>
+   <section class="report-section" id="protocol"><h2>检查方法</h2><p>生成两张合成输入表。先检查样本主键与测量唯一性，再检查单位、数值和关联完整性。保留源行号与全部异常标签，有异常的测量行进入隔离清单。</p><p>汇总主键计数，逐行核验存在性、唯一性、单位和数值。重复键隔离所有相关测量；数值与单位均不会被静默修正。</p></section>
+   <section class="report-section" id="figure"><h2>图形证据</h2><figure class="work-figure"><a href="figure.svg"><img src="figure.svg" alt="输入 6 条测量。1 条成功关联，5 条隔离并保留具体原因。"></a>
+          <figcaption>图逐行列出每条记录的去向，JSON 保留输入与诊断。单位异常不自动换算，此处没有生物标志物或真实样本。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure></section>
+   <section class="report-section" id="results"><h2>结果与核对记录</h2><p>逐行对照输入与判定。相同的 SIM-B 标记在两处保留；未知编号 SIM-X 也留在隔离结果中。</p><div class="table-scroll" tabindex="0" role="region" aria-label="案例核对记录"><table><thead><tr><th scope='col'>源行</th><th scope='col'>样本</th><th scope='col'>读数</th><th scope='col'>单位</th><th scope='col'>判定</th></tr></thead><tbody><tr><td>1</td><td>SIM-A</td><td>12.4</td><td>mg/L</td><td>通过，关联 LOT-1</td></tr><tr><td>2</td><td>SIM-B</td><td>9.2</td><td>mg/L</td><td>重复测量键</td></tr><tr><td>3</td><td>SIM-B</td><td>9.8</td><td>mg/L</td><td>重复测量键</td></tr><tr><td>4</td><td>SIM-C</td><td>8.2</td><td>g/L</td><td>单位异常</td></tr><tr><td>5</td><td>SIM-D</td><td>缺失</td><td>mg/L</td><td>读数缺失或无效</td></tr><tr><td>6</td><td>SIM-X</td><td>7.6</td><td>mg/L</td><td>登记无匹配</td></tr></tbody></table></div>
+    <p class="work-links"><a href="evidence.csv" download>下载核对表 CSV</a><a href="result.json">完整 JSON</a></p></section>
+   <section class="report-section" id="limits"><h2>误判与边界</h2><p>自动选择第一条重复记录会丢掉冲突证据。测试还构造重复登记键，要求该记录不被关联为有效样本。</p></section>
+   <section class="report-section" id="reproduce"><h2>复跑</h2><p>从 GitHub 克隆仓库，在根目录用 Python 3.10 或以上执行。</p>
+    <pre><code>python -m projects.export biotables --out example-output/biotables
+python -m unittest discover -s tests -k TablesTests -v</code></pre>
+    <p class="work-links"><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/biotables.py">实现源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/tests/test_additional_cases.py">测试断言</a></p></section>
+  </div>
+ </div>
 </article>
 </main>
 <footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>

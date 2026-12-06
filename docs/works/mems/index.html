@@ -10,16 +10,29 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
  <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
- <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../#background">研究背景</a></nav>
 </header>
 <main class="wrap" id="main"><article class="work-article">
- <header class="work-heading"><p class="eyebrow">器件建模 · 课程背景下的独立简化模型</p><h1>电容式 MEMS 加速度计：灵敏度与带宽约束</h1></header>
- <section class="work-section"><h2>问题</h2><p>更软的弹簧可提高小信号灵敏度，会付出多大的带宽代价？</p></section>
- <section class="work-section"><h2>检查</h2><p>采用平行板、小位移与准静态弹簧质量模型。每 1 g 的位移为 mg₀/k，差动电容导数为 2ε₀A/d²，固有频率为 √(k/m)/(2π)。参数统一采用 SI，输出转换为 µm/g、fF/g 和 Hz；同时固定刚度扫描间隙。</p></section>
- <figure class="work-figure"><img src="figure.svg" alt="刚度从 1 增至 16 N/m，差动灵敏度从 72.36 降至 4.52 fF/g，带宽参考值从 260 升至 1040 Hz。"><figcaption>曲线对比同一器件质量和基准间隙下的弹簧刚度。f₀/5 是为了远离共振采用的演示约束，未模拟阻尼或读出电路，也无样件加工或实测。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
- <section class="work-section"><h2>结果</h2><div><p>刚度从 1 增至 16 N/m，差动灵敏度从 72.36 降至 4.52 fF/g，带宽参考值从 260 升至 1040 Hz。</p>
- <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/mems.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
- </div></section>
+ <header class="work-heading report-heading"><p class="eyebrow">03 / 器件建模 · 课程背景下的独立简化模型</p><h1>电容式 MEMS 加速度计：灵敏度与带宽约束</h1><p class="abstract">刚度从 1 增至 16 N/m，差动灵敏度从 72.36 降至 4.52 fF/g，带宽参考值从 260 升至 1040 Hz。</p></header>
+ <div class="report-layout">
+  <aside class="report-nav"><nav aria-label="报告目录">
+   <a href="#question">问题与输入</a><a href="#protocol">检查方法</a><a href="#figure">图形证据</a>
+   <a href="#results">结果与核对记录</a><a href="#limits">误判与边界</a><a href="#reproduce">复跑</a>
+  </nav></aside>
+  <div class="report-body">
+   <section class="report-section" id="question"><h2>问题与输入</h2><p class="question">更软的弹簧可提高小信号灵敏度，会付出多大的带宽代价？</p><p>质量 15 µg、有效板面积 0.25 mm²，刚度扫描采用 3 µm 基准间隙。间隙扫描固定刚度 4 N/m。</p></section>
+   <section class="report-section" id="protocol"><h2>检查方法</h2><p>采用平行板、小位移与准静态弹簧质量模型。每 1 g 的位移为 mg₀/k，差动电容导数为 2ε₀A/d²，固有频率为 √(k/m)/(2π)。参数统一采用 SI，输出转换为 µm/g、fF/g 和 Hz；同时固定刚度扫描间隙。</p><p>从小信号模型分别计算 1 g 下的位移和差动电容，再比较固有频率的 1/5 参考值。间隙分支用于把电容效应与机械刚度效应分开。</p></section>
+   <section class="report-section" id="figure"><h2>图形证据</h2><figure class="work-figure"><a href="figure.svg"><img src="figure.svg" alt="刚度从 1 增至 16 N/m，差动灵敏度从 72.36 降至 4.52 fF/g，带宽参考值从 260 升至 1040 Hz。"></a>
+          <figcaption>曲线对比同一器件质量和基准间隙下的弹簧刚度。f₀/5 是为了远离共振采用的演示约束，未模拟阻尼或读出电路，也无样件加工或实测。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure></section>
+   <section class="report-section" id="results"><h2>结果与核对记录</h2><p>刚度分支固定间隙为 3 µm；间隙分支固定刚度为 4 N/m。位移和频率列可用来检验两个分支是否混淆。</p><div class="table-scroll" tabindex="0" role="region" aria-label="案例核对记录"><table><thead><tr><th scope='col'>扫描条件</th><th scope='col'>位移 (µm/g)</th><th scope='col'>灵敏度 (fF/g)</th><th scope='col'>固有频率 (Hz)</th><th scope='col'>参考带宽 (Hz)</th></tr></thead><tbody><tr><td>刚度 1 N/m</td><td>0.147</td><td>72.36</td><td>1299</td><td>260</td></tr><tr><td>刚度 2 N/m</td><td>0.074</td><td>36.18</td><td>1838</td><td>368</td></tr><tr><td>刚度 4 N/m</td><td>0.037</td><td>18.09</td><td>2599</td><td>520</td></tr><tr><td>刚度 6 N/m</td><td>0.025</td><td>12.06</td><td>3183</td><td>637</td></tr><tr><td>刚度 8 N/m</td><td>0.018</td><td>9.04</td><td>3676</td><td>735</td></tr><tr><td>刚度 12 N/m</td><td>0.012</td><td>6.03</td><td>4502</td><td>900</td></tr><tr><td>刚度 16 N/m</td><td>0.009</td><td>4.52</td><td>5198</td><td>1040</td></tr><tr><td>间隙 2 µm</td><td>0.037</td><td>40.70</td><td>2599</td><td>520</td></tr><tr><td>间隙 3 µm</td><td>0.037</td><td>18.09</td><td>2599</td><td>520</td></tr><tr><td>间隙 4 µm</td><td>0.037</td><td>10.18</td><td>2599</td><td>520</td></tr><tr><td>间隙 5 µm</td><td>0.037</td><td>6.51</td><td>2599</td><td>520</td></tr></tbody></table></div>
+    <p class="work-links"><a href="evidence.csv" download>下载核对表 CSV</a><a href="result.json">完整 JSON</a></p></section>
+   <section class="report-section" id="limits"><h2>误判与边界</h2><p>在本模型中，间隙加倍使差动灵敏度降为四分之一。版图、阻尼、偏置和读出噪声未建模，带宽参考值以固有频率约束表示。</p></section>
+   <section class="report-section" id="reproduce"><h2>复跑</h2><p>从 GitHub 克隆仓库，在根目录用 Python 3.10 或以上执行。</p>
+    <pre><code>python -m projects.export mems --out example-output/mems
+python -m unittest discover -s tests -k MemsTests -v</code></pre>
+    <p class="work-links"><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/mems.py">实现源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/tests/test_pulse_mems.py">测试断言</a></p></section>
+  </div>
+ </div>
 </article>
 </main>
 <footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>

@@ -10,16 +10,31 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
  <a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
- <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../resume.html">中文简历</a></nav>
+ <nav aria-label="主导航"><a href="../../">主页</a><a href="../../works/">作品索引</a><a href="../../#background">研究背景</a></nav>
 </header>
 <main class="wrap" id="main"><article class="work-article">
- <header class="work-heading"><p class="eyebrow">可靠性 · 合成电阻读数</p><h1>器件可靠性：循环加载的漂移与瞬时异常</h1></header>
- <section class="work-section"><h2>问题</h2><p>加载时电阻的正常变化，会不会被误当成退化？</p></section>
- <section class="work-section"><h2>检查</h2><p>生成通用电阻传感器的完整循环记录，分别注入可逆滞后、休止态缓慢漂移和两处瞬时尖峰。用休止点估计跨循环基线，用同载荷上下行差估计滞后，再用同段邻点残差检出尖峰。</p></section>
- <figure class="work-figure"><img src="figure.svg" alt="两处注入的尖峰均被定位。漂移从第 12 循环开始，连续三轮跨阈值的首轮为 15。若把休止阈值用于漂移前加载数据，会把 84 个加载点判成异常。"><figcaption>循环以零起算。图展示休止点跨阈值及局部尖峰；同时记录把休止阈值误用到加载数据时的错误。该例无真实器件数据，只比较现象分解。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure>
- <section class="work-section"><h2>结果</h2><div><p>两处注入的尖峰均被定位。漂移从第 12 循环开始，连续三轮跨阈值的首轮为 15。若把休止阈值用于漂移前加载数据，会把 84 个加载点判成异常。</p>
- <p class="work-links"><a href="result.json">示例数据与输出</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/reliability.py">Python 源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/README.md">复跑命令与测试</a></p>
- </div></section>
+ <header class="work-heading report-heading"><p class="eyebrow">05 / 可靠性 · 合成电阻读数</p><h1>器件可靠性：循环加载的漂移与瞬时异常</h1><p class="abstract">两处注入的尖峰均被定位。漂移从第 12 循环开始，连续三轮跨阈值的首轮为 15。若把休止阈值用于漂移前加载数据，会把 84 个加载点判成异常。</p></header>
+ <div class="report-layout">
+  <aside class="report-nav"><nav aria-label="报告目录">
+   <a href="#question">问题与输入</a><a href="#protocol">检查方法</a><a href="#figure">图形证据</a>
+   <a href="#results">结果与核对记录</a><a href="#limits">误判与边界</a><a href="#reproduce">复跑</a>
+  </nav></aside>
+  <div class="report-body">
+   <section class="report-section" id="question"><h2>问题与输入</h2><p class="question">加载时电阻的正常变化，会不会被误当成退化？</p><p>28 个循环各包含加载、卸载和休止点。模拟分别注入卸载滞后、第 12 循环起的休止态漂移，以及两处短尖峰。</p></section>
+   <section class="report-section" id="protocol"><h2>检查方法</h2><p>生成通用电阻传感器的完整循环记录，分别注入可逆滞后、休止态缓慢漂移和两处瞬时尖峰。用休止点估计跨循环基线，用同载荷上下行差估计滞后，再用同段邻点残差检出尖峰。</p><p>用前 5 个循环的休止点中位数建立基线。休止残差连续 3 轮大于 0.20 Ω 才判定持续漂移；尖峰用同段邻点残差大于 0.65 Ω 判定。</p></section>
+   <section class="report-section" id="figure"><h2>图形证据</h2><figure class="work-figure"><a href="figure.svg"><img src="figure.svg" alt="两处注入的尖峰均被定位。漂移从第 12 循环开始，连续三轮跨阈值的首轮为 15。若把休止阈值用于漂移前加载数据，会把 84 个加载点判成异常。"></a>
+          <figcaption>循环以零起算。图展示休止点跨阈值及局部尖峰；同时记录把休止阈值误用到加载数据时的错误。该例无真实器件数据，只比较现象分解。 <a href="figure.svg">查看原图 ↗</a></figcaption></figure><figure class="work-figure work-detail"><a href="threshold-detail.svg">
+          <img src="threshold-detail.svg" alt="第 14 轮残差 0.195 欧姆，第 15、16、17 轮连续超过阈值"></a>
+          <figcaption>阈值附近的逐轮放大图。第 15 轮首次超过 0.20 Ω，第 17 轮才满足连续三轮的判定条件。</figcaption></figure></section>
+   <section class="report-section" id="results"><h2>结果与核对记录</h2><p>核对第 14–17 循环何时首次跨阈值，以及第 8、23 循环为何仅标记局部尖峰。尖峰位置是循环内采样序号，零起算。</p><div class="table-scroll" tabindex="0" role="region" aria-label="案例核对记录"><table><thead><tr><th scope='col'>循环序号</th><th scope='col'>休止残差 (Ω)</th><th scope='col'>注入的尖峰位置</th></tr></thead><tbody><tr><td>8</td><td>0.000</td><td>3</td></tr><tr><td>11</td><td>0.000</td><td>无</td></tr><tr><td>12</td><td>0.065</td><td>无</td></tr><tr><td>13</td><td>0.130</td><td>无</td></tr><tr><td>14</td><td>0.195</td><td>无</td></tr><tr><td>15</td><td>0.260</td><td>无</td></tr><tr><td>16</td><td>0.325</td><td>无</td></tr><tr><td>17</td><td>0.390</td><td>无</td></tr><tr><td>23</td><td>0.780</td><td>6</td></tr><tr><td>27</td><td>1.040</td><td>无</td></tr></tbody></table></div>
+    <p class="work-links"><a href="evidence.csv" download>下载核对表 CSV</a><a href="result.json">完整 JSON</a></p></section>
+   <section class="report-section" id="limits"><h2>误判与边界</h2><p>将休止阈值直接套到加载点，会把正常加载响应也标成异常。持续跨阈值的首轮为第 15 循环，实际要到第 17 循环观察完成后才能确认。两处尖峰与跨循环漂移分别计分。</p></section>
+   <section class="report-section" id="reproduce"><h2>复跑</h2><p>从 GitHub 克隆仓库，在根目录用 Python 3.10 或以上执行。</p>
+    <pre><code>python -m projects.export reliability --out example-output/reliability
+python -m unittest discover -s tests -k ReliabilityTests -v</code></pre>
+    <p class="work-links"><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/projects/reliability.py">实现源码</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/blob/main/tests/test_additional_cases.py">测试断言</a></p></section>
+  </div>
+ </div>
 </article>
 </main>
 <footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/mask-alignment-demo">GitHub 作品总入口 ↗</a></footer>

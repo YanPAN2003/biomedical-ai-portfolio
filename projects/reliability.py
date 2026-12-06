@@ -60,3 +60,21 @@ def figure(result):
               text(50,378,"Load 0",13), text(380,378,"Load maximum",13,anchor="middle"),
               text(710,378,"Unload 0",13,anchor="end")]
     return chart("Cyclic loading: drift versus impulse", 403, parts)
+
+
+def threshold_detail(result):
+    rows = result["rest"]
+    x = lambda i: 78 + (i-11)*103
+    y = lambda v: 278 - v*410
+    parts = [text(32,78,"Rest residual / ohm",15),line(x(11),y(0),x(17),y(0)),
+             line(x(11),y(.2),x(17),y(.2),"#587467"),text(695,y(.2)-9,"Threshold: 0.20 ohm",13,anchor="end"),
+             text(x(12),337,"Drift injected",13,anchor="middle"),
+             text(x(15)-10,337,"First above threshold",13,anchor="end"),
+             text(x(17),337,"Third above",13,anchor="middle")]
+    subset = [(i,rows[i]) for i in range(11,18)]
+    parts.append(polyline([(x(i),y(v)) for i,v in subset]))
+    for i,value in subset:
+        parts.extend([dot(x(i),y(value)),text(x(i),y(value)-12,f"{value:.3f}",13,anchor="middle"),
+                      text(x(i),307,i,13,anchor="middle")])
+    parts.append(text(380,374,"Cycle index (zero based)",15,anchor="middle"))
+    return chart("Sustained drift: onset versus confirmation",400,parts)

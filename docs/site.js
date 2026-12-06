@@ -1,23 +1,10 @@
 "use strict";
 
-const links = document.querySelectorAll("[data-repository], [data-website]");
-const host = window.location.hostname;
-if (host.endsWith(".github.io")) {
-    const account = host.slice(0, -".github.io".length);
-    const project = location.pathname.split("/").filter(Boolean)[0];
-    const repository = "https://github.com/" + account + "/" + project;
-    const website = "https://" + host + "/" + project + "/";
-    for (const link of links) {
-        const url = link.hasAttribute("data-repository") ? repository : website;
-        link.href = url;
-        if (!link.textContent.trim()) link.textContent = url;
-        link.hidden = false;
-    }
-    const printedLinks = document.querySelector("[data-public-links]");
-    if (printedLinks) printedLinks.hidden = false;
+const repository = document.querySelector("[data-repository]");
+if (repository) {
+    repository.href = "https://github.com/YanPAN2003/mask-alignment-demo";
+    repository.hidden = false;
 }
-
-document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
 
 const buttons = Array.from(document.querySelectorAll("[data-case]"));
 if (buttons.length) {
