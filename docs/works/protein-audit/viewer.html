@@ -8,7 +8,7 @@
 <script src="viewer.js" defer></script>
 </head>
 <body>
-<header><div><p class="eyebrow">STRUCTURAL AUDIT / Cα</p><h1>荧光蛋白三维叠加</h1></div><label>蛋白 <select id="protein"><option value="0">GFP · P42212</option><option value="1">DsRed · Q9U6Y8</option></select></label></header>
+<header><div><p class="eyebrow">STRUCTURAL AUDIT / Cα</p><h1>荧光蛋白三维叠加</h1></div><label id="reference-label">蛋白 <select id="protein"><option value="0">GFP · P42212</option><option value="1">DsRed · Q9U6Y8</option></select></label></header>
 <div class="viewport">
  <canvas id="structure" role="img" aria-label="已拟合的实验与预测 Cα 轨迹。可用下方滑块旋转。" tabindex="0"></canvas>
  <div id="overlay-label" class="overlay-label"></div>
@@ -31,5 +31,9 @@
  <div><span>观测 lDDT-Cα</span><output id="lddt">—</output></div>
  <div><span>对齐后位移</span><output id="distance">—</output></div>
 </section>
+<div id="profile-block" hidden>
+<p class="legend">逐残基对齐残差 · 横线 1 Å · 点图选择残基</p>
+<canvas id="profile" style="width:100%;height:85px;display:block" aria-label="逐残基对齐残差，亦可通过上方残基下拉框选择"></canvas>
+</div>
 <p id="status" role="status">正在载入结构坐标。</p>
 </body></html>

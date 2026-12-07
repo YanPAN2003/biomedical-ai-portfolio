@@ -9,6 +9,8 @@ const legends = {
     error: "蓝色：位移较小 · 橙色：位移 ≥ 1 Å",
     confidence: "蓝色：pLDDT ≥ 90 · 绿色：70–90 · 橙色：低于 70",
 };
+const multiReference = new URLSearchParams(location.search).get("mode") === "multi-reference";
+const profile = $("profile");
 let models = [];
 let vertices = [];
 let gesture = null;
@@ -88,21 +90,58 @@ function render() {
     $("legend").textContent = legends[mode];
 }
 
+function renderProfile(model, index) {
+    if (!multiReference || !profile.clientWidth) return;
+    const w = profile.clientWidth, h = 85, ratio = window.devicePixelRatio || 1;
+    profile.width = Math.round(w * ratio);
+    profile.height = Math.round(h * ratio);
+    const ctx = profile.getContext("2d");
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const max = Math.max(2, ...model.metrics.map(row => row.fitted_error_a));
+    const x = i => 12 + (w - 24) * i / (model.metrics.length - 1);
+    const y = n => h - 10 - (h - 20) * n / max;
+    ctx.strokeStyle = "#596c84";
+    ctx.beginPath(); ctx.moveTo(12, y(1)); ctx.lineTo(w - 12, y(1)); ctx.stroke();
+    ctx.strokeStyle = "#65ddf6";
+    ctx.beginPath();
+    model.metrics.forEach((row, i) => {
+        const next = [x(i), y(row.fitted_error_a)];
+        if (!i || model.positions[i] !== model.positions[i-1] + 1) ctx.moveTo(...next);
+        else ctx.lineTo(...next);
+    });
+    ctx.stroke();
+    ctx.fillStyle = "#ffad6d";
+    ctx.beginPath(); ctx.arc(x(index), y(model.metrics[index].fitted_error_a), 3.5, 0, Math.PI * 2); ctx.fill();
+}
+
+profile.addEventListener("click", e => {
+    const model = current();
+    if (!model) return;
+    const x = e.clientX - profile.getBoundingClientRect().left;
+    const idx = Math.max(0, Math.min(model.positions.length - 1,
+        Math.round((x - 12)/(profile.clientWidth - 24)*(model.positions.length - 1))));
+    $("position").value = String(idx);
+    updatePosition();
+});
+
 function updatePosition() {
     if (!models.length) return;
     const row = current().metrics[Number($("position").value)];
     $("plddt").textContent = row.plddt.toFixed(1);
-    $("lddt").textContent = row.lddt_ca_100.toFixed(1) + " / 100";
+    $("lddt").textContent = Number.isFinite(row.lddt_ca_100) ? row.lddt_ca_100.toFixed(1) + " / 100" : "无邻居";
     $("distance").textContent = row.fitted_error_a.toFixed(2) + " Å";
     render();
+    renderProfile(current(), Number($("position").value));
 }
 
 function updateProtein() {
     if (!models.length) return;
     const model = current();
+    const saved = Number($("position").selectedOptions[0]?.textContent);
     $("position").replaceChildren(...model.positions.map((pos,i) => new Option(String(pos),String(i))));
     const largest = model.metrics.reduce((best,row,i,all) => row.fitted_error_a>all[best].fitted_error_a?i:best,0);
-    $("position").value = String(largest);
+    const linked = multiReference ? model.positions.indexOf(saved) : -1;
+    $("position").value = String(linked >= 0 ? linked : largest);
     $("overlay-label").textContent = model.pdb + " · " + model.chain + " · " + model.positions.length + " Cα · RMSD " + model.rmsd.toFixed(3) + " Å";
     updatePosition();
 }
@@ -154,9 +193,15 @@ canvas.addEventListener("keydown",(e) => {
 });
 new ResizeObserver(render).observe(canvas);
 
-fetch("viewer-data.json").then(async (response) => {
+new ResizeObserver(() => { if (current()) renderProfile(current(), Number($("position").value)); }).observe(profile);
+fetch(multiReference ? "../protein-validation/viewer-data.json" : "viewer-data.json").then(async (response) => {
     if (!response.ok) throw new Error("Coordinates unavailable");
     models=await response.json();
+    if (multiReference) {
+        $("protein").replaceChildren(...models.map((model,i) => new Option(model.label,String(i))));
+        $("reference-label").firstChild.textContent = "实验参考 ";
+        $("profile-block").hidden = false;
+    }
     updateProtein();
     $("status").textContent="仅显示配对成功的 Cα。初始高亮为该参照下位移最大的位置。";
 }).catch(() => {

@@ -1,0 +1,119 @@
+{
+  "target_fpr": 0.05,
+  "model_epoch": 7,
+  "opencv_sigma": [
+    1.2,
+    2.8
+  ],
+  "gates": {
+    "opencv": 0.05098158121109009,
+    "light_cnn": 0.6335622668266296
+  },
+  "shift_gates": {
+    "opencv": 0.07643622159957886,
+    "light_cnn": 0.9615703225135803
+  },
+  "calibration_normal": 80,
+  "views": {
+    "routine": {
+      "parity": {
+        "max_delta": 8.985400199890137e-06,
+        "decision_changes": 0
+      },
+      "opencv": {
+        "positive": 100,
+        "negative": 100,
+        "detected": 99,
+        "false_alarm": 0,
+        "small_total": 50,
+        "small_detected": 49,
+        "location_3px": 84,
+        "small_location_3px": 49,
+        "median_detected_error_px": 0.5439282932204242
+      },
+      "light_cnn": {
+        "positive": 100,
+        "negative": 100,
+        "detected": 89,
+        "false_alarm": 1,
+        "small_total": 50,
+        "small_detected": 40,
+        "location_3px": 83,
+        "small_location_3px": 40,
+        "median_detected_error_px": 0.8838834764831844
+      }
+    },
+    "shifted": {
+      "parity": {
+        "max_delta": 2.0891427993774414e-05,
+        "decision_changes": 0
+      },
+      "opencv": {
+        "positive": 100,
+        "negative": 100,
+        "detected": 100,
+        "false_alarm": 100,
+        "small_total": 50,
+        "small_detected": 50,
+        "location_3px": 57,
+        "small_location_3px": 25,
+        "median_detected_error_px": 2.258346481545595
+      },
+      "light_cnn": {
+        "positive": 100,
+        "negative": 100,
+        "detected": 100,
+        "false_alarm": 100,
+        "small_total": 50,
+        "small_detected": 50,
+        "location_3px": 58,
+        "small_location_3px": 25,
+        "median_detected_error_px": 2.025046556650463
+      }
+    }
+  },
+  "torch": "2.7.1+cpu",
+  "onnx_runtime": "1.22.1",
+  "threads": 4,
+  "shift_validation": {
+    "opencv": {
+      "positive": 100,
+      "negative": 100,
+      "detected": 66,
+      "false_alarm": 10,
+      "small_total": 50,
+      "small_detected": 23,
+      "location_3px": 53,
+      "small_location_3px": 21,
+      "median_detected_error_px": 1.2144624339463095
+    },
+    "light_cnn": {
+      "positive": 100,
+      "negative": 100,
+      "detected": 65,
+      "false_alarm": 9,
+      "small_total": 50,
+      "small_detected": 20,
+      "location_3px": 52,
+      "small_location_3px": 20,
+      "median_detected_error_px": 1.2629494535863466
+    }
+  },
+  "latency": {
+    "opencv": {
+      "p50_ms": 0.036200013710185885,
+      "p95_ms": 0.04000001208623868,
+      "runs": 160
+    },
+    "pytorch": {
+      "p50_ms": 0.8463999984087422,
+      "p95_ms": 1.2097500090021638,
+      "runs": 160
+    },
+    "onnx_runtime": {
+      "p50_ms": 0.8200000011129305,
+      "p95_ms": 0.9570450100000016,
+      "runs": 160
+    }
+  }
+}

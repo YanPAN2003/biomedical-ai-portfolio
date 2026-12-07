@@ -1,0 +1,79 @@
+[
+  {
+    "pdb": "1GFL",
+    "doi": "10.1038/nbt1096-1246",
+    "pubmed": 9631087,
+    "method": "X-RAY DIFFRACTION",
+    "date": "1997-01-11T08:00:00+08:00"
+  },
+  {
+    "pdb": "1W7S",
+    "doi": "10.1074/JBC.M505473200",
+    "pubmed": 16033764,
+    "method": "X-RAY DIFFRACTION",
+    "date": "2005-07-20T08:00:00+08:00"
+  },
+  {
+    "pdb": "1ZGO",
+    "doi": "10.1021/bi0472907",
+    "pubmed": 16026155,
+    "method": "X-RAY DIFFRACTION",
+    "date": "2005-08-02T08:00:00+08:00"
+  },
+  {
+    "pdb": "1G7K",
+    "doi": "10.1073/pnas.98.2.462",
+    "pubmed": 11209050,
+    "method": "X-RAY DIFFRACTION",
+    "date": "2000-12-06T08:00:00+08:00"
+  },
+  {
+    "pdb": "9PQC",
+    "doi": null,
+    "pubmed": null,
+    "method": "X-RAY DIFFRACTION",
+    "date": "2026-07-29T08:00:00+08:00"
+  },
+  {
+    "pdb": "5DTY",
+    "doi": "10.1038/srep18459",
+    "pubmed": 26732634,
+    "method": "X-RAY DIFFRACTION",
+    "date": "2016-01-20T08:00:00+08:00"
+  },
+  {
+    "pdb": "5DTX",
+    "doi": "10.1038/srep18459",
+    "pubmed": 26732634,
+    "method": "X-RAY DIFFRACTION",
+    "date": "2016-01-20T08:00:00+08:00"
+  },
+  {
+    "pdb": "5O8A",
+    "doi": "10.1038/nchem.2853",
+    "pubmed": 29256511,
+    "method": "X-RAY DIFFRACTION",
+    "date": "2017-09-27T08:00:00+08:00"
+  },
+  {
+    "pdb": "5O89",
+    "doi": "10.1038/nchem.2853",
+    "pubmed": 29256511,
+    "method": "X-RAY DIFFRACTION",
+    "date": "2017-12-13T08:00:00+08:00"
+  },
+  {
+    "pdb": "6T39",
+    "doi": "10.1038/s41467-020-14537-0",
+    "pubmed": 32029745,
+    "method": "X-RAY DIFFRACTION",
+    "date": "2020-02-19T08:00:00+08:00"
+  },
+  {
+    "pdb": "6T3A",
+    "doi": "10.1038/s41467-020-14537-0",
+    "pubmed": 32029745,
+    "method": "X-RAY DIFFRACTION",
+    "date": "2020-02-19T08:00:00+08:00"
+  }
+]

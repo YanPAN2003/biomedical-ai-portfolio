@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>荧光蛋白三维结构的多参考验证｜潘彦</title><link rel="stylesheet" href="../../style.css"><script src="../protein-audit/embed.js" defer></script></head>
+<body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
+<nav aria-label="主导航"><a href="../">作品索引</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/protein-multireference">GitHub 代码 ↗</a></nav></header>
+<main class="wrap work-article" id="main"><header class="work-heading report-heading">
+<p class="eyebrow">01 / 结构生物信息 · 公开数据复核</p><h1>荧光蛋白三维结构的多参考验证</h1>
+<p class="abstract">用不同实验研究复核固定预测结构。全局吻合、局部残差与构象判定采用逐项证据和明确的拒判规则。</p></header>
+<div class="report-layout"><aside class="report-nav"><nav aria-label="报告目录"><a href="#problem">问题</a><a href="#viewer">三维对照</a><a href="#results">结果</a><a href="#reproduce">复跑</a></nav></aside><div class="report-body">
+<section class="report-section" id="problem"><h2>问题</h2><p>换一个晶体参考，模型上超出局部误差阈值的位置会改变多少？跨实验资料判断构象时，整体最近的端态与局部证据能否一致？</p></section>
+<section class="report-section" id="viewer"><h2>三维检查</h2><p>选择实验参考后，三维叠加和逐残基残差会同步更新。两个参考共享所选残基时，切换后保留该位置。直接点击轨迹或残差图也能定位。</p>
+<div class="hero-structure"><iframe data-structure-viewer src="../protein-audit/viewer.html?mode=multi-reference" title="荧光蛋白多参考旋转、残基选择及残差"></iframe></div>
+<p>固定预测来自 AlphaFold DB。每折以同一蛋白的其他研究定义可比位置，用所有被比较链均有坐标的交集做配对，保留覆盖信息。以链内逐位计算、条目内取中位汇报，同一论文的链共用一个研究单位。</p>
+<p>构象部分按论文 DOI 将每项实验研究整组留出，端态锚点只能来自另一研究。分别比较两种局部几何投影，意见冲突或偏离端态规则时保留不判定。替代构象与所属条目同组。</p></section>
+<section id="results" class="report-section"><h2>结果</h2><figure class="work-figure"><a href="reference-evidence.png"><img src="reference-evidence.png" alt="不同研究参考导致的阈值标记变化，以及 rsEGFP2 留出研究的两路几何投影"></a>
+<figcaption>面板 A 显示切换研究参考后被阈值重新标记的残基数。面板 B 显示两路局部投影，判定还需要满足垂轴残差门槛。</figcaption></figure>
+<h3>固定预测与实验参考</h3>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th>蛋白</th><th>留出研究条目</th><th>参照条目</th><th>链数</th><th>共同位点</th><th>链中位 RMSD · Å</th><th>0.75 Å 改变</th><th>1.00 Å 改变</th><th>1.25 Å 改变</th></tr></thead><tbody><tr><td>GFP</td><td>1GFL</td><td>1W7S</td><td>2</td><td>224</td><td>0.353</td><td>3</td><td>3</td><td>1</td></tr><tr><td>GFP</td><td>1W7S</td><td>1GFL</td><td>4</td><td>224</td><td>0.282</td><td>3</td><td>3</td><td>1</td></tr><tr><td>DsRed</td><td>1ZGO</td><td>1G7K</td><td>4</td><td>217</td><td>0.583</td><td>4</td><td>1</td><td>1</td></tr><tr><td>DsRed</td><td>1G7K</td><td>1ZGO</td><td>4</td><td>217</td><td>0.578</td><td>4</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>1 Å 阈值下，GFP 两个研究的标记位点有 3 处差异，DsRed 有 1 处差异。9PQC 作为附加参考独立列示，其 223 个共同位点上的链中位 RMSD 为 0.289 Å。当前归档未给出 9PQC 的主发表 DOI，因此主要比较的独立研究计数不包含此条目。</p>
+<h3>整组留出的构象判定</h3>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th>结构</th><th>已报道状态</th><th>跨研究端态锚点</th><th>全局最近端态</th><th>双证据默认判定</th><th>九组阈值中的不判定数</th></tr></thead><tbody><tr><td>5DTY/main</td><td>暗态</td><td>5O8A/5O89</td><td>暗态样</td><td>暗态样</td><td>0</td></tr><tr><td>5DTX/main</td><td>亮态</td><td>5O8A/5O89</td><td>暗态样</td><td>无法区分</td><td>6</td></tr><tr><td>5O8A/A</td><td>暗态</td><td>5DTY/5DTX</td><td>暗态样</td><td>暗态样</td><td>0</td></tr><tr><td>5O89/C</td><td>亮态</td><td>5DTY/5DTX</td><td>亮态样</td><td>亮态样</td><td>5</td></tr><tr><td>5O8A/C</td><td>低占有率构象</td><td>5DTY/5DTX</td><td>亮态样</td><td>无法区分</td><td>8</td></tr><tr><td>6T39/A</td><td>暗态</td><td>5DTY/5DTX</td><td>暗态样</td><td>暗态样</td><td>5</td></tr><tr><td>6T3A/main</td><td>10 ns 中间态</td><td>5DTY/5DTX</td><td>亮态样</td><td>无法区分</td><td>9</td></tr><tr><td>6T39/B</td><td>低占有率构象</td><td>5DTY/5DTX</td><td>暗态样</td><td>无法区分</td><td>8</td></tr><tr><td>6T39/C</td><td>低占有率构象</td><td>5DTY/5DTX</td><td>暗态样</td><td>无法区分</td><td>9</td></tr></tbody></table></div>
+<p>6T3A 的整体几何更靠近亮态，双证据规则在 9 / 9 组门槛下保留不判定。换用另一研究的端态锚点后，已报道亮态的 5DTX 也出现不判定。这里复核的是有限公开结构的几何一致性，部分沉积模型沿用了早期结构精修。</p>
+<p class="work-links"><a href="folds.json">全部逐组数据与阈值</a><a href="../protein-audit/">第一项原报告</a><a href="../protein-state/">第二项原报告</a></p></section>
+<section class="report-section" id="reproduce"><h2>复跑与数据许可</h2><p>仓库附公开输入快照、实验 DOI、许可、数值校验与失败测试。实验快照遵循 wwPDB CC0 1.0。固定预测遵循 AlphaFold DB CC BY 4.0。</p>
+<p class="work-links"><a href="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/protein-multireference">代码与复跑说明 ↗</a><a href="https://www.wwpdb.org/about/usage-policies">wwPDB 条款</a><a href="https://alphafold.ebi.ac.uk/download">AlphaFold DB 条款</a></p></section>
+</div></div></main></body></html>
