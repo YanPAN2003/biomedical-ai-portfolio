@@ -1,6 +1,34 @@
-# 合成显微图像分割：训练、分布偏移评估与本地部署
+# 显微影像分割、失效检测与 CPU 部署
 
-[公开报告与失败样例](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/)
+[公开报告与交互证据](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) · [预设评测协议](SHIFT_PROTOCOL.md)
+
+## 升级版复跑
+
+在本目录使用 Python 3.12。在 Windows PowerShell 先运行 `.venv\Scripts\Activate.ps1`，在 Bash 先运行 `source .venv/bin/activate`。下列命令使用固定的训练配置，预训练权重首次运行需要联网下载，之后复用缓存。
+
+```sh
+python -m venv .venv
+# 按上文激活环境
+python -m pip install "torch==2.7.1+cpu" --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-shift.txt
+python -m unittest -v
+python shift_benchmark.py --out rerun/shift
+python shift_deploy.py --out rerun/shift
+cd ../..
+python -m projects.microscopy_geometry research/microscopy-segmentation/rerun/shift/combined_holdout_examples.npz research/microscopy-segmentation/rerun/shift/geometry.json
+cd research/microscopy-segmentation
+python build_shift_page.py --results rerun/shift --out ../../docs/works/microscopy-segmentation
+```
+
+`shift_benchmark.py` 固定使用 Meta 的 [DINOv2-S/14 权重](https://huggingface.co/facebook/dinov2-small/tree/ed25f3a31f01632728cabb09d1542f84ab7b0056)，许可证为 Apache-2.0。模型通过 SafeTensors 加载。手动下载同一快照的 `model.safetensors` 和 `config.json` 时，可用 `--checkpoint` 指定该目录。
+
+预期输出包括 `report.json`、两种条件的逐组 CSV、按规则选择的失败案例 NPZ、两组训练权重、`tiny_unet.onnx`、`deployment.json` 和 `geometry.json`。两个终测条件各 72 个视野。部署脚本验证 144 张图像的最大概率差不高于 0.0001，并记录掩膜变化、延迟和 RSS。主图、交互图例和用于核对复跑的原始测量见 [报告页](../../docs/works/microscopy-segmentation/)。
+
+冻结运行的组合退化结果为 OpenCV 0.498、Tiny U-Net 0.733、冻结 DINOv2 加轻量头 0.745（逐图平均 Dice）。小目标共 216 个，依次覆盖 191、116 和 39 个。OpenCV 的前景精确率为 33.3%，因此其较高的覆盖率伴随明显误检。校准目标为送审 20% 时，留出退化让 Tiny U-Net 的两种评分都送审全部 72 张图。DINOv2 使用翻转一致性会送审 55 张，覆盖全部 14 个严重失效视野。部署耗时和内存取决于机器。固定环境复跑应得到接近的评测指标和通过概率一致性门槛的 FP32 结果。
+
+## 第一版训练与服务
+
+第一版的训练数据、训练日志和本地 FastAPI 接口可独立复跑。它使用另一套合成对象与扰动方案，数值和升级版须分别解读。可直接查看 [第一版报告](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/initial-study.html)。
 
 ## 任务设计
 
@@ -34,7 +62,7 @@ python -m uvicorn api:app --host 127.0.0.1 --port 8000
 
 另开终端，在同一目录运行 `python example_request.py`，可看到已部署的公开权重对一张合成测试图的预测摘要。端点接受恰好 4096 个 0–255 的整数，返回 64×64 掩膜。HTTP 测试核对输入验证与直接推理的一致性。GitHub Pages 上的案例为冻结的评估输出，可切换查看。
 
-网页可用 `python build_page.py --out ../../docs/works/microscopy-segmentation` 从已提交结果重建。若使用新复跑的目录，把第二种子的 `summary.csv` 复制为主结果目录的 `second_seed.csv`，再以 `--results` 指向该目录。
+网页可用 `python build_page.py --out rerun/initial-study-site` 从已提交结果重建。若使用新复跑的目录，把第二种子的 `summary.csv` 复制为主结果目录的 `second_seed.csv`，再以 `--results` 指向该目录。
 
 ## 实测结论
 

@@ -4,11 +4,11 @@
 
 ## 精选研发项目
 
-| 01 · 荧光蛋白预测结构验收 | 02 · 合成显微图像分割 | 03 · rsEGFP2 多构象验收 |
+| 01 · 荧光蛋白预测结构验收 | 02 · 显微影像分割、失效检测与 CPU 部署 | 03 · rsEGFP2 多构象验收 |
 | --- | --- | --- |
-| [![预测与实验坐标叠加和逐残基误差](docs/works/protein-audit/overlays.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-audit/) | [![U-Net 与 OpenCV 对照、性能区间与验证曲线](docs/works/microscopy-segmentation/segmentation-evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) | [![全局基线与两路局部证据比较](docs/works/protein-state/state_evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-state/) |
-| 对照 14 条晶体链。用局部位移和全结构镜像检验评分盲区。 | 从零训练 PyTorch 轻量 U-Net，与 OpenCV 基线做按组留出和成像退化对照。附本地推理接口、权重、训练日志和失败分析。 | 用两个公开端态、不同测量条件和已发表的 10 ns 中间态，检验全局吻合与两路局部几何何时冲突。 |
-| [三维展台与报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-audit/) · [代码与结果](research/protein-structure-audit/) | [评估与失败图例](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) · [训练、权重与 API](research/microscopy-segmentation/) | [三维展台与报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-state/) · [代码与阈值扫描](research/protein-state-audit/) |
+| [![预测与实验坐标叠加和逐残基误差](docs/works/protein-audit/overlays.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-audit/) | [![三种分割方法的测试、小目标检出与复核风险](docs/works/microscopy-segmentation/shift-evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) | [![全局基线与两路局部证据比较](docs/works/protein-state/state_evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-state/) |
+| 对照 14 条晶体链。用局部位移和全结构镜像检验评分盲区。 | 用相同标注量比较传统算法、轻量模型与冻结视觉骨干，测量失效复核代价和 ONNX CPU 推理表现。 | 用两个公开端态、不同测量条件和已发表的 10 ns 中间态，检验全局吻合与两路局部几何何时冲突。 |
+| [三维展台与报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-audit/) · [代码与结果](research/protein-structure-audit/) | [漂移评估与失败图例](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) · [训练、复核与 ONNX 验收](research/microscopy-segmentation/) | [三维展台与报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-state/) · [代码与阈值扫描](research/protein-state-audit/) |
 
 显微分割和下表中的八项技术案例使用合成数据。两项蛋白质工作是公开结构的回顾性验证。
 

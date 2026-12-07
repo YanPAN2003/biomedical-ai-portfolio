@@ -1,0 +1,35 @@
+[
+  {
+    "group": 7042,
+    "padding_xy_px": [
+      6,
+      4
+    ],
+    "spacing_mm": 0.005,
+    "native_iou": 0.35714285714285715,
+    "before_using_origin_iou": 0.09735973597359736,
+    "after_using_origin_iou": 0.35714285714285715
+  },
+  {
+    "group": 7049,
+    "padding_xy_px": [
+      6,
+      4
+    ],
+    "spacing_mm": 0.005,
+    "native_iou": 0.32676518883415434,
+    "before_using_origin_iou": 0.10684931506849316,
+    "after_using_origin_iou": 0.32676518883415434
+  },
+  {
+    "group": 7058,
+    "padding_xy_px": [
+      6,
+      4
+    ],
+    "spacing_mm": 0.005,
+    "native_iou": 0.4959514170040486,
+    "before_using_origin_iou": 0.18810289389067525,
+    "after_using_origin_iou": 0.4959514170040486
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "torch": {
+    "p50_ms": 1.4367000112542883,
+    "p95_ms": 1.6472749979584478,
+    "rss_before_load_mib": 180.7109375,
+    "sampled_peak_rss_mib": 195.27734375,
+    "sampled_rss_growth_mib": 14.56640625,
+    "lifetime_peak_working_set_mib": 195.27734375
+  },
+  "ort": {
+    "p50_ms": 0.46285000280477107,
+    "p95_ms": 0.5228049907600506,
+    "rss_before_load_mib": 49.1796875,
+    "sampled_peak_rss_mib": 63.09765625,
+    "sampled_rss_growth_mib": 13.91796875,
+    "lifetime_peak_working_set_mib": 63.09765625
+  },
+  "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+  "platform": "Windows",
+  "threads": 4,
+  "warmup": 24,
+  "runs": 160,
+  "images": 144,
+  "threshold": 0.65,
+  "max_probability_difference": 1.8477439880371094e-06,
+  "changed_pixels": 0,
+  "total_pixels": 589824,
+  "changed_images": 0,
+  "torch_version": "2.7.1+cpu",
+  "onnxruntime_version": "1.22.1"
+}

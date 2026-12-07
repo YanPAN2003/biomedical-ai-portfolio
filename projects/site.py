@@ -182,19 +182,17 @@ def main():
                      "浅色为参考掩膜，绿色为待核验掩膜。所有影像与坐标为合成数据。")
     mask_dir=ROOT/"works"/"mask"
     mask_dir.mkdir(parents=True,exist_ok=True)
-    with (ROOT/"works/microscopy-segmentation/summary.csv").open(encoding="utf-8",newline="") as handle:
-        segmentation={row["condition"]:row for row in csv.DictReader(handle)}
-    clean=segmentation["clean"]
-    combined=segmentation["combined"]
+    segmentation = json.loads((ROOT/"works/microscopy-segmentation/shift-results.json").read_text(encoding="utf-8"))
+    combined = segmentation["views"]["combined_holdout"]["metrics"]
     index=[
         ("荧光蛋白三维结构验收", "计算生物 · 公开结构回顾性验证", "protein-audit/",
          "高置信度和全局吻合能否发现局部失配与镜像错误？",
          "核对 14 条晶体链，结合逐残基误差、局部平移与镜像对照定位指标盲区。",
          "protein-audit/overlays.png"),
-        ("合成显微图像分割", "医学图像 · PyTorch 训练与部署", "microscopy-segmentation/",
-         "未见模糊和噪声会让分割表现下降多少？",
-         f"U-Net 常规 Dice {float(clean['unet_dice']):.3f}，联合退化 {float(combined['unet_dice']):.3f}。附配对基线、失效图和推理接口。",
-         "microscopy-segmentation/segmentation-evidence.png"),
+        ("显微影像分割、失效检测与 CPU 部署", "图像算法 · 迁移学习与推理部署", "microscopy-segmentation/",
+         "在失焦、条纹和信号相关噪声下，模型能否保住小目标并识别严重失效？",
+         f"组合退化 Dice：Tiny U-Net {combined['tiny_unet']['dice']:.3f}，冻结 DINOv2 加轻量头 {combined['frozen_dino']['dice']:.3f}。附逐组结果、复核曲线及 ONNX 验收。",
+         "microscopy-segmentation/shift-evidence.png"),
         ("rsEGFP2 多构象验收", "计算生物 · 光开关结构验证", "protein-state/",
          "整体几何接近亮态时，可以把 10 ns 中间态归作亮态吗？",
          "发色团轴 0.920，蛋白口袋轴 0.221。双证据在九组阈值下均保留不判定。",
@@ -205,7 +203,7 @@ def main():
         directory=ROOT/"works"/slug
         index.append(publish_case(slug,len(index)+1,settings,generate(slug,directory),directory))
     result_sections={"protein-audit/":"result","protein-state/":"evidence"}
-    reproduce_sections={"protein-audit/":"interview"}
+    reproduce_sections={"protein-audit/":"interview","microscopy-segmentation/":"replay"}
     items = "".join(
         f'<li id="work-{i:02}"><a class="index-figure" href="{href}" aria-label="{title}"><img src="{figure}" alt="" loading="lazy"></a>'
         f'<div><p class="eyebrow">{i:02} / {category}</p><h2><a href="{href}">{title} <span aria-hidden="true">↗</span></a></h2>'

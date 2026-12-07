@@ -1,0 +1,745 @@
+{
+  "group_counts": {
+    "train": 144,
+    "validation": 48,
+    "calibration": 48,
+    "test": 72
+  },
+  "model_id": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "epochs": 12,
+  "baseline": {
+    "trend": true,
+    "sigma": 0.8,
+    "morphology": false
+  },
+  "torch": "2.7.1+cpu",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "models": {
+    "tiny_unet": {
+      "epoch": 12,
+      "dice": 0.9590475425834386,
+      "threshold": 0.65,
+      "history": [
+        {
+          "epoch": 1,
+          "dice": 0.8915941660490057,
+          "threshold": 0.55
+        },
+        {
+          "epoch": 2,
+          "dice": 0.9087654025196397,
+          "threshold": 0.6
+        },
+        {
+          "epoch": 3,
+          "dice": 0.925454115183213,
+          "threshold": 0.6
+        },
+        {
+          "epoch": 4,
+          "dice": 0.9313682249155232,
+          "threshold": 0.6
+        },
+        {
+          "epoch": 5,
+          "dice": 0.9419761356340461,
+          "threshold": 0.6
+        },
+        {
+          "epoch": 6,
+          "dice": 0.944294294316388,
+          "threshold": 0.5
+        },
+        {
+          "epoch": 7,
+          "dice": 0.9454516846577982,
+          "threshold": 0.65
+        },
+        {
+          "epoch": 8,
+          "dice": 0.9528007885562141,
+          "threshold": 0.55
+        },
+        {
+          "epoch": 9,
+          "dice": 0.9544365389761057,
+          "threshold": 0.55
+        },
+        {
+          "epoch": 10,
+          "dice": 0.9563450560112668,
+          "threshold": 0.6
+        },
+        {
+          "epoch": 11,
+          "dice": 0.9589241656270951,
+          "threshold": 0.45
+        },
+        {
+          "epoch": 12,
+          "dice": 0.9590475425834386,
+          "threshold": 0.65
+        }
+      ]
+    },
+    "frozen_dino": {
+      "epoch": 12,
+      "dice": 0.8947226495781687,
+      "threshold": 0.4,
+      "history": [
+        {
+          "epoch": 1,
+          "dice": 0.7807719770508713,
+          "threshold": 0.5
+        },
+        {
+          "epoch": 2,
+          "dice": 0.8191549012376197,
+          "threshold": 0.45
+        },
+        {
+          "epoch": 3,
+          "dice": 0.8510398922774184,
+          "threshold": 0.4
+        },
+        {
+          "epoch": 4,
+          "dice": 0.8674191083004613,
+          "threshold": 0.45
+        },
+        {
+          "epoch": 5,
+          "dice": 0.87457116994391,
+          "threshold": 0.6
+        },
+        {
+          "epoch": 6,
+          "dice": 0.8802883496965537,
+          "threshold": 0.45
+        },
+        {
+          "epoch": 7,
+          "dice": 0.8847329705696497,
+          "threshold": 0.45
+        },
+        {
+          "epoch": 8,
+          "dice": 0.8872857445311199,
+          "threshold": 0.6
+        },
+        {
+          "epoch": 9,
+          "dice": 0.8903780815593519,
+          "threshold": 0.35
+        },
+        {
+          "epoch": 10,
+          "dice": 0.8920340339633034,
+          "threshold": 0.5
+        },
+        {
+          "epoch": 11,
+          "dice": 0.893351626755814,
+          "threshold": 0.45
+        },
+        {
+          "epoch": 12,
+          "dice": 0.8947226495781687,
+          "threshold": 0.4
+        }
+      ]
+    }
+  },
+  "views": {
+    "routine": {
+      "metrics": {
+        "opencv": {
+          "dice": 0.9195825079307348,
+          "severe": 0,
+          "foreground_precision": 0.9405749113605063,
+          "small_recovered": 204,
+          "small_total": 216
+        },
+        "tiny_unet": {
+          "dice": 0.9645421739790889,
+          "severe": 0,
+          "foreground_precision": 0.9568737607402512,
+          "small_recovered": 202,
+          "small_total": 216,
+          "delta_vs_opencv": 0.04495966604835394,
+          "paired_ci": [
+            0.03981746888792568,
+            0.05016753909379248
+          ]
+        },
+        "frozen_dino": {
+          "dice": 0.8938319595718744,
+          "severe": 0,
+          "foreground_precision": 0.8820889432884537,
+          "small_recovered": 129,
+          "small_total": 216,
+          "delta_vs_opencv": -0.02575054835886021,
+          "paired_ci": [
+            -0.031896529127618166,
+            -0.019509887266675147
+          ]
+        }
+      },
+      "review": {
+        "tiny_unet": {
+          "foreground_uncertainty": [
+            {
+              "target_review": 0,
+              "cutoff": null,
+              "reviewed": 0,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.1,
+              "cutoff": 0.17516316603584187,
+              "reviewed": 1,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.2,
+              "cutoff": 0.1691619873046875,
+              "reviewed": 3,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.3,
+              "cutoff": 0.16611301428662362,
+              "reviewed": 5,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.4,
+              "cutoff": 0.1603629872694623,
+              "reviewed": 9,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.5,
+              "cutoff": 0.1581386702944083,
+              "reviewed": 15,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            }
+          ],
+          "flip_instability": [
+            {
+              "target_review": 0,
+              "cutoff": null,
+              "reviewed": 0,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.1,
+              "cutoff": 0.031016042780748654,
+              "reviewed": 0,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.2,
+              "cutoff": 0.026156941649899346,
+              "reviewed": 3,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.3,
+              "cutoff": 0.02460850111856827,
+              "reviewed": 3,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.4,
+              "cutoff": 0.020618556701030966,
+              "reviewed": 12,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.5,
+              "cutoff": 0.01853486319505737,
+              "reviewed": 21,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            }
+          ]
+        },
+        "frozen_dino": {
+          "foreground_uncertainty": [
+            {
+              "target_review": 0,
+              "cutoff": null,
+              "reviewed": 0,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.1,
+              "cutoff": 0.16271104768402242,
+              "reviewed": 1,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.2,
+              "cutoff": 0.14868695904110477,
+              "reviewed": 5,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.3,
+              "cutoff": 0.14189421240963154,
+              "reviewed": 7,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.4,
+              "cutoff": 0.13863737271024656,
+              "reviewed": 8,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.5,
+              "cutoff": 0.1329140368803048,
+              "reviewed": 15,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            }
+          ],
+          "flip_instability": [
+            {
+              "target_review": 0,
+              "cutoff": null,
+              "reviewed": 0,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.1,
+              "cutoff": 0.06821963394342767,
+              "reviewed": 2,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.2,
+              "cutoff": 0.05414012738853502,
+              "reviewed": 8,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.3,
+              "cutoff": 0.0505050505050505,
+              "reviewed": 13,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.4,
+              "cutoff": 0.04502046384720326,
+              "reviewed": 23,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.5,
+              "cutoff": 0.04217926186291743,
+              "reviewed": 31,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 0,
+              "severe_total": 0,
+              "severe_auto_pass": 0
+            }
+          ]
+        }
+      },
+      "worst_groups": {
+        "opencv": 7025,
+        "tiny_unet": 7063,
+        "frozen_dino": 7036
+      }
+    },
+    "combined_holdout": {
+      "metrics": {
+        "opencv": {
+          "dice": 0.4977164254983389,
+          "severe": 62,
+          "foreground_precision": 0.33270271412868857,
+          "small_recovered": 191,
+          "small_total": 216
+        },
+        "tiny_unet": {
+          "dice": 0.7332034363740578,
+          "severe": 24,
+          "foreground_precision": 0.7470011826322014,
+          "small_recovered": 116,
+          "small_total": 216,
+          "delta_vs_opencv": 0.235487010875719,
+          "paired_ci": [
+            0.21416744939800947,
+            0.2564650733347308
+          ]
+        },
+        "frozen_dino": {
+          "dice": 0.7446728950960634,
+          "severe": 14,
+          "foreground_precision": 0.8404230628957926,
+          "small_recovered": 39,
+          "small_total": 216,
+          "delta_vs_opencv": 0.24695646959772452,
+          "paired_ci": [
+            0.21039011358295862,
+            0.2799922557890423
+          ]
+        }
+      },
+      "review": {
+        "tiny_unet": {
+          "foreground_uncertainty": [
+            {
+              "target_review": 0,
+              "cutoff": null,
+              "reviewed": 0,
+              "n": 72,
+              "retained_risk": 0.3333333333333333,
+              "severe_flagged": 0,
+              "severe_total": 24,
+              "severe_auto_pass": 24
+            },
+            {
+              "target_review": 0.1,
+              "cutoff": 0.17516316603584187,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 24,
+              "severe_total": 24,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.2,
+              "cutoff": 0.1691619873046875,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 24,
+              "severe_total": 24,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.3,
+              "cutoff": 0.16611301428662362,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 24,
+              "severe_total": 24,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.4,
+              "cutoff": 0.1603629872694623,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 24,
+              "severe_total": 24,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.5,
+              "cutoff": 0.1581386702944083,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 24,
+              "severe_total": 24,
+              "severe_auto_pass": 0
+            }
+          ],
+          "flip_instability": [
+            {
+              "target_review": 0,
+              "cutoff": null,
+              "reviewed": 0,
+              "n": 72,
+              "retained_risk": 0.3333333333333333,
+              "severe_flagged": 0,
+              "severe_total": 24,
+              "severe_auto_pass": 24
+            },
+            {
+              "target_review": 0.1,
+              "cutoff": 0.031016042780748654,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 24,
+              "severe_total": 24,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.2,
+              "cutoff": 0.026156941649899346,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 24,
+              "severe_total": 24,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.3,
+              "cutoff": 0.02460850111856827,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 24,
+              "severe_total": 24,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.4,
+              "cutoff": 0.020618556701030966,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 24,
+              "severe_total": 24,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.5,
+              "cutoff": 0.01853486319505737,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 24,
+              "severe_total": 24,
+              "severe_auto_pass": 0
+            }
+          ]
+        },
+        "frozen_dino": {
+          "foreground_uncertainty": [
+            {
+              "target_review": 0,
+              "cutoff": null,
+              "reviewed": 0,
+              "n": 72,
+              "retained_risk": 0.19444444444444445,
+              "severe_flagged": 0,
+              "severe_total": 14,
+              "severe_auto_pass": 14
+            },
+            {
+              "target_review": 0.1,
+              "cutoff": 0.16271104768402242,
+              "reviewed": 63,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 14,
+              "severe_total": 14,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.2,
+              "cutoff": 0.14868695904110477,
+              "reviewed": 71,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 14,
+              "severe_total": 14,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.3,
+              "cutoff": 0.14189421240963154,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 14,
+              "severe_total": 14,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.4,
+              "cutoff": 0.13863737271024656,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 14,
+              "severe_total": 14,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.5,
+              "cutoff": 0.1329140368803048,
+              "reviewed": 72,
+              "n": 72,
+              "retained_risk": null,
+              "severe_flagged": 14,
+              "severe_total": 14,
+              "severe_auto_pass": 0
+            }
+          ],
+          "flip_instability": [
+            {
+              "target_review": 0,
+              "cutoff": null,
+              "reviewed": 0,
+              "n": 72,
+              "retained_risk": 0.19444444444444445,
+              "severe_flagged": 0,
+              "severe_total": 14,
+              "severe_auto_pass": 14
+            },
+            {
+              "target_review": 0.1,
+              "cutoff": 0.06821963394342767,
+              "reviewed": 37,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 14,
+              "severe_total": 14,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.2,
+              "cutoff": 0.05414012738853502,
+              "reviewed": 55,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 14,
+              "severe_total": 14,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.3,
+              "cutoff": 0.0505050505050505,
+              "reviewed": 60,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 14,
+              "severe_total": 14,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.4,
+              "cutoff": 0.04502046384720326,
+              "reviewed": 68,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 14,
+              "severe_total": 14,
+              "severe_auto_pass": 0
+            },
+            {
+              "target_review": 0.5,
+              "cutoff": 0.04217926186291743,
+              "reviewed": 69,
+              "n": 72,
+              "retained_risk": 0.0,
+              "severe_flagged": 14,
+              "severe_total": 14,
+              "severe_auto_pass": 0
+            }
+          ]
+        }
+      },
+      "worst_groups": {
+        "opencv": 7042,
+        "tiny_unet": 7049,
+        "frozen_dino": 7058
+      }
+    }
+  }
+}
