@@ -185,32 +185,42 @@ def main():
     segmentation = json.loads((ROOT/"works/microscopy-segmentation/shift-results.json").read_text(encoding="utf-8"))
     combined = segmentation["views"]["combined_holdout"]["metrics"]
     index=[
-        ("荧光蛋白三维结构验收", "计算生物 · 公开结构回顾性验证", "protein-audit/",
-         "高置信度和全局吻合能否发现局部失配与镜像错误？",
-         "核对 14 条晶体链，结合逐残基误差、局部平移与镜像对照定位指标盲区。",
-         "protein-audit/overlays.png"),
+        ("荧光蛋白三维结构的多参考验证", "计算生物 · 公开结构多参考验收", "protein-validation/",
+         "换用不同研究的参考结构，局部误差标记和构象判定能否保持一致？",
+         "四个独立研究中的 14 条晶体链，外加三个整组留出的构象折。三维对照与逐残基残差联动。",
+         "protein-validation/reference-evidence.png"),
         ("显微影像分割、失效检测与 CPU 部署", "图像算法 · 迁移学习与推理部署", "microscopy-segmentation/",
          "在失焦、条纹和信号相关噪声下，模型能否保住小目标并识别严重失效？",
          f"组合退化 Dice：Tiny U-Net {combined['tiny_unet']['dice']:.3f}，冻结 DINOv2 加轻量头 {combined['frozen_dino']['dice']:.3f}。附逐组结果、复核曲线及 ONNX 验收。",
          "microscopy-segmentation/shift-evidence.png"),
-        ("rsEGFP2 多构象验收", "计算生物 · 光开关结构验证", "protein-state/",
-         "整体几何接近亮态时，可以把 10 ns 中间态归作亮态吗？",
-         "发色团轴 0.920，蛋白口袋轴 0.221。双证据在九组阈值下均保留不判定。",
-         "protein-state/state_evidence.png"),
     ]
+    qc_file = ROOT/"works/qc-agent/results.json"
+    if qc_file.exists():
+        metrics = json.loads(qc_file.read_text(encoding="utf-8"))
+        rules, agent = metrics["rules"], metrics["agent"]
+        index.append(("可审计科研质控 Agent", "AI Agent · MCP 与证据追溯", "qc-agent/",
+                      "模型能否跑完检查，并引用可追回的真实工具证据？",
+                      f"固定规则检出 {rules['true_positive']}/{rules['expected']} 项异常，模型多次运行共检出 {agent['true_positive']}/{agent['expected']} 项。可回放真实工具轨迹。",
+                      "qc-agent/audit-evidence.png"))
     index.append(publish_case("mask",len(index)+1,mask_settings,mask_data,mask_dir))
     for slug,settings in CASES.items():
         directory=ROOT/"works"/slug
         index.append(publish_case(slug,len(index)+1,settings,generate(slug,directory),directory))
-    result_sections={"protein-audit/":"result","protein-state/":"evidence"}
-    reproduce_sections={"protein-audit/":"interview","microscopy-segmentation/":"replay"}
+    optics = json.loads((ROOT/"works/optical-defects/report.json").read_text(encoding="utf-8"))
+    opencv, cnn = (optics["shift_validation"][key] for key in ("opencv", "light_cnn"))
+    index.append(("合成光学缺陷检测与定位", "计算光学 · 成像条件漂移", "optical-defects/",
+                  "迁移到未见失焦和偏移条件时，原有误报预算能否维持？",
+                  f"重校准后 OpenCV 和轻量 CNN 误报为 {opencv['false_alarm']}/100 与 {cnn['false_alarm']}/100。报告小缺陷定位与 ONNX 推理。",
+                  "optical-defects/inspection-evidence.png"))
+
+    reproduce_sections={"microscopy-segmentation/":"replay"}
     items = "".join(
         f'<li id="work-{i:02}"><a class="index-figure" href="{href}" aria-label="{title}"><img src="{figure}" alt="" loading="lazy"></a>'
         f'<div><p class="eyebrow">{i:02} / {category}</p><h2><a href="{href}">{title} <span aria-hidden="true">↗</span></a></h2>'
-        f'<p>{question}</p><p class="index-finding">{summary}</p><p class="index-links"><a href="{href}#{result_sections.get(href,"results")}">核对记录</a><a href="{href}#{reproduce_sections.get(href,"reproduce")}">代码与测试</a></p></div></li>'
+        f'<p>{question}</p><p class="index-finding">{summary}</p><p class="index-links"><a href="{href}#results">核对记录</a><a href="{href}#{reproduce_sections.get(href,"reproduce")}">代码与测试</a></p></div></li>'
         for i,(title,category,href,question,summary,figure) in enumerate(index,1))
     write(ROOT/"works"/"index.html",shell("作品索引",
-          f'<section class="work-index"><header class="work-heading"><h1>作品索引</h1><p>十一项独立技术案例，每项附图形证据、核对记录、复跑命令和测试。</p></header><ol class="work-list evidence-index">{items}</ol></section>',
+          f'<section class="work-index"><header class="work-heading"><h1>作品索引</h1><p>{len(index)} 项技术案例，每项附图形证据、核对记录、复跑命令和测试。</p></header><ol class="work-list evidence-index">{items}</ol></section>',
           "../"))
 
 
