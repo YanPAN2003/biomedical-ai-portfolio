@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>合成光学缺陷检测与定位｜潘彦</title><link rel="stylesheet" href="../../style.css"></head>
 <body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
-<nav aria-label="主导航"><a href="../">作品索引</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/optical-defects">GitHub 代码 ↗</a></nav></header>
+<nav aria-label="主导航"><a href="../">作品索引</a><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/optical-defects">GitHub 代码 ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading"><p class="eyebrow">计算光学 · 合成图像工程</p>
 <h1>合成光学缺陷检测与定位</h1><p class="abstract">用正常图像设定相同误报预算，比较 OpenCV 和轻量卷积网络在未知成像漂移下的实际误报、有效定位和整图延迟。</p></header>
 <div class="report-layout"><aside class="report-nav"><nav aria-label="报告目录"><a href="#problem">问题</a><a href="#checks">检查</a><a href="#results">结果</a><a href="#deployment">整图部署</a><a href="#reproduce">复跑</a></nav></aside><div class="report-body">
@@ -16,5 +16,5 @@
 <figure class="work-figure"><a href="failure-evidence.png"><img src="failure-evidence.png" alt="漏检和误报样例的原图、缺陷真值及峰值响应"></a><figcaption>响应图用独立色标标出峰值，是否报警由本方法的校准门槛判断。</figcaption></figure></section>
 <section class="report-section" id="deployment"><h2>整图部署</h2><p>96 × 96 单图，分别预热 20 张，计时 160 次。P95 为 OpenCV 0.040 ms、PyTorch 1.210 ms、ONNX Runtime 0.957 ms。部署对照遍历 400 张常规或漂移视野，最大概率差 2.09e-05，报警决策一致。</p>
 <p class="work-links"><a href="report.json">完整报告 JSON</a><a href="cases.csv">逐图结果 CSV</a></p></section>
-<section class="report-section" id="reproduce"><h2>复跑与适用范围</h2><p>本实验用合成表面和点扩散近似为算法提供可控压力条件。结果不能外推至实体设备。</p><p class="work-links"><a href="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/optical-defects">生成器、训练、导出与复跑 ↗</a><a href="../optics/">计算光学原案例</a><a href="../reliability/">器件漂移原案例</a></p></section>
+<section class="report-section" id="reproduce"><h2>复跑与适用范围</h2><p>本实验用合成表面和点扩散近似为算法提供可控压力条件。结果不能外推至实体设备。</p><p class="work-links"><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/optical-defects">生成器、训练、导出与复跑 ↗</a><a href="../optics/">计算光学原案例</a><a href="../reliability/">器件漂移原案例</a></p></section>
 </div></div></main></body></html>

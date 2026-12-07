@@ -1,6 +1,6 @@
 # AI 蛋白质设计 · 荧光蛋白结构验收任务
 
-[公开三维展台](https://yanpan2003.github.io/mask-alignment-demo/works/protein-audit/) · [作品集总入口](https://yanpan2003.github.io/mask-alignment-demo/)
+[公开三维展台](https://yanpan2003.github.io/biomedical-ai-portfolio/works/protein-audit/) · [作品集总入口](https://yanpan2003.github.io/biomedical-ai-portfolio/)
 
 ## 任务
 

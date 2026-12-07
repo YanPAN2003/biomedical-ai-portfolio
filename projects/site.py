@@ -7,7 +7,7 @@ from .reliability import threshold_detail
 from pathlib import Path
 from .export import generate
 
-REPOSITORY = "https://github.com/YanPAN2003/mask-alignment-demo"
+REPOSITORY = "https://github.com/YanPAN2003/biomedical-ai-portfolio"
 ROOT = Path("docs")
 CASES = {
     "pulse": ("合成生理信号：采样与事件检出", "信号分析 · 合成波形",

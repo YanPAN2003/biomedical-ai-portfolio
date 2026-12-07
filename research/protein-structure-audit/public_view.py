@@ -33,7 +33,7 @@ def build(results, docs):
 
     page=(results/"report.html").read_text(encoding="utf-8")
     page=page.replace("<title>AI 蛋白质设计｜结构验收任务</title>","<title>荧光蛋白结构验收 · 潘彦</title>")
-    page=page.replace('<header class="mast">','<p class="caption"><a href="../../">返回个人作品集</a> · <a href="../">全部作品</a> · <a href="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/protein-structure-audit">GitHub 源码与复跑</a></p><header class="mast">')
+    page=page.replace('<header class="mast">','<p class="caption"><a href="../../">返回个人作品集</a> · <a href="../">全部作品</a> · <a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/protein-structure-audit">GitHub 源码与复跑</a></p><header class="mast">')
     page=page.replace("</style>",".viewer{display:block;width:100%;height:615px;border:1px solid #36516a;background:#0c1b2a;margin:12px 0 0}@media(max-width:650px){.viewer{height:545px}}@media print{.viewer{display:none}}</style><script src='embed.js' defer></script>")
     insert='<section id="overlay"><h2>三维结构叠加</h2><p>切换蛋白、拖动旋转，或按对齐位移和模型置信度查看。初始标记点为所选参照中位移最大的位置。</p><iframe class="viewer" data-structure-viewer src="viewer.html" title="交互式荧光蛋白 Cα 结构叠加"></iframe></section>'
     start=page.index('<section id="overlay">')

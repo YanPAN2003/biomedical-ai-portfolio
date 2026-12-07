@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import shutil
 
-REPO="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/protein-state-audit"
+REPO="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/protein-state-audit"
 
 
 def rows(path):

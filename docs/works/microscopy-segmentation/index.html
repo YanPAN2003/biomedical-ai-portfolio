@@ -3,7 +3,7 @@
 <title>显微影像分割、失效检测与 CPU 部署｜潘彦</title>
 <link rel="stylesheet" href="../../style.css"><script src="shift-gallery.js" defer></script></head>
 <body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
-<nav aria-label="主导航"><a href="../">作品索引</a><a href="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/microscopy-segmentation">GitHub 代码 ↗</a></nav></header>
+<nav aria-label="主导航"><a href="../">作品索引</a><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/microscopy-segmentation">GitHub 代码 ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading"><p class="eyebrow">02 / 显微图像算法 · 合成数据</p>
 <h1>显微影像分割、失效检测与 CPU 部署</h1><p class="abstract">在同一批合成视野上比较 OpenCV、从零训练的 Tiny U-Net、冻结 DINOv2 加轻量分割头。留出的组合退化条件下，DINOv2 + head 平均 Dice 最高，为 0.745。</p></header>
 <div class="report-layout"><aside class="report-nav"><nav aria-label="报告目录"><a href="#problem">问题</a><a href="#check">检查</a><a href="#results">结果</a><a href="#review">失效与复核</a><a href="#cpu">CPU 验收</a><a href="#replay">复跑</a></nav></aside><div class="report-body">
@@ -22,5 +22,5 @@
 <p>同一 Tiny U-Net FP32 权重。单图推理，4 个线程，各自预热 24 张，计时 160 次。独立进程采样 RSS，包含引擎本身。144 张逐像素对照的最大概率误差为 1.85e-06，阈值化后有 0 / 589824 像素变化。</p>
 <div class="table-scroll" tabindex="0"><table><thead><tr><th>CPU 引擎</th><th>P50（ms）</th><th>P95（ms）</th><th>采样峰值 RSS（MiB）</th><th>加载前 RSS（MiB）</th></tr></thead><tbody><tr><td>PyTorch</td><td>1.437</td><td>1.647</td><td>195.3</td><td>180.7</td></tr><tr><td>ONNX Runtime</td><td>0.463</td><td>0.523</td><td>63.1</td><td>49.2</td></tr></tbody></table></div><p class="work-links"><a href="deployment.json">完整部署记录</a><a href="shift-results.json">复核曲线和模型评测数据</a></p></section>
 <section class="report-section" id="replay"><h2>复跑与适用范围</h2><p>真实训练与 CPU 推理使用程序生成的图像。结果适用于此合成条件。项目代码提供 2026 年 11 月预印本参考、模型许可、预设协议、失败测试和复跑步骤。</p>
-<p class="work-links"><a href="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/microscopy-segmentation">查看安装、复跑和预期输出 ↗</a><a href="initial-study.html">第一版训练评测与本地 API ↗</a></p></section></div></div></main>
+<p class="work-links"><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/microscopy-segmentation">查看安装、复跑和预期输出 ↗</a><a href="initial-study.html">第一版训练评测与本地 API ↗</a></p></section></div></div></main>
 <script id="shift-data" type="application/json">{"常规成像 · 7025": {"file": "shift-routine-7025.png", "description": "常规成像，视野 7025。最低 Dice：OpenCV。"}, "常规成像 · 7036": {"file": "shift-routine-7036.png", "description": "常规成像，视野 7036。最低 Dice：DINOv2 + head。"}, "常规成像 · 7063": {"file": "shift-routine-7063.png", "description": "常规成像，视野 7063。最低 Dice：Tiny U-Net。"}, "留出的组合退化 · 7042": {"file": "shift-combined_holdout-7042.png", "description": "留出的组合退化，视野 7042。最低 Dice：OpenCV。"}, "留出的组合退化 · 7049": {"file": "shift-combined_holdout-7049.png", "description": "留出的组合退化，视野 7049。最低 Dice：Tiny U-Net。"}, "留出的组合退化 · 7058": {"file": "shift-combined_holdout-7058.png", "description": "留出的组合退化，视野 7058。最低 Dice：DINOv2 + head。"}}</script></body></html>

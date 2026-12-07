@@ -1,6 +1,6 @@
 # rsEGFP2 构象验收 · 何时拒绝把中间态归入端态
 
-[在线研究报告与可旋转结构叠加](https://yanpan2003.github.io/mask-alignment-demo/works/protein-state/) · [第一项研究：荧光蛋白预测结构验收](../protein-structure-audit/)
+[在线研究报告与可旋转结构叠加](https://yanpan2003.github.io/biomedical-ai-portfolio/works/protein-state/) · [第一项研究：荧光蛋白预测结构验收](../protein-structure-audit/)
 
 ## 问题与研究设计
 

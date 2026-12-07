@@ -1,14 +1,14 @@
 # 潘彦 · 公开技术作品集
 
-[个人网页](https://yanpan2003.github.io/mask-alignment-demo/) · [全作品索引](https://yanpan2003.github.io/mask-alignment-demo/works/)
+[个人网页](https://yanpan2003.github.io/biomedical-ai-portfolio/) · [全作品索引](https://yanpan2003.github.io/biomedical-ai-portfolio/works/)
 
 ## 精选研发项目
 
 | 01 · 荧光蛋白三维结构的多参考验证 | 02 · 显微影像分割、失效检测与 CPU 部署 | 03 · 可审计科研质控 Agent |
 | --- | --- | --- |
-| [![预测与实验坐标叠加和逐残基误差](docs/works/protein-validation/reference-evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-validation/) | [![三种分割方法的测试、小目标检出与复核风险](docs/works/microscopy-segmentation/shift-evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) | [![MCP 检查与证据引用验证图](docs/works/qc-agent/audit-evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/qc-agent/) |
+| [![预测与实验坐标叠加和逐残基误差](docs/works/protein-validation/reference-evidence.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/protein-validation/) | [![三种分割方法的测试、小目标检出与复核风险](docs/works/microscopy-segmentation/shift-evidence.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/) | [![MCP 检查与证据引用验证图](docs/works/qc-agent/audit-evidence.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/qc-agent/) |
 | 14 条晶体链验证对实验参考的敏感性，另做构象的研究级留出验证。 | 用相同标注量比较传统算法、轻量模型与冻结视觉骨干，测量失效复核代价和 ONNX CPU 推理表现。 | 同一盲测方案下对照固定规则与真实模型。附三种子评测和逐步回放。 |
-| [三维展台与报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-validation/) · [代码与结果](research/protein-multireference/) | [漂移评估与失败图例](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) · [训练、复核与 ONNX 验收](research/microscopy-segmentation/) | [实测结果与运行回放](https://yanpan2003.github.io/mask-alignment-demo/works/qc-agent/) · [代码与本地 API](research/qc-agent/) |
+| [三维展台与报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/protein-validation/) · [代码与结果](research/protein-multireference/) | [漂移评估与失败图例](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/) · [训练、复核与 ONNX 验收](research/microscopy-segmentation/) | [实测结果与运行回放](https://yanpan2003.github.io/biomedical-ai-portfolio/works/qc-agent/) · [代码与本地 API](research/qc-agent/) |
 
 显微分割、科研质控 Agent、光学缺陷与其他工程案例使用合成数据。蛋白项目复核公开结构。
 
@@ -34,14 +34,14 @@ python -m projects.export group_split --out example-output/group_split
 
 | 作品 | 可复跑的检查 | 预期结果 |
 | --- | --- | --- |
-| **合成影像掩膜空间核验** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/mask/) · [代码](mask_alignment.py) · [图](docs/example/shifted.svg) · [JSON](docs/example/result.json) | 生成等面积掩膜，按网格原点差投影，逐像素计算交并比。 | 各 364 像素；偏移 12 px 后交并比由 1.000 降至 0.273。 |
-| **合成生理信号：采样与事件检出** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/pulse/) · [代码](projects/pulse.py) · [图](docs/works/pulse/figure.svg) · [JSON](docs/works/pulse/result.json) | 生成已知峰位的波形，固定峰值规则，在 ±120 ms 内逐一匹配。 | 12 Hz 完整采样平均时点误差 20.5 ms；加入缺失段后漏检 1 次。 |
-| **电容式 MEMS 加速度计建模** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/mems/) · [代码](projects/mems.py) · [图](docs/works/mems/figure.svg) · [JSON](docs/works/mems/result.json) | 差动平行板小信号模型，扫描刚度和间隙，检查单位与缩放。 | 刚度 1 → 16 N/m 时，灵敏度 72.36 → 4.52 fF/g，带宽参考值 260 → 1040 Hz。 |
-| **计算光学：角谱传播** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/optics/) · [代码](projects/optics.py) · [图](docs/works/optics/figure.svg) · [JSON](docs/works/optics/result.json) | 自制相位靶，比较全频谱与限频回传。 | 相位 RMSE 约 0 → 0.143 rad。 |
-| **器件可靠性：循环漂移与瞬时异常** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/reliability/) · [代码](projects/reliability.py) · [图](docs/works/reliability/figure.svg) · [JSON](docs/works/reliability/result.json) | 在通用合成传感器记录中注入滞后、漂移和尖峰，分开诊断。 | 找到两处尖峰；持续跨阈值的首轮为第 15 循环（零起算）。 |
-| **生物数据工程：样本表关联质控** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/biotables/) · [代码](projects/biotables.py) · [图](docs/works/biotables/figure.svg) · [JSON](docs/works/biotables/result.json) | 按主键和批次关联两张合成输入表，保留异常行号及原因。 | 6 条测量，1 条通过，5 条隔离。 |
-| **实验数据质控：空白与技术重复** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/assay/) · [代码](projects/assay.py) · [图](docs/works/assay/figure.svg) · [JSON](docs/works/assay/result.json) | 合成空白校正、超量程核验与技术重复一致性检查，按样本聚合。 | A/B 均值由 0.607/0.560 变为 0.446/0.576，组间排序翻转。 |
-| **统计验证：重复测量的分组泄漏** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/group_split/) · [代码](projects/group_split.py) · [图](docs/works/group_split/figure.svg) · [JSON](docs/works/group_split/result.json) | 固定模型和测试预算，对比逐行随机拆分与按合成对象留出。 | 对象重叠由 69 降为 0，准确率由 100% 变为 60%。 |
-| **合成光学缺陷检测与定位** · [完整报告](https://yanpan2003.github.io/mask-alignment-demo/works/optical-defects/) · [代码](research/optical-defects/) | 对照 OpenCV 和轻量 CNN 的固定门槛与漂移重校准。 | 重校准后误报为 10/100 和 9/100，3 px 内定位为 53/100 和 52/100。 |
+| **合成影像掩膜空间核验** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/mask/) · [代码](mask_alignment.py) · [图](docs/example/shifted.svg) · [JSON](docs/example/result.json) | 生成等面积掩膜，按网格原点差投影，逐像素计算交并比。 | 各 364 像素；偏移 12 px 后交并比由 1.000 降至 0.273。 |
+| **合成生理信号：采样与事件检出** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/pulse/) · [代码](projects/pulse.py) · [图](docs/works/pulse/figure.svg) · [JSON](docs/works/pulse/result.json) | 生成已知峰位的波形，固定峰值规则，在 ±120 ms 内逐一匹配。 | 12 Hz 完整采样平均时点误差 20.5 ms；加入缺失段后漏检 1 次。 |
+| **电容式 MEMS 加速度计建模** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/mems/) · [代码](projects/mems.py) · [图](docs/works/mems/figure.svg) · [JSON](docs/works/mems/result.json) | 差动平行板小信号模型，扫描刚度和间隙，检查单位与缩放。 | 刚度 1 → 16 N/m 时，灵敏度 72.36 → 4.52 fF/g，带宽参考值 260 → 1040 Hz。 |
+| **计算光学：角谱传播** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/optics/) · [代码](projects/optics.py) · [图](docs/works/optics/figure.svg) · [JSON](docs/works/optics/result.json) | 自制相位靶，比较全频谱与限频回传。 | 相位 RMSE 约 0 → 0.143 rad。 |
+| **器件可靠性：循环漂移与瞬时异常** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/reliability/) · [代码](projects/reliability.py) · [图](docs/works/reliability/figure.svg) · [JSON](docs/works/reliability/result.json) | 在通用合成传感器记录中注入滞后、漂移和尖峰，分开诊断。 | 找到两处尖峰；持续跨阈值的首轮为第 15 循环（零起算）。 |
+| **生物数据工程：样本表关联质控** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/biotables/) · [代码](projects/biotables.py) · [图](docs/works/biotables/figure.svg) · [JSON](docs/works/biotables/result.json) | 按主键和批次关联两张合成输入表，保留异常行号及原因。 | 6 条测量，1 条通过，5 条隔离。 |
+| **实验数据质控：空白与技术重复** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/assay/) · [代码](projects/assay.py) · [图](docs/works/assay/figure.svg) · [JSON](docs/works/assay/result.json) | 合成空白校正、超量程核验与技术重复一致性检查，按样本聚合。 | A/B 均值由 0.607/0.560 变为 0.446/0.576，组间排序翻转。 |
+| **统计验证：重复测量的分组泄漏** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/group_split/) · [代码](projects/group_split.py) · [图](docs/works/group_split/figure.svg) · [JSON](docs/works/group_split/result.json) | 固定模型和测试预算，对比逐行随机拆分与按合成对象留出。 | 对象重叠由 69 降为 0，准确率由 100% 变为 60%。 |
+| **合成光学缺陷检测与定位** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/optical-defects/) · [代码](research/optical-defects/) | 对照 OpenCV 和轻量 CNN 的固定门槛与漂移重校准。 | 重校准后误报为 10/100 和 9/100，3 px 内定位为 53/100 和 52/100。 |
 
 掩膜案例只支持同间距、轴对齐网格的整数平移，落在图框外的像素仍计入并集。交互页直接读取生成的 JSON 与 SVG。各案例页面说明检测窗口、模型假设、输入范围或其他适用边界。

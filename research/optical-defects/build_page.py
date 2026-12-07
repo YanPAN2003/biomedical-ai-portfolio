@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-REPO = "https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/optical-defects"
+REPO = "https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/optical-defects"
 METHODS = {"opencv": "OpenCV", "light_cnn": "Light CNN"}
 
 

@@ -2,7 +2,7 @@
 
 const repository = document.querySelector("[data-repository]");
 if (repository) {
-    repository.href = "https://github.com/YanPAN2003/mask-alignment-demo";
+    repository.href = "https://github.com/YanPAN2003/biomedical-ai-portfolio";
     repository.hidden = false;
 }
 

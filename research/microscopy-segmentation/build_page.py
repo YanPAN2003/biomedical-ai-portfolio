@@ -13,7 +13,7 @@ import numpy as np
 
 LABELS={"clean":"常规","blur":"重度模糊","noise":"高噪声","combined":"联合退化"}
 EN={"clean":"Clean","blur":"Blur","noise":"Noise","combined":"Combined"}
-REPOSITORY="https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/microscopy-segmentation"
+REPOSITORY="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/microscopy-segmentation"
 
 
 def rows(path):

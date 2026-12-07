@@ -1,6 +1,6 @@
 # 显微影像分割、失效检测与 CPU 部署
 
-[公开报告与交互证据](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) · [预设评测协议](SHIFT_PROTOCOL.md)
+[公开报告与交互证据](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/) · [预设评测协议](SHIFT_PROTOCOL.md)
 
 ## 升级版复跑
 
@@ -28,7 +28,7 @@ python build_shift_page.py --results rerun/shift --out ../../docs/works/microsco
 
 ## 第一版训练与服务
 
-第一版的训练数据、训练日志和本地 FastAPI 接口可独立复跑。它使用另一套合成对象与扰动方案，数值和升级版须分别解读。可直接查看 [第一版报告](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/initial-study.html)。
+第一版的训练数据、训练日志和本地 FastAPI 接口可独立复跑。它使用另一套合成对象与扰动方案，数值和升级版须分别解读。可直接查看 [第一版报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/initial-study.html)。
 
 ## 任务设计
 

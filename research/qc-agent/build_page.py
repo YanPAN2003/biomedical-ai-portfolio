@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 
-REPO = "https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/qc-agent"
+REPO = "https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/qc-agent"
 
 
 def chart(report, records, out):

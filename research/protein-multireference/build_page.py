@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 import numpy as np
 
-ROOT = "https://github.com/YanPAN2003/mask-alignment-demo/tree/main/research/protein-multireference"
+ROOT = "https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/protein-multireference"
 
 
 def table(header, rows):
