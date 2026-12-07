@@ -4,13 +4,13 @@
 
 ## 精选研发项目
 
-| 01 · 荧光蛋白三维结构的多参考验证 | 02 · 显微影像分割、失效检测与 CPU 部署 |
-| --- | --- |
-| [![预测与实验坐标叠加和逐残基误差](docs/works/protein-validation/reference-evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-validation/) | [![三种分割方法的测试、小目标检出与复核风险](docs/works/microscopy-segmentation/shift-evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) |
-| 14 条晶体链验证对实验参考的敏感性，另做构象的研究级留出验证。 | 用相同标注量比较传统算法、轻量模型与冻结视觉骨干，测量失效复核代价和 ONNX CPU 推理表现。 |
-| [三维展台与报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-validation/) · [代码与结果](research/protein-multireference/) | [漂移评估与失败图例](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) · [训练、复核与 ONNX 验收](research/microscopy-segmentation/) |
+| 01 · 荧光蛋白三维结构的多参考验证 | 02 · 显微影像分割、失效检测与 CPU 部署 | 03 · 可审计科研质控 Agent |
+| --- | --- | --- |
+| [![预测与实验坐标叠加和逐残基误差](docs/works/protein-validation/reference-evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/protein-validation/) | [![三种分割方法的测试、小目标检出与复核风险](docs/works/microscopy-segmentation/shift-evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) | [![MCP 检查与证据引用验证图](docs/works/qc-agent/audit-evidence.png)](https://yanpan2003.github.io/mask-alignment-demo/works/qc-agent/) |
+| 14 条晶体链验证对实验参考的敏感性，另做构象的研究级留出验证。 | 用相同标注量比较传统算法、轻量模型与冻结视觉骨干，测量失效复核代价和 ONNX CPU 推理表现。 | 同一盲测方案下对照固定规则与真实模型。附三种子评测和逐步回放。 |
+| [三维展台与报告](https://yanpan2003.github.io/mask-alignment-demo/works/protein-validation/) · [代码与结果](research/protein-multireference/) | [漂移评估与失败图例](https://yanpan2003.github.io/mask-alignment-demo/works/microscopy-segmentation/) · [训练、复核与 ONNX 验收](research/microscopy-segmentation/) | [实测结果与运行回放](https://yanpan2003.github.io/mask-alignment-demo/works/qc-agent/) · [代码与本地 API](research/qc-agent/) |
 
-显微分割、光学缺陷与其他工程案例使用合成数据。蛋白项目复核公开结构。
+显微分割、科研质控 Agent、光学缺陷与其他工程案例使用合成数据。蛋白项目复核公开结构。
 
 ## 在干净克隆中复跑
 

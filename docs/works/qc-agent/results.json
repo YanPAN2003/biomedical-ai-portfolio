@@ -1,0 +1,54 @@
+{
+  "model": "qwen3.5:2b-q4_K_M",
+  "model_digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+  "ollama": "0.40.21",
+  "mcp": "1.26.0",
+  "fastapi": "0.128.0",
+  "platform": "Windows",
+  "seeds": [
+    42,
+    73,
+    109
+  ],
+  "cases": [
+    "holdout-01",
+    "holdout-02",
+    "holdout-03",
+    "holdout-04",
+    "holdout-05",
+    "holdout-06",
+    "holdout-07",
+    "holdout-08"
+  ],
+  "rules": {
+    "true_positive": 16,
+    "false_positive": 0,
+    "expected": 16,
+    "supported": 16,
+    "cited": 16,
+    "n": 8,
+    "complete": 8,
+    "exact": 8,
+    "requires_review": 2,
+    "median_elapsed_s": 0.66465,
+    "prompt_tokens": 0,
+    "generated_tokens": 0
+  },
+  "agent": {
+    "true_positive": 30,
+    "false_positive": 0,
+    "expected": 48,
+    "supported": 30,
+    "cited": 30,
+    "n": 24,
+    "complete": 24,
+    "exact": 14,
+    "requires_review": 14,
+    "median_elapsed_s": 3.99125,
+    "prompt_tokens": 194287,
+    "generated_tokens": 10891
+  },
+  "agreement_cases": 3,
+  "external_billing": null,
+  "scoring": "Exact issue type and sample identity. Citations must correspond to actual MCP output."
+}

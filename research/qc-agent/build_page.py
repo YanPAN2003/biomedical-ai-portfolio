@@ -69,10 +69,15 @@ def build(results, out):
     chart(report, records, out)
     for name in ("results.json", "trace.jsonl"):
         shutil.copyfile(results / name, out / name)
-    options = "".join(f'<option value="{i}">{row["case_id"]} · {row["engine"]} · {row["seed"]}</option>'
+    model_records = [i for i, row in enumerate(records) if row["engine"] == "agent"]
+    selected = max(model_records, key=lambda i: (any(event["output"]["status"] == "timeout"
+                                                       for event in records[i]["trace"]),
+                                                 records[i]["grade"]["true_positive"]))
+    options = "".join(f'<option value="{i}"{" selected" if i == selected else ""}>{row["case_id"]} · {row["engine"]} · {row["seed"]}</option>'
                       for i, row in enumerate(records))
     agreement = report["agreement_cases"]
     findings = report["agent"]
+    omissions = sum(bool(row.get("uncited_observations")) for row in records if row["engine"] == "agent")
     content = f'''<!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>可审计科研质控 Agent｜潘彦</title><link rel="stylesheet" href="../../style.css"><script src="replay.js" defer></script></head>
@@ -87,6 +92,7 @@ def build(results, out):
 <p>开发与终测的视野独立生成。每个留出案例运行固定规则一次，Agent 运行三个固定种子。按异常类型、样本标识和生成时登记的真值逐项核对。</p></section>
 <section class="report-section" id="results"><h2>结果</h2><figure class="work-figure"><a href="audit-evidence.png"><img src="audit-evidence.png" alt="各留出案例与运行种子的异常检出和工具完整性矩阵"></a><figcaption>单元格为检出数 / 注入异常数，颜色标识流程是否完成检查、清单是否准确。</figcaption></figure>
 {table(report)}
+<p>模型完成全部检查的次数为 {findings["complete"]} / {findings["n"]}，与预期异常清单完全匹配的次数为 {findings["exact"]} / {findings["n"]}。其中 {omissions} 次运行出现工具已返回异常、模型未引用的情况，由证据核验层记录并触发复核。两行分别是每个案固定规则运行一次和模型运行三次后的累计计数。</p>
 <p>本地模型使用 {escape(report["model"])}。三次运行在 {agreement} / {len(report["cases"])} 个案例给出了相同的证据、检查覆盖和复核状态。Agent 共处理 {findings["prompt_tokens"]:,} 个输入 tokens。当地硬件推理无第三方调用账单，未计量电耗。</p>
 <p class="work-links"><a href="results.json">实测指标 JSON</a><a href="trace.jsonl">逐条 MCP 轨迹 JSONL</a></p></section>
 <section class="report-section" id="replay"><h2>运行回放</h2><p>使用已保存的实测轨迹回放。页面显示每步工具输出、原始证据引用和最终报告。</p>
