@@ -182,11 +182,19 @@ def main():
                      "浅色为参考掩膜，绿色为待核验掩膜。所有影像与坐标为合成数据。")
     mask_dir=ROOT/"works"/"mask"
     mask_dir.mkdir(parents=True,exist_ok=True)
+    with (ROOT/"works/microscopy-segmentation/summary.csv").open(encoding="utf-8",newline="") as handle:
+        segmentation={row["condition"]:row for row in csv.DictReader(handle)}
+    clean=segmentation["clean"]
+    combined=segmentation["combined"]
     index=[
         ("荧光蛋白三维结构验收", "计算生物 · 公开结构回顾性验证", "protein-audit/",
          "高置信度和全局吻合能否发现局部失配与镜像错误？",
          "核对 14 条晶体链，结合逐残基误差、局部平移与镜像对照定位指标盲区。",
          "protein-audit/overlays.png"),
+        ("合成显微图像分割", "医学图像 · PyTorch 训练与部署", "microscopy-segmentation/",
+         "未见模糊和噪声会让分割表现下降多少？",
+         f"U-Net 常规 Dice {float(clean['unet_dice']):.3f}，联合退化 {float(combined['unet_dice']):.3f}。附配对基线、失效图和推理接口。",
+         "microscopy-segmentation/segmentation-evidence.png"),
         ("rsEGFP2 多构象验收", "计算生物 · 光开关结构验证", "protein-state/",
          "整体几何接近亮态时，可以把 10 ns 中间态归作亮态吗？",
          "发色团轴 0.920，蛋白口袋轴 0.221。双证据在九组阈值下均保留不判定。",
@@ -204,7 +212,7 @@ def main():
         f'<p>{question}</p><p class="index-finding">{summary}</p><p class="index-links"><a href="{href}#{result_sections.get(href,"results")}">核对记录</a><a href="{href}#{reproduce_sections.get(href,"reproduce")}">代码与测试</a></p></div></li>'
         for i,(title,category,href,question,summary,figure) in enumerate(index,1))
     write(ROOT/"works"/"index.html",shell("作品索引",
-          f'<section class="work-index"><header class="work-heading"><h1>作品索引</h1><p>十项独立技术案例，每项附图形证据、核对记录、复跑命令和测试。</p></header><ol class="work-list evidence-index">{items}</ol></section>',
+          f'<section class="work-index"><header class="work-heading"><h1>作品索引</h1><p>十一项独立技术案例，每项附图形证据、核对记录、复跑命令和测试。</p></header><ol class="work-list evidence-index">{items}</ol></section>',
           "../"))
 
 

@@ -1,0 +1,45 @@
+{
+  "epochs": 12,
+  "seed": 42,
+  "best_epoch": 12,
+  "validation_dice": 0.9825739673236035,
+  "threshold": 0.4,
+  "threads": 4,
+  "opencv_threads": 1,
+  "latency_samples": 160,
+  "cpu_training_s": 7.745,
+  "parameters": 23409,
+  "baseline": {
+    "trend": true,
+    "sigma": 0.8,
+    "morphology": true
+  },
+  "latency": {
+    "otsu": {
+      "p50_ms": 0.234,
+      "p95_ms": 0.3228
+    },
+    "unet": {
+      "p50_ms": 1.105,
+      "p95_ms": 1.532
+    }
+  },
+  "python": "3.12.14",
+  "torch": "2.7.1+cpu",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "group_ranges": {
+    "train": [
+      0,
+      359
+    ],
+    "validation": [
+      1000,
+      1071
+    ],
+    "test": [
+      2000,
+      2079
+    ]
+  }
+}
