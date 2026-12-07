@@ -6,19 +6,21 @@ if (repository) {
     repository.hidden = false;
 }
 
-const buttons = Array.from(document.querySelectorAll("[data-case]"));
-if (buttons.length) {
+const maskCase = document.querySelector("[data-case-root]");
+if (maskCase) {
     initializeCase().catch(() => {
         document.getElementById("area").textContent = "示例结果未加载。刷新页面，或打开附带的结构化结果。";
         const source = document.createElement("a");
-        source.href = "example/result.json";
+        source.href = maskCase.dataset.caseRoot + "result.json";
         source.textContent = "查看 JSON";
-        document.getElementById("results").append(source);
+        document.getElementById("case-results").append(source);
     });
 }
 
 async function initializeCase() {
-    const response = await fetch("example/result.json");
+    const base = maskCase.dataset.caseRoot;
+    const buttons = Array.from(maskCase.querySelectorAll("[data-case]"));
+    const response = await fetch(base + "result.json");
     if (!response.ok) throw new Error("Example unavailable");
     const data = await response.json();
     const image = document.getElementById("overlay");
@@ -28,7 +30,7 @@ async function initializeCase() {
         for (const button of buttons) {
             button.setAttribute("aria-pressed", String(button.dataset.case === name));
         }
-        image.src = "example/" + name + ".svg";
+        image.src = base + name + ".svg";
         image.alt = name === "aligned" ? "参考掩膜与待核验掩膜完全重叠" : "参考掩膜与待核验掩膜部分重叠";
         document.getElementById("offset").textContent =
             result.offset_pixels[0] + " 像素（" + result.origin_shift_mm[0] + " mm）";

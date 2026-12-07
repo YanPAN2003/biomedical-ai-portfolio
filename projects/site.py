@@ -71,14 +71,14 @@ def summarize(slug, value):
             f"两种测试集均含 {row['test_rows']} 条记录。")
 
 
-def shell(title, body, up):
+def shell(title, body, up, scripts=""):
     return f'''<!doctype html>
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · 潘彦</title>
-<link rel="stylesheet" href="{up}style.css">
+<link rel="stylesheet" href="{up}style.css">{scripts}
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
@@ -125,7 +125,36 @@ def publish_case(slug, number, settings, value, directory):
         plot = f'''<div class="evidence-pair">
          <figure><img src="../../example/aligned.svg" alt="对齐时参考掩膜与待核验掩膜完全重叠"><figcaption>A　坐标对齐</figcaption></figure>
          <figure><img src="{image}" alt="偏移时两掩膜部分重叠"><figcaption>B　原点偏移 12 px</figcaption></figure>
-        </div><p class="figure-note">{boundary} <a href="../../#case">打开原交互演示 ↗</a></p>'''
+        </div><p class="figure-note">{boundary}</p>'''
+        plot += '''
+<section id="interactive-mask" class="case" data-case-root="../../example/" aria-labelledby="case-title">
+        <div class="case-intro">
+            <div><p class="eyebrow">独立合成演示</p><h2 id="case-title">面积相同，<br>位置呢？</h2></div>
+            <div class="case-question"><h3>问题</h3><p>两个掩膜各有相同数量的像素。如果原点不同，只比较面积就会错过空间偏移。切换下面两个状态，比较叠加图与交并比。</p></div>
+        </div>
+
+        <div class="experiment">
+            <figure class="check-figure">
+                <img id="overlay" src="../../example/shifted.svg" alt="参考与待核验掩膜部分重叠" width="760" height="596">
+                <figcaption class="figure-key"><i class="key reference"></i>参考掩膜 <i class="key mask"></i>待核验掩膜</figcaption>
+            </figure>
+            <div class="experiment-copy">
+                <h3>检查</h3>
+                <div class="case-buttons" role="group" aria-label="掩膜状态">
+                    <button type="button" data-case="aligned" aria-pressed="false" disabled>坐标对齐</button>
+                    <button type="button" data-case="shifted" aria-pressed="true" disabled>原点偏移</button>
+                </div>
+                <p>将掩膜投影到参考网格。像素间距为 <strong id="spacing">—</strong>，此时原点沿 X 轴偏移 <strong id="offset">—</strong>。</p>
+                <h3 class="result-heading">结果</h3>
+                <div id="case-results" aria-live="polite" aria-atomic="true">
+                    <p class="metric"><span id="iou">—</span><span>交并比 IoU</span></p>
+                    <p id="area">正在读取示例结果。</p>
+                </div>
+                <p class="caveat">合成数据。演示仅涵盖同间距、轴对齐网格的整数平移。</p>
+            </div>
+        </div>
+    </section>
+'''
         code_file = "mask_alignment.py"
         command = "python mask_alignment.py --out example-output/mask"
         json_url = "../../example/result.json"
@@ -170,7 +199,8 @@ def publish_case(slug, number, settings, value, directory):
   </div>
  </div>
 </article>'''
-    write(directory/"index.html",shell(title,body,"../../"))
+    scripts = '<script src="../../site.js" defer></script>' if slug == "mask" else ""
+    write(directory/"index.html",shell(title,body,"../../",scripts))
     return title,category,f"{slug}/",question,summary,image.replace("../../","../") if slug=="mask" else f"{slug}/{image}"
 
 

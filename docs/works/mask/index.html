@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>合成影像掩膜空间核验 · 潘彦</title>
-<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../style.css"><script src="../../site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
@@ -25,7 +25,35 @@
    <section class="report-section" id="figure"><h2>图形证据</h2><div class="evidence-pair">
          <figure><img src="../../example/aligned.svg" alt="对齐时参考掩膜与待核验掩膜完全重叠"><figcaption>A　坐标对齐</figcaption></figure>
          <figure><img src="../../example/shifted.svg" alt="偏移时两掩膜部分重叠"><figcaption>B　原点偏移 12 px</figcaption></figure>
-        </div><p class="figure-note">浅色为参考掩膜，绿色为待核验掩膜。所有影像与坐标为合成数据。 <a href="../../#case">打开原交互演示 ↗</a></p></section>
+        </div><p class="figure-note">浅色为参考掩膜，绿色为待核验掩膜。所有影像与坐标为合成数据。</p>
+<section id="interactive-mask" class="case" data-case-root="../../example/" aria-labelledby="case-title">
+        <div class="case-intro">
+            <div><p class="eyebrow">独立合成演示</p><h2 id="case-title">面积相同，<br>位置呢？</h2></div>
+            <div class="case-question"><h3>问题</h3><p>两个掩膜各有相同数量的像素。如果原点不同，只比较面积就会错过空间偏移。切换下面两个状态，比较叠加图与交并比。</p></div>
+        </div>
+
+        <div class="experiment">
+            <figure class="check-figure">
+                <img id="overlay" src="../../example/shifted.svg" alt="参考与待核验掩膜部分重叠" width="760" height="596">
+                <figcaption class="figure-key"><i class="key reference"></i>参考掩膜 <i class="key mask"></i>待核验掩膜</figcaption>
+            </figure>
+            <div class="experiment-copy">
+                <h3>检查</h3>
+                <div class="case-buttons" role="group" aria-label="掩膜状态">
+                    <button type="button" data-case="aligned" aria-pressed="false" disabled>坐标对齐</button>
+                    <button type="button" data-case="shifted" aria-pressed="true" disabled>原点偏移</button>
+                </div>
+                <p>将掩膜投影到参考网格。像素间距为 <strong id="spacing">—</strong>，此时原点沿 X 轴偏移 <strong id="offset">—</strong>。</p>
+                <h3 class="result-heading">结果</h3>
+                <div id="case-results" aria-live="polite" aria-atomic="true">
+                    <p class="metric"><span id="iou">—</span><span>交并比 IoU</span></p>
+                    <p id="area">正在读取示例结果。</p>
+                </div>
+                <p class="caveat">合成数据。演示仅涵盖同间距、轴对齐网格的整数平移。</p>
+            </div>
+        </div>
+    </section>
+</section>
    <section class="report-section" id="results"><h2>结果与核对记录</h2><p>对比相同面积下的交集与并集，可以复算每个状态的 IoU。</p><div class="table-scroll" tabindex="0" role="region" aria-label="案例核对记录"><table><thead><tr><th scope='col'>情形</th><th scope='col'>偏移 (px)</th><th scope='col'>参考 / 待检像素数</th><th scope='col'>交集 / 并集</th><th scope='col'>IoU</th></tr></thead><tbody><tr><td>坐标对齐</td><td>0</td><td>364 / 364</td><td>364 / 364</td><td>1.000</td></tr><tr><td>原点偏移</td><td>12</td><td>364 / 364</td><td>156 / 572</td><td>0.273</td></tr></tbody></table></div>
     <p class="work-links"><a href="evidence.csv" download>下载核对表 CSV</a><a href="../../example/result.json">完整 JSON</a></p></section>
    <section class="report-section" id="limits"><h2>误判与边界</h2><p>单独对比像素数会给出完全一致的面积。空间重合至少还需要原点和间距。分数像素偏移或间距不一致会触发错误提示，需另行重采样。</p></section>
