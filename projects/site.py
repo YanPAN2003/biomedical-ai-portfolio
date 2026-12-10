@@ -6,6 +6,7 @@ from .evidence import NOTES, comparison, trace_notes
 from .reliability import demo_data as reliability_demo_data, threshold_detail
 from .pulse import demo_data as pulse_demo_data
 from .optics import demo_data as optics_demo_data
+from .group_split import demo_data as split_demo_data
 from pathlib import Path
 from .export import generate
 from .portfolio_index import render_index
@@ -223,6 +224,28 @@ def optics_demo(value):
 </section>'''
 
 
+def split_demo(value):
+    payload = json.dumps(split_demo_data(value), separators=(",", ":"))
+    return f'''<section class="split-demo" id="split-demo" aria-labelledby="split-title">
+<h2 id="split-title">100% 准确率，模型见过这些对象吗？</h2>
+<p>每格一个合成对象、四条重复记录。切换划分方式，再点选一格查看每条记录去了哪里。</p>
+<div class="split-controls" role="group" aria-label="数据划分方式">
+<button type="button" data-split="row_split" aria-pressed="true">逐行随机划分</button>
+<button type="button" data-split="group_split" aria-pressed="false">按对象留出</button>
+</div>
+<div class="split-layout">
+<div class="split-visual"><canvas id="split-grid" role="img" aria-label="一百个对象在训练集与测试集中的分布"></canvas>
+<ul class="split-key"><li>训练记录</li><li>测试记录</li><li>同时进入两组的对象</li></ul></div>
+<div class="split-details">
+<dl class="split-stats" aria-live="polite"><div><dt>两组共享对象</dt><dd id="split-overlap">69</dd></div><div><dt>测试准确率</dt><dd id="split-accuracy">100%</dd></div></dl>
+<label for="split-subject">查看对象 <select id="split-subject"></select></label>
+<ol id="split-records" aria-live="polite"></ol>
+</div></div>
+<p class="split-note">两种划分均测试 100 条记录。对象标签随机生成，案例用来演示身份泄漏。</p>
+<script id="split-data" type="application/json">{payload}</script>
+</section>'''
+
+
 def publish_case(slug, number, settings, value, directory):
     title, category, question, method, boundary = settings
     if slug == "mask":
@@ -285,7 +308,7 @@ def publish_case(slug, number, settings, value, directory):
     input_note, check_note, limitations = NOTES[slug]
     test_file, test_class = TESTS[slug]
     test_command = f"python -m unittest discover -s tests -k {test_class} -v"
-    demos = {"pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo, "optics": optics_demo}
+    demos = {"pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo, "optics": optics_demo, "group_split": split_demo}
     demo = "\n " + demos[slug](value) if slug in demos else ""
     body = f'''<article class="work-article">
  <header class="work-heading report-heading"><p class="eyebrow">{number:02} / {category}</p><h1>{title}</h1><p class="abstract">{summary}</p></header>{demo}

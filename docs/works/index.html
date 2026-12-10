@@ -128,11 +128,11 @@
 <p class="direction-finding">固定规则检出 16/16 项异常，模型多次运行共检出 30/48 项。可回放真实工具轨迹。</p>
 <div class="direction-actions"><a href="qc-agent/#replay">对照 AI 与固定规则 ↗</a><a href="qc-agent/#reproduce">代码与复跑 ↗</a></div>
 </div></article><article class="direction-preview" id="quality-group_split" hidden>
-<figure class="direction-figure"><a href="group_split/"><img src="group_split/figure.svg" alt="逐行随机拆分共享 69 个对象，准确率 100%；按对象留出后重叠为 0，准确率 60%。两种测试集均含 100 条记录。" loading="lazy"></a></figure>
+<figure class="direction-figure"><a href="group_split/#split-demo"><img src="group_split/figure.svg" alt="逐行随机拆分共享 69 个对象，准确率 100%；按对象留出后重叠为 0，准确率 60%。两种测试集均含 100 条记录。" loading="lazy"></a></figure>
 <div class="direction-result">
-<p class="direction-context">模型评估 · 合成重复测量</p><h3><a href="group_split/">统计验证：重复测量的分组泄漏 <span aria-hidden="true">↗</span></a></h3>
+<p class="direction-context">模型评估 · 合成重复测量</p><h3><a href="group_split/#split-demo">统计验证：重复测量的分组泄漏 <span aria-hidden="true">↗</span></a></h3>
 <p class="direction-finding">逐行随机拆分共享 69 个对象，准确率 100%；按对象留出后重叠为 0，准确率 60%。两种测试集均含 100 条记录。</p>
-<div class="direction-actions"><a href="group_split/">打开案例 ↗</a><a href="group_split/#reproduce">代码与复跑 ↗</a></div>
+<div class="direction-actions"><a href="group_split/#split-demo">检查训练与测试重叠 ↗</a><a href="group_split/#reproduce">代码与复跑 ↗</a></div>
 </div></article><article class="direction-preview" id="quality-biotables" hidden>
 <figure class="direction-figure"><a href="biotables/"><img src="biotables/figure.svg" alt="输入 6 条测量。1 条成功关联，5 条隔离并保留具体原因。" loading="lazy"></a></figure>
 <div class="direction-result">
@@ -146,7 +146,7 @@
 <p class="direction-finding">纳入全部样本时，A 与 B 的均值分别为 0.607 和 0.560；剔除带异常标签的样本后，均值为 0.446 和 0.576，排序翻转。</p>
 <div class="direction-actions"><a href="assay/">打开案例 ↗</a><a href="assay/#reproduce">代码与复跑 ↗</a></div>
 </div></article></div>
-<nav class="direction-links" aria-label="方向内的案例"><a href="clinical-data-uat/#walkthrough">临床数据放行 ↗</a><a href="lab-batch-review/#demo">实验室批次复核 ↗</a><a href="qc-agent/#replay">AI 工具证据复核 ↗</a><a href="group_split/">统计泄漏验证 ↗</a><a href="biotables/">样本与批次追溯 ↗</a><a href="assay/">空白与重复质控 ↗</a></nav></section><section class="direction" id="measurement" aria-labelledby="measurement-title">
+<nav class="direction-links" aria-label="方向内的案例"><a href="clinical-data-uat/#walkthrough">临床数据放行 ↗</a><a href="lab-batch-review/#demo">实验室批次复核 ↗</a><a href="qc-agent/#replay">AI 工具证据复核 ↗</a><a href="group_split/#split-demo">统计泄漏验证 ↗</a><a href="biotables/">样本与批次追溯 ↗</a><a href="assay/">空白与重复质控 ↗</a></nav></section><section class="direction" id="measurement" aria-labelledby="measurement-title">
 <header class="direction-head"><div><p class="eyebrow">仪器研发、信号与可靠性 · 合成与课程模型</p><h2 id="measurement-title">测量系统与器件工程</h2><p>从量具漂移切入，沿着信号采样、器件可靠性、灵敏度与光学重建追查误差来源。</p></div>
 <dl class="direction-readings"><div><dt>Gauge R&amp;R · 研究变异比例</dt><dd>10.29%</dd></div><div><dt>稳定参考 · 漂移开始到报警</dt><dd>21 → 23</dd></div></dl></header>
 <div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="measurement-gauge-rr-drift" aria-controls="measurement-gauge-rr-drift" aria-pressed="true">量具 R&amp;R 与漂移</button><button type="button" data-preview="measurement-reliability" aria-controls="measurement-reliability" aria-pressed="false">循环加载可靠性</button><button type="button" data-preview="measurement-pulse" aria-controls="measurement-pulse" aria-pressed="false">生理信号采样</button><button type="button" data-preview="measurement-mems" aria-controls="measurement-mems" aria-pressed="false">MEMS 灵敏度</button><button type="button" data-preview="measurement-optics" aria-controls="measurement-optics" aria-pressed="false">角谱相位重建</button></div>

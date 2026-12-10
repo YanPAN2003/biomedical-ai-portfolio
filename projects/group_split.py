@@ -26,12 +26,16 @@ def split(rows, grouped):
     rng.shuffle(shuffled)
     return shuffled[100:], shuffled[:100]
 
+def nearest(training, features):
+    return min(training, key=lambda row: math.dist(row[2], features))
+
+
 def evaluate(training, test):
     seen = {row[0] for row in training}
     overlap = {row[0] for row in test} & seen
     correct = 0
     for _, _, features, label in test:
-        neighbor = min(training, key=lambda row: math.dist(row[2], features))
+        neighbor = nearest(training, features)
         correct += neighbor[3] == label
     return {
         "train_rows": len(training), "test_rows": len(test),
@@ -44,6 +48,25 @@ def run():
     rows = make_records()
     return {name: evaluate(*split(rows, grouped))
             for name, grouped in (("row_split", False), ("group_split", True))}
+
+
+def demo_data(result):
+    all_rows = make_records()
+    cases = {}
+    for key, grouped in (("row_split", False), ("group_split", True)):
+        training, test = split(all_rows, grouped)
+        memberships = {(subject, repeat): None for subject, repeat, _, _ in training}
+        for subject, repeat, features, label in test:
+            match = nearest(training, features)
+            memberships[subject, repeat] = {"neighbor": match[0], "correct": match[3] == label}
+        groups = [[memberships[subject, repeat] for repeat in range(4)] for subject in range(100)]
+        cases[key] = {"groups": groups, **result[key]}
+    default_subject = next(
+        subject for subject, rows in enumerate(cases["row_split"]["groups"])
+        if any(row and row["neighbor"] == subject for row in rows)
+        and any(row and not row["correct"] for row in cases["group_split"]["groups"][subject])
+    )
+    return {"cases": cases, "default_subject": default_subject}
 
 
 def figure(result):

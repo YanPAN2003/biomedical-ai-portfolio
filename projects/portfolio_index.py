@@ -50,7 +50,7 @@ ENTRY_ANCHORS = {
     "microscopy-segmentation/external": "failure",
     "sec-stability": "integration-demo",
     "sensorgram-review": "binding-demo", "intact-mass": "mass-demo",
-    "qc-agent": "replay",
+    "qc-agent": "replay", "group_split": "split-demo",
     "clinical-data-uat": "walkthrough", "lab-batch-review": "demo", "gauge-rr-drift": "demo",
     "pulse": "sampling-demo", "mems": "design-demo", "reliability": "cycle-demo", "optics": "phase-demo",
     "protein-state": "evidence", "protein-audit": "method",
@@ -114,6 +114,8 @@ def render_index(index, transfer=None):
                 preview_label = "对照 AI 与固定规则 ↗"
             if key == "optics":
                 preview_label = "对照相位重建 ↗"
+            if key == "group_split":
+                preview_label = "检查训练与测试重叠 ↗"
             if key == "sec-stability":
                 image = "sec-stability/integration-preview.png"
                 challenge_link = '<a href="sec-stability/#stress">查看压力测试 ↗</a>'

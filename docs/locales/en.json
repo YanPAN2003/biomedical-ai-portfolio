@@ -869,5 +869,19 @@
   "相位 RMSE": "Phase RMSE",
   "三图共用色标。比较距离偏差时，已补偿传播路径带来的均匀相位偏移。": "All three maps share a scale. The uniform phase offset from the path-length change is removed when comparing distances.",
   "查看静态相位图": "View static phase maps",
-  "对照相位重建 ↗": "Compare phase reconstructions ↗"
+  "对照相位重建 ↗": "Compare phase reconstructions ↗",
+  "100% 准确率，模型见过这些对象吗？": "100% accuracy. Had the model seen these subjects?",
+  "每格一个合成对象、四条重复记录。切换划分方式，再点选一格查看每条记录去了哪里。": "Each cell shows one synthetic subject with four repeated records. Change the split, then select a cell to see where each record went.",
+  "数据划分方式": "Validation split",
+  "逐行随机划分": "Random row split",
+  "按对象留出": "Hold out whole subjects",
+  "一百个对象在训练集与测试集中的分布": "Training and test membership across 100 subjects",
+  "训练记录": "Training record",
+  "测试记录": "Test record",
+  "同时进入两组的对象": "Subject present in both sets",
+  "两组共享对象": "Shared subjects",
+  "测试准确率": "Test accuracy",
+  "查看对象": "Inspect subject",
+  "两种划分均测试 100 条记录。对象标签随机生成，案例用来演示身份泄漏。": "Both splits test 100 records. Subject labels were assigned at random to demonstrate identity leakage.",
+  "检查训练与测试重叠 ↗": "Inspect training and test overlap ↗"
 }
