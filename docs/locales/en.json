@@ -936,5 +936,14 @@
   "峰值误差": "Peak error",
   "报警": "Alert",
   "查看静态定位证据": "View static localization evidence",
-  "对照缺陷定位与报警 ↗": "Compare defect location and alerts ↗"
+  "对照缺陷定位与报警 ↗": "Compare defect location and alerts ↗",
+  "实验与预测结构的三维对照": "Compare experimental and predicted structures in 3D",
+  "旋转荧光蛋白模型，切换实验参考，查看同一残基的预测偏差。": "Rotate the fluorescent protein, switch experimental references and inspect the prediction error at a single residue.",
+  "按技术方向浏览": "Browse by technical field",
+  "多参考叠加 · 局部残差 · 构象判读": "Multi-reference overlays · local residuals · conformation",
+  "显微分割 · 公开数据迁移 · 光学缺陷": "Microscopy segmentation · public-data transfer · optical inspection",
+  "SEC 色谱 · SPR 结合曲线 · 完整蛋白质谱": "SEC chromatography · SPR binding · intact mass spectrometry",
+  "临床数据放行 · 实验室批次复核 · AI 工具证据": "Clinical data release · lab batch review · AI tool evidence",
+  "测量漂移 · 生理信号 · MEMS 建模": "Measurement drift · physiological signals · MEMS modeling",
+  "教育背景": "Education"
 }

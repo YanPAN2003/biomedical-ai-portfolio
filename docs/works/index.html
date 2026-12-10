@@ -31,8 +31,7 @@
 <span class="index-route-copy"><strong>测量系统与器件工程</strong><span>在三维读数里辨认漂移</span></span>
 <span class="index-route-arrow" aria-hidden="true">↓</span></a></nav>
 </header><section class="direction" id="structures" aria-labelledby="structures-title">
-<header class="direction-head"><div><p class="eyebrow">结构生物信息 · 公开数据</p><h2 id="structures-title">蛋白结构与构象验证</h2><p>把预测与实验结构叠加，再检查换一组实验参考后，局部误差和构象结论是否仍成立。</p></div>
-<dl class="direction-readings"><div><dt>条实验晶体链</dt><dd>14</dd></div><div><dt>项主对照研究</dt><dd>4</dd></div><div><dt>折整组留出构象测试</dt><dd>3</dd></div></dl></header>
+<header class="direction-head"><p class="eyebrow">结构生物信息 · 公开数据</p><h2 id="structures-title">蛋白结构与构象验证</h2><p>把预测与实验结构叠加，再检查换一组实验参考后，局部误差和构象结论是否仍成立。</p></header>
 <div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="structures-protein-validation" aria-controls="structures-protein-validation" aria-pressed="true">多参考验证</button><button type="button" data-preview="structures-protein-state" aria-controls="structures-protein-state" aria-pressed="false">构象判定</button><button type="button" data-preview="structures-protein-audit" aria-controls="structures-protein-audit" aria-pressed="false">结构指标压力测试</button></div>
 <div class="direction-previews"><article class="direction-preview" id="structures-protein-validation">
 <figure class="direction-figure"><a href="protein-validation/#viewer"><img src="protein-validation/structure-index.png" alt="GFP 实验与预测结构的三维叠加" loading="eager"></a></figure>
@@ -54,8 +53,7 @@
 <div class="direction-actions"><a href="protein-audit/#method">打开案例 ↗</a><a href="protein-audit/#interview">代码与复跑 ↗</a></div>
 </div></article></div>
 <nav class="direction-links" aria-label="方向内的案例"><a href="protein-validation/#viewer">多参考验证 ↗</a><a href="protein-state/#evidence">构象判定 ↗</a><a href="protein-audit/#method">结构指标压力测试 ↗</a></nav></section><section class="direction" id="imaging" aria-labelledby="imaging-title">
-<header class="direction-head"><div><p class="eyebrow">医学图像算法 · 合成图像</p><h2 id="imaging-title">影像 AI 与部署</h2><p>沿着输入质控、模型失效和推理部署看完整链路，重点检查成像漂移下是否还能检出小目标。</p></div>
-<dl class="direction-readings"><div><dt>192 px · U-Net 相对 OpenCV 的 Dice 差</dt><dd>+0.027</dd></div><div><dt>320 px · U-Net 相对 OpenCV 的 Dice 差</dt><dd>−0.034</dd></div></dl></header>
+<header class="direction-head"><p class="eyebrow">医学图像算法 · 合成图像</p><h2 id="imaging-title">影像 AI 与部署</h2><p>沿着输入质控、模型失效和推理部署看完整链路，重点检查成像漂移下是否还能检出小目标。</p></header>
 <div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="imaging-microscopy-segmentation" aria-controls="imaging-microscopy-segmentation" aria-pressed="true">显微分割与 ONNX</button><button type="button" data-preview="imaging-microscopy-segmentation-external" aria-controls="imaging-microscopy-segmentation-external" aria-pressed="false">公开显微图迁移</button><button type="button" data-preview="imaging-optical-defects" aria-controls="imaging-optical-defects" aria-pressed="false">光学缺陷检测</button><button type="button" data-preview="imaging-mask" aria-controls="imaging-mask" aria-pressed="false">掩膜坐标质控</button></div>
 <div class="direction-previews"><article class="direction-preview" id="imaging-microscopy-segmentation">
 <figure class="direction-figure"><a href="microscopy-segmentation/#compare"><img src="microscopy-segmentation/comparison-preview.png" alt="同一合成显微视野的原图与两种分割模型" loading="lazy"></a></figure>
@@ -67,7 +65,7 @@
 <figure class="direction-figure"><a href="microscopy-segmentation/external/#failure"><img src="microscopy-segmentation/external/worst_dino.png" alt="显微原图与三种模型的误检、漏检叠加图" loading="lazy"></a></figure>
 <div class="direction-result">
 <p class="direction-context">医学图像算法 · 公开荧光图像</p><h3><a href="microscopy-segmentation/external/#failure">BBBC039 外部显微迁移复核 <span aria-hidden="true">↗</span></a></h3>
-<p class="direction-finding">用同一官方测试集的 50 个视野比较冻结流程，附两种切块尺度、按孔板配对区间与失效图。</p>
+<p class="direction-finding">用同一官方测试集的 50 个视野比较冻结流程，附两种切块尺度、按孔板配对区间与失效图。</p><dl class="direction-readings"><div><dt>192 px · U-Net 相对 OpenCV 的 Dice 差</dt><dd>+0.027</dd></div><div><dt>320 px · U-Net 相对 OpenCV 的 Dice 差</dt><dd>−0.034</dd></div></dl>
 <div class="direction-actions"><a href="microscopy-segmentation/external/#failure">打开案例 ↗</a><a href="microscopy-segmentation/external/#reproduce">代码与复跑 ↗</a></div>
 </div></article><article class="direction-preview" id="imaging-optical-defects" hidden>
 <figure class="direction-figure"><a href="optical-defects/#inspection-demo"><img src="optical-defects/inspection-evidence.png" alt="重校准后 OpenCV 和轻量 CNN 误报为 10/100 与 9/100。报告小缺陷定位与 ONNX 推理。" loading="lazy"></a></figure>
@@ -83,8 +81,7 @@
 <div class="direction-actions"><a href="mask/#interactive-mask">平移掩膜并核对重叠 ↗</a><a href="mask/#reproduce">代码与复跑 ↗</a></div>
 </div></article></div>
 <nav class="direction-links" aria-label="方向内的案例"><a href="microscopy-segmentation/#compare">显微分割与 ONNX ↗</a><a href="microscopy-segmentation/external/#failure">公开显微图迁移 ↗</a><a href="optical-defects/#inspection-demo">光学缺陷检测 ↗</a><a href="mask/#interactive-mask">掩膜坐标质控 ↗</a></nav></section><section class="direction" id="biologics" aria-labelledby="biologics-title">
-<header class="direction-head"><div><p class="eyebrow">药企分析研发 · 合成仪器信号</p><h2 id="biologics-title">生物制品表征</h2><p>从质谱峰和结合曲线到稳定性色谱，分别核查质量归属、拟合失配和保留时间漂移。</p></div>
-<dl class="direction-readings"><div><dt>固定窗 · 早峰变化（百分点）</dt><dd>−0.645</dd></div><div><dt>对齐窗 · 早峰变化（百分点）</dt><dd>+3.092</dd></div></dl></header>
+<header class="direction-head"><p class="eyebrow">药企分析研发 · 合成仪器信号</p><h2 id="biologics-title">生物制品表征</h2><p>从质谱峰和结合曲线到稳定性色谱，分别核查质量归属、拟合失配和保留时间漂移。</p></header>
 <div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="biologics-sec-stability" aria-controls="biologics-sec-stability" aria-pressed="true">SEC 稳定性</button><button type="button" data-preview="biologics-sensorgram-review" aria-controls="biologics-sensorgram-review" aria-pressed="false">SPR 结合曲线</button><button type="button" data-preview="biologics-intact-mass" aria-controls="biologics-intact-mass" aria-pressed="false">完整蛋白质谱</button></div>
 <div class="direction-previews"><article class="direction-preview" id="biologics-sec-stability">
 <figure class="direction-figure"><a href="sec-stability/#integration-demo"><img src="sec-stability/integration-preview.png" alt="The peak-growth arm changed from −0.645 to +3.092 percentage points after retention alignment." loading="lazy"></a></figure>
@@ -106,8 +103,7 @@
 <div class="direction-actions"><a href="intact-mass/#mass-demo">打开案例 ↗</a><a href="intact-mass/#reproduce">代码与复跑 ↗</a></div>
 </div></article></div>
 <nav class="direction-links" aria-label="方向内的案例"><a href="sec-stability/#integration-demo">SEC 稳定性 ↗</a><a href="sensorgram-review/#binding-demo">SPR 结合曲线 ↗</a><a href="intact-mass/#mass-demo">完整蛋白质谱 ↗</a></nav></section><section class="direction" id="quality" aria-labelledby="quality-title">
-<header class="direction-head"><div><p class="eyebrow">临床数据、实验室质控与 AI · 合成数据</p><h2 id="quality-title">数据质控与系统验收</h2><p>把多个复核项目串到同一条证据链上，从样本和记录核对，经异常分流，到复查与放行。</p></div>
-<dl class="direction-readings"><div><dt>临床数据 · 基线检出</dt><dd>12/36</dd></div><div><dt>临床数据 · 扩展规则检出</dt><dd>36/36</dd></div><div><dt>加固前后 · 边界场景检出</dt><dd>7/10 → 10/10</dd></div></dl></header>
+<header class="direction-head"><p class="eyebrow">临床数据、实验室质控与 AI · 合成数据</p><h2 id="quality-title">数据质控与系统验收</h2><p>把多个复核项目串到同一条证据链上，从样本和记录核对，经异常分流，到复查与放行。</p></header>
 <div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="quality-clinical-data-uat" aria-controls="quality-clinical-data-uat" aria-pressed="true">临床数据放行</button><button type="button" data-preview="quality-lab-batch-review" aria-controls="quality-lab-batch-review" aria-pressed="false">实验室批次复核</button><button type="button" data-preview="quality-qc-agent" aria-controls="quality-qc-agent" aria-pressed="false">AI 工具证据复核</button><button type="button" data-preview="quality-group_split" aria-controls="quality-group_split" aria-pressed="false">统计泄漏验证</button><button type="button" data-preview="quality-biotables" aria-controls="quality-biotables" aria-pressed="false">样本与批次追溯</button><button type="button" data-preview="quality-assay" aria-controls="quality-assay" aria-pressed="false">空白与重复质控</button></div>
 <div class="direction-previews"><article class="direction-preview" id="quality-clinical-data-uat">
 <figure class="direction-figure"><a href="clinical-data-uat/#walkthrough"><img src="clinical-data-uat/walkthrough-preview.png" alt="Exact detection: 12/36 → 36/36 on the holdout. The hardened date check raised challenge coverage from 7/10 to 10/10." loading="lazy"></a></figure>
@@ -147,8 +143,7 @@
 <div class="direction-actions"><a href="assay/#assay-demo">对照筛查前后 ↗</a><a href="assay/#reproduce">代码与复跑 ↗</a></div>
 </div></article></div>
 <nav class="direction-links" aria-label="方向内的案例"><a href="clinical-data-uat/#walkthrough">临床数据放行 ↗</a><a href="lab-batch-review/#demo">实验室批次复核 ↗</a><a href="qc-agent/#replay">AI 工具证据复核 ↗</a><a href="group_split/#split-demo">统计泄漏验证 ↗</a><a href="biotables/#trace-demo">样本与批次追溯 ↗</a><a href="assay/#assay-demo">空白与重复质控 ↗</a></nav></section><section class="direction" id="measurement" aria-labelledby="measurement-title">
-<header class="direction-head"><div><p class="eyebrow">仪器研发、信号与可靠性 · 合成与课程模型</p><h2 id="measurement-title">测量系统与器件工程</h2><p>从量具漂移切入，沿着信号采样、器件可靠性、灵敏度与光学重建追查误差来源。</p></div>
-<dl class="direction-readings"><div><dt>Gauge R&amp;R · 研究变异比例</dt><dd>10.29%</dd></div><div><dt>稳定参考 · 漂移开始到报警</dt><dd>21 → 23</dd></div></dl></header>
+<header class="direction-head"><p class="eyebrow">仪器研发、信号与可靠性 · 合成与课程模型</p><h2 id="measurement-title">测量系统与器件工程</h2><p>从量具漂移切入，沿着信号采样、器件可靠性、灵敏度与光学重建追查误差来源。</p></header>
 <div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="measurement-gauge-rr-drift" aria-controls="measurement-gauge-rr-drift" aria-pressed="true">量具 R&amp;R 与漂移</button><button type="button" data-preview="measurement-reliability" aria-controls="measurement-reliability" aria-pressed="false">循环加载可靠性</button><button type="button" data-preview="measurement-pulse" aria-controls="measurement-pulse" aria-pressed="false">生理信号采样</button><button type="button" data-preview="measurement-mems" aria-controls="measurement-mems" aria-pressed="false">MEMS 灵敏度</button><button type="button" data-preview="measurement-optics" aria-controls="measurement-optics" aria-pressed="false">角谱相位重建</button></div>
 <div class="direction-previews"><article class="direction-preview" id="measurement-gauge-rr-drift">
 <figure class="direction-figure"><a href="gauge-rr-drift/#demo"><img src="gauge-rr-drift/measurement-evidence.png" alt="Crossed Gauge R&amp;R estimated 10.29% of study variation. The stable-reference monitor alarmed at check 23 after drift began at 21." loading="lazy"></a></figure>

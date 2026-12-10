@@ -5,25 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="潘彦，生物医学工程硕士。公开技术作品，涵盖蛋白质结构验收、影像质控、信号分析与器件建模。">
 <meta name="color-scheme" content="light">
-<title>潘彦 · 生物医学工程作品集</title><link rel="stylesheet" href="locale.css"><script src="locale.js" defer></script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="showcase.css">
-<script src="site.js" defer></script>
+<title>潘彦 · 生物医学工程作品集</title>
+<link rel="stylesheet" href="locale.css"><script src="locale.js" defer></script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="showcase.css">
 <script src="works/protein-audit/embed.js" defer></script>
 </head>
-<body>
+<body class="portfolio-home">
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
     <a class="wordmark" href="./">潘彦 <span>YAN PAN</span></a>
-    <nav aria-label="主导航"><a href="#skills">技能</a><a href="#structure-series-title">项目演示</a><a href="works/">作品索引</a></nav>
+    <nav aria-label="主导航"><a href="#structure-series-title">项目演示</a><a href="#skills">作品方向</a><a href="works/">作品索引</a></nav>
 </header>
 <main id="main" class="wrap">
     <section class="hero showcase-hero" aria-labelledby="hero-name">
         <div class="hero-copy">
-            <p class="eyebrow">生物医学工程硕士</p>
             <h1 id="hero-name">潘彦</h1>
-            <p class="hero-statement">三维蛋白、影像 AI<br>与检测数据</p>
-            <p class="intro">旋转荧光蛋白模型，直接对照实验与预测结构。</p>
+            <p class="home-degree">生物医学工程硕士</p>
+            <h2>实验与预测结构的三维对照</h2>
+            <p class="intro">旋转荧光蛋白模型，切换实验参考，查看同一残基的预测偏差。</p>
             <div class="showcase-actions">
                 <a class="primary" href="works/protein-validation/#viewer">打开完整三维演示 <span aria-hidden="true">↗</span></a>
                 <a class="showcase-secondary" href="works/">浏览全部作品 <span aria-hidden="true">↗</span></a>
@@ -34,48 +33,47 @@
         </div>
     </section>
 
-    <section class="featured showcase-work" aria-labelledby="structure-series-title">
-        <div class="featured-heading"><h2 id="structure-series-title">精选项目演示</h2><a href="works/">作品索引 ↗</a></div>
-        <div class="showcase-grid">
-            <article>
-                <a class="showcase-image" href="works/microscopy-segmentation/#compare"><img src="works/microscopy-segmentation/comparison-preview.png" alt="同一合成显微视野的原图与两种分割模型" width="1215" height="405" loading="lazy"></a>
-                <div class="showcase-detail">
-                    <p class="eyebrow">影像 AI 与部署</p>
-                    <h3><a href="works/microscopy-segmentation/#compare">看模型漏掉了什么 ↗</a></h3>
-                    <p>在同一合成视野对照漏检，再查看同一权重的 CPU 推理对照。</p>
-                    <a class="showcase-evidence" href="works/microscopy-segmentation/#cpu">查看 CPU 部署验收 ↗</a>
-                </div>
-            </article>
-            <article>
-                <a class="showcase-image" href="works/gauge-rr-drift/#demo"><img src="works/gauge-rr-drift/measurement-preview.png" alt="施加偏差后三维测点整体升高，重复性指标保持不变" width="1064" height="289" loading="lazy"></a>
-                <div class="showcase-detail">
-                    <p class="eyebrow">测量系统与器件工程</p>
-                    <h3><a href="works/gauge-rr-drift/#demo">看读数稳定时，量具为何仍可能偏高 ↗</a></h3>
-                    <p>施加 +0.160 mm 固定偏差，观察三维测点升高，Gauge R&amp;R 仍是 10.29%。</p>
-                    <a class="showcase-evidence" href="works/#measurement-mems">查看器件建模分支 ↗</a>
-                </div>
-            </article>
-        </div>
+    <section class="showcase-work" aria-labelledby="structure-series-title">
+        <header class="home-section-heading"><h2 id="structure-series-title">精选项目演示</h2></header>
+        <article class="showcase-story">
+            <a class="showcase-image" href="works/microscopy-segmentation/#compare"><img src="works/microscopy-segmentation/comparison-preview.png" alt="同一合成显微视野的原图与两种分割模型" width="1215" height="405" loading="lazy"></a>
+            <div class="showcase-detail">
+                <p class="eyebrow">影像 AI 与部署</p>
+                <h3><a href="works/microscopy-segmentation/#compare">看模型漏掉了什么 ↗</a></h3>
+                <p>在同一合成视野对照漏检，再查看同一权重的 CPU 推理对照。</p>
+                <a class="showcase-evidence" href="works/microscopy-segmentation/#cpu">查看 CPU 部署验收 ↗</a>
+            </div>
+        </article>
+        <article class="showcase-story">
+            <a class="showcase-image" href="works/gauge-rr-drift/#demo"><img src="works/gauge-rr-drift/measurement-preview.png" alt="施加偏差后三维测点整体升高，重复性指标保持不变" width="1064" height="289" loading="lazy"></a>
+            <div class="showcase-detail">
+                <p class="eyebrow">测量系统与器件工程</p>
+                <h3><a href="works/gauge-rr-drift/#demo">看读数稳定时，量具为何仍可能偏高 ↗</a></h3>
+                <p>施加 +0.160 mm 固定偏差，观察三维测点升高，Gauge R&amp;R 仍是 10.29%。</p>
+                <a class="showcase-evidence" href="works/#measurement-mems">查看器件建模分支 ↗</a>
+            </div>
+        </article>
     </section>
 
     <section class="showcase-skills" id="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">技能与应用</h2>
-        <div class="skill-grid">
-            <a href="works/protein-validation/#viewer"><strong>蛋白结构分析</strong><span>PDB · AlphaFold DB</span><p>把实验与预测结构叠加到同一个三维视图。</p><span class="skill-link">看三维叠加 ↗</span></a>
-            <a href="works/microscopy-segmentation/#compare"><strong>图像分割与部署</strong><span>OpenCV · PyTorch · ONNX</span><p>训练显微分割模型，对比误检、漏检和 CPU 推理。</p><span class="skill-link">对比分割结果 ↗</span></a>
-            <a href="works/sec-stability/#integration-demo"><strong>生物分析数据可视化</strong><span>Python · NumPy · Matplotlib</span><p>用保留时间对齐复核色谱峰面积和批次变化。</p><span class="skill-link">看色谱演示 ↗</span></a>
-            <a href="works/clinical-data-uat/#walkthrough"><strong>数据质控与验收</strong><span>Python · SQLite · UAT</span><p>识别异常记录，回放修正与放行决定。</p><span class="skill-link">看质控演示 ↗</span></a>
-            <a href="works/gauge-rr-drift/#demo"><strong>测量系统分析</strong><span>Gauge R&amp;R · 控制图</span><p>区分读数的重复性与相对参考值的偏移。</p><span class="skill-link">试加测量偏差 ↗</span></a>
-        </div>
+        <header class="home-section-heading"><h2 id="skills-title">按技术方向浏览</h2><a href="works/">作品索引 ↗</a></header>
+        <ul class="home-directory">
+            <li><a href="works/#structures"><strong>蛋白结构与构象验证</strong><span>多参考叠加 · 局部残差 · 构象判读</span><span aria-hidden="true">↗</span></a></li>
+            <li><a href="works/#imaging"><strong>影像 AI 与部署</strong><span>显微分割 · 公开数据迁移 · 光学缺陷</span><span aria-hidden="true">↗</span></a></li>
+            <li><a href="works/#biologics"><strong>生物制品表征</strong><span>SEC 色谱 · SPR 结合曲线 · 完整蛋白质谱</span><span aria-hidden="true">↗</span></a></li>
+            <li><a href="works/#quality"><strong>数据质控与系统验收</strong><span>临床数据放行 · 实验室批次复核 · AI 工具证据</span><span aria-hidden="true">↗</span></a></li>
+            <li><a href="works/#measurement"><strong>测量系统与器件工程</strong><span>测量漂移 · 生理信号 · MEMS 建模</span><span aria-hidden="true">↗</span></a></li>
+        </ul>
     </section>
 
-    <section id="background" class="background" aria-labelledby="background-title">
-        <div><p class="eyebrow">教育与能力</p><h2 id="background-title">研究背景</h2></div>
-        <div>
-            <dl class="education"><div><dt>香港城市大学</dt><dd>生物医学工程硕士 · 2025–2026</dd></div><div><dt>武汉工程大学</dt><dd>生物工程本科 · 2021–2025</dd></div></dl>
-        </div>
+    <section id="background" class="home-background" aria-labelledby="background-title">
+        <h2 id="background-title">教育背景</h2>
+        <dl class="home-education">
+            <div><dt>香港城市大学</dt><dd>生物医学工程硕士 · 2025–2026</dd></div>
+            <div><dt>武汉工程大学</dt><dd>生物工程本科 · 2021–2025</dd></div>
+        </dl>
     </section>
 </main>
-<footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a data-repository hidden>GitHub 作品仓库 <span aria-hidden="true">↗</span></a></footer>
+<footer class="wrap foot"><span>潘彦 · 生物医学工程</span><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio">GitHub 作品仓库 <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
