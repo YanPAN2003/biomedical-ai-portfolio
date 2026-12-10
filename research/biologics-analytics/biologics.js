@@ -160,4 +160,64 @@
     }).catch(()=>{
         evidence.textContent=words("Interactive evidence could not load. The static figure is available below.","交互证据暂未载入，下方仍可查看静态图。");
     });
+
+    if (study === "sec-stability") {
+        const scenario = document.getElementById("sec-challenge-choice");
+        const lot = document.getElementById("sec-challenge-lot");
+        const model = document.getElementById("sec-model");
+        const residual = document.getElementById("sec-residual");
+        const status = document.getElementById("sec-challenge-evidence");
+        const variants = {
+            shift: ["Retention drift only","仅保留时间漂移"],
+            curved_baseline: ["Curved baseline","基线弯曲"],
+            overlap: ["Early peak shifts toward monomer","早峰向单体峰移动"],
+            unexpected_peak: ["Unexpected separated peak","出现额外分离峰"],
+            low_signal: ["Low signal recovery","信号回收偏低"],
+            coelution: ["Exact coelution","完全共洗脱"],
+        };
+        const reasons = {
+            retention: ["Retention shift","保留时间偏移"],
+            signal: ["Low fitted area","拟合面积过低"],
+            negative_area: ["Nonpositive peak area","峰面积非正"],
+            residual: ["Structured residual","拟合残差过大"],
+        };
+        let stress;
+        function showStress() {
+            if (!stress) return;
+            document.getElementById("sec-model-title").textContent = words("A · Trace (solid) and reference fit (dashed)","A · 色谱曲线（实线）与参考拟合（虚线）");
+            document.getElementById("sec-residual-title").textContent = words("B · Residual by retention time","B · 按保留时间对照残差");
+            const row = stress.scenarios[scenario.value].rows[Number(lot.value)];
+            const time = words("Retention (min)","保留时间（分钟）");
+            const ymax = Math.max(.55,Math.ceil(Math.max(...row.observed)*4)/4);
+            const fitted = chart(model,[3.8,8.5],[0,ymax],time,words("Response","响应"),[4,5,6,7,8]);
+            const error = row.observed.map((y,i)=>y-row.model[i]);
+            const span = Math.max(.01,Math.ceil(Math.max(...error.map(Math.abs))*100)/100);
+            const diff = chart(residual,[3.8,8.5],[-span,span],time,words("Residual","残差"),[4,5,6,7,8]);
+            fitted.stroke(stress.x.map((t,i)=>[t,row.observed[i]]),colors.blue,2);
+            fitted.stroke(stress.x.map((t,i)=>[t,row.model[i]]),colors.rust,1.7,[4,3]);
+            diff.stroke([[3.8,0],[8.5,0]],colors.ink,1,[4,3]);
+            diff.stroke(stress.x.map((t,i)=>[t,error[i]]),colors.rust,1.5);
+            status.textContent = row.reasons.length ?
+                words("Withhold","暂缓报告")+" · "+row.reasons.map(reason=>words(...reasons[reason])).join(" · ") :
+                words("Reported","通过报告门槛")+" · "+words("Estimated","估计值")+" "+row.ratio+"% · "+words("Known input","已知真值")+" "+row.truth+"%";
+        }
+        scenario.addEventListener("change",showStress);
+        lot.addEventListener("change",showStress);
+        window.addEventListener("portfolio:language",()=>{
+            for (const option of scenario.options) option.textContent = words(...variants[option.value]);
+            showStress();
+        });
+        for (const option of scenario.options) option.textContent = words(...variants[option.value]);
+        fetch("stress.json").then(response=>{
+            if (!response.ok) throw Error("Challenge unavailable");
+            return response.json();
+        }).then(report=>{
+            stress = report;
+            lot.replaceChildren(...report.scenarios.shift.rows.map((_,i)=>new Option(i+1,i)));
+            new ResizeObserver(showStress).observe(model);
+            showStress();
+        }).catch(()=>{
+            status.textContent = words("The challenge traces could not load. See the table and JSON below.","挑战曲线未能加载，可查看下方表格与 JSON。");
+        });
+    }
 })();

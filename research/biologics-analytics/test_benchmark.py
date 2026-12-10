@@ -1,6 +1,7 @@
 import unittest
 
 import benchmark as b
+from sec_stress import challenge
 
 
 class EvidenceTests(unittest.TestCase):
@@ -31,6 +32,15 @@ class EvidenceTests(unittest.TestCase):
         low, high = report["shift"]["aligned"]["interval"]
         self.assertLessEqual(low,0)
         self.assertGreaterEqual(high,0)
+
+    def test_stability_gate_catches_visible_failures_but_not_coelution(self):
+        scenarios = challenge()["scenarios"]
+        self.assertLess(scenarios["curved_baseline"]["accepted_mae"],.1)
+        self.assertGreater(scenarios["curved_baseline"]["apex_mae"],5)
+        for scenario in ("overlap","unexpected_peak","low_signal"):
+            self.assertEqual(scenarios[scenario]["accepted"],0,scenario)
+        self.assertEqual(scenarios["coelution"]["accepted"],12)
+        self.assertGreater(scenarios["coelution"]["accepted_mae"],2)
 
 
 if __name__ == "__main__":

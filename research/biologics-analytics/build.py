@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from benchmark import CASES, save
+from sec_stress import save as save_challenge
 
 ROOT = "https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/biologics-analytics"
 CASES_COPY = {
@@ -155,6 +156,7 @@ def report_page(slug, r):
         interval=r["deltas"]["increase"]["aligned"]["interval"]
         outcome=tr(f'The growth arm changes direction after alignment. Its aligned 95% paired bootstrap interval runs from {interval[0]:.3f} to {interval[1]:.3f} percentage points. The shift-only arm interval spans zero.',
                    f'峰增长组对齐后的变化方向翻转，配对自助法 95% 区间为 {interval[0]:.3f} 至 {interval[1]:.3f} 个百分点。仅漂移组对齐后区间跨零。')
+    challenge_section = render_challenge(r["challenge"]) + "\n" if "challenge" in r else ""
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(c["title"][0])} | Yan Pan</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../locale.css"><link rel="stylesheet" href="../biologics.css">
@@ -168,8 +170,44 @@ def report_page(slug, r):
 <section class="bio-section" id="checks"><h2>{tr("Validation design","验证设计")}</h2>{notes}</section>
 <section class="bio-section" id="results"><h2>{tr("Measured result","测量结果")}</h2><p>{outcome}</p><figure><a href="evidence.png"><img src="evidence.png" alt="{escape(c["title"][0])} measured plots"></a></figure>
 <p><a href="results.json">{tr("Signal, fitted output and exact values (JSON) ↗","信号、拟合输出和精确数值（JSON）↗")}</a></p></section>
-<section class="bio-section" id="reproduce"><h2>{tr("Reproduce","复跑")}</h2><p><a href="{ROOT}">{tr("Generation code, commands, tests and sources ↗","生成代码、命令、测试及参考来源 ↗")}</a></p></section>
+{challenge_section}<section class="bio-section" id="reproduce"><h2>{tr("Reproduce","复跑")}</h2><p><a href="{ROOT}">{tr("Generation code, commands, tests and sources ↗","生成代码、命令、测试及参考来源 ↗")}</a></p></section>
 </main></body></html>'''
+
+
+CHALLENGE_LABELS = {
+    "shift": ("Retention drift only", "仅保留时间漂移"),
+    "curved_baseline": ("Curved baseline", "基线弯曲"),
+    "overlap": ("Early peak shifts toward monomer", "早峰向单体峰移动"),
+    "unexpected_peak": ("Unexpected separated peak", "出现额外分离峰"),
+    "low_signal": ("Low signal recovery", "信号回收偏低"),
+    "coelution": ("Exact coelution", "完全共洗脱"),
+}
+
+
+def render_challenge(report):
+    tr = bilingual
+    scenarios = report["scenarios"]
+    options = "".join(f'<option value="{key}">{escape(en)}</option>'
+                      for key, (en, _) in CHALLENGE_LABELS.items())
+    rows = []
+    for key, names in CHALLENGE_LABELS.items():
+        result = scenarios[key]
+        error = result["accepted_mae"]
+        rows.append(f'<tr><th scope="row">{tr(*names)}</th><td>{result["accepted"]}/{result["total"]}</td>'
+                    f'<td>{result["apex_mae"]:.3f}</td><td>{f"{error:.3f}" if error is not None else "—"}</td></tr>')
+    overlap = scenarios["coelution"]
+    return f'''<section class="bio-section sec-stress" id="stress">
+<h2>{tr("When integration should stop", "什么时候应停止自动积分？")}</h2>
+<p>{tr("Stress-test 72 newly simulated lots across six scenarios. Fit co-moving reference peaks and a quadratic baseline. Withhold the result when apex displacement exceeds 0.75 min, total fitted area is below 0.35 on this synthetic scale, either fitted peak area is nonpositive, or the residual RMSE exceeds 0.6% of fitted monomer height.", "在 6 个情景下测试 72 个新生成的合成批次。用共同漂移的参考峰和二次基线拟合。峰位偏移超过 0.75 分钟、总拟合面积低于合成尺度 0.35、任一峰面积非正，或残差 RMSE 超过拟合单体峰高的 0.6% 时，暂缓报告。")}</p>
+<div class="bio-console"><div class="bio-controls">
+<label>{tr("Challenge scenario", "挑战情景")} <select id="sec-challenge-choice">{options}</select></label>
+<label>{tr("Synthetic lot", "合成批次")} <select id="sec-challenge-lot"></select></label></div>
+<div class="bio-plots"><figure><figcaption id="sec-model-title"></figcaption><canvas id="sec-model" role="img" aria-labelledby="sec-model-title"></canvas></figure>
+<figure><figcaption id="sec-residual-title"></figcaption><canvas id="sec-residual" role="img" aria-labelledby="sec-residual-title"></canvas></figure></div>
+<p id="sec-challenge-evidence" role="status"></p></div>
+<div class="table-scroll"><table><thead><tr><th>{tr("Scenario", "情景")}</th><th>{tr("Reported / total", "报告数 / 总数")}</th><th>{tr("Apex window MAE (pp)", "峰顶积分窗 MAE（百分点）")}</th><th>{tr("Model MAE among reported (pp)", "模型已报告批次 MAE（百分点）")}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<p>{tr(f'The exact-coelution control passed {overlap["accepted"]}/{overlap["total"]}, yet its mean absolute error was {overlap["accepted_mae"]:.3f} percentage points. An acceptable residual supports fit adequacy. An indistinguishable co-eluting impurity still requires orthogonal identity evidence.', f'完全共洗脱对照有 {overlap["accepted"]}/{overlap["total"]} 被报告，但平均绝对误差仍达 {overlap["accepted_mae"]:.3f} 个百分点。残差较小只能支持拟合充分性。峰形不可区分的共洗脱杂质仍需正交鉴别证据。')}</p>
+<p><a href="stress.json">{tr("All challenge traces, known values and decisions (JSON) ↗", "挑战曲线、真值与判断记录（JSON）↗")}</a></p></section>'''
 
 
 def build(out):
@@ -178,6 +216,8 @@ def build(out):
         folder=out/slug
         data=json.loads((folder/"results.json").read_text(encoding="utf8"))
         figure(slug,data,folder/"evidence.png")
+        if slug == "sec-stability":
+            data["challenge"] = save_challenge(folder/"stress.json")
         (folder/"index.html").write_bytes((report_page(slug,data)+"\n").encode())
     for name in ("biologics.js","biologics.css"):
         shutil.copyfile(Path(__file__).with_name(name),out/name)

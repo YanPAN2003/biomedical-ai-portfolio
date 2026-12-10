@@ -458,6 +458,7 @@
   "构象部分按论文 DOI 将每项实验研究整组留出，端态锚点只能来自另一研究。分别比较两种局部几何投影，意见冲突或偏离端态规则时保留不判定。替代构象与所属条目同组。": "Conformational parts are allocated to each experimental study group by DOI. End-state anchors can only come from another study. Compare two local geometric projections separately; if opinions conflict or deviate from the end-state rule, retain non-judgment. Alternative conformations belong with their respective entries.",
   "构造等面积对照，测试对齐、偏移及需要重采样的情况。": "Build equal-area controls and test alignment, shifts and resampling.",
   "查看 JSON": "View JSON",
+  "查看压力测试 ↗": "View the stress test ↗",
   "查看原图": "View the original figure",
   "查看原图 ↗": "View the original figure ↗",
   "查看安装、复跑和预期输出 ↗": "View installation, retest, and expected output ↗",

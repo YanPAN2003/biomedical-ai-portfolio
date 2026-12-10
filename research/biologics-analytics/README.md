@@ -12,6 +12,12 @@ Three independently generated, fictional signal studies. Each page has a bilingu
 | Sensorgram / 传感曲线 | Single-site reference vs simulated mixed response / 单位点参考与模拟混合响应 | Held-out 16 nM RMSE: 0.294 vs 1.784 RU. Apparent stress-case affinity: 3.217 nM. / 留出 16 nM 的 RMSE 为 0.294 对 1.784 RU。压力组表观亲和力为 3.217 nM。 |
 | SEC stability / SEC 稳定性 | Fixed vs apex-aligned integration, paired by lot / 固定窗与峰顶对齐窗，按批配对 | Growth arm: −0.645 vs +3.092 percentage points. Aligned shift-only mean: −0.007 points. / 增长组 −0.645 对 +3.092 个百分点。对齐后的仅漂移组均值为 −0.007 个百分点。 |
 
+### SEC failure and withholding controls / SEC 失效与暂缓报告
+
+The additional stress suite uses 72 synthetic lots. Its two-peak fit with a quadratic baseline reduced curved-baseline error from 5.555 to 0.055 percentage points. The procedure withheld all 36 cases with a shifted early peak, an unexpected separated peak, or low recovery. Exact coelution was analytically indistinguishable under the simulated model. All 12 passed the fit gate despite a 2.348 percentage-point mean absolute error. The synthetic thresholds are explicitly listed in `sec_stress.py`. They demonstrate the decision logic and require method-specific evidence before any real application.
+
+新增挑战使用 72 个合成批次。二次基线与双峰拟合将基线弯曲组误差由 5.555 降至 0.055 个百分点。早峰偏移、出现额外分离峰和回收偏低三组共 36 个结果均暂缓报告。完全共洗脱组的 12 个结果均通过门槛，但平均绝对误差达 2.348 个百分点。阈值见 `sec_stress.py`，用于演示决策过程，实际方法需独立验证。
+
 ## Reproduce / 复跑
 
 Run from this directory in a clean clone with Python 3.12 or later. / 在干净克隆中进入本目录，使用 Python 3.12 或更新版本。
@@ -20,6 +26,7 @@ Run from this directory in a clean clone with Python 3.12 or later. / 在干净�
 python -m pip install -r requirements.txt
 python -m unittest -v
 python benchmark.py --out rerun
+python sec_stress.py --out rerun/sec-stability/stress.json
 python build.py --out ../../docs/works
 ```
 

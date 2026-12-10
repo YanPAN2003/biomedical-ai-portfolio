@@ -70,16 +70,19 @@ def render_index(index):
             links.append(f'<a href="{results}">{escape(label)} ↗</a>')
             preview_label = "打开案例 ↗"
             alt = summary
+            challenge_link = ""
             if key == "protein-validation":
                 image = "protein-validation/structure-index.png"
                 preview_label = "旋转三维叠加 ↗"
                 alt = "GFP 实验与预测结构的三维叠加"
+            if key == "sec-stability":
+                challenge_link = '<a href="sec-stability/#stress">查看压力测试 ↗</a>'
             panels.append(f'''<article class="direction-preview" id="{preview_id}"{visibility}>
 <figure class="direction-figure"><a href="{results}"><img src="{image}" alt="{escape(alt)}" loading="{'eager' if slug=='structures' and i==0 else 'lazy'}"></a></figure>
 <div class="direction-result">
 <p class="direction-context">{escape(case_category)}</p><h3><a href="{results}">{escape(case_title)} <span aria-hidden="true">↗</span></a></h3>
 <p>{escape(question)}</p><p class="direction-finding">{escape(summary)}</p>
-<div class="direction-actions"><a href="{results}">{preview_label}</a><a href="{reproduce}">代码与复跑 ↗</a></div>
+<div class="direction-actions"><a href="{results}">{preview_label}</a>{challenge_link}<a href="{reproduce}">代码与复跑 ↗</a></div>
 </div></article>''')
         readings = "".join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>' for value,label in metrics)
         sections.append(f'''<section class="direction" id="{slug}" aria-labelledby="{slug}-title">
