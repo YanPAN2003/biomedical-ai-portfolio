@@ -4,6 +4,8 @@
 
 [蛋白结构与构象验证](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#structures) · [影像 AI 与部署](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#imaging) · [生物制品表征](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#biologics) · [数据质控与系统验收](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#quality) · [测量系统与器件工程](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#measurement)
 
+[BBBC039 外部显微迁移 / External microscopy transfer](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/external/) · [复跑协议 / Reproduction protocol](research/microscopy-segmentation/EXTERNAL_PROTOCOL.md)
+
 ## 精选研发项目
 
 | 01 · 荧光蛋白三维结构的多参考验证 | 02 · 显微影像分割、失效检测与 CPU 部署 | 03 · SEC 稳定性与可比性复核 |

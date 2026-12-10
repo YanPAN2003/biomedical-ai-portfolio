@@ -238,6 +238,13 @@ def main():
         directory=ROOT/"works"/slug
         index.append(publish_case(slug,len(index)+1,settings,generate(slug,directory),directory))
     optics = json.loads((ROOT/"works/optical-defects/report.json").read_text(encoding="utf-8"))
+    external = ROOT/"works/microscopy-segmentation/external/report.json"
+    if external.exists():
+        transfer = json.loads(external.read_text(encoding="utf-8"))
+        index.append(("BBBC039 外部显微迁移复核", "医学图像算法 · 公开荧光图像", "microscopy-segmentation/external/",
+                      "合成训练的模型能直接迁移到真实荧光视野吗？",
+                      f"用同一官方测试集的 {transfer['n']} 个视野比较冻结流程，附两种切块尺度、按孔板配对区间与失效图。",
+                      "microscopy-segmentation/external/field-dice.png"))
     opencv, cnn = (optics["shift_validation"][key] for key in ("opencv", "light_cnn"))
     index.append(("合成光学缺陷检测与定位", "计算光学 · 成像条件漂移", "optical-defects/",
                   "迁移到未见失焦和偏移条件时，原有误报预算能否维持？",

@@ -2,6 +2,14 @@
 
 [公开报告与交互证据](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/) · [预设评测协议](SHIFT_PROTOCOL.md)
 
+## 外部域核查
+
+新增 [BBBC039 外部迁移报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/external/)。使用全部 50 个官方荧光图像测试视野，冻结合成训练权重和阈值，比较两种原图切块尺度，按来源孔板重抽样估计配对区间。报告公开逐视野分数、预先确定的失败图像选择规则和输入哈希。[协议与复跑](EXTERNAL_PROTOCOL.md)
+
+在原有 72 个组合退化合成视野中，DINOv2 与 Tiny U-Net 的平均 Dice 差为 +0.011，按视野配对的 95% 区间为 [−0.019, +0.037]。在同一批 216 个小目标上，覆盖数分别为 39 与 116。这两项指标说明选择模型时应同时检查目标尺度和错误代价。
+
+外部测试的 192 像素切块下，OpenCV、Tiny U-Net、冻结 DINOv2 的平均 Dice 分别为 0.893、0.920、0.858。改用预先设定的 320 像素切块后，分别为 0.888、0.854、0.748。结果支持报告预处理敏感性，适用范围为固定模型和这一公开测试集的前景分割。
+
 ## 升级版复跑
 
 在本目录使用 Python 3.12。在 Windows PowerShell 先运行 `.venv\Scripts\Activate.ps1`，在 Bash 先运行 `source .venv/bin/activate`。下列命令使用固定的训练配置，预训练权重首次运行需要联网下载，之后复用缓存。

@@ -1,0 +1,167 @@
+{
+  "dataset": "https://bbbc.broadinstitute.org/BBBC039",
+  "encoder": {
+    "local_files": {
+      "config.json": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+      "model.safetensors": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+    },
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+  },
+  "examples": {
+    "largest_dino_loss": "IXMtest_B02_s9_w124B5080D-EBE1-47D2-B147-C0F342039EDF",
+    "worst_dino": "IXMtest_N21_s1_w14F264B20-62D6-47EC-9BCD-B9416AB302D9"
+  },
+  "hashes": {
+    "images.zip": "6f30a5d4fe38c928ded972704f085975f8dc0d65d9aa366df00e5a9d449fddd7",
+    "masks.zip": "f9e6043d8ca56344a4886f96a700d804d6ee982f31e2b2cd3194af2a053c2710",
+    "metadata.zip": "a2c1f900bed9ba92a99553efd4c2ae98598433691c7401d818653ab61110deb2"
+  },
+  "license": "CC0",
+  "model_hashes": {
+    "frozen_dino.pt": "6d698a3aaf35ab618c6f57d0f4975a6d2fe8ffc9e0413b2a82b0ae0c5ad38498",
+    "report.json": "0233d28bcd9615c594698095ebc016b0fd894f3ed0724d52b5979f21ffbd3cfb",
+    "tiny_unet.pt": "8af18359b42574d33645aab4653cf93357b9876e2d73b6b14b3f791e747649e6"
+  },
+  "n": 50,
+  "numpy": "2.2.6",
+  "opencv": "4.12.0",
+  "plate_counts": {
+    "20585": 2,
+    "20586": 1,
+    "20589": 2,
+    "20590": 3,
+    "20591": 1,
+    "20592": 5,
+    "20594": 2,
+    "20596": 2,
+    "20607": 2,
+    "20608": 3,
+    "20625": 5,
+    "20626": 1,
+    "20630": 4,
+    "20633": 4,
+    "20639": 4,
+    "20640": 1,
+    "20641": 3,
+    "20646": 5
+  },
+  "plates": 18,
+  "scales": [
+    192,
+    320
+  ],
+  "summary": {
+    "192": {
+      "dino_minus_unet": {
+        "delta": -0.06136148975534859,
+        "plate_ci": [
+          -0.0685503489510412,
+          -0.053181404350136526
+        ]
+      },
+      "frozen_dino": {
+        "delta_vs_opencv": -0.03454429767172591,
+        "dice": 0.8582532199083565,
+        "median": 0.8645282619702706,
+        "nuclei_covered": 5513,
+        "nuclei_total": 5720,
+        "plate_ci": [
+          -0.05811980272451522,
+          -0.003706770949520518
+        ],
+        "under_070": 0,
+        "wins": 2,
+        "zero_predictions": 0
+      },
+      "opencv": {
+        "dice": 0.8927975175800826,
+        "median": 0.9211538452479617,
+        "nuclei_covered": 5327,
+        "nuclei_total": 5720,
+        "under_070": 2,
+        "zero_predictions": 0
+      },
+      "tiny_unet": {
+        "delta_vs_opencv": 0.02681719208362267,
+        "dice": 0.919614709663705,
+        "median": 0.9217951403137523,
+        "nuclei_covered": 5093,
+        "nuclei_total": 5720,
+        "plate_ci": [
+          0.0005812994995332321,
+          0.05780497097346681
+        ],
+        "under_070": 0,
+        "wins": 23,
+        "zero_predictions": 0
+      }
+    },
+    "320": {
+      "dino_minus_unet": {
+        "delta": -0.10644860944151668,
+        "plate_ci": [
+          -0.11610955981897424,
+          -0.0947569938206552
+        ]
+      },
+      "frozen_dino": {
+        "delta_vs_opencv": -0.14000791006817798,
+        "dice": 0.7475833929160952,
+        "median": 0.7515407851259193,
+        "nuclei_covered": 4875,
+        "nuclei_total": 5720,
+        "plate_ci": [
+          -0.15706169376854479,
+          -0.1118016985080355
+        ],
+        "under_070": 2,
+        "wins": 1,
+        "zero_predictions": 0
+      },
+      "opencv": {
+        "dice": 0.8875913029842731,
+        "median": 0.8999832782903108,
+        "nuclei_covered": 5237,
+        "nuclei_total": 5720,
+        "under_070": 1,
+        "zero_predictions": 0
+      },
+      "tiny_unet": {
+        "delta_vs_opencv": -0.03355930062666129,
+        "dice": 0.8540320023576118,
+        "median": 0.8587484466181079,
+        "nuclei_covered": 4621,
+        "nuclei_total": 5720,
+        "plate_ci": [
+          -0.05266305426544941,
+          -0.004844929494272593
+        ],
+        "under_070": 0,
+        "wins": 7,
+        "zero_predictions": 0
+      }
+    }
+  },
+  "synthetic_reanalysis": {
+    "coverage_difference": -0.35648148148148145,
+    "coverage_interval": [
+      -0.4306712962962963,
+      -0.2777777777777778
+    ],
+    "dice_difference": 0.011469458722005447,
+    "dice_interval": [
+      -0.01896710957006505,
+      0.03739987040893845
+    ],
+    "dino_covered": 39,
+    "n": 72,
+    "small_targets": 216,
+    "unet_covered": 116
+  },
+  "thresholds": {
+    "frozen_dino": 0.4,
+    "opencv": 0.5,
+    "tiny_unet": 0.65
+  },
+  "torch": "2.7.1+cpu"
+}

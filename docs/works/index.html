@@ -41,13 +41,19 @@
 <nav class="direction-links" aria-label="方向内的案例"><a href="protein-validation/#viewer">多参考验证 ↗</a><a href="protein-state/#evidence">构象判定 ↗</a><a href="protein-audit/#method">结构指标压力测试 ↗</a></nav></section><section class="direction" id="imaging" aria-labelledby="imaging-title">
 <header class="direction-head"><div><p class="eyebrow">医学图像算法 · 合成图像</p><h2 id="imaging-title">影像 AI 与部署</h2><p>沿着输入质控、模型失效和推理部署看完整链路，重点检查成像漂移下是否还能检出小目标。</p></div>
 <dl class="direction-readings"><div><dt>Tiny U-Net · 组合退化 Dice</dt><dd>0.733</dd></div><div><dt>冻结 DINOv2 · 组合退化 Dice</dt><dd>0.745</dd></div></dl></header>
-<div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="imaging-microscopy-segmentation" aria-controls="imaging-microscopy-segmentation" aria-pressed="true">显微分割与 ONNX</button><button type="button" data-preview="imaging-optical-defects" aria-controls="imaging-optical-defects" aria-pressed="false">光学缺陷检测</button><button type="button" data-preview="imaging-mask" aria-controls="imaging-mask" aria-pressed="false">掩膜坐标质控</button></div>
+<div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="imaging-microscopy-segmentation" aria-controls="imaging-microscopy-segmentation" aria-pressed="true">显微分割与 ONNX</button><button type="button" data-preview="imaging-microscopy-segmentation-external" aria-controls="imaging-microscopy-segmentation-external" aria-pressed="false">公开显微图迁移</button><button type="button" data-preview="imaging-optical-defects" aria-controls="imaging-optical-defects" aria-pressed="false">光学缺陷检测</button><button type="button" data-preview="imaging-mask" aria-controls="imaging-mask" aria-pressed="false">掩膜坐标质控</button></div>
 <div class="direction-previews"><article class="direction-preview" id="imaging-microscopy-segmentation">
 <figure class="direction-figure"><a href="microscopy-segmentation/"><img src="microscopy-segmentation/shift-evidence.png" alt="组合退化 Dice：Tiny U-Net 0.733，冻结 DINOv2 加轻量头 0.745。附逐组结果、复核曲线及 ONNX 验收。" loading="lazy"></a></figure>
 <div class="direction-result">
 <p class="direction-context">图像算法 · 迁移学习与推理部署</p><h3><a href="microscopy-segmentation/">显微影像分割、失效检测与 CPU 部署 <span aria-hidden="true">↗</span></a></h3>
 <p>在失焦、条纹和信号相关噪声下，模型能否保住小目标并识别严重失效？</p><p class="direction-finding">组合退化 Dice：Tiny U-Net 0.733，冻结 DINOv2 加轻量头 0.745。附逐组结果、复核曲线及 ONNX 验收。</p>
 <div class="direction-actions"><a href="microscopy-segmentation/">打开案例 ↗</a><a href="microscopy-segmentation/#replay">代码与复跑 ↗</a></div>
+</div></article><article class="direction-preview" id="imaging-microscopy-segmentation-external" hidden>
+<figure class="direction-figure"><a href="microscopy-segmentation/external/"><img src="microscopy-segmentation/external/field-dice.png" alt="用同一官方测试集的 50 个视野比较冻结流程，附两种切块尺度、按孔板配对区间与失效图。" loading="lazy"></a></figure>
+<div class="direction-result">
+<p class="direction-context">医学图像算法 · 公开荧光图像</p><h3><a href="microscopy-segmentation/external/">BBBC039 外部显微迁移复核 <span aria-hidden="true">↗</span></a></h3>
+<p>合成训练的模型能直接迁移到真实荧光视野吗？</p><p class="direction-finding">用同一官方测试集的 50 个视野比较冻结流程，附两种切块尺度、按孔板配对区间与失效图。</p>
+<div class="direction-actions"><a href="microscopy-segmentation/external/">打开案例 ↗</a><a href="microscopy-segmentation/external/#reproduce">代码与复跑 ↗</a></div>
 </div></article><article class="direction-preview" id="imaging-optical-defects" hidden>
 <figure class="direction-figure"><a href="optical-defects/"><img src="optical-defects/inspection-evidence.png" alt="重校准后 OpenCV 和轻量 CNN 误报为 10/100 与 9/100。报告小缺陷定位与 ONNX 推理。" loading="lazy"></a></figure>
 <div class="direction-result">
@@ -61,7 +67,7 @@
 <p>等面积的掩膜如何因坐标偏移而只部分重叠？</p><p class="direction-finding">参考与待核验掩膜均包含 364 个像素。平移 12 个像素后，IoU 由 1.000 降至 0.273。</p>
 <div class="direction-actions"><a href="mask/">打开案例 ↗</a><a href="mask/#reproduce">代码与复跑 ↗</a></div>
 </div></article></div>
-<nav class="direction-links" aria-label="方向内的案例"><a href="microscopy-segmentation/">显微分割与 ONNX ↗</a><a href="optical-defects/">光学缺陷检测 ↗</a><a href="mask/">掩膜坐标质控 ↗</a></nav></section><section class="direction" id="biologics" aria-labelledby="biologics-title">
+<nav class="direction-links" aria-label="方向内的案例"><a href="microscopy-segmentation/">显微分割与 ONNX ↗</a><a href="microscopy-segmentation/external/">公开显微图迁移 ↗</a><a href="optical-defects/">光学缺陷检测 ↗</a><a href="mask/">掩膜坐标质控 ↗</a></nav></section><section class="direction" id="biologics" aria-labelledby="biologics-title">
 <header class="direction-head"><div><p class="eyebrow">药企分析研发 · 合成仪器信号</p><h2 id="biologics-title">生物制品表征</h2><p>从质谱峰和结合曲线到稳定性色谱，分别核查质量归属、拟合失配和保留时间漂移。</p></div>
 <dl class="direction-readings"><div><dt>固定窗 · 早峰变化（百分点）</dt><dd>−0.645</dd></div><div><dt>对齐窗 · 早峰变化（百分点）</dt><dd>+3.092</dd></div></dl></header>
 <div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="biologics-sec-stability" aria-controls="biologics-sec-stability" aria-pressed="true">SEC 稳定性</button><button type="button" data-preview="biologics-sensorgram-review" aria-controls="biologics-sensorgram-review" aria-pressed="false">SPR 结合曲线</button><button type="button" data-preview="biologics-intact-mass" aria-controls="biologics-intact-mass" aria-pressed="false">完整蛋白质谱</button></div>

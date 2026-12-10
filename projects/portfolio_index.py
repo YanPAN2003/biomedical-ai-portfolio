@@ -11,7 +11,8 @@ DIRECTIONS = (
     ("imaging", "影像 AI 与部署", "医学图像算法 · 合成图像",
      "沿着输入质控、模型失效和推理部署看完整链路，重点检查成像漂移下是否还能检出小目标。",
      (("0.733", "Tiny U-Net · 组合退化 Dice"), ("0.745", "冻结 DINOv2 · 组合退化 Dice")),
-     (("microscopy-segmentation", "显微分割与 ONNX"), ("optical-defects", "光学缺陷检测"), ("mask", "掩膜坐标质控"))),
+     (("microscopy-segmentation", "显微分割与 ONNX"), ("microscopy-segmentation/external", "公开显微图迁移"),
+      ("optical-defects", "光学缺陷检测"), ("mask", "掩膜坐标质控"))),
     ("biologics", "生物制品表征", "药企分析研发 · 合成仪器信号",
      "从质谱峰和结合曲线到稳定性色谱，分别核查质量归属、拟合失配和保留时间漂移。",
      (("−0.645", "固定窗 · 早峰变化（百分点）"), ("+3.092", "对齐窗 · 早峰变化（百分点）")),
@@ -59,7 +60,7 @@ def render_index(index):
         links = []
         for i,(key, label) in enumerate(available):
             case_title, case_category, question, summary, image = cases[key]
-            preview_id = f"{slug}-{key}"
+            preview_id = f"{slug}-{key.replace('/', '-')}"
             href = key + "/"
             target = ENTRY_ANCHORS.get(key)
             results = href + ("#" + target if target else "")

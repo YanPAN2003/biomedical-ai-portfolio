@@ -1,0 +1,16 @@
+html[data-language="zh"] .external-en,html:not([data-language="zh"]) .external-zh { display:none; }
+.external-metrics {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px;
+    background:#527b95; border:1px solid #527b95; margin:0 0 1.1rem;
+}
+.external-metrics p {
+    display:grid; min-width:0; margin:0; padding:.6rem .8rem;
+    color:#e0eef5; background:#153b59; font-size:clamp(.7rem,1.3vw,.9rem);
+}
+.external-metrics strong { font-size:clamp(1.15rem,2.9vw,2.05rem); color:#fff; line-height:1.15; }
+.external-section h2 { font-size:clamp(1.2rem,2.3vw,1.7rem); }
+.external-section .table-scroll { margin-bottom:.8rem; }
+.external-section select { max-width:100%; padding:.3rem .5rem; font:inherit; }
+.external-section img { width:100%; height:auto; }
+.external-section h3 { font-size:1.02rem; }
+#field-id { overflow-wrap:anywhere; }

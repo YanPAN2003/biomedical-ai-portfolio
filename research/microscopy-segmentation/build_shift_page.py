@@ -113,7 +113,8 @@ def build(results, out):
                       f'{deploy[key]["sampled_peak_rss_mib"]:.1f}', f'{deploy[key]["rss_before_load_mib"]:.1f}')
                      for key, nm in (("torch", "PyTorch"), ("ort", "ONNX Runtime"))])
     combined = report["views"]["combined_holdout"]["metrics"]
-    best = max(combined, key=lambda name: combined[name]["dice"])
+    external = ('<p><a href="external/">查看 BBBC039 外部视野与配对复算 ↗</a></p>'
+                if (out/"external"/"index.html").exists() else "")
     first = next(iter(cases.values()))
     audit = geometry[0]
     choices = "".join(f'<option value="{label}">{label}</option>' for label in cases)
@@ -125,7 +126,8 @@ def build(results, out):
 <body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
 <nav aria-label="主导航"><a href="../">作品索引</a><a href="{REPOSITORY}">GitHub 代码 ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading"><p class="eyebrow">02 / 显微图像算法 · 合成数据</p>
-<h1>显微影像分割、失效检测与 CPU 部署</h1><p class="abstract">在同一批合成视野上比较 OpenCV、从零训练的 Tiny U-Net、冻结 DINOv2 加轻量分割头。留出的组合退化条件下，{NAMES[best]} 平均 Dice 最高，为 {combined[best]["dice"]:.3f}。</p></header>
+<h1>显微影像分割、失效检测与 CPU 部署</h1><p class="abstract">在同一批合成视野上比较 OpenCV、从零训练的 Tiny U-Net、冻结 DINOv2 加轻量分割头。组合退化同时考察前景重叠、小目标覆盖与人工复核成本。</p>
+{external}</header>
 <div class="report-layout"><aside class="report-nav"><nav aria-label="报告目录"><a href="#problem">问题</a><a href="#check">检查</a><a href="#results">结果</a><a href="#review">失效与复核</a><a href="#cpu">CPU 验收</a><a href="#replay">复跑</a></nav></aside><div class="report-body">
 <section class="report-section" id="problem"><h2>问题</h2><p>当成像质量变化时，预训练表示能否比任务专用小模型保住更多小目标？置信度信号能否及时把严重失效交给人工复核？</p></section>
 <section class="report-section" id="check"><h2>检查</h2><p>144 个训练组、48 个选择组、48 个复核校准组和 72 个终测组。终测中，每个视野都有常规图与组合退化图，二者共享真值。组合退化加入方向性模糊、条纹和信号相关噪声。小目标为至多 25 像素的独立参考区域，覆盖至少一半视为检出。</p>
