@@ -45,8 +45,12 @@ def render_walkthrough(result, queries, events):
     return f'''<section class="uat-cover" id="walkthrough" data-query="{escape(q["query_id"])}" aria-labelledby="uat-walkthrough-title">
 <div class="uat-cover-head"><div><p class="eyebrow">Recorded acceptance run</p><h2 id="uat-walkthrough-title">One wrong unit holds the release</h2></div><button type="button" id="uat-play">Play walkthrough</button></div>
 <div class="uat-stage-list" role="group" aria-label="Replay stage">{navigation}</div>
+<figure class="uat-board">
+<canvas id="uat-scene" role="img" aria-label="Synthetic query board. Rotate to inspect the raised open queries."></canvas>
+<figcaption><span class="uat-key open">Raised · open query</span><span class="uat-key closed">Flat · closed after recheck</span><label for="uat-angle">Rotate <input id="uat-angle" type="range" min="-180" max="179" value="-33"></label><button type="button" id="uat-inspect">Inspect R03 ↓</button></figcaption>
+</figure>
 <div class="uat-stage-grid" id="uat-stage" data-gate="{escape(opening["gate"])}">
-<article class="uat-panel"><h3>Laboratory record</h3><p class="uat-id">{escape(data["record"])}</p>
+<article class="uat-panel" id="uat-record" tabindex="-1"><h3>Laboratory record</h3><p class="uat-id">{escape(data["record"])}</p>
 <dl><div><dt>Result</dt><dd id="uat-value">{opening["value"]}</dd></div><div><dt>Recorded unit</dt><dd id="uat-unit">{escape(opening["unit"])}</dd></div></dl></article>
 <article class="uat-panel"><h3>Query {escape(q["rule"])}</h3><p class="uat-finding">{escape(q["title"])}</p>
 <dl><div><dt>Owner</dt><dd>{escape(q["owner"])}</dd></div><div><dt>Status</dt><dd id="uat-query-state">{opening["query_state"]}</dd></div></dl></article>

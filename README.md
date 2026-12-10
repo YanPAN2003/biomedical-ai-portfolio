@@ -1,6 +1,6 @@
 # 潘彦 · 公开技术作品集
 
-[个人网页](https://yanpan2003.github.io/biomedical-ai-portfolio/) · [全作品索引](https://yanpan2003.github.io/biomedical-ai-portfolio/works/)
+[个人网页](https://yanpan2003.github.io/biomedical-ai-portfolio/?lang=zh) · [English portfolio](https://yanpan2003.github.io/biomedical-ai-portfolio/?lang=en) · [全作品索引](https://yanpan2003.github.io/biomedical-ai-portfolio/works/)
 
 ## 精选研发项目
 
@@ -12,15 +12,15 @@
 
 ### Pharma data systems
 
-**Clinical Data Quality and Release UAT**. Tested two SQLite releases on the same fictional clinical dataset. Exact defect detection rose from 12/36 to 36/36. The release stayed on hold with a critical query outstanding. All 14 UAT scenarios passed. [English visual walkthrough and audit replay](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/#walkthrough) · [Code and reproduction](research/clinical-data-uat/)
+**Clinical Data Quality and Release UAT**. Tested two SQLite releases on the same fictional clinical dataset. Exact defect detection rose from 12/36 to 36/36. The release stayed on hold with a critical query outstanding. All 14 UAT scenarios passed. [English 3D release walkthrough](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=en#walkthrough) · [中文三维放行演示](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=zh#walkthrough) · [Code and reproduction](research/clinical-data-uat/)
 
-[![Recorded UAT walkthrough showing one remaining critical query and a HOLD release decision](docs/works/clinical-data-uat/walkthrough-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/#walkthrough)
+[![Rotatable 3D UAT board showing one remaining critical query and a HOLD release decision](docs/works/clinical-data-uat/walkthrough-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/#walkthrough)
 
-**Laboratory Assay Batch Review**. Inspect and rotate a 96-well synthetic plate, then compare the held input and verified recheck. Full review held 12/12 affected plates, compared with 6/12 for two raw checks. [English 3D demonstration](https://yanpan2003.github.io/biomedical-ai-portfolio/works/lab-batch-review/#demo) · [Code and reproduction](research/lab-batch-review/)
+**Laboratory Assay Batch Review**. Inspect and rotate a 96-well synthetic plate, then compare the held input and verified recheck. Full review held 12/12 affected plates, compared with 6/12 for two raw checks. [English 3D demonstration](https://yanpan2003.github.io/biomedical-ai-portfolio/works/lab-batch-review/?lang=en#demo) · [中文三维孔板](https://yanpan2003.github.io/biomedical-ai-portfolio/works/lab-batch-review/?lang=zh#demo) · [Code and reproduction](research/lab-batch-review/)
 
 [![3D assay plate with a highlighted replicate disagreement and a HOLD decision](docs/works/lab-batch-review/plate-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/lab-batch-review/#demo)
 
-**Measurement System Analysis and Drift Verification**. A crossed Gauge R&R and check-standard study on synthetic data. The 3D replay shows why constant bias can leave R&R unchanged. [English 3D case](https://yanpan2003.github.io/biomedical-ai-portfolio/works/gauge-rr-drift/#demo) · [中文三维案例](https://yanpan2003.github.io/biomedical-ai-portfolio/works/gauge-rr-drift/?lang=zh#demo) · [Code and reproduction](research/gauge-rr-drift/)
+**Measurement System Analysis and Drift Verification**. A crossed Gauge R&R and check-standard study on synthetic data. The 3D replay shows why constant bias can leave R&R unchanged. [English 3D case](https://yanpan2003.github.io/biomedical-ai-portfolio/works/gauge-rr-drift/?lang=en#demo) · [中文三维案例](https://yanpan2003.github.io/biomedical-ai-portfolio/works/gauge-rr-drift/?lang=zh#demo) · [Code and reproduction](research/gauge-rr-drift/)
 
 [![Three-dimensional check-standard drift trace and review decision](docs/works/gauge-rr-drift/measurement-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/gauge-rr-drift/#demo)
 

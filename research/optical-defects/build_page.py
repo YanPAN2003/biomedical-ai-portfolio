@@ -87,7 +87,7 @@ def build(results, out):
     adapted = report["shift_validation"]
     latency = report["latency"]
     content = f'''<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>合成光学缺陷检测与定位｜潘彦</title><link rel="stylesheet" href="../../style.css"></head>
+<title>合成光学缺陷检测与定位｜潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"></head>
 <body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
 <nav aria-label="主导航"><a href="../">作品索引</a><a href="{REPO}">GitHub 代码 ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading"><p class="eyebrow">计算光学 · 合成图像工程</p>

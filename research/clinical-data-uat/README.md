@@ -1,6 +1,8 @@
 # Clinical Data Quality and Release UAT
 
-[Replay the recorded release gate in English](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/#walkthrough)
+[Interactive 3D release gate (English)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=en#walkthrough) · [三维放行复核演示](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=zh#walkthrough)
+
+The cover renders one block per recorded query, showing the 36, 1 and 0 open-query states. Drag the board or use its rotation slider. The outlined block opens the documented R03 inspection. The board is generated in the browser from the same replay payload used for the record and gate panels.
 
 This simulated study shows how to validate a system release against incomplete visits, duplicate records, incorrect laboratory units, missing values, out-of-window visits and inactive site master data. It uses generated records only. The prototype is an exercise in clinical data quality and user acceptance testing.
 

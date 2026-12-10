@@ -7,6 +7,7 @@ const scenario = element("plate-scenario");
 const well = element("well-select");
 const stageButtons = Array.from(document.querySelectorAll("[data-plate-stage]"));
 let stage = 0, yaw = -29, tilt = .66, targets = [], gesture;
+const plateText = value => window.PortfolioLocale.t(value);
 const current = () => cases[Number(scenario.value)];
 const frame = () => current().frames[stage];
 const issueWells = () => new Set(frame().review.findings.flatMap(issue => issue.wells));
@@ -86,16 +87,16 @@ function showWell() {
     const row=frame().wells.find(item=>item.well===well.value);
     const original=current().frames[0].wells.find(item=>item.well===well.value);
     const item=current().original_evidence.find(issue=>issue.wells.includes(well.value));
-    element("well-heading").textContent=row.well+" · "+row.kind;
+    element("well-heading").textContent=row.well+" · "+plateText(row.kind);
     element("well-signal").textContent=row.signal.toFixed(4);
     element("well-original").textContent=original.signal.toFixed(4);
     element("well-planned").textContent=row.planned_id;
     element("well-observed").textContent=row.recorded_id;
     element("well-evidence").textContent=item ?
-        (stage ? "Original finding: " : "Finding: ")+
-        ({blank:"Blank offset",drift:"Control drift",replicate:"Replicate disagreement",identity:"Identity conflict"}[item.code])+
-        " · Observed "+item.metric+" · Expected "+item.expected :
-        "No rule flagged this well.";
+        (stage ? plateText("Original finding") : plateText("Finding"))+": "+
+        plateText({blank:"Blank offset",drift:"Control drift",replicate:"Replicate disagreement",identity:"Identity conflict"}[item.code])+
+        " · "+plateText("Observed")+" "+item.metric+" · "+plateText("Expected")+" "+item.expected :
+        plateText("No rule flagged this well.");
     render();
 }
 
@@ -106,11 +107,11 @@ function selectStage(index) {
     const gate=element("plate-gate");
     gate.textContent=report.decision;
     gate.dataset.decision=report.decision;
-    element("plate-metrics").textContent="Blank median "+report.blank.toFixed(3)+" · Corrected control "+report.corrected_control.toFixed(3);
+    element("plate-metrics").textContent=plateText("Blank median")+" "+report.blank.toFixed(3)+" · "+plateText("Corrected control")+" "+report.corrected_control.toFixed(3);
     const family=current().scenario;
     element("plate-caption").textContent=stage && current().original_evidence.length ?
-        "Verified synthetic recheck · the same rules now clear this plate." :
-        family==="Clean comparison" ? "Clean comparison · no rule triggered." : family+" · the plate is held for review.";
+        plateText("Verified synthetic recheck · the same rules now clear this plate.") :
+        family==="Clean comparison" ? plateText("Clean comparison · no rule triggered.") : plateText(family)+" · "+plateText("The plate is held for review.");
     showWell();
 }
 scenario.addEventListener("change",()=>{
@@ -154,5 +155,6 @@ canvas.addEventListener("keydown",e=>{
     yaw=Math.max(-180,Math.min(180,yaw+(e.key==="ArrowLeft"?-8:8)));
     element("plate-yaw").value=String(Math.round(yaw));render();
 });
+window.addEventListener("portfolio:language", () => selectStage(stage));
 new ResizeObserver(render).observe(canvas);
 scenario.dispatchEvent(new Event("change"));

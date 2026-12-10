@@ -148,14 +148,7 @@ function language(next){
 }
 for(const button of tabs)button.addEventListener("click",()=>setMode(button.dataset.mode));
 control.addEventListener("change",showPoint);
-function setLanguage(next){
-    const url=new URL(location.href);
-    url.searchParams.set("lang",next);
-    history.replaceState(null,"",url);
-    language(next);
-}
-E("lang-en").addEventListener("click",()=>setLanguage("en"));
-E("lang-zh").addEventListener("click",()=>setLanguage("zh"));
+window.addEventListener("portfolio:language", event => language(event.detail));
 E("measurement-yaw").addEventListener("input",e=>{yaw=Number(e.target.value);render();});
 E("measurement-reset").addEventListener("click",()=>{yaw=-24;tilt=.64;E("measurement-yaw").value=String(yaw);render();});
 scene.addEventListener("keydown",e=>{
@@ -189,4 +182,3 @@ scene.addEventListener("pointerup",e=>{
 scene.addEventListener("pointercancel",()=>{gesture=null;});
 new ResizeObserver(render).observe(scene);
 setMode("drift");
-language(new URLSearchParams(location.search).get("lang"));

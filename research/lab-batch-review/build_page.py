@@ -55,7 +55,7 @@ def build(source, out):
     total = result["fault_plates"]
     html=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Laboratory Assay Batch Review | Yan Pan</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="plate.css"><script src="plate.js" defer></script></head>
+<title>Laboratory Assay Batch Review | Yan Pan</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="plate.css"><script src="plate.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="wordmark" href="../../">Yan Pan</a><nav aria-label="Primary"><a href="../">Project index</a><a href="{REPO}">Source on GitHub ↗</a></nav></header>
 <main id="main" class="wrap work-article"><header class="work-heading report-heading"><p class="eyebrow">Laboratory quality · Synthetic assay</p>
 <h1>Laboratory Assay Batch Review</h1></header>

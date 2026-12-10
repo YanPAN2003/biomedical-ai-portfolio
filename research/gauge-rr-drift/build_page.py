@@ -86,7 +86,7 @@ def build(source,out):
                  for key,en,zh in (("before","Before drift","漂移前"),("drift","During drift","漂移中"),
                                    ("after","After adjustment","校准后"),("gage","Gauge R&R","Gauge R&R 分析")))
     text=f'''<!doctype html><html lang="en" data-language="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Measurement System Analysis and Drift Verification | Yan Pan</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="measurement.css"><script src="measurement.js" defer></script></head>
+<title>Measurement System Analysis and Drift Verification | Yan Pan</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="measurement.css"><script src="measurement.js" defer></script></head>
 <body><a class="skip" href="#main">{tr("Skip to content","跳至正文")}</a>
 <header class="mast wrap ms-mast"><a class="wordmark" href="../../">{tr("Yan Pan","潘彦")}</a>
 <nav>{link("../","Project index","作品索引")}{link(REPO,"Source on GitHub ↗","GitHub 源码 ↗")}</nav>

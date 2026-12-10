@@ -1,7 +1,6 @@
 html:not([data-language="zh"]) .zh,html[data-language="zh"] .en{display:none!important}
-.language-switch{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.language-switch button,.ms-controls button,.ms-camera button{cursor:pointer;border:1px solid #52738f;color:#214866;background:#fff;font:600 12px system-ui,sans-serif;padding:7px 9px}
-.language-switch button[aria-pressed=true],.ms-controls button[aria-pressed=true]{background:#245b82;color:#fff}
+.ms-controls button,.ms-camera button{cursor:pointer;border:1px solid #52738f;color:#214866;background:#fff;font:600 12px system-ui,sans-serif;padding:7px 9px}
+.ms-controls button[aria-pressed=true]{background:#245b82;color:#fff}
 .ms-cover{margin:0 0 30px;padding:clamp(10px,2.2vw,22px);border:1px solid #b5c9da;border-top:3px solid #235d89;background:#f2f7fc}
 .ms-cover h2{margin:0 0 5px;font-size:clamp(22px,3vw,33px);line-height:1.16}
 .ms-cover>p{margin:6px 0 12px;font-size:14px}
@@ -24,4 +23,4 @@ html:not([data-language="zh"]) .zh,html[data-language="zh"] .en{display:none!imp
 .ms-panel select{max-width:100%;font:inherit}
 #measurement-point{font-weight:650;font-size:13px;margin:8px 0 2px}
 #point-value{font:700 22px system-ui,sans-serif}
-@media(max-width:740px){.ms-stage{grid-template-columns:minmax(0,1fr)}.ms-panel{padding:9px}.ms-controls button{padding:6px}.ms-legend{font-size:11px}.mast.wrap .language-switch button{padding:4px}.ms-mast{flex-wrap:wrap}}
+@media(max-width:740px){.ms-stage{grid-template-columns:minmax(0,1fr)}.ms-panel{padding:9px}.ms-controls button{padding:6px}.ms-legend{font-size:11px}.ms-mast{flex-wrap:wrap}}

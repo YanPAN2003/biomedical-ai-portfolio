@@ -16,9 +16,10 @@ Promise.all([read("queries.json", "json"), read("audit.jsonl","text")]).then(([c
     choices.value = document.getElementById("walkthrough")?.dataset.query ?? cases[0].query_id;
     function show() {
         const item = keyed.get(choices.value);
-        notice.textContent = item.title + " · " + item.owner + " · " + item.state_after;
+        notice.textContent = [item.title, item.owner, item.state_after].map(window.PortfolioLocale.t).join(" · ");
         trace.textContent = JSON.stringify({query: item, events: log.filter(row => row.query_id === choices.value)}, null, 2);
     }
     choices.addEventListener("change", show);
+    window.addEventListener("portfolio:language", show);
     show();
 }).catch(() => {notice.textContent = "Replay data could not be loaded. Download the evidence files below.";});

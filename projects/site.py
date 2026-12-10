@@ -77,7 +77,7 @@ def shell(title, body, up, scripts=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · 潘彦</title>
+<title>{escape(title)} · 潘彦</title><link rel="stylesheet" href="{up}locale.css"><script src="{up}locale.js" defer></script>
 <link rel="stylesheet" href="{up}style.css">{scripts}
 </head>
 <body>
@@ -244,7 +244,7 @@ def main():
                   "optical-defects/inspection-evidence.png"))
 
     clinical = json.loads((ROOT/"works/clinical-data-uat/results.json").read_text(encoding="utf-8"))
-    index.append(("Clinical Data Quality and Release UAT", "Pharma data systems · English case study", "clinical-data-uat/",
+    index.append(("Clinical Data Quality and Release UAT", "Pharma data systems · Synthetic UAT", "clinical-data-uat/",
                   "Can the release detect seeded defects and stay on hold while a critical query is open?",
                   f"Exact detection: {clinical['release_1']['detected']}/{clinical['injected']} → "
                   f"{clinical['release_2']['detected']}/{clinical['injected']}. "
@@ -252,14 +252,14 @@ def main():
                   "clinical-data-uat/uat-evidence.png"))
 
     lab = json.loads((ROOT/"works/lab-batch-review/results.json").read_text(encoding="utf-8"))
-    index.append(("Laboratory Assay Batch Review", "Laboratory quality · English 3D case study", "lab-batch-review/",
+    index.append(("Laboratory Assay Batch Review", "Laboratory quality · 3D batch review", "lab-batch-review/",
                   "Which well or record keeps a batch on hold?",
                   f"Batch review held {lab['review_detected']}/{lab['fault_plates']} affected plates, "
                   f"versus {lab['baseline_detected']}/{lab['fault_plates']} with the two-well baseline.",
                   "lab-batch-review/review-evidence.png"))
 
     grr = json.loads((ROOT/"works/gauge-rr-drift/results.json").read_text(encoding="utf-8"))
-    index.append(("Measurement System Analysis and Drift Verification", "Measurement engineering · EN / 中文", "gauge-rr-drift/",
+    index.append(("Measurement System Analysis and Drift Verification", "Measurement engineering · Synthetic experiment", "gauge-rr-drift/",
                   "Can a consistent gauge still be biased?",
                   f"Crossed Gauge R&R estimated {grr['gage']['gage_pct_study_variation']:.2f}% of study variation. "
                   f"The stable-reference monitor alarmed at check {grr['first_alarm_check']} after drift began at {grr['onset_check']}.",

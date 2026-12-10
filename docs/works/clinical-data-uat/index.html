@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clinical Data Quality and Release UAT | Yan Pan</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="walkthrough.css"><script src="walkthrough.js" defer></script><script src="replay.js" defer></script></head>
+<title>Clinical Data Quality and Release UAT | Yan Pan</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="walkthrough.css"><script src="walkthrough.js" defer></script><script src="replay.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="wordmark" href="../../">Yan Pan</a><nav aria-label="Primary"><a href="../">Project index</a><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/clinical-data-uat">Source on GitHub ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading"><p class="eyebrow">Pharma data systems · Synthetic study</p>
 <h1>Clinical Data Quality and Release UAT</h1><p class="abstract">An end-to-end acceptance test of clinical data checks, query resolution and a release gate. The expanded checks matched 36/36 injected defects, compared with 12/36 for the baseline release.</p></header>
 <section class="uat-cover" id="walkthrough" data-query="R03:VAL-119:LAB-VAL-119-WEEK_2" aria-labelledby="uat-walkthrough-title">
 <div class="uat-cover-head"><div><p class="eyebrow">Recorded acceptance run</p><h2 id="uat-walkthrough-title">One wrong unit holds the release</h2></div><button type="button" id="uat-play">Play walkthrough</button></div>
 <div class="uat-stage-list" role="group" aria-label="Replay stage"><button type="button" data-uat-stage="0" aria-pressed="true"><span class="uat-step-id">01</span><span><strong>Detect</strong><small>Run the edit checks</small></span></button><button type="button" data-uat-stage="1" aria-pressed="false"><span class="uat-step-id">02</span><span><strong>Partial fix</strong><small>Leave one query open</small></span></button><button type="button" data-uat-stage="2" aria-pressed="false"><span class="uat-step-id">03</span><span><strong>Recheck</strong><small>Verify the corrected record</small></span></button></div>
+<figure class="uat-board">
+<canvas id="uat-scene" role="img" aria-label="Synthetic query board. Rotate to inspect the raised open queries."></canvas>
+<figcaption><span class="uat-key open">Raised · open query</span><span class="uat-key closed">Flat · closed after recheck</span><label for="uat-angle">Rotate <input id="uat-angle" type="range" min="-180" max="179" value="-33"></label><button type="button" id="uat-inspect">Inspect R03 ↓</button></figcaption>
+</figure>
 <div class="uat-stage-grid" id="uat-stage" data-gate="HOLD">
-<article class="uat-panel"><h3>Laboratory record</h3><p class="uat-id">LAB-VAL-119-WEEK_2</p>
+<article class="uat-panel" id="uat-record" tabindex="-1"><h3>Laboratory record</h3><p class="uat-id">LAB-VAL-119-WEEK_2</p>
 <dl><div><dt>Result</dt><dd id="uat-value">76.85</dd></div><div><dt>Recorded unit</dt><dd id="uat-unit">mAU</dd></div></dl></article>
 <article class="uat-panel"><h3>Query R03</h3><p class="uat-finding">Laboratory unit mismatch</p>
 <dl><div><dt>Owner</dt><dd>Central Lab</dd></div><div><dt>Status</dt><dd id="uat-query-state">OPEN</dd></div></dl></article>

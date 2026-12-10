@@ -109,7 +109,7 @@ def build(results,out):
     data=json.dumps(examples,ensure_ascii=False,separators=(",",":"))
     body=f'''<!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>合成显微图像分割｜潘彦</title><link rel="stylesheet" href="../../style.css">
+<title>合成显微图像分割｜潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css">
 <style>.condition-buttons{{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}}.condition-buttons button{{background:var(--panel);border:1px solid var(--accent);color:var(--accent);padding:6px 10px;min-height:40px}}.condition-buttons [aria-pressed=true]{{background:var(--accent);color:white}}.method-note{{font-size:13px;color:var(--muted)}}.example-view{{margin:10px 0}}.example-view img{{border:1px solid var(--rule);display:block;width:100%}}</style>
 <script src="cases.js" defer></script></head>
 <body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>

@@ -47,3 +47,38 @@
     .uat-gate h3,.uat-gate #uat-gate { margin:0; }
     .uat-gate dl { grid-column:1/-1; }
 }
+
+.uat-board {
+    margin: 0 0 10px;
+    overflow: hidden;
+    border: 1px solid #234966;
+    background: #10263d;
+    color: #e9f4ff;
+}
+.uat-board canvas {
+    display: block;
+    width: 100%;
+    height: clamp(220px, 32vw, 350px);
+    cursor: grab;
+    touch-action: pan-y;
+    background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+.uat-board canvas:active { cursor: grabbing; }
+.uat-board figcaption {
+    display: flex;
+    gap: .55rem 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: .65rem .8rem;
+    border-top: 1px solid #365674;
+    color: #e9f4ff;
+    font-size: .8rem;
+}
+.uat-board label { display: inline-flex; align-items: center; gap: .35rem; }
+.uat-board input { width: clamp(70px, 14vw, 128px); accent-color: #79c5e0; }
+.uat-board button { background: transparent; color: inherit; border: 1px solid #8cb5cd; border-radius: 3px; padding: .35rem .6rem; }
+.uat-key::before { content: ""; display: inline-block; width: .65em; height: .65em; margin-inline-end: .35em; background: #d77c48; }
+.uat-key.closed::before { background: #3aab9e; }
+.uat-board button:focus-visible, .uat-board input:focus-visible { outline: 2px solid #a3e3ff; outline-offset: 3px; }
+#uat-record:focus { outline: 2px solid #1d527c; outline-offset: -2px; }
