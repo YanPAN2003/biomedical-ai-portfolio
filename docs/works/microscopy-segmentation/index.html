@@ -1,12 +1,30 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>显微影像分割、失效检测与 CPU 部署｜潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script>
-<link rel="stylesheet" href="../../style.css"><script src="shift-gallery.js" defer></script></head>
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="model-comparison.css"><script src="shift-gallery.js" defer></script><script src="model-comparison.js" defer></script></head>
 <body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
 <nav aria-label="主导航"><a href="../">作品索引</a><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/microscopy-segmentation">GitHub 代码 ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading"><p class="eyebrow">02 / 显微图像算法 · 合成数据</p>
 <h1>显微影像分割、失效检测与 CPU 部署</h1><p class="abstract">在同一批合成视野上比较 OpenCV、从零训练的 Tiny U-Net、冻结 DINOv2 加轻量分割头。组合退化同时考察前景重叠、小目标覆盖与人工复核成本。</p>
 <p><a href="external/">查看 BBBC039 外部视野与配对复算 ↗</a></p></header>
+<section class="model-comparison" id="compare" aria-labelledby="compare-title">
+<h2 id="compare-title">同一个视野，模型各漏了什么？</h2>
+<p>切换留出的退化合成视野或对照模型。红色标出漏检，可以同时看整体重叠和小目标检出。</p>
+<div class="model-tools">
+<label for="model-field">视野 <select id="model-field"><option value="7042" selected>7042</option><option value="7049" >7049</option><option value="7058" >7058</option></select></label>
+<label for="model-alternative">对照模型 <select id="model-alternative"><option value="frozen_dino">DINOv2 + head</option><option value="opencv">OpenCV</option></select></label>
+</div>
+<div class="model-panels">
+<figure><img id="model-input" src="model-comparison/7042-input.png" alt="合成显微原图" width="64" height="64"><figcaption>原图</figcaption></figure>
+<figure><img id="model-left" src="model-comparison/7042-tiny_unet.png" alt="Tiny U-Net 分割与参考掩膜的差异" width="64" height="64">
+<figcaption>Tiny U-Net <span class="model-scores"><span>Dice <b id="model-left-dice">0.526</b></span><span>小目标 <b id="model-left-small">2/3</b></span></span></figcaption></figure>
+<figure><img id="model-right" src="model-comparison/7042-frozen_dino.png" alt="对照模型分割与参考掩膜的差异" width="64" height="64">
+<figcaption><span id="model-right-name">DINOv2 + head</span><span class="model-scores"><span>Dice <b id="model-right-dice">0.738</b></span><span>小目标 <b id="model-right-small">0/3</b></span></span></figcaption></figure>
+</div>
+<div class="model-cover-foot"><ul class="model-legend"><li><i class="model-hit"></i>正确前景</li><li><i class="model-miss"></i>漏检</li><li><i class="model-extra"></i>误检</li></ul>
+<nav aria-label="案例详情"><a href="#review">人工复核 ↘</a><a href="#cpu">CPU 部署 ↘</a></nav></div>
+<script id="model-comparison-data" type="application/json">{"7042": {"opencv": {"dice": "0.224", "small": "3/3"}, "tiny_unet": {"dice": "0.526", "small": "2/3"}, "frozen_dino": {"dice": "0.738", "small": "0/3"}}, "7049": {"opencv": {"dice": "0.278", "small": "1/3"}, "tiny_unet": {"dice": "0.493", "small": "1/3"}, "frozen_dino": {"dice": "0.710", "small": "0/3"}}, "7058": {"opencv": {"dice": "0.303", "small": "2/3"}, "tiny_unet": {"dice": "0.663", "small": "2/3"}, "frozen_dino": {"dice": "0.131", "small": "0/3"}}}</script>
+</section>
 <div class="report-layout"><aside class="report-nav"><nav aria-label="报告目录"><a href="#problem">问题</a><a href="#check">检查</a><a href="#results">结果</a><a href="#review">失效与复核</a><a href="#cpu">CPU 验收</a><a href="#replay">复跑</a></nav></aside><div class="report-body">
 <section class="report-section" id="problem"><h2>问题</h2><p>当成像质量变化时，预训练表示能否比任务专用小模型保住更多小目标？置信度信号能否及时把严重失效交给人工复核？</p></section>
 <section class="report-section" id="check"><h2>检查</h2><p>144 个训练组、48 个选择组、48 个复核校准组和 72 个终测组。终测中，每个视野都有常规图与组合退化图，二者共享真值。组合退化加入方向性模糊、条纹和信号相关噪声。小目标为至多 25 像素的独立参考区域，覆盖至少一半视为检出。</p>

@@ -777,5 +777,17 @@
   "高噪声": "High noise",
   "高置信低吻合": "High confidence low agreement",
   "默认阈值与 3 条有标签的 SFX 端态一致。九组阈值都保留 10 ns 不判定。端态匹配数和次要构象的拒判数会随阈值改变。": "The default thresholds agree with 3 labeled SFX endpoints. All nine threshold sets abstain on the 10 ns structure. Endpoint agreement and abstentions on minor conformations vary with the thresholds.",
-  "，此时原点沿 X 轴偏移": ", at this point the origin shifts along X axis"
+  "，此时原点沿 X 轴偏移": ", at this point the origin shifts along X axis",
+  "同一个视野，模型各漏了什么？": "One field, different misses",
+  "切换留出的退化合成视野或对照模型。红色标出漏检，可以同时看整体重叠和小目标检出。": "Switch among held-out degraded synthetic fields or choose a comparison model. Red marks missed regions. Compare overall overlap with small-target recovery.",
+  "对照模型": "Comparison model",
+  "合成显微原图": "Synthetic microscopy input",
+  "原图": "Input image",
+  "Tiny U-Net 分割与参考掩膜的差异": "Tiny U-Net segmentation compared with the reference mask",
+  "对照模型分割与参考掩膜的差异": "Comparison model segmentation compared with the reference mask",
+  "小目标": "Small targets",
+  "正确前景": "Correct foreground",
+  "案例详情": "Case details",
+  "人工复核 ↘": "Human review ↘",
+  "CPU 部署 ↘": "CPU deployment ↘"
 }

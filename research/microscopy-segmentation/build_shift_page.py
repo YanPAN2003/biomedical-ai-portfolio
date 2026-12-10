@@ -1,5 +1,6 @@
 """Build the static microscopy report from machine-readable experiment outputs."""
 import argparse
+import csv
 import json
 import shutil
 from pathlib import Path
@@ -80,6 +81,32 @@ def gallery(report, result_dir, out):
     return cases
 
 
+def build_model_comparison(results, out):
+    assets = out / "model-comparison"
+    assets.mkdir(exist_ok=True)
+    with (results / "combined_holdout.csv").open(encoding="utf-8", newline="") as source:
+        measurements = {(row["group"], row["method"]): row for row in csv.DictReader(source)}
+    cases = {}
+    with np.load(results / "combined_holdout_examples.npz", allow_pickle=False) as examples:
+        for i, raw_group in enumerate(examples["group"]):
+            group = str(raw_group)
+            truth = examples["truth"][i]
+            plt.imsave(assets / f"{group}-input.png", examples["image"][i], cmap="gray", vmin=0, vmax=255)
+            models = {}
+            for method in METHODS:
+                prediction = examples[method][i]
+                overlay = np.full((*truth.shape, 3), [.06, .095, .15])
+                overlay[prediction & truth] = [.43, .79, .68]
+                overlay[prediction & ~truth] = [.35, .65, .96]
+                overlay[~prediction & truth] = [1, .48, .34]
+                plt.imsave(assets / f"{group}-{method}.png", overlay)
+                row = measurements[group, method]
+                models[method] = {"dice": f"{float(row['dice']):.3f}",
+                                  "small": f"{row['small_recovered']}/{row['small_total']}"}
+            cases[group] = models
+    return cases
+
+
 def build(results, out):
     out.mkdir(parents=True, exist_ok=True)
     report = json.loads((results / "report.json").read_text(encoding="utf-8"))
@@ -89,6 +116,16 @@ def build(results, out):
         shutil.copyfile(results / name, out / ("shift-results.json" if name == "report.json" else name))
     chart(report, out)
     cases = gallery(report, results, out)
+    comparisons = build_model_comparison(results, out)
+    first_group = max(comparisons, key=lambda group: (
+        int(comparisons[group]["tiny_unet"]["small"].split("/")[0]) -
+        int(comparisons[group]["frozen_dino"]["small"].split("/")[0])
+    ))
+    first_models = comparisons[first_group]
+    field_options = "".join(f'<option value="{group}" {"selected" if group == first_group else ""}>{group}</option>'
+                            for group in comparisons)
+    for name in ("model-comparison.css", "model-comparison.js"):
+        shutil.copyfile(Path(__file__).with_name(name), out / name)
     summary = []
     review_rows = []
     for view, label in VIEWS.items():
@@ -122,12 +159,30 @@ def build(results, out):
     html = f'''<!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>显微影像分割、失效检测与 CPU 部署｜潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script>
-<link rel="stylesheet" href="../../style.css"><script src="shift-gallery.js" defer></script></head>
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="model-comparison.css"><script src="shift-gallery.js" defer></script><script src="model-comparison.js" defer></script></head>
 <body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
 <nav aria-label="主导航"><a href="../">作品索引</a><a href="{REPOSITORY}">GitHub 代码 ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading"><p class="eyebrow">02 / 显微图像算法 · 合成数据</p>
 <h1>显微影像分割、失效检测与 CPU 部署</h1><p class="abstract">在同一批合成视野上比较 OpenCV、从零训练的 Tiny U-Net、冻结 DINOv2 加轻量分割头。组合退化同时考察前景重叠、小目标覆盖与人工复核成本。</p>
 {external}</header>
+<section class="model-comparison" id="compare" aria-labelledby="compare-title">
+<h2 id="compare-title">同一个视野，模型各漏了什么？</h2>
+<p>切换留出的退化合成视野或对照模型。红色标出漏检，可以同时看整体重叠和小目标检出。</p>
+<div class="model-tools">
+<label for="model-field">视野 <select id="model-field">{field_options}</select></label>
+<label for="model-alternative">对照模型 <select id="model-alternative"><option value="frozen_dino">DINOv2 + head</option><option value="opencv">OpenCV</option></select></label>
+</div>
+<div class="model-panels">
+<figure><img id="model-input" src="model-comparison/{first_group}-input.png" alt="合成显微原图" width="64" height="64"><figcaption>原图</figcaption></figure>
+<figure><img id="model-left" src="model-comparison/{first_group}-tiny_unet.png" alt="Tiny U-Net 分割与参考掩膜的差异" width="64" height="64">
+<figcaption>Tiny U-Net <span class="model-scores"><span>Dice <b id="model-left-dice">{first_models["tiny_unet"]["dice"]}</b></span><span>小目标 <b id="model-left-small">{first_models["tiny_unet"]["small"]}</b></span></span></figcaption></figure>
+<figure><img id="model-right" src="model-comparison/{first_group}-frozen_dino.png" alt="对照模型分割与参考掩膜的差异" width="64" height="64">
+<figcaption><span id="model-right-name">DINOv2 + head</span><span class="model-scores"><span>Dice <b id="model-right-dice">{first_models["frozen_dino"]["dice"]}</b></span><span>小目标 <b id="model-right-small">{first_models["frozen_dino"]["small"]}</b></span></span></figcaption></figure>
+</div>
+<div class="model-cover-foot"><ul class="model-legend"><li><i class="model-hit"></i>正确前景</li><li><i class="model-miss"></i>漏检</li><li><i class="model-extra"></i>误检</li></ul>
+<nav aria-label="案例详情"><a href="#review">人工复核 ↘</a><a href="#cpu">CPU 部署 ↘</a></nav></div>
+<script id="model-comparison-data" type="application/json">{json.dumps(comparisons)}</script>
+</section>
 <div class="report-layout"><aside class="report-nav"><nav aria-label="报告目录"><a href="#problem">问题</a><a href="#check">检查</a><a href="#results">结果</a><a href="#review">失效与复核</a><a href="#cpu">CPU 验收</a><a href="#replay">复跑</a></nav></aside><div class="report-body">
 <section class="report-section" id="problem"><h2>问题</h2><p>当成像质量变化时，预训练表示能否比任务专用小模型保住更多小目标？置信度信号能否及时把严重失效交给人工复核？</p></section>
 <section class="report-section" id="check"><h2>检查</h2><p>144 个训练组、48 个选择组、48 个复核校准组和 72 个终测组。终测中，每个视野都有常规图与组合退化图，二者共享真值。组合退化加入方向性模糊、条纹和信号相关噪声。小目标为至多 25 像素的独立参考区域，覆盖至少一半视为检出。</p>
