@@ -34,6 +34,30 @@
         </div>
     </section>
 
+    <section class="featured showcase-work" aria-labelledby="structure-series-title">
+        <div class="featured-heading"><h2 id="structure-series-title">精选项目演示</h2><a href="works/">作品索引 ↗</a></div>
+        <div class="showcase-grid">
+            <article>
+                <a class="showcase-image" href="works/microscopy-segmentation/#compare"><img src="works/microscopy-segmentation/comparison-preview.png" alt="同一合成显微视野的原图与两种分割模型" width="1215" height="405" loading="lazy"></a>
+                <div class="showcase-detail">
+                    <p class="eyebrow">影像 AI 与部署</p>
+                    <h3><a href="works/microscopy-segmentation/#compare">看模型漏掉了什么 ↗</a></h3>
+                    <p>在同一合成视野对照漏检，再查看同一权重的 CPU 推理对照。</p>
+                    <a class="showcase-evidence" href="works/microscopy-segmentation/#cpu">查看 CPU 部署验收 ↗</a>
+                </div>
+            </article>
+            <article>
+                <a class="showcase-image" href="works/gauge-rr-drift/#demo"><img src="works/gauge-rr-drift/measurement-preview.png" alt="施加偏差后三维测点整体升高，重复性指标保持不变" width="1064" height="289" loading="lazy"></a>
+                <div class="showcase-detail">
+                    <p class="eyebrow">测量系统与器件工程</p>
+                    <h3><a href="works/gauge-rr-drift/#demo">看读数稳定时，量具为何仍可能偏高 ↗</a></h3>
+                    <p>施加 +0.160 mm 固定偏差，观察三维测点升高，Gauge R&amp;R 仍是 10.29%。</p>
+                    <a class="showcase-evidence" href="works/#measurement-mems">查看器件建模分支 ↗</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <section class="showcase-skills" id="skills" aria-labelledby="skills-title">
         <h2 id="skills-title">技能与应用</h2>
         <div class="skill-grid">
@@ -42,44 +66,6 @@
             <a href="works/sec-stability/#integration-demo"><strong>生物分析数据可视化</strong><span>Python · NumPy · Matplotlib</span><p>用保留时间对齐复核色谱峰面积和批次变化。</p><span class="skill-link">看色谱演示 ↗</span></a>
             <a href="works/clinical-data-uat/#walkthrough"><strong>数据质控与验收</strong><span>Python · SQLite · UAT</span><p>识别异常记录，回放修正与放行决定。</p><span class="skill-link">看质控演示 ↗</span></a>
             <a href="works/gauge-rr-drift/#demo"><strong>测量系统分析</strong><span>Gauge R&amp;R · 控制图</span><p>区分读数的重复性与相对参考值的偏移。</p><span class="skill-link">试加测量偏差 ↗</span></a>
-        </div>
-    </section>
-
-    <section class="featured showcase-work" aria-labelledby="structure-series-title">
-        <div class="featured-heading"><h2 id="structure-series-title">更多项目演示</h2><a href="works/">作品索引 ↗</a></div>
-        <div class="showcase-grid">
-            <article>
-                <a class="showcase-image" href="works/microscopy-segmentation/#compare"><img src="works/microscopy-segmentation/comparison-preview.png" alt="同一合成显微视野的原图与两种分割模型" width="1215" height="405" loading="lazy"></a>
-                <div class="showcase-detail">
-                    <p class="eyebrow">影像 AI 与部署</p>
-                    <h3><a href="works/microscopy-segmentation/#compare">看模型漏掉了什么 ↗</a></h3>
-                    <p>在同一合成视野切换模型。默认示例里，整体重叠分数更高的模型漏掉了全部三个小目标。</p>
-                </div>
-            </article>
-            <article>
-                <a class="showcase-image" href="works/sec-stability/#integration-demo"><img src="works/sec-stability/integration-preview.png" alt="SEC 色谱曲线和积分前后的批次变化" width="1110" height="507" loading="lazy"></a>
-                <div class="showcase-detail">
-                    <p class="eyebrow">生物制品表征</p>
-                    <h3><a href="works/sec-stability/#integration-demo">看色谱漂移如何反转结论 ↗</a></h3>
-                    <p>切换批次，对照固定积分和峰位对齐。原来看似下降的早峰，对齐后显示增长。</p>
-                </div>
-            </article>
-            <article>
-                <a class="showcase-image showcase-wide-preview" href="works/clinical-data-uat/#walkthrough"><img src="works/clinical-data-uat/walkthrough-preview.png" alt="临床数据规则覆盖、字段差异和放行状态" loading="lazy"></a>
-                <div class="showcase-detail">
-                    <p class="eyebrow">数据质控与验收</p>
-                    <h3><a href="works/clinical-data-uat/#walkthrough">看一条错误记录如何阻止放行 ↗</a></h3>
-                    <p>选择异常记录，对照字段修正前后，再从暂缓切换到复查放行。</p>
-                </div>
-            </article>
-            <article>
-                <a class="showcase-image showcase-wide-preview" href="works/gauge-rr-drift/#demo"><img src="works/gauge-rr-drift/measurement-preview.png" alt="三维测量轨迹与参考值漂移" loading="lazy"></a>
-                <div class="showcase-detail">
-                    <p class="eyebrow">测量系统与器件工程</p>
-                    <h3><a href="works/gauge-rr-drift/#demo">看读数稳定时，量具为何仍可能偏高 ↗</a></h3>
-                    <p>施加 +0.160 mm 固定偏差，观察三维测点升高，Gauge R&R 仍是 10.29%。</p>
-                </div>
-            </article>
         </div>
     </section>
 

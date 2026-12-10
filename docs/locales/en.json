@@ -906,5 +906,10 @@
   "筛查结果": "QC outcome",
   "合成读数。A、B 各 3 个样本，筛查后每组保留 2 个。": "Synthetic readings. Both groups start with three samples and retain two after screening.",
   "对照筛查前后 ↗": "Compare before and after screening ↗",
-  "重复变异 CV": "Replicate CV"
+  "重复变异 CV": "Replicate CV",
+  "精选项目演示": "Selected demonstrations",
+  "在同一合成视野对照漏检，再查看同一权重的 CPU 推理对照。": "Compare missed targets on the same synthetic field, then inspect CPU inference comparisons using identical weights.",
+  "查看 CPU 部署验收 ↗": "Inspect CPU deployment checks ↗",
+  "施加偏差后三维测点整体升高，重复性指标保持不变": "3D measurement points rise after adding bias while repeatability stays the same",
+  "查看器件建模分支 ↗": "Explore device modeling ↗"
 }
