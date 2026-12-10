@@ -911,5 +911,16 @@
   "在同一合成视野对照漏检，再查看同一权重的 CPU 推理对照。": "Compare missed targets on the same synthetic field, then inspect CPU inference comparisons using identical weights.",
   "查看 CPU 部署验收 ↗": "Inspect CPU deployment checks ↗",
   "施加偏差后三维测点整体升高，重复性指标保持不变": "3D measurement points rise after adding bias while repeatability stays the same",
-  "查看器件建模分支 ↗": "Explore device modeling ↗"
+  "查看器件建模分支 ↗": "Explore device modeling ↗",
+  "面积一样，重叠还一样吗？": "Same area, same overlap?",
+  "拖动滑块，沿 X 轴平移绿色掩膜。原始面积保持不变。": "Drag the slider to shift the green mask along X. Its original area stays the same.",
+  "X 轴偏移": "X-axis offset",
+  "回到对齐": "Reset alignment",
+  "跳到 12 px": "Jump to 12 px",
+  "两个掩膜各有": "Pixels per mask",
+  "重叠像素": "Overlapping pixels",
+  "移出画面的像素": "Pixels shifted outside the frame",
+  "像素间距 0.8 mm。移出画面的像素仍计入并集，避免裁剪抬高重叠分数。": "Pixel spacing is 0.8 mm. Off-frame pixels remain in the union so clipping cannot inflate overlap.",
+  "查看静态掩膜图": "View static mask figures",
+  "平移掩膜并核对重叠 ↗": "Shift the mask and inspect overlap ↗"
 }

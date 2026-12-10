@@ -9,6 +9,7 @@ from .optics import demo_data as optics_demo_data
 from .group_split import demo_data as split_demo_data
 from .assay import demo_data as assay_demo_data
 from pathlib import Path
+from mask_alignment import replay as mask_replay
 from .export import generate
 from .portfolio_index import render_index
 
@@ -302,6 +303,28 @@ def assay_demo(value):
 </section>'''
 
 
+def mask_demo(_value):
+    graphic, steps = mask_replay()
+    payload = json.dumps(steps, separators=(",", ":"))
+    return f'''<section id="interactive-mask" class="mask-replay" aria-labelledby="mask-title">
+<h2 id="mask-title">面积一样，重叠还一样吗？</h2>
+<p>拖动滑块，沿 X 轴平移绿色掩膜。原始面积保持不变。</p>
+<div class="mask-controls"><label for="mask-offset">X 轴偏移 <input id="mask-offset" type="range" min="0" max="40" value="12"></label>
+<output id="mask-offset-value" for="mask-offset">12 px</output>
+<button type="button" id="mask-reset">回到对齐</button><button type="button" id="mask-example">跳到 12 px</button></div>
+<div class="mask-stage"><figure>{graphic}
+<figcaption><span><i class="key reference"></i>参考掩膜</span><span><i class="key mask"></i>待核验掩膜</span></figcaption></figure>
+<dl class="mask-metrics" aria-live="polite">
+<div><dt>交并比 IoU</dt><dd id="mask-iou">0.273</dd></div>
+<div><dt>两个掩膜各有</dt><dd id="mask-area">{steps[12]["reference_pixels"]} px</dd></div>
+<div><dt>交集 / 并集</dt><dd id="mask-intersection">{steps[12]["intersection_pixels"]} / {steps[12]["union_pixels"]} px</dd></div>
+<div><dt>移出画面的像素</dt><dd id="mask-outside">0 px</dd></div>
+</dl>
+</div><p class="mask-note">像素间距 0.8 mm。移出画面的像素仍计入并集，避免裁剪抬高重叠分数。</p>
+<noscript><a href="#figure">查看静态掩膜图</a></noscript>
+<script id="mask-replay-data" type="application/json">{payload}</script></section>'''
+
+
 def publish_case(slug, number, settings, value, directory):
     title, category, question, method, boundary = settings
     if slug == "mask":
@@ -311,35 +334,6 @@ def publish_case(slug, number, settings, value, directory):
          <figure><img src="../../example/aligned.svg" alt="对齐时参考掩膜与待核验掩膜完全重叠"><figcaption>A　坐标对齐</figcaption></figure>
          <figure><img src="{image}" alt="偏移时两掩膜部分重叠"><figcaption>B　原点偏移 12 px</figcaption></figure>
         </div><p class="figure-note">{boundary}</p>'''
-        plot += '''
-<section id="interactive-mask" class="case" data-case-root="../../example/" aria-labelledby="case-title">
-        <div class="case-intro">
-            <div><p class="eyebrow">独立合成演示</p><h2 id="case-title">面积相同，<br>位置呢？</h2></div>
-            <div class="case-question"><h3>问题</h3><p>两个掩膜各有相同数量的像素。如果原点不同，只比较面积就会错过空间偏移。切换下面两个状态，比较叠加图与交并比。</p></div>
-        </div>
-
-        <div class="experiment">
-            <figure class="check-figure">
-                <img id="overlay" src="../../example/shifted.svg" alt="参考与待核验掩膜部分重叠" width="760" height="596">
-                <figcaption class="figure-key"><i class="key reference"></i>参考掩膜 <i class="key mask"></i>待核验掩膜</figcaption>
-            </figure>
-            <div class="experiment-copy">
-                <h3>检查</h3>
-                <div class="case-buttons" role="group" aria-label="掩膜状态">
-                    <button type="button" data-case="aligned" aria-pressed="false" disabled>坐标对齐</button>
-                    <button type="button" data-case="shifted" aria-pressed="true" disabled>原点偏移</button>
-                </div>
-                <p>将掩膜投影到参考网格。像素间距为 <strong id="spacing">—</strong>，此时原点沿 X 轴偏移 <strong id="offset">—</strong>。</p>
-                <h3 class="result-heading">结果</h3>
-                <div id="case-results" aria-live="polite" aria-atomic="true">
-                    <p class="metric"><span id="iou">—</span><span>交并比 IoU</span></p>
-                    <p id="area">正在读取示例结果。</p>
-                </div>
-                <p class="caveat">合成数据。演示仅涵盖同间距、轴对齐网格的整数平移。</p>
-            </div>
-        </div>
-    </section>
-'''
         code_file = "mask_alignment.py"
         command = "python mask_alignment.py --out example-output/mask"
         json_url = "../../example/result.json"
@@ -364,7 +358,7 @@ def publish_case(slug, number, settings, value, directory):
     input_note, check_note, limitations = NOTES[slug]
     test_file, test_class = TESTS[slug]
     test_command = f"python -m unittest discover -s tests -k {test_class} -v"
-    demos = {"pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo, "optics": optics_demo, "group_split": split_demo, "biotables": trace_demo, "assay": assay_demo}
+    demos = {"mask": mask_demo, "pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo, "optics": optics_demo, "group_split": split_demo, "biotables": trace_demo, "assay": assay_demo}
     demo = "\n " + demos[slug](value) if slug in demos else ""
     body = f'''<article class="work-article">
  <header class="work-heading report-heading"><p class="eyebrow">{number:02} / {category}</p><h1>{title}</h1><p class="abstract">{summary}</p></header>{demo}
@@ -386,7 +380,7 @@ def publish_case(slug, number, settings, value, directory):
   </div>
  </div>
 </article>'''
-    scripts = '<script src="../../site.js" defer></script>' if slug == "mask" else ""
+    scripts = ""
     if slug in demos:
         scripts = f'<link rel="stylesheet" href="../../{slug}-demo.css"><script src="../../{slug}-demo.js" defer></script>'
     write(directory/"index.html",shell(title,body,"../../",scripts))

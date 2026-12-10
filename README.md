@@ -54,7 +54,7 @@ python -m projects.export group_split --out example-output/group_split
 
 | 作品 | 可复跑的检查 | 预期结果 |
 | --- | --- | --- |
-| **合成影像掩膜空间核验** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/mask/) · [代码](mask_alignment.py) · [图](docs/example/shifted.svg) · [JSON](docs/example/result.json) | 生成等面积掩膜，按网格原点差投影，逐像素计算交并比。 | 各 364 像素；偏移 12 px 后交并比由 1.000 降至 0.273。 |
+| **合成影像掩膜空间核验** · [交互核验](https://yanpan2003.github.io/biomedical-ai-portfolio/works/mask/#interactive-mask) · [代码](mask_alignment.py) · [图](docs/example/shifted.svg) · [JSON](docs/example/result.json) | 生成等面积掩膜，按网格原点差投影，逐像素计算交并比。 | 各 364 像素；偏移 12 px 后交并比由 1.000 降至 0.273。 |
 | **合成生理信号：采样与事件检出** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/pulse/) · [代码](projects/pulse.py) · [图](docs/works/pulse/figure.svg) · [JSON](docs/works/pulse/result.json) | 生成已知峰位的波形，固定峰值规则，在 ±120 ms 内逐一匹配。 | 12 Hz 完整采样平均时点误差 20.5 ms；加入缺失段后漏检 1 次。 |
 | **电容式 MEMS 加速度计建模** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/mems/) · [代码](projects/mems.py) · [图](docs/works/mems/figure.svg) · [JSON](docs/works/mems/result.json) | 差动平行板小信号模型，扫描刚度和间隙，检查单位与缩放。 | 刚度 1 → 16 N/m 时，灵敏度 72.36 → 4.52 fF/g，带宽参考值 260 → 1040 Hz。 |
 | **计算光学：角谱传播** · [完整报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/optics/) · [代码](projects/optics.py) · [图](docs/works/optics/figure.svg) · [JSON](docs/works/optics/result.json) | 自制相位靶，比较全频谱与限频回传。 | 相位 RMSE 约 0 → 0.143 rad。 |

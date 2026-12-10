@@ -75,13 +75,18 @@ def trace(mask: set[Pixel]) -> str:
     return ''.join(runs)
 
 
-def render(reference: set[Pixel], candidate: set[Pixel], title: str) -> str:
+def render(reference: set[Pixel], candidate: set[Pixel], title: str, interactive_dx=None) -> str:
     grid_lines = ''.join(
         [f'<path d="M{x} 0V96"/>' for x in range(0,129,8)]
         + [f'<path d="M0 {y}H128"/>' for y in range(0,97,8)]
     )
+    interactive = interactive_dx is not None
+    candidate_marker = f' id="mask-moving" transform="translate({interactive_dx} 0)"' if interactive else ""
+    candidate_open = '<g clip-path="url(#mask-grid-clip)">' if interactive else ""
+    candidate_close = '</g>' if interactive else ""
+    clip = '<clipPath id="mask-grid-clip"><rect width="128" height="96"/></clipPath>' if interactive else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="760" height="596" viewBox="0 0 760 596" role="img" aria-label="{escape(title)}">
-<defs>
+<defs>{clip}
  <radialGradient id="scan"><stop stop-color="#9b9c94"/><stop offset=".67" stop-color="#7c817b"/><stop offset="1" stop-color="#454d47"/></radialGradient>
  <radialGradient id="dark"><stop stop-color="#212b26"/><stop offset=".8" stop-color="#303932"/><stop offset="1" stop-color="#555d56"/></radialGradient>
  <pattern id="texture" width="7" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="1" r=".16" fill="#eeeee4"/><circle cx="6" cy="4" r=".23" fill="#171e1a"/></pattern>
@@ -100,7 +105,7 @@ def render(reference: set[Pixel], candidate: set[Pixel], title: str) -> str:
  <g stroke="#e8eade" stroke-width=".14" opacity=".34">{grid_lines}</g>
  <rect width="128" height="96" fill="none" stroke="#a6b3a8" stroke-width=".24"/>
  <path d="{trace(reference)}" fill="#f4f4dc" fill-opacity=".53" stroke="#eef1d8" stroke-width=".075"/>
- <path d="{trace(candidate)}" fill="#69d4a5" fill-opacity=".59" stroke="#9cf0c4" stroke-width=".085"/>
+ {candidate_open}<path{candidate_marker} d="{trace(candidate)}" fill="#69d4a5" fill-opacity=".59" stroke="#9cf0c4" stroke-width=".085"/>{candidate_close}
 </g>
 <g font-family="monospace" font-size="12" fill="#d5e3d5">
  <text x="60" y="562">X 0</text><text x="700" y="562" text-anchor="end">127 PX</text>
@@ -112,10 +117,25 @@ def render(reference: set[Pixel], candidate: set[Pixel], title: str) -> str:
 '''
 
 
+def fixture():
+    grid = Grid(128, 96, .8, (0., 0.))
+    return grid, ellipse(78, 47, 13, 9, grid.columns, grid.rows)
+
+
+def replay():
+    grid, mask = fixture()
+    steps = []
+    for dx in range(41):
+        shift = round(dx * grid.spacing_mm, 1)
+        moved = project(mask, Grid(grid.columns, grid.rows, grid.spacing_mm, (shift, 0.)), grid)
+        outside = sum(not (0 <= x < grid.columns and 0 <= y < grid.rows) for x, y in moved)
+        steps.append({"shift_mm": shift, "outside": outside, **score(mask, moved)})
+    return render(mask, mask, "Synthetic mask alignment", interactive_dx=12), steps
+
+
 def generate(destination: Path) -> dict:
     destination.mkdir(parents=True, exist_ok=True)
-    grid = Grid(128, 96, .8, (0., 0.))
-    mask = ellipse(78, 47, 13, 9, grid.columns, grid.rows)
+    grid, mask = fixture()
     report = {"columns": grid.columns, "rows": grid.rows, "spacing_mm": grid.spacing_mm, "cases": {}}
     for name, pixels in (("aligned", 0), ("shifted", 12)):
         origin = (round(pixels * grid.spacing_mm, 1), 0.)
