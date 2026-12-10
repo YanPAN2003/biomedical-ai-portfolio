@@ -1,0 +1,698 @@
+[
+  {
+    "patch": {
+      "expected": null,
+      "key": "VAL-094-WEEK_4",
+      "replacement": {
+        "date": "2026-07-08",
+        "id": "VAL-094-WEEK_4",
+        "subject": "VAL-094",
+        "visit": "WEEK_4"
+      },
+      "table": "visits"
+    },
+    "query_id": "R01:VAL-094:WEEK_4",
+    "rule": "R01"
+  },
+  {
+    "patch": {
+      "expected": null,
+      "key": "VAL-027-WEEK_4",
+      "replacement": {
+        "date": "2026-08-27",
+        "id": "VAL-027-WEEK_4",
+        "subject": "VAL-027",
+        "visit": "WEEK_4"
+      },
+      "table": "visits"
+    },
+    "query_id": "R01:VAL-027:WEEK_4",
+    "rule": "R01"
+  },
+  {
+    "patch": {
+      "expected": null,
+      "key": "VAL-007-WEEK_4",
+      "replacement": {
+        "date": "2026-07-17",
+        "id": "VAL-007-WEEK_4",
+        "subject": "VAL-007",
+        "visit": "WEEK_4"
+      },
+      "table": "visits"
+    },
+    "query_id": "R01:VAL-007:WEEK_4",
+    "rule": "R01"
+  },
+  {
+    "patch": {
+      "expected": null,
+      "key": "VAL-038-WEEK_4",
+      "replacement": {
+        "date": "2026-08-14",
+        "id": "VAL-038-WEEK_4",
+        "subject": "VAL-038",
+        "visit": "WEEK_4"
+      },
+      "table": "visits"
+    },
+    "query_id": "R01:VAL-038:WEEK_4",
+    "rule": "R01"
+  },
+  {
+    "patch": {
+      "expected": null,
+      "key": "VAL-103-WEEK_4",
+      "replacement": {
+        "date": "2026-07-16",
+        "id": "VAL-103-WEEK_4",
+        "subject": "VAL-103",
+        "visit": "WEEK_4"
+      },
+      "table": "visits"
+    },
+    "query_id": "R01:VAL-103:WEEK_4",
+    "rule": "R01"
+  },
+  {
+    "patch": {
+      "expected": null,
+      "key": "VAL-030-WEEK_4",
+      "replacement": {
+        "date": "2026-08-23",
+        "id": "VAL-030-WEEK_4",
+        "subject": "VAL-030",
+        "visit": "WEEK_4"
+      },
+      "table": "visits"
+    },
+    "query_id": "R01:VAL-030:WEEK_4",
+    "rule": "R01"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-07-21",
+        "id": "VAL-052-WEEK_2-COPY",
+        "subject": "VAL-052",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-052-WEEK_2-COPY",
+      "replacement": null,
+      "table": "visits"
+    },
+    "query_id": "R02:VAL-052:WEEK_2",
+    "rule": "R02"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-07-27",
+        "id": "VAL-002-WEEK_2-COPY",
+        "subject": "VAL-002",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-002-WEEK_2-COPY",
+      "replacement": null,
+      "table": "visits"
+    },
+    "query_id": "R02:VAL-002:WEEK_2",
+    "rule": "R02"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-07-11",
+        "id": "VAL-028-WEEK_2-COPY",
+        "subject": "VAL-028",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-028-WEEK_2-COPY",
+      "replacement": null,
+      "table": "visits"
+    },
+    "query_id": "R02:VAL-028:WEEK_2",
+    "rule": "R02"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-07-13",
+        "id": "VAL-077-WEEK_2-COPY",
+        "subject": "VAL-077",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-077-WEEK_2-COPY",
+      "replacement": null,
+      "table": "visits"
+    },
+    "query_id": "R02:VAL-077:WEEK_2",
+    "rule": "R02"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-07-06",
+        "id": "VAL-079-WEEK_2-COPY",
+        "subject": "VAL-079",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-079-WEEK_2-COPY",
+      "replacement": null,
+      "table": "visits"
+    },
+    "query_id": "R02:VAL-079:WEEK_2",
+    "rule": "R02"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-07-10",
+        "id": "VAL-001-WEEK_2-COPY",
+        "subject": "VAL-001",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-001-WEEK_2-COPY",
+      "replacement": null,
+      "table": "visits"
+    },
+    "query_id": "R02:VAL-001:WEEK_2",
+    "rule": "R02"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-119-WEEK_2",
+        "subject": "VAL-119",
+        "unit": "mAU",
+        "value": 76.85,
+        "visit_id": "VAL-119-WEEK_2"
+      },
+      "key": "LAB-VAL-119-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-119-WEEK_2",
+        "subject": "VAL-119",
+        "unit": "AU",
+        "value": 76.85,
+        "visit_id": "VAL-119-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R03:VAL-119:LAB-VAL-119-WEEK_2",
+    "rule": "R03"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-061-WEEK_2",
+        "subject": "VAL-061",
+        "unit": "mAU",
+        "value": 28.16,
+        "visit_id": "VAL-061-WEEK_2"
+      },
+      "key": "LAB-VAL-061-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-061-WEEK_2",
+        "subject": "VAL-061",
+        "unit": "AU",
+        "value": 28.16,
+        "visit_id": "VAL-061-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R03:VAL-061:LAB-VAL-061-WEEK_2",
+    "rule": "R03"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-051-WEEK_2",
+        "subject": "VAL-051",
+        "unit": "mAU",
+        "value": 32.04,
+        "visit_id": "VAL-051-WEEK_2"
+      },
+      "key": "LAB-VAL-051-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-051-WEEK_2",
+        "subject": "VAL-051",
+        "unit": "AU",
+        "value": 32.04,
+        "visit_id": "VAL-051-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R03:VAL-051:LAB-VAL-051-WEEK_2",
+    "rule": "R03"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-081-WEEK_2",
+        "subject": "VAL-081",
+        "unit": "mAU",
+        "value": 40.55,
+        "visit_id": "VAL-081-WEEK_2"
+      },
+      "key": "LAB-VAL-081-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-081-WEEK_2",
+        "subject": "VAL-081",
+        "unit": "AU",
+        "value": 40.55,
+        "visit_id": "VAL-081-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R03:VAL-081:LAB-VAL-081-WEEK_2",
+    "rule": "R03"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-062-WEEK_2",
+        "subject": "VAL-062",
+        "unit": "mAU",
+        "value": 51.98,
+        "visit_id": "VAL-062-WEEK_2"
+      },
+      "key": "LAB-VAL-062-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-062-WEEK_2",
+        "subject": "VAL-062",
+        "unit": "AU",
+        "value": 51.98,
+        "visit_id": "VAL-062-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R03:VAL-062:LAB-VAL-062-WEEK_2",
+    "rule": "R03"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-092-WEEK_2",
+        "subject": "VAL-092",
+        "unit": "mAU",
+        "value": 72.51,
+        "visit_id": "VAL-092-WEEK_2"
+      },
+      "key": "LAB-VAL-092-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-092-WEEK_2",
+        "subject": "VAL-092",
+        "unit": "AU",
+        "value": 72.51,
+        "visit_id": "VAL-092-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R03:VAL-092:LAB-VAL-092-WEEK_2",
+    "rule": "R03"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-012-WEEK_2",
+        "subject": "VAL-012",
+        "unit": "AU",
+        "value": null,
+        "visit_id": "VAL-012-WEEK_2"
+      },
+      "key": "LAB-VAL-012-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-012-WEEK_2",
+        "subject": "VAL-012",
+        "unit": "AU",
+        "value": 18.24,
+        "visit_id": "VAL-012-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R04:VAL-012:LAB-VAL-012-WEEK_2",
+    "rule": "R04"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-109-WEEK_2",
+        "subject": "VAL-109",
+        "unit": "AU",
+        "value": null,
+        "visit_id": "VAL-109-WEEK_2"
+      },
+      "key": "LAB-VAL-109-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-109-WEEK_2",
+        "subject": "VAL-109",
+        "unit": "AU",
+        "value": 78.79,
+        "visit_id": "VAL-109-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R04:VAL-109:LAB-VAL-109-WEEK_2",
+    "rule": "R04"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-101-WEEK_2",
+        "subject": "VAL-101",
+        "unit": "AU",
+        "value": null,
+        "visit_id": "VAL-101-WEEK_2"
+      },
+      "key": "LAB-VAL-101-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-101-WEEK_2",
+        "subject": "VAL-101",
+        "unit": "AU",
+        "value": 41.41,
+        "visit_id": "VAL-101-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R04:VAL-101:LAB-VAL-101-WEEK_2",
+    "rule": "R04"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-065-WEEK_2",
+        "subject": "VAL-065",
+        "unit": "AU",
+        "value": null,
+        "visit_id": "VAL-065-WEEK_2"
+      },
+      "key": "LAB-VAL-065-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-065-WEEK_2",
+        "subject": "VAL-065",
+        "unit": "AU",
+        "value": 36.43,
+        "visit_id": "VAL-065-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R04:VAL-065:LAB-VAL-065-WEEK_2",
+    "rule": "R04"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-113-WEEK_2",
+        "subject": "VAL-113",
+        "unit": "AU",
+        "value": null,
+        "visit_id": "VAL-113-WEEK_2"
+      },
+      "key": "LAB-VAL-113-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-113-WEEK_2",
+        "subject": "VAL-113",
+        "unit": "AU",
+        "value": 30.44,
+        "visit_id": "VAL-113-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R04:VAL-113:LAB-VAL-113-WEEK_2",
+    "rule": "R04"
+  },
+  {
+    "patch": {
+      "expected": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-106-WEEK_2",
+        "subject": "VAL-106",
+        "unit": "AU",
+        "value": null,
+        "visit_id": "VAL-106-WEEK_2"
+      },
+      "key": "LAB-VAL-106-WEEK_2",
+      "replacement": {
+        "analyte": "SIM-MARKER",
+        "id": "LAB-VAL-106-WEEK_2",
+        "subject": "VAL-106",
+        "unit": "AU",
+        "value": 11.9,
+        "visit_id": "VAL-106-WEEK_2"
+      },
+      "table": "labs"
+    },
+    "query_id": "R04:VAL-106:LAB-VAL-106-WEEK_2",
+    "rule": "R04"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-07-31",
+        "id": "VAL-009-WEEK_2",
+        "subject": "VAL-009",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-009-WEEK_2",
+      "replacement": {
+        "date": "2026-07-25",
+        "id": "VAL-009-WEEK_2",
+        "subject": "VAL-009",
+        "visit": "WEEK_2"
+      },
+      "table": "visits"
+    },
+    "query_id": "R05:VAL-009:VAL-009-WEEK_2",
+    "rule": "R05"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-07-18",
+        "id": "VAL-115-WEEK_2",
+        "subject": "VAL-115",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-115-WEEK_2",
+      "replacement": {
+        "date": "2026-07-12",
+        "id": "VAL-115-WEEK_2",
+        "subject": "VAL-115",
+        "visit": "WEEK_2"
+      },
+      "table": "visits"
+    },
+    "query_id": "R05:VAL-115:VAL-115-WEEK_2",
+    "rule": "R05"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-08-01",
+        "id": "VAL-026-WEEK_2",
+        "subject": "VAL-026",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-026-WEEK_2",
+      "replacement": {
+        "date": "2026-07-26",
+        "id": "VAL-026-WEEK_2",
+        "subject": "VAL-026",
+        "visit": "WEEK_2"
+      },
+      "table": "visits"
+    },
+    "query_id": "R05:VAL-026:VAL-026-WEEK_2",
+    "rule": "R05"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-08-18",
+        "id": "VAL-091-WEEK_2",
+        "subject": "VAL-091",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-091-WEEK_2",
+      "replacement": {
+        "date": "2026-08-08",
+        "id": "VAL-091-WEEK_2",
+        "subject": "VAL-091",
+        "visit": "WEEK_2"
+      },
+      "table": "visits"
+    },
+    "query_id": "R05:VAL-091:VAL-091-WEEK_2",
+    "rule": "R05"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-06-24",
+        "id": "VAL-010-WEEK_2",
+        "subject": "VAL-010",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-010-WEEK_2",
+      "replacement": {
+        "date": "2026-06-16",
+        "id": "VAL-010-WEEK_2",
+        "subject": "VAL-010",
+        "visit": "WEEK_2"
+      },
+      "table": "visits"
+    },
+    "query_id": "R05:VAL-010:VAL-010-WEEK_2",
+    "rule": "R05"
+  },
+  {
+    "patch": {
+      "expected": {
+        "date": "2026-07-16",
+        "id": "VAL-069-WEEK_2",
+        "subject": "VAL-069",
+        "visit": "WEEK_2"
+      },
+      "key": "VAL-069-WEEK_2",
+      "replacement": {
+        "date": "2026-07-07",
+        "id": "VAL-069-WEEK_2",
+        "subject": "VAL-069",
+        "visit": "WEEK_2"
+      },
+      "table": "visits"
+    },
+    "query_id": "R05:VAL-069:VAL-069-WEEK_2",
+    "rule": "R05"
+  },
+  {
+    "patch": {
+      "expected": {
+        "enrolled": "2026-06-22",
+        "id": "VAL-022",
+        "site": "SITE-04"
+      },
+      "key": "VAL-022",
+      "replacement": {
+        "enrolled": "2026-06-22",
+        "id": "VAL-022",
+        "site": "SITE-01"
+      },
+      "table": "subjects"
+    },
+    "query_id": "R06:VAL-022:VAL-022",
+    "rule": "R06"
+  },
+  {
+    "patch": {
+      "expected": {
+        "enrolled": "2026-06-06",
+        "id": "VAL-085",
+        "site": "SITE-04"
+      },
+      "key": "VAL-085",
+      "replacement": {
+        "enrolled": "2026-06-06",
+        "id": "VAL-085",
+        "site": "SITE-03"
+      },
+      "table": "subjects"
+    },
+    "query_id": "R06:VAL-085:VAL-085",
+    "rule": "R06"
+  },
+  {
+    "patch": {
+      "expected": {
+        "enrolled": "2026-07-22",
+        "id": "VAL-042",
+        "site": "SITE-04"
+      },
+      "key": "VAL-042",
+      "replacement": {
+        "enrolled": "2026-07-22",
+        "id": "VAL-042",
+        "site": "SITE-03"
+      },
+      "table": "subjects"
+    },
+    "query_id": "R06:VAL-042:VAL-042",
+    "rule": "R06"
+  },
+  {
+    "patch": {
+      "expected": {
+        "enrolled": "2026-07-30",
+        "id": "VAL-024",
+        "site": "SITE-04"
+      },
+      "key": "VAL-024",
+      "replacement": {
+        "enrolled": "2026-07-30",
+        "id": "VAL-024",
+        "site": "SITE-03"
+      },
+      "table": "subjects"
+    },
+    "query_id": "R06:VAL-024:VAL-024",
+    "rule": "R06"
+  },
+  {
+    "patch": {
+      "expected": {
+        "enrolled": "2026-06-20",
+        "id": "VAL-083",
+        "site": "SITE-04"
+      },
+      "key": "VAL-083",
+      "replacement": {
+        "enrolled": "2026-06-20",
+        "id": "VAL-083",
+        "site": "SITE-02"
+      },
+      "table": "subjects"
+    },
+    "query_id": "R06:VAL-083:VAL-083",
+    "rule": "R06"
+  },
+  {
+    "patch": {
+      "expected": {
+        "enrolled": "2026-06-17",
+        "id": "VAL-057",
+        "site": "SITE-04"
+      },
+      "key": "VAL-057",
+      "replacement": {
+        "enrolled": "2026-06-17",
+        "id": "VAL-057",
+        "site": "SITE-02"
+      },
+      "table": "subjects"
+    },
+    "query_id": "R06:VAL-057:VAL-057",
+    "rule": "R06"
+  }
+]

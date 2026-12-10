@@ -243,6 +243,14 @@ def main():
                   f"重校准后 OpenCV 和轻量 CNN 误报为 {opencv['false_alarm']}/100 与 {cnn['false_alarm']}/100。报告小缺陷定位与 ONNX 推理。",
                   "optical-defects/inspection-evidence.png"))
 
+    clinical = json.loads((ROOT/"works/clinical-data-uat/results.json").read_text(encoding="utf-8"))
+    index.append(("Clinical Data Quality and Release UAT", "Pharma data systems · English case study", "clinical-data-uat/",
+                  "Can the release detect seeded defects and stay on hold while a critical query is open?",
+                  f"Exact detection: {clinical['release_1']['detected']}/{clinical['injected']} → "
+                  f"{clinical['release_2']['detected']}/{clinical['injected']}. "
+                  f"{clinical['uat_passed']}/{clinical['uat_total']} UAT checks passed.",
+                  "clinical-data-uat/uat-evidence.png"))
+
     reproduce_sections={"microscopy-segmentation/":"replay"}
     items = "".join(
         f'<li id="work-{i:02}"><a class="index-figure" href="{href}" aria-label="{title}"><img src="{figure}" alt="" loading="lazy"></a>'

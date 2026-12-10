@@ -1,0 +1,37 @@
+query_id,rule,subject,title,severity,owner,evidence,state_before,state_after
+R01:VAL-007:WEEK_4,R01,VAL-007,Required visit missing,major,Clinical Operations,VAL-007-WEEK_4,OPEN,CLOSED
+R01:VAL-027:WEEK_4,R01,VAL-027,Required visit missing,major,Clinical Operations,VAL-027-WEEK_4,OPEN,CLOSED
+R01:VAL-030:WEEK_4,R01,VAL-030,Required visit missing,major,Clinical Operations,VAL-030-WEEK_4,OPEN,CLOSED
+R01:VAL-038:WEEK_4,R01,VAL-038,Required visit missing,major,Clinical Operations,VAL-038-WEEK_4,OPEN,CLOSED
+R01:VAL-094:WEEK_4,R01,VAL-094,Required visit missing,major,Clinical Operations,VAL-094-WEEK_4,OPEN,CLOSED
+R01:VAL-103:WEEK_4,R01,VAL-103,Required visit missing,major,Clinical Operations,VAL-103-WEEK_4,OPEN,CLOSED
+R02:VAL-001:WEEK_2,R02,VAL-001,Duplicate visit record,major,Clinical Operations,"VAL-001-WEEK_2, VAL-001-WEEK_2-COPY",OPEN,CLOSED
+R02:VAL-002:WEEK_2,R02,VAL-002,Duplicate visit record,major,Clinical Operations,"VAL-002-WEEK_2, VAL-002-WEEK_2-COPY",OPEN,CLOSED
+R02:VAL-028:WEEK_2,R02,VAL-028,Duplicate visit record,major,Clinical Operations,"VAL-028-WEEK_2, VAL-028-WEEK_2-COPY",OPEN,CLOSED
+R02:VAL-052:WEEK_2,R02,VAL-052,Duplicate visit record,major,Clinical Operations,"VAL-052-WEEK_2, VAL-052-WEEK_2-COPY",OPEN,CLOSED
+R02:VAL-077:WEEK_2,R02,VAL-077,Duplicate visit record,major,Clinical Operations,"VAL-077-WEEK_2, VAL-077-WEEK_2-COPY",OPEN,CLOSED
+R02:VAL-079:WEEK_2,R02,VAL-079,Duplicate visit record,major,Clinical Operations,"VAL-079-WEEK_2, VAL-079-WEEK_2-COPY",OPEN,CLOSED
+R03:VAL-051:LAB-VAL-051-WEEK_2,R03,VAL-051,Laboratory unit mismatch,critical,Central Lab,LAB-VAL-051-WEEK_2: mAU,OPEN,CLOSED
+R03:VAL-061:LAB-VAL-061-WEEK_2,R03,VAL-061,Laboratory unit mismatch,critical,Central Lab,LAB-VAL-061-WEEK_2: mAU,OPEN,CLOSED
+R03:VAL-062:LAB-VAL-062-WEEK_2,R03,VAL-062,Laboratory unit mismatch,critical,Central Lab,LAB-VAL-062-WEEK_2: mAU,OPEN,CLOSED
+R03:VAL-081:LAB-VAL-081-WEEK_2,R03,VAL-081,Laboratory unit mismatch,critical,Central Lab,LAB-VAL-081-WEEK_2: mAU,OPEN,CLOSED
+R03:VAL-092:LAB-VAL-092-WEEK_2,R03,VAL-092,Laboratory unit mismatch,critical,Central Lab,LAB-VAL-092-WEEK_2: mAU,OPEN,CLOSED
+R03:VAL-119:LAB-VAL-119-WEEK_2,R03,VAL-119,Laboratory unit mismatch,critical,Central Lab,LAB-VAL-119-WEEK_2: mAU,OPEN,CLOSED
+R04:VAL-012:LAB-VAL-012-WEEK_2,R04,VAL-012,Laboratory result missing,critical,Central Lab,LAB-VAL-012-WEEK_2: result is null,OPEN,CLOSED
+R04:VAL-065:LAB-VAL-065-WEEK_2,R04,VAL-065,Laboratory result missing,critical,Central Lab,LAB-VAL-065-WEEK_2: result is null,OPEN,CLOSED
+R04:VAL-101:LAB-VAL-101-WEEK_2,R04,VAL-101,Laboratory result missing,critical,Central Lab,LAB-VAL-101-WEEK_2: result is null,OPEN,CLOSED
+R04:VAL-106:LAB-VAL-106-WEEK_2,R04,VAL-106,Laboratory result missing,critical,Central Lab,LAB-VAL-106-WEEK_2: result is null,OPEN,CLOSED
+R04:VAL-109:LAB-VAL-109-WEEK_2,R04,VAL-109,Laboratory result missing,critical,Central Lab,LAB-VAL-109-WEEK_2: result is null,OPEN,CLOSED
+R04:VAL-113:LAB-VAL-113-WEEK_2,R04,VAL-113,Laboratory result missing,critical,Central Lab,LAB-VAL-113-WEEK_2: result is null,OPEN,CLOSED
+R05:VAL-009:VAL-009-WEEK_2,R05,VAL-009,Visit outside the scheduled window,major,Clinical Operations,VAL-009-WEEK_2: date 2026-07-31 (scheduled +14 days),OPEN,CLOSED
+R05:VAL-010:VAL-010-WEEK_2,R05,VAL-010,Visit outside the scheduled window,major,Clinical Operations,VAL-010-WEEK_2: date 2026-06-24 (scheduled +14 days),OPEN,CLOSED
+R05:VAL-026:VAL-026-WEEK_2,R05,VAL-026,Visit outside the scheduled window,major,Clinical Operations,VAL-026-WEEK_2: date 2026-08-01 (scheduled +14 days),OPEN,CLOSED
+R05:VAL-069:VAL-069-WEEK_2,R05,VAL-069,Visit outside the scheduled window,major,Clinical Operations,VAL-069-WEEK_2: date 2026-07-16 (scheduled +14 days),OPEN,CLOSED
+R05:VAL-091:VAL-091-WEEK_2,R05,VAL-091,Visit outside the scheduled window,major,Clinical Operations,VAL-091-WEEK_2: date 2026-08-18 (scheduled +14 days),OPEN,CLOSED
+R05:VAL-115:VAL-115-WEEK_2,R05,VAL-115,Visit outside the scheduled window,major,Clinical Operations,VAL-115-WEEK_2: date 2026-07-18 (scheduled +14 days),OPEN,CLOSED
+R06:VAL-022:VAL-022,R06,VAL-022,Site outside valid master data,critical,Master Data,SITE-04: not active in site master,OPEN,CLOSED
+R06:VAL-024:VAL-024,R06,VAL-024,Site outside valid master data,critical,Master Data,SITE-04: not active in site master,OPEN,CLOSED
+R06:VAL-042:VAL-042,R06,VAL-042,Site outside valid master data,critical,Master Data,SITE-04: not active in site master,OPEN,CLOSED
+R06:VAL-057:VAL-057,R06,VAL-057,Site outside valid master data,critical,Master Data,SITE-04: not active in site master,OPEN,CLOSED
+R06:VAL-083:VAL-083,R06,VAL-083,Site outside valid master data,critical,Master Data,SITE-04: not active in site master,OPEN,CLOSED
+R06:VAL-085:VAL-085,R06,VAL-085,Site outside valid master data,critical,Master Data,SITE-04: not active in site master,OPEN,CLOSED

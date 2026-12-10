@@ -1,0 +1,15 @@
+id,test,acceptance,observed,status
+UAT-01,Required visit missing,All 6 injected defects detected,6/6 exact query matches,PASS
+UAT-02,Duplicate visit record,All 6 injected defects detected,6/6 exact query matches,PASS
+UAT-03,Laboratory unit mismatch,All 6 injected defects detected,6/6 exact query matches,PASS
+UAT-04,Laboratory result missing,All 6 injected defects detected,6/6 exact query matches,PASS
+UAT-05,Visit outside the scheduled window,All 6 injected defects detected,6/6 exact query matches,PASS
+UAT-06,Site outside valid master data,All 6 injected defects detected,6/6 exact query matches,PASS
+UAT-07,Clean cohort false alerts,0 alerts,0,PASS
+UAT-08,Release gate before correction,HOLD,HOLD,PASS
+UAT-09,A deliberately unresolved critical query,HOLD; query remains OPEN,HOLD; OPEN,PASS
+UAT-10,Release gate after approved corrections,PASS; zero remaining,PASS; 0 remaining,PASS
+UAT-11,Close only after fresh checks,36 closures,36,PASS
+UAT-12,Reject stale corrections,Second write rejected,rejected,PASS
+UAT-13,Detect changed audit evidence,Original valid; edited log rejected,True; False,PASS
+UAT-14,Do not trust the baseline blind spot,Release 1 misses 4 rule families,4,PASS

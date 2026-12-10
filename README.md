@@ -10,6 +10,10 @@
 | 14 条晶体链验证对实验参考的敏感性，另做构象的研究级留出验证。 | 用相同标注量比较传统算法、轻量模型与冻结视觉骨干，测量失效复核代价和 ONNX CPU 推理表现。 | 同一盲测方案下对照固定规则与真实模型。附三种子评测和逐步回放。 |
 | [三维展台与报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/protein-validation/) · [代码与结果](research/protein-multireference/) | [漂移评估与失败图例](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/) · [训练、复核与 ONNX 验收](research/microscopy-segmentation/) | [实测结果与运行回放](https://yanpan2003.github.io/biomedical-ai-portfolio/works/qc-agent/) · [代码与本地 API](research/qc-agent/) |
 
+### Pharma data systems
+
+**Clinical Data Quality and Release UAT**. Tested two SQLite releases on the same fictional clinical dataset. Exact defect detection rose from 12/36 to 36/36. The release stayed on hold with a critical query outstanding. All 14 UAT scenarios passed. [English report and query replay](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/) · [Code and reproduction](research/clinical-data-uat/)
+
 显微分割、科研质控 Agent、光学缺陷与其他工程案例使用合成数据。蛋白项目复核公开结构。
 
 ## 在干净克隆中复跑

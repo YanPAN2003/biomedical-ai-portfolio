@@ -1,0 +1,123 @@
+{
+  "audit_events": 108,
+  "audit_head": "8d6eabaaaedb42baae78e097f6314bf92ecf80bb9b6580ec10e51fbdfe196c66",
+  "clean_false_alerts": 0,
+  "closed": 36,
+  "cohort": "holdout",
+  "fixture_sha256": "e4a6a7eb5b99146350a5776fee50a3c637ecb79aa5a5b834950054a5f5da2325",
+  "gate_after": "PASS",
+  "gate_before": "HOLD",
+  "gate_partial": "HOLD",
+  "injected": 36,
+  "open_after": 0,
+  "open_partial": 1,
+  "release_1": {
+    "detected": 12,
+    "expected": 36,
+    "false_alerts": 0,
+    "missed_ids": [
+      "R01:VAL-007:WEEK_4",
+      "R01:VAL-027:WEEK_4",
+      "R01:VAL-030:WEEK_4",
+      "R01:VAL-038:WEEK_4",
+      "R01:VAL-094:WEEK_4",
+      "R01:VAL-103:WEEK_4",
+      "R03:VAL-051:LAB-VAL-051-WEEK_2",
+      "R03:VAL-061:LAB-VAL-061-WEEK_2",
+      "R03:VAL-062:LAB-VAL-062-WEEK_2",
+      "R03:VAL-081:LAB-VAL-081-WEEK_2",
+      "R03:VAL-092:LAB-VAL-092-WEEK_2",
+      "R03:VAL-119:LAB-VAL-119-WEEK_2",
+      "R05:VAL-009:VAL-009-WEEK_2",
+      "R05:VAL-010:VAL-010-WEEK_2",
+      "R05:VAL-026:VAL-026-WEEK_2",
+      "R05:VAL-069:VAL-069-WEEK_2",
+      "R05:VAL-091:VAL-091-WEEK_2",
+      "R05:VAL-115:VAL-115-WEEK_2",
+      "R06:VAL-022:VAL-022",
+      "R06:VAL-024:VAL-024",
+      "R06:VAL-042:VAL-042",
+      "R06:VAL-057:VAL-057",
+      "R06:VAL-083:VAL-083",
+      "R06:VAL-085:VAL-085"
+    ],
+    "unexpected_ids": []
+  },
+  "release_2": {
+    "detected": 36,
+    "expected": 36,
+    "false_alerts": 0,
+    "missed_ids": [],
+    "unexpected_ids": []
+  },
+  "rows_before": {
+    "labs": 240,
+    "sites": 4,
+    "subjects": 120,
+    "visits": 360
+  },
+  "rules": [
+    {
+      "description": "Required visit missing",
+      "injected": 6,
+      "open_after_recheck": 0,
+      "owner": "Clinical Operations",
+      "release_1": 0,
+      "release_2": 6,
+      "rule": "R01",
+      "severity": "major"
+    },
+    {
+      "description": "Duplicate visit record",
+      "injected": 6,
+      "open_after_recheck": 0,
+      "owner": "Clinical Operations",
+      "release_1": 6,
+      "release_2": 6,
+      "rule": "R02",
+      "severity": "major"
+    },
+    {
+      "description": "Laboratory unit mismatch",
+      "injected": 6,
+      "open_after_recheck": 0,
+      "owner": "Central Lab",
+      "release_1": 0,
+      "release_2": 6,
+      "rule": "R03",
+      "severity": "critical"
+    },
+    {
+      "description": "Laboratory result missing",
+      "injected": 6,
+      "open_after_recheck": 0,
+      "owner": "Central Lab",
+      "release_1": 6,
+      "release_2": 6,
+      "rule": "R04",
+      "severity": "critical"
+    },
+    {
+      "description": "Visit outside the scheduled window",
+      "injected": 6,
+      "open_after_recheck": 0,
+      "owner": "Clinical Operations",
+      "release_1": 0,
+      "release_2": 6,
+      "rule": "R05",
+      "severity": "major"
+    },
+    {
+      "description": "Site outside valid master data",
+      "injected": 6,
+      "open_after_recheck": 0,
+      "owner": "Master Data",
+      "release_1": 0,
+      "release_2": 6,
+      "rule": "R06",
+      "severity": "critical"
+    }
+  ],
+  "uat_passed": 14,
+  "uat_total": 14
+}
