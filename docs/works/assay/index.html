@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>实验数据质控：空白与技术重复 · 潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script>
-<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../assay-demo.css"><script src="../../assay-demo.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
@@ -14,6 +14,30 @@
 </header>
 <main class="wrap" id="main"><article class="work-article">
  <header class="work-heading report-heading"><p class="eyebrow">10 / 测量质控 · 合成生化读数</p><h1>实验数据质控：空白与技术重复</h1><p class="abstract">纳入全部样本时，A 与 B 的均值分别为 0.607 和 0.560；剔除带异常标签的样本后，均值为 0.446 和 0.576，排序翻转。</p></header>
+ <section class="assay-demo" id="assay-demo" aria-labelledby="assay-demo-title">
+<h2 id="assay-demo-title">哪组读数更高？先看哪些样本进了汇总</h2>
+<p>两个汇总都扣除同一空白。切换质控筛查，再点一个样本查看两次原始读数。</p>
+<div class="assay-mode" role="group" aria-label="汇总方式">
+<button type="button" data-assay-mode="all" aria-pressed="true">全部样本</button>
+<button type="button" data-assay-mode="qc" aria-pressed="false">仅通过质控</button>
+</div>
+<div class="assay-demo-layout"><div class="assay-aggregate">
+<h3>扣除空白后的组均值</h3>
+<div class="assay-bar" id="assay-a"><span>A</span><div><i></i></div><output id="assay-a-mean"></output></div>
+<div class="assay-bar" id="assay-b"><span>B</span><div><i></i></div><output id="assay-b-mean"></output></div>
+<p class="assay-scale">0 <span>0.70 a.u.</span></p>
+<p id="assay-order" role="status"></p></div>
+<div class="assay-inspector"><h3>样本复核</h3>
+<div class="assay-samples" role="group" aria-label="选择样本"><button type="button" data-assay-sample="A1" aria-pressed="false">A1</button><button type="button" data-assay-sample="A2" aria-pressed="false">A2</button><button type="button" data-assay-sample="A3" aria-pressed="true">A3</button><button type="button" data-assay-sample="B1" aria-pressed="false">B1</button><button type="button" data-assay-sample="B2" aria-pressed="false">B2</button><button type="button" data-assay-sample="B3" aria-pressed="false">B3</button></div>
+<dl><div><dt>两次原始读数</dt><dd id="assay-readings"></dd></div>
+<div><dt>重复变异 CV</dt><dd id="assay-cv"></dd></div>
+<div><dt>筛查结果</dt><dd id="assay-reason"></dd></div></dl>
+<p id="assay-membership" role="status"></p>
+</div></div>
+<p class="assay-demo-note">合成读数。A、B 各 3 个样本，筛查后每组保留 2 个。</p>
+<noscript><a href="#results">查看静态核对记录</a></noscript>
+<script id="assay-demo-data" type="application/json">{"blank_mean":0.051667,"upper_limit":1.2,"max_cv":0.12,"groups":{"A":{"raw_group_mean":0.60667,"accepted_group_mean":0.44583,"accepted_samples":2,"input_samples":3},"B":{"raw_group_mean":0.56,"accepted_group_mean":0.57583,"accepted_samples":2,"input_samples":3}},"audit":[{"group":"A","sample":"A1","raw_readings":[0.47,0.49],"flags":[],"cv":0.03301665904372987},{"group":"A","sample":"A2","raw_readings":[0.52,0.51],"flags":[],"cv":0.015261297435680894},{"group":"A","sample":"A3","raw_readings":[0.52,1.44],"flags":["above_calibration","replicate_cv"],"cv":0.7007593235457347},{"group":"B","sample":"B1","raw_readings":[0.64,0.65],"flags":[],"cv":0.011917530019998},{"group":"B","sample":"B2","raw_readings":[0.6,0.62],"flags":[],"cv":0.025329198132055454},{"group":"B","sample":"B3","raw_readings":[0.37,0.79],"flags":["replicate_cv"],"cv":0.5621164317318927}]}</script>
+</section>
  <div class="report-layout">
   <aside class="report-nav"><nav aria-label="报告目录">
    <a href="#question">问题与输入</a><a href="#protocol">检查方法</a><a href="#figure">图形证据</a>

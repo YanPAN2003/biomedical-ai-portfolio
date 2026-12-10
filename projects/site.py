@@ -7,6 +7,7 @@ from .reliability import demo_data as reliability_demo_data, threshold_detail
 from .pulse import demo_data as pulse_demo_data
 from .optics import demo_data as optics_demo_data
 from .group_split import demo_data as split_demo_data
+from .assay import demo_data as assay_demo_data
 from pathlib import Path
 from .export import generate
 from .portfolio_index import render_index
@@ -270,6 +271,37 @@ def trace_demo(value):
 </section>'''
 
 
+def assay_demo(value):
+    payload = json.dumps(assay_demo_data(value), separators=(",", ":"))
+    choices = "".join(f'<button type="button" data-assay-sample="{row["sample"]}" '
+                      f'aria-pressed="{str(row["sample"]=="A3").lower()}">{row["sample"]}</button>'
+                      for row in value["audit"])
+    return f'''<section class="assay-demo" id="assay-demo" aria-labelledby="assay-demo-title">
+<h2 id="assay-demo-title">哪组读数更高？先看哪些样本进了汇总</h2>
+<p>两个汇总都扣除同一空白。切换质控筛查，再点一个样本查看两次原始读数。</p>
+<div class="assay-mode" role="group" aria-label="汇总方式">
+<button type="button" data-assay-mode="all" aria-pressed="true">全部样本</button>
+<button type="button" data-assay-mode="qc" aria-pressed="false">仅通过质控</button>
+</div>
+<div class="assay-demo-layout"><div class="assay-aggregate">
+<h3>扣除空白后的组均值</h3>
+<div class="assay-bar" id="assay-a"><span>A</span><div><i></i></div><output id="assay-a-mean"></output></div>
+<div class="assay-bar" id="assay-b"><span>B</span><div><i></i></div><output id="assay-b-mean"></output></div>
+<p class="assay-scale">0 <span>0.70 a.u.</span></p>
+<p id="assay-order" role="status"></p></div>
+<div class="assay-inspector"><h3>样本复核</h3>
+<div class="assay-samples" role="group" aria-label="选择样本">{choices}</div>
+<dl><div><dt>两次原始读数</dt><dd id="assay-readings"></dd></div>
+<div><dt>重复变异 CV</dt><dd id="assay-cv"></dd></div>
+<div><dt>筛查结果</dt><dd id="assay-reason"></dd></div></dl>
+<p id="assay-membership" role="status"></p>
+</div></div>
+<p class="assay-demo-note">合成读数。A、B 各 3 个样本，筛查后每组保留 2 个。</p>
+<noscript><a href="#results">查看静态核对记录</a></noscript>
+<script id="assay-demo-data" type="application/json">{payload}</script>
+</section>'''
+
+
 def publish_case(slug, number, settings, value, directory):
     title, category, question, method, boundary = settings
     if slug == "mask":
@@ -332,7 +364,7 @@ def publish_case(slug, number, settings, value, directory):
     input_note, check_note, limitations = NOTES[slug]
     test_file, test_class = TESTS[slug]
     test_command = f"python -m unittest discover -s tests -k {test_class} -v"
-    demos = {"pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo, "optics": optics_demo, "group_split": split_demo, "biotables": trace_demo}
+    demos = {"pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo, "optics": optics_demo, "group_split": split_demo, "biotables": trace_demo, "assay": assay_demo}
     demo = "\n " + demos[slug](value) if slug in demos else ""
     body = f'''<article class="work-article">
  <header class="work-heading report-heading"><p class="eyebrow">{number:02} / {category}</p><h1>{title}</h1><p class="abstract">{summary}</p></header>{demo}

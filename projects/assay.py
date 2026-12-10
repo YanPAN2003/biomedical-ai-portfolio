@@ -12,6 +12,12 @@ def assemble():
     return (.050,.054,.051),samples
 
 
+def replicate_cv(corrected):
+    if len(corrected) < 2 or mean(corrected) <= 0:
+        return None
+    return stdev(corrected) / mean(corrected)
+
+
 def qc(blanks, groups):
     baseline = mean(blanks)
     audit, results = [], {}
@@ -23,12 +29,11 @@ def qc(blanks, groups):
             flags = []
             if any(v > LIMIT for v in readings):
                 flags.append("above_calibration")
-            if len(readings) < 2 or mean(corrected) <= 0:
+            cv = replicate_cv(corrected)
+            if cv is None:
                 flags.append("not_assessable")
-            else:
-                cv = stdev(corrected)/mean(corrected)
-                if cv > CV_LIMIT:
-                    flags.append("replicate_cv")
+            elif cv > CV_LIMIT:
+                flags.append("replicate_cv")
             if not flags:
                 accepted.append(mean(corrected))
             audit.append({"group":group,"sample":key,"raw_readings":readings,"flags":flags})
@@ -41,6 +46,14 @@ def qc(blanks, groups):
 
 def run():
     return qc(*assemble())
+
+
+def demo_data(result):
+    blanks, _ = assemble()
+    baseline = mean(blanks)
+    audit = [{**row, "cv": replicate_cv([value-baseline for value in row["raw_readings"]])}
+             for row in result["audit"]]
+    return {**result, "audit": audit}
 
 
 def figure(result):

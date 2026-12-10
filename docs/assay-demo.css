@@ -1,0 +1,26 @@
+.assay-demo{margin:0 0 1.5rem;padding:clamp(.65rem,2vw,1.1rem);background:#eff6f9;border:1px solid #a5bfce;border-top:3px solid #39767f}
+.assay-demo h2{margin:0;font-size:clamp(1.16rem,2.65vw,1.66rem)}
+.assay-demo>p{margin:.24rem 0 .6rem;color:#284a62;font-size:.84rem}
+.assay-mode,.assay-samples{display:flex;gap:.35rem;flex-wrap:wrap}
+.assay-mode{margin-bottom:.54rem}
+.assay-mode button,.assay-samples button{border:1px solid #83a7bb;background:#fcfdff;color:#1f4763;padding:.35rem .52rem;min-height:36px;font:650 .78rem system-ui,sans-serif;cursor:pointer}
+.assay-mode button[aria-pressed=true],.assay-samples button[aria-pressed=true]{background:#255b74;color:#f4fbff}
+.assay-demo-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.assay-aggregate,.assay-inspector{min-width:0;background:#f9fcfe;border:1px solid #b0c9d9;padding:.47rem .6rem}
+.assay-demo-layout h3{font-size:.9rem;margin:0 0 .42rem;color:#254961}
+.assay-bar{display:grid;grid-template-columns:1ch minmax(0,1fr) 5ch;gap:.38rem;align-items:center;margin:.38rem 0;font-size:.79rem;font-weight:650;font-variant-numeric:tabular-nums}
+.assay-bar div{height:14px;background:#dce9f2}
+.assay-bar i{display:block;height:100%;width:var(--share,0);background:#3783a4}
+#assay-b i{background:#4d806c}
+#assay-order{margin:.55rem 0 0;color:#225b76;font-size:.84rem;font-weight:750}
+.assay-inspector dl{margin:.37rem 0 0}
+.assay-inspector dl div{display:flex;flex-wrap:wrap;gap:.28rem .65rem;font-size:.76rem;margin:.24rem 0}
+.assay-inspector dt{color:#3d6178}
+.assay-inspector dd{margin:0;font-weight:650}
+#assay-readings{display:flex;gap:.34rem;font-variant-numeric:tabular-nums}
+#assay-readings span{padding:.04rem .27rem;background:#e2edf2}
+#assay-readings [data-exceeds=true]{color:#8d381e;background:#fae1d2}
+.assay-demo>.assay-demo-note{margin:.48rem 0 0;font-size:.76rem}
+@media(max-width:680px){.assay-demo-layout{grid-template-columns:1fr}}
+.assay-scale{display:flex;justify-content:space-between;margin:0 5.4ch 0 1.5ch;color:#47677f;font-size:.68rem}
+#assay-membership{margin:.25rem 0 0;color:#2c5d71;font-size:.75rem;font-weight:700}

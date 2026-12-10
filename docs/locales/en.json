@@ -893,5 +893,18 @@
   "同一编号的另一条记录": "Other measurement for this sample",
   "6 条输入中，1 条入库，5 条隔离。原始值和行号均可追溯。": "Of six input rows, one is accepted and five are quarantined. Original values and row numbers remain traceable.",
   "查看静态核对记录": "View the static review log",
-  "逐条追溯样本与批次 ↗": "Trace samples and batches ↗"
+  "逐条追溯样本与批次 ↗": "Trace samples and batches ↗",
+  "哪组读数更高？先看哪些样本进了汇总": "Which group reads higher? Check which samples count.",
+  "两个汇总都扣除同一空白。切换质控筛查，再点一个样本查看两次原始读数。": "Both summaries subtract the same blank. Toggle the QC screen, then select a sample to inspect its two original readings.",
+  "汇总方式": "Aggregation mode",
+  "全部样本": "All samples",
+  "仅通过质控": "QC-passing samples",
+  "扣除空白后的组均值": "Blank-corrected group mean",
+  "样本复核": "Sample review",
+  "选择样本": "Select sample",
+  "两次原始读数": "Two original readings",
+  "筛查结果": "QC outcome",
+  "合成读数。A、B 各 3 个样本，筛查后每组保留 2 个。": "Synthetic readings. Both groups start with three samples and retain two after screening.",
+  "对照筛查前后 ↗": "Compare before and after screening ↗",
+  "重复变异 CV": "Replicate CV"
 }
