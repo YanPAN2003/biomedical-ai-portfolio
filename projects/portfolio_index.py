@@ -51,7 +51,7 @@ ENTRY_ANCHORS = {
     "sec-stability": "integration-demo",
     "sensorgram-review": "binding-demo", "intact-mass": "mass-demo",
     "clinical-data-uat": "walkthrough", "lab-batch-review": "demo", "gauge-rr-drift": "demo",
-    "pulse": "sampling-demo",
+    "pulse": "sampling-demo", "mems": "design-demo",
     "protein-state": "evidence", "protein-audit": "method",
 }
 REPRODUCE_ANCHORS = {"microscopy-segmentation": "replay", "protein-audit": "interview"}
@@ -105,6 +105,8 @@ def render_index(index, transfer=None):
                 alt = "显微原图与三种模型的误检、漏检叠加图"
             if key == "pulse":
                 preview_label = "切换采样条件 ↗"
+            if key == "mems":
+                preview_label = "调节器件参数 ↗"
             if key == "sec-stability":
                 image = "sec-stability/integration-preview.png"
                 challenge_link = '<a href="sec-stability/#stress">查看压力测试 ↗</a>'

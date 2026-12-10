@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>电容式 MEMS 加速度计：灵敏度与带宽约束 · 潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script>
-<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../mems-demo.css"><script src="../../mems-demo.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
@@ -14,6 +14,29 @@
 </header>
 <main class="wrap" id="main"><article class="work-article">
  <header class="work-heading report-heading"><p class="eyebrow">06 / 器件建模 · 课程背景下的独立简化模型</p><h1>电容式 MEMS 加速度计：灵敏度与带宽约束</h1><p class="abstract">刚度从 1 增至 16 N/m，差动灵敏度从 72.36 降至 4.52 fF/g，带宽参考值从 260 升至 1040 Hz。</p></header>
+ <section class="mems-demo" id="design-demo" aria-labelledby="mems-title">
+<h2 id="mems-title">调一项设计参数，看三个输出</h2>
+<p>在 1 g 的同一输入下，对照灵敏度、固有频率和位移。基准为 4 N/m、3 µm。</p>
+<div class="mems-controls" role="group" aria-label="器件设计条件">
+<button type="button" data-mems-mode="spring" aria-pressed="true">改变弹簧刚度</button>
+<button type="button" data-mems-mode="gap" aria-pressed="false">改变电极间隙</button>
+<label for="mems-setting"><span id="mems-setting-label">弹簧刚度</span> <select id="mems-setting" disabled><option>4 N/m</option></select></label>
+</div>
+<div class="mems-layout">
+<div class="mems-device"><div class="mems-schematic" id="mems-schematic" aria-hidden="true">
+<div class="mems-electrode left"></div><div class="mems-electrode right"></div><div class="mems-mass"></div>
+<div class="mems-reference"></div></div>
+<p><span>固定电极</span><span>可动质量块</span><span>零位参考</span></p>
+<small>结构示意，位移放大显示。</small></div>
+<div class="mems-readout" aria-live="polite">
+<p id="mems-config">固定间隙 <b>3 µm</b></p>
+<table><thead><tr><th scope="col">模型输出</th><th scope="col">基准</th><th scope="col">当前设计</th></tr></thead>
+<tbody><tr><th scope="row">差动灵敏度 <small>fF/g</small></th><td>18.09</td><td id="mems-sensitivity">18.09</td></tr>
+<tr><th scope="row">固有频率 <small>Hz</small></th><td>2599</td><td id="mems-frequency">2599</td></tr>
+<tr><th scope="row">位移 <small>µm/g</small></th><td>0.037</td><td id="mems-motion">0.037</td></tr></tbody></table>
+<p class="mems-note">课程背景下的简化力学与电容模型。</p>
+</div></div>
+</section>
  <div class="report-layout">
   <aside class="report-nav"><nav aria-label="报告目录">
    <a href="#question">问题与输入</a><a href="#protocol">检查方法</a><a href="#figure">图形证据</a>

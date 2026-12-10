@@ -142,6 +142,33 @@ def pulse_demo(value):
 </section>'''
 
 
+def mems_demo(value):
+    baseline = next(row for row in value["stiffness_sweep"] if row["spring_n_m"] == 4)
+    return f'''<section class="mems-demo" id="design-demo" aria-labelledby="mems-title">
+<h2 id="mems-title">调一项设计参数，看三个输出</h2>
+<p>在 1 g 的同一输入下，对照灵敏度、固有频率和位移。基准为 4 N/m、3 µm。</p>
+<div class="mems-controls" role="group" aria-label="器件设计条件">
+<button type="button" data-mems-mode="spring" aria-pressed="true">改变弹簧刚度</button>
+<button type="button" data-mems-mode="gap" aria-pressed="false">改变电极间隙</button>
+<label for="mems-setting"><span id="mems-setting-label">弹簧刚度</span> <select id="mems-setting" disabled><option>4 N/m</option></select></label>
+</div>
+<div class="mems-layout">
+<div class="mems-device"><div class="mems-schematic" id="mems-schematic" aria-hidden="true">
+<div class="mems-electrode left"></div><div class="mems-electrode right"></div><div class="mems-mass"></div>
+<div class="mems-reference"></div></div>
+<p><span>固定电极</span><span>可动质量块</span><span>零位参考</span></p>
+<small>结构示意，位移放大显示。</small></div>
+<div class="mems-readout" aria-live="polite">
+<p id="mems-config">固定间隙 <b>3 µm</b></p>
+<table><thead><tr><th scope="col">模型输出</th><th scope="col">基准</th><th scope="col">当前设计</th></tr></thead>
+<tbody><tr><th scope="row">差动灵敏度 <small>fF/g</small></th><td>{baseline["differential_ff_per_g"]:.2f}</td><td id="mems-sensitivity">{baseline["differential_ff_per_g"]:.2f}</td></tr>
+<tr><th scope="row">固有频率 <small>Hz</small></th><td>{baseline["frequency_hz"]:.0f}</td><td id="mems-frequency">{baseline["frequency_hz"]:.0f}</td></tr>
+<tr><th scope="row">位移 <small>µm/g</small></th><td>{baseline["displacement_um_per_g"]:.3f}</td><td id="mems-motion">{baseline["displacement_um_per_g"]:.3f}</td></tr></tbody></table>
+<p class="mems-note">课程背景下的简化力学与电容模型。</p>
+</div></div>
+</section>'''
+
+
 def publish_case(slug, number, settings, value, directory):
     title, category, question, method, boundary = settings
     if slug == "mask":
@@ -204,7 +231,8 @@ def publish_case(slug, number, settings, value, directory):
     input_note, check_note, limitations = NOTES[slug]
     test_file, test_class = TESTS[slug]
     test_command = f"python -m unittest discover -s tests -k {test_class} -v"
-    demo = "\n " + pulse_demo(value) if slug == "pulse" else ""
+    demos = {"pulse": pulse_demo, "mems": mems_demo}
+    demo = "\n " + demos[slug](value) if slug in demos else ""
     body = f'''<article class="work-article">
  <header class="work-heading report-heading"><p class="eyebrow">{number:02} / {category}</p><h1>{title}</h1><p class="abstract">{summary}</p></header>{demo}
  <div class="report-layout">
@@ -226,8 +254,8 @@ def publish_case(slug, number, settings, value, directory):
  </div>
 </article>'''
     scripts = '<script src="../../site.js" defer></script>' if slug == "mask" else ""
-    if slug == "pulse":
-        scripts = '<link rel="stylesheet" href="../../pulse-demo.css"><script src="../../pulse-demo.js" defer></script>'
+    if slug in demos:
+        scripts = f'<link rel="stylesheet" href="../../{slug}-demo.css"><script src="../../{slug}-demo.js" defer></script>'
     write(directory/"index.html",shell(title,body,"../../",scripts))
     return title,category,f"{slug}/",question,summary,image.replace("../../","../") if slug=="mask" else f"{slug}/{image}"
 
