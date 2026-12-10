@@ -246,6 +246,30 @@ def split_demo(value):
 </section>'''
 
 
+def trace_demo(value):
+    payload = json.dumps(value, separators=(",", ":"))
+    accepted = {row["source_row"] for row in value["accepted"]}
+    choices = "".join(
+        f'<button type="button" data-trace-row="{i}" data-state="{"linked" if i in accepted else "held"}"'
+        f' aria-pressed="{str(i==2).lower()}"><small>{i:02}</small> {escape(row["sample"])}</button>'
+        for i, row in enumerate(value["input_measurements"], 1)
+    )
+    return f'''<section class="trace-demo" id="trace-demo" aria-labelledby="trace-title">
+<h2 id="trace-title">这条测量记录可以入库吗？</h2>
+<p>选择一条合成记录，沿着样本登记表查看关联、隔离理由与输出去向。</p>
+<div class="trace-rows" role="group" aria-label="选择测量记录">{choices}</div>
+<div class="trace-flow">
+<article><h3>原始测量记录</h3><p id="trace-source"></p><p id="trace-value"></p></article>
+<article><h3>样本与批次登记</h3><p id="trace-match"></p><p id="trace-batch"></p></article>
+<article id="trace-outcome" aria-live="polite"><h3>质控判定</h3><strong id="trace-state"></strong><p id="trace-reason"></p></article>
+</div>
+<div id="trace-related" hidden><span>同一编号的另一条记录</span> <button type="button" id="trace-other"></button></div>
+<p class="trace-foot">6 条输入中，1 条入库，5 条隔离。原始值和行号均可追溯。</p>
+<noscript><a href="#results">查看静态核对记录</a></noscript>
+<script id="trace-join-data" type="application/json">{payload}</script>
+</section>'''
+
+
 def publish_case(slug, number, settings, value, directory):
     title, category, question, method, boundary = settings
     if slug == "mask":
@@ -308,7 +332,7 @@ def publish_case(slug, number, settings, value, directory):
     input_note, check_note, limitations = NOTES[slug]
     test_file, test_class = TESTS[slug]
     test_command = f"python -m unittest discover -s tests -k {test_class} -v"
-    demos = {"pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo, "optics": optics_demo, "group_split": split_demo}
+    demos = {"pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo, "optics": optics_demo, "group_split": split_demo, "biotables": trace_demo}
     demo = "\n " + demos[slug](value) if slug in demos else ""
     body = f'''<article class="work-article">
  <header class="work-heading report-heading"><p class="eyebrow">{number:02} / {category}</p><h1>{title}</h1><p class="abstract">{summary}</p></header>{demo}

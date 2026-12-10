@@ -883,5 +883,15 @@
   "测试准确率": "Test accuracy",
   "查看对象": "Inspect subject",
   "两种划分均测试 100 条记录。对象标签随机生成，案例用来演示身份泄漏。": "Both splits test 100 records. Subject labels were assigned at random to demonstrate identity leakage.",
-  "检查训练与测试重叠 ↗": "Inspect training and test overlap ↗"
+  "检查训练与测试重叠 ↗": "Inspect training and test overlap ↗",
+  "这条测量记录可以入库吗？": "Can this measurement be accepted?",
+  "选择一条合成记录，沿着样本登记表查看关联、隔离理由与输出去向。": "Select a synthetic measurement and follow its sample match, review reason and final disposition.",
+  "选择测量记录": "Select a measurement record",
+  "原始测量记录": "Source measurement",
+  "样本与批次登记": "Sample and batch registry",
+  "质控判定": "Quality decision",
+  "同一编号的另一条记录": "Other measurement for this sample",
+  "6 条输入中，1 条入库，5 条隔离。原始值和行号均可追溯。": "Of six input rows, one is accepted and five are quarantined. Original values and row numbers remain traceable.",
+  "查看静态核对记录": "View the static review log",
+  "逐条追溯样本与批次 ↗": "Trace samples and batches ↗"
 }
