@@ -31,6 +31,7 @@
 .showcase-grid article { min-width:0; border:1px solid #a7bcd1; border-radius:.35rem; background:#f7faff; overflow:hidden; }
 .showcase-image { display:grid; place-items:center; border-bottom:1px solid #c3d2e2; padding:.35rem; background:#e6eef5; }
 .showcase-image img { width:100%; object-fit:contain; aspect-ratio:3 / 1; }
+.showcase-wide-preview img { object-fit:cover; object-position:50% 38%; }
 .showcase-detail { padding:.6rem .8rem .8rem; }
 .showcase-detail .eyebrow { margin-bottom:.1rem; font-size:.75rem; }
 .showcase-detail h3 { font:700 clamp(1.03rem,2vw,1.35rem)/1.35 var(--serif); }

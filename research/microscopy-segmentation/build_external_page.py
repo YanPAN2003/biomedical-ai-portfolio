@@ -10,6 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from PIL import Image
 
 from paired_reanalysis import comparison
 
@@ -53,12 +54,15 @@ def overlay(path,out):
         fig,axes=plt.subplots(1,4,figsize=(11,2.9),layout="constrained")
         axes[0].imshow(image,cmap="gray",vmin=0,vmax=255)
         axes[0].set_title("Source image")
+        Image.fromarray(image).save(out.with_name(out.stem+"-source.png"),optimize=True)
         for ax,name in zip(axes[1:],NAMES):
             pred=images[name]
             tagged=np.repeat(image[:,:,None]/255*.61,3,axis=2)
             tagged[truth & pred]=[.14,.75,.63]
             tagged[~truth & pred]=[.25,.55,.94]
             tagged[truth & ~pred]=[.95,.42,.30]
+            Image.fromarray(np.rint(tagged*255).astype(np.uint8)).save(
+                out.with_name(out.stem+"-"+name+".png"),optimize=True)
             ax.imshow(tagged)
             ax.set_title(NAMES[name])
         for ax in axes:
@@ -85,6 +89,38 @@ def signed(values):
     return f'[{values[0]:+.3f}, {values[1]:+.3f}]'
 
 
+def demo(report):
+    tr=pair
+    modes="".join(
+        f'<button type="button" data-overlay="{key}" aria-pressed="{str(key=="frozen_dino").lower()}">{label}</button>'
+        for key,label in NAMES.items()
+    )
+    return f'''<section class="external-exhibit" id="failure" aria-labelledby="compare-title">
+<div class="exhibit-main">
+<div class="exhibit-images" id="compare-images" data-ready="false">
+<img id="field-source" src="worst_dino-source.png" alt="Original fluorescence microscopy field" width="696" height="520">
+<img id="field-layer" src="worst_dino-frozen_dino.png" alt="Model error overlay on the same microscopy field" width="696" height="520">
+<div class="exhibit-divider" aria-hidden="true"></div>
+<span class="exhibit-label exhibit-left">{tr("Original image","原图")}</span>
+<span class="exhibit-label exhibit-right">{tr("Model overlay","模型标注")}</span>
+</div>
+<label class="exhibit-slider" for="overlay-split">{tr("Drag to compare","拖动对照")} <input type="range" id="overlay-split" min="0" max="100" value="48" disabled></label>
+</div>
+<div class="exhibit-options">
+<h2 id="compare-title">{tr("See what the models missed","看看模型漏掉了什么")}</h2>
+<label for="field-picker">{tr("Microscopy example","显微示例")}</label>
+<select id="field-picker" disabled><option value="worst_dino" data-field="{escape(report["examples"]["worst_dino"])}">Lowest DINOv2 Dice</option><option value="largest_dino_loss" data-field="{escape(report["examples"]["largest_dino_loss"])}">Largest DINOv2 gap versus OpenCV</option></select>
+<div class="exhibit-models" role="group" aria-label="Segmentation method" id="exhibit-models" hidden>{modes}</div>
+<ul class="exhibit-key">
+<li><i class="correct"></i>{tr("Correct overlap","正确重叠")}</li><li><i class="extra"></i>{tr("Extra foreground","误检")}</li><li><i class="missed"></i>{tr("Missed foreground","漏检")}</li>
+</ul>
+<p class="exhibit-meta"><a href="worst_dino.png" id="field-figure-link">{tr("View all models side by side ↗","并排查看三个模型 ↗")}</a>
+<a href="#results">{tr("See the results across all 50 fields ↘","查看全部 50 个视野的结果 ↘")}</a></p>
+<details><summary>{tr("Image source","图像来源")}</summary><p><a href="{SOURCE}">BBBC039v1 · CC0</a> <code id="field-id">{escape(report["examples"]["worst_dino"])}</code></p></details>
+</div>
+</section>'''
+
+
 def html(report,synthetic):
     tr=pair
     summary=report["summary"]
@@ -105,8 +141,9 @@ def html(report,synthetic):
 <a class="wordmark" href="../../../">{tr("Yan Pan","潘彦")}</a><nav><a href="../../#imaging">{tr("Imaging AI and deployment","影像 AI 与部署")}</a><a href="../">{tr("Synthetic benchmark","合成评测")}</a><a href="{CODE}">{tr("GitHub code","GitHub 代码")}</a></nav></header>
 <main class="wrap work-article external-report" id="main">
 <header class="work-heading report-heading"><p class="eyebrow">{tr("Public external test / BBBC039v1","公开外部测试 / BBBC039v1")}</p>
-<h1>{tr("Can synthetic microscopy models transfer?","合成训练的显微模型能迁移吗？")}</h1>
-<p class="abstract">{tr("We ran the frozen OpenCV settings, Tiny U-Net and DINOv2 head on the 50 official BBBC039 test fields. Field-level scoring exposes how training domain and physical image scale limit interpretation.","使用冻结的 OpenCV 设置、Tiny U-Net 与 DINOv2 分割头评估 BBBC039 官方测试集的 50 个视野。逐视野评分检查训练域和成像尺度对解读的限制。")}</p></header>
+<h1>{tr("Microscopy segmentation","显微图像分割")}</h1>
+<p class="abstract">{tr("Compare three methods on real fluorescence images. Switch models to see which regions each one found or missed.","在真实荧光图像上切换三种方法，直接看哪些区域被检出、哪些被漏掉。")}</p></header>
+{demo(report)}
 <div class="external-metrics">
 <p><strong>{report["n"]}</strong>{tr("Official external fields","官方外部测试视野")}</p>
 <p><strong>{report["plates"]}</strong>{tr("Source plates","来源孔板")}</p>
@@ -124,13 +161,6 @@ def html(report,synthetic):
 <p>{tr(f'At 192 px, DINOv2 minus Tiny U-Net averaged {contrast["delta"]:+.3f} Dice (plate-cluster interval {signed(contrast["plate_ci"])}). At 320 px the contrast was {secondary["dino_minus_unet"]["delta"]:+.3f}. These runs evaluate the frozen pipelines. A nucleus-specific retraining or method ranking would require a separate protocol.',
        f'在 192 像素切块下，DINOv2 相对 Tiny U-Net 的平均 Dice 差为 {contrast["delta"]:+.3f}，孔板簇区间为 {signed(contrast["plate_ci"])}。320 像素切块下的差值为 {secondary["dino_minus_unet"]["delta"]:+.3f}。本测试评估冻结流程，细胞核专用训练与算法排名需要独立方案。')}</p>
 </div></section>
-<section class="work-section external-section" id="failure"><h2>{tr("Failure evidence","失效图像")}</h2><div>
-<label for="field-picker">{tr("Selection rule","选择规则")}</label>
-<select id="field-picker"><option value="worst_dino" data-field="{escape(report["examples"]["worst_dino"])}">Lowest DINOv2 Dice</option><option value="largest_dino_loss" data-field="{escape(report["examples"]["largest_dino_loss"])}">Largest DINOv2 loss versus OpenCV</option></select>
-<figure class="work-figure"><a id="field-figure-link" href="worst_dino.png"><img id="field-example" src="worst_dino.png" alt="Raw field and error overlays for all three methods"></a>
-<figcaption>{tr("Green: overlap. Blue: false foreground. Orange: missed foreground.","绿色为正确重叠，蓝色为误检，橙色为漏检。")} <code id="field-id">{escape(report["examples"]["worst_dino"])}</code></figcaption></figure>
-<noscript><p><a href="largest_dino_loss.png">{tr("Largest relative failure image","最大相对失效图")}</a></p></noscript>
-<p>{tr("Image source: BBBC039v1, Caicedo et al., CC0. Selected rule and exact file IDs are recorded in the JSON report.","图像来源为 Caicedo 等人的 BBBC039v1，许可 CC0。选择规则及准确文件编号见 JSON。")}</p></div></section>
 <section class="work-section external-section" id="reproduce"><h2>{tr("Methods and reproduction","方法与复跑")}</h2><div>
 <p>{tr("Apply fixed percentile normalization within each field, evaluate overlapping native tiles resized to 64 px, then stitch and score on the original grid. Use the red-channel nucleus labels split into connected regions within each nonzero value. This is foreground segmentation and reference-object coverage, so overlaps do not establish separation of touching nuclei.","在每个视野内做固定百分位归一化，将重叠切块缩至 64 像素，拼接后按原图网格评分。参考标注按红色通道的非零值分别做连通域标记。指标是前景重叠和参考对象覆盖，不能据此判断相邻细胞核是否被正确分开。")}</p>
 <p>{tr(f'The paired interval resamples entire source plates, preserving matched fields. Plate counts: {counts}. These intervals describe this dataset and fixed checkpoints.',

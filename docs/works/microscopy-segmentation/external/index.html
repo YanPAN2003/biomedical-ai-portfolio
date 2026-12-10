@@ -5,8 +5,32 @@
 <a class="wordmark" href="../../../"><span lang="en" class="external-en">Yan Pan</span><span lang="zh-Hans" class="external-zh">潘彦</span></a><nav><a href="../../#imaging"><span lang="en" class="external-en">Imaging AI and deployment</span><span lang="zh-Hans" class="external-zh">影像 AI 与部署</span></a><a href="../"><span lang="en" class="external-en">Synthetic benchmark</span><span lang="zh-Hans" class="external-zh">合成评测</span></a><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/microscopy-segmentation"><span lang="en" class="external-en">GitHub code</span><span lang="zh-Hans" class="external-zh">GitHub 代码</span></a></nav></header>
 <main class="wrap work-article external-report" id="main">
 <header class="work-heading report-heading"><p class="eyebrow"><span lang="en" class="external-en">Public external test / BBBC039v1</span><span lang="zh-Hans" class="external-zh">公开外部测试 / BBBC039v1</span></p>
-<h1><span lang="en" class="external-en">Can synthetic microscopy models transfer?</span><span lang="zh-Hans" class="external-zh">合成训练的显微模型能迁移吗？</span></h1>
-<p class="abstract"><span lang="en" class="external-en">We ran the frozen OpenCV settings, Tiny U-Net and DINOv2 head on the 50 official BBBC039 test fields. Field-level scoring exposes how training domain and physical image scale limit interpretation.</span><span lang="zh-Hans" class="external-zh">使用冻结的 OpenCV 设置、Tiny U-Net 与 DINOv2 分割头评估 BBBC039 官方测试集的 50 个视野。逐视野评分检查训练域和成像尺度对解读的限制。</span></p></header>
+<h1><span lang="en" class="external-en">Microscopy segmentation</span><span lang="zh-Hans" class="external-zh">显微图像分割</span></h1>
+<p class="abstract"><span lang="en" class="external-en">Compare three methods on real fluorescence images. Switch models to see which regions each one found or missed.</span><span lang="zh-Hans" class="external-zh">在真实荧光图像上切换三种方法，直接看哪些区域被检出、哪些被漏掉。</span></p></header>
+<section class="external-exhibit" id="failure" aria-labelledby="compare-title">
+<div class="exhibit-main">
+<div class="exhibit-images" id="compare-images" data-ready="false">
+<img id="field-source" src="worst_dino-source.png" alt="Original fluorescence microscopy field" width="696" height="520">
+<img id="field-layer" src="worst_dino-frozen_dino.png" alt="Model error overlay on the same microscopy field" width="696" height="520">
+<div class="exhibit-divider" aria-hidden="true"></div>
+<span class="exhibit-label exhibit-left"><span lang="en" class="external-en">Original image</span><span lang="zh-Hans" class="external-zh">原图</span></span>
+<span class="exhibit-label exhibit-right"><span lang="en" class="external-en">Model overlay</span><span lang="zh-Hans" class="external-zh">模型标注</span></span>
+</div>
+<label class="exhibit-slider" for="overlay-split"><span lang="en" class="external-en">Drag to compare</span><span lang="zh-Hans" class="external-zh">拖动对照</span> <input type="range" id="overlay-split" min="0" max="100" value="48" disabled></label>
+</div>
+<div class="exhibit-options">
+<h2 id="compare-title"><span lang="en" class="external-en">See what the models missed</span><span lang="zh-Hans" class="external-zh">看看模型漏掉了什么</span></h2>
+<label for="field-picker"><span lang="en" class="external-en">Microscopy example</span><span lang="zh-Hans" class="external-zh">显微示例</span></label>
+<select id="field-picker" disabled><option value="worst_dino" data-field="IXMtest_N21_s1_w14F264B20-62D6-47EC-9BCD-B9416AB302D9">Lowest DINOv2 Dice</option><option value="largest_dino_loss" data-field="IXMtest_B02_s9_w124B5080D-EBE1-47D2-B147-C0F342039EDF">Largest DINOv2 gap versus OpenCV</option></select>
+<div class="exhibit-models" role="group" aria-label="Segmentation method" id="exhibit-models" hidden><button type="button" data-overlay="opencv" aria-pressed="false">OpenCV</button><button type="button" data-overlay="tiny_unet" aria-pressed="false">Tiny U-Net</button><button type="button" data-overlay="frozen_dino" aria-pressed="true">Frozen DINOv2</button></div>
+<ul class="exhibit-key">
+<li><i class="correct"></i><span lang="en" class="external-en">Correct overlap</span><span lang="zh-Hans" class="external-zh">正确重叠</span></li><li><i class="extra"></i><span lang="en" class="external-en">Extra foreground</span><span lang="zh-Hans" class="external-zh">误检</span></li><li><i class="missed"></i><span lang="en" class="external-en">Missed foreground</span><span lang="zh-Hans" class="external-zh">漏检</span></li>
+</ul>
+<p class="exhibit-meta"><a href="worst_dino.png" id="field-figure-link"><span lang="en" class="external-en">View all models side by side ↗</span><span lang="zh-Hans" class="external-zh">并排查看三个模型 ↗</span></a>
+<a href="#results"><span lang="en" class="external-en">See the results across all 50 fields ↘</span><span lang="zh-Hans" class="external-zh">查看全部 50 个视野的结果 ↘</span></a></p>
+<details><summary><span lang="en" class="external-en">Image source</span><span lang="zh-Hans" class="external-zh">图像来源</span></summary><p><a href="https://bbbc.broadinstitute.org/BBBC039">BBBC039v1 · CC0</a> <code id="field-id">IXMtest_N21_s1_w14F264B20-62D6-47EC-9BCD-B9416AB302D9</code></p></details>
+</div>
+</section>
 <div class="external-metrics">
 <p><strong>50</strong><span lang="en" class="external-en">Official external fields</span><span lang="zh-Hans" class="external-zh">官方外部测试视野</span></p>
 <p><strong>18</strong><span lang="en" class="external-en">Source plates</span><span lang="zh-Hans" class="external-zh">来源孔板</span></p>
@@ -20,13 +44,6 @@
 <p><span lang="en" class="external-en">Tile size changes the ordering. At 192 px, Tiny U-Net and OpenCV averaged 0.920 and 0.893 Dice, respectively. At 320 px, the respective means were 0.854 and 0.888. Use the sensitivity result to report dependence on preprocessing rather than to select a winner after testing.</span><span lang="zh-Hans" class="external-zh">模型排序随切块尺度改变。192 像素切块下，Tiny U-Net 与 OpenCV 的平均 Dice 分别为 0.920 和 0.893。320 像素切块下分别为 0.854 和 0.888。尺度敏感性说明结论依赖预处理，应保留两个预先设定的对照。</span></p>
 <p><span lang="en" class="external-en">At 192 px, DINOv2 minus Tiny U-Net averaged -0.061 Dice (plate-cluster interval [-0.069, -0.053]). At 320 px the contrast was -0.106. These runs evaluate the frozen pipelines. A nucleus-specific retraining or method ranking would require a separate protocol.</span><span lang="zh-Hans" class="external-zh">在 192 像素切块下，DINOv2 相对 Tiny U-Net 的平均 Dice 差为 -0.061，孔板簇区间为 [-0.069, -0.053]。320 像素切块下的差值为 -0.106。本测试评估冻结流程，细胞核专用训练与算法排名需要独立方案。</span></p>
 </div></section>
-<section class="work-section external-section" id="failure"><h2><span lang="en" class="external-en">Failure evidence</span><span lang="zh-Hans" class="external-zh">失效图像</span></h2><div>
-<label for="field-picker"><span lang="en" class="external-en">Selection rule</span><span lang="zh-Hans" class="external-zh">选择规则</span></label>
-<select id="field-picker"><option value="worst_dino" data-field="IXMtest_N21_s1_w14F264B20-62D6-47EC-9BCD-B9416AB302D9">Lowest DINOv2 Dice</option><option value="largest_dino_loss" data-field="IXMtest_B02_s9_w124B5080D-EBE1-47D2-B147-C0F342039EDF">Largest DINOv2 loss versus OpenCV</option></select>
-<figure class="work-figure"><a id="field-figure-link" href="worst_dino.png"><img id="field-example" src="worst_dino.png" alt="Raw field and error overlays for all three methods"></a>
-<figcaption><span lang="en" class="external-en">Green: overlap. Blue: false foreground. Orange: missed foreground.</span><span lang="zh-Hans" class="external-zh">绿色为正确重叠，蓝色为误检，橙色为漏检。</span> <code id="field-id">IXMtest_N21_s1_w14F264B20-62D6-47EC-9BCD-B9416AB302D9</code></figcaption></figure>
-<noscript><p><a href="largest_dino_loss.png"><span lang="en" class="external-en">Largest relative failure image</span><span lang="zh-Hans" class="external-zh">最大相对失效图</span></a></p></noscript>
-<p><span lang="en" class="external-en">Image source: BBBC039v1, Caicedo et al., CC0. Selected rule and exact file IDs are recorded in the JSON report.</span><span lang="zh-Hans" class="external-zh">图像来源为 Caicedo 等人的 BBBC039v1，许可 CC0。选择规则及准确文件编号见 JSON。</span></p></div></section>
 <section class="work-section external-section" id="reproduce"><h2><span lang="en" class="external-en">Methods and reproduction</span><span lang="zh-Hans" class="external-zh">方法与复跑</span></h2><div>
 <p><span lang="en" class="external-en">Apply fixed percentile normalization within each field, evaluate overlapping native tiles resized to 64 px, then stitch and score on the original grid. Use the red-channel nucleus labels split into connected regions within each nonzero value. This is foreground segmentation and reference-object coverage, so overlaps do not establish separation of touching nuclei.</span><span lang="zh-Hans" class="external-zh">在每个视野内做固定百分位归一化，将重叠切块缩至 64 像素，拼接后按原图网格评分。参考标注按红色通道的非零值分别做连通域标记。指标是前景重叠和参考对象覆盖，不能据此判断相邻细胞核是否被正确分开。</span></p>
 <p><span lang="en" class="external-en">The paired interval resamples entire source plates, preserving matched fields. Plate counts: 20585: 2, 20586: 1, 20589: 2, 20590: 3, 20591: 1, 20592: 5, 20594: 2, 20596: 2, 20607: 2, 20608: 3, 20625: 5, 20626: 1, 20630: 4, 20633: 4, 20639: 4, 20640: 1, 20641: 3, 20646: 5. These intervals describe this dataset and fixed checkpoints.</span><span lang="zh-Hans" class="external-zh">配对区间按来源孔板整簇重抽样，保留视野配对。各孔板视野数为 20585: 2, 20586: 1, 20589: 2, 20590: 3, 20591: 1, 20592: 5, 20594: 2, 20596: 2, 20607: 2, 20608: 3, 20625: 5, 20626: 1, 20630: 4, 20633: 4, 20639: 4, 20640: 1, 20641: 3, 20646: 5。区间限于这个数据集和固定权重。</span></p>
