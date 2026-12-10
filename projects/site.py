@@ -267,6 +267,20 @@ def main():
                   f"The stable-reference monitor alarmed at check {grr['first_alarm_check']} after drift began at {grr['onset_check']}.",
                   "gauge-rr-drift/measurement-evidence.png"))
 
+    for slug, title, category, question, summary in (
+        ("intact-mass", "Intact Mass Review", "Biologics / Simulated intact MS",
+         "Do multiple charge states support the same candidate?",
+         "Calibration recovered two true masses. Four decoys with isolated or insufficient peaks were rejected."),
+        ("sensorgram-review", "Binding Sensorgram Review", "Biologics / Simulated SPR",
+         "Can a biased apparent affinity pass a held-out sensorgram check?",
+         "Held-out prediction RMSE rose from 0.294 to 1.784 RU under a mixed-response stress case."),
+        ("sec-stability", "SEC Stability Comparability", "Biologics / Simulated SEC",
+         "Can retention drift reverse the direction of a stability trend?",
+         "The peak-growth arm changed from −0.645 to +3.092 percentage points after retention alignment."),
+    ):
+        if (ROOT/"works"/slug/"results.json").exists():
+            index.append((title, category, slug+"/", question, summary, slug+"/evidence.png"))
+
     reproduce_sections={"microscopy-segmentation/":"replay"}
     items = "".join(
         f'<li id="work-{i:02}"><a class="index-figure" href="{href}" aria-label="{title}"><img src="{figure}" alt="" loading="lazy"></a>'

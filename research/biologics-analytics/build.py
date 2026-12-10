@@ -1,0 +1,189 @@
+"""Publish scientific figures and localized interactive reports."""
+import argparse
+import json
+import shutil
+from html import escape
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+from benchmark import CASES, save
+
+ROOT = "https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/biologics-analytics"
+CASES_COPY = {
+    "intact-mass": {
+        "title": ["Intact Mass Review", "完整蛋白质谱证据复核"],
+        "field": ["Analytical characterization / Simulated spectra", "分析表征 / 合成质谱"],
+        "question": ["Can a single spectral peak support an intact-mass assignment?", "一个质谱峰能否支持完整质量归属？"],
+        "controls": [
+            ("calibrated", "After calibration", "校准后"), ("raw", "Before calibration", "校准前"),
+        ],
+        "selector": ["Candidate mass", "候选质量"],
+        "methods": [
+            ["Generate centroid peaks for two fictitious neutral masses, four decoys and background peaks. The input is a candidate list, so this is a targeted check and does not infer unknown masses.",
+             "生成两个虚构中性质量、四个诱饵候选和背景峰的质心数据。输入已经给出候选质量，因此本实验属于定向复核。"],
+            ["Estimate a shared ppm offset from three lock masses. Compare measured and predicted m/z at charges 10–16 with a ±7 ppm window. Accept a candidate only when at least three consecutive charge states match.",
+             "由三个参考质量估计共享 ppm 偏移。检查 10–16 价电荷状态，对照实测与理论 m/z，容许误差为 ±7 ppm。至少连续三个电荷状态匹配才接受候选。"],
+            ["Adjacent charge support is stronger evidence than an isolated peak in this fixture. Intact mass establishes mass consistency. It cannot localize a change or prove chemical identity.",
+             "在本数据中，连续电荷态提供比单峰更强的支持。完整质量用于核对质量一致性，化学身份与变化位点仍需独立证据。"],
+        ],
+    },
+    "sensorgram-review": {
+        "title": ["Binding Sensorgram Review", "结合传感曲线的模型复核"],
+        "field": ["Biophysical assay analysis / Simulated SPR", "生物物理分析 / 合成 SPR"],
+        "question": ["When should a plausible affinity estimate be withheld?", "看似合理的亲和力何时应暂缓报告？"],
+        "controls": [("reference", "Single-site reference", "单位点参考"), ("distorted", "Mixed-response stress", "混合响应压力对照")],
+        "selector": ["Concentration", "浓度"],
+        "methods": [
+            ["Generate five concentration traces for a single-site reference and a stress case with an added slowly decaying component. The second component is imposed by simulation and is not a physical diagnosis.",
+             "为单位点参考与叠加慢衰减组分的压力案例分别生成五组浓度曲线。第二组分由模拟设定，无法据此判断真实实验中的物理成因。"],
+            ["Fit a shared association rate, dissociation rate and capacity on four concentrations. Predict 16 nM without refitting. Inspect the residual trace and compare prediction error with the reference.",
+             "在四组浓度上联合估计结合速率、解离速率与容量。直接预测留出的 16 nM 数据，检查残差形状并与参考误差比较。"],
+            ["The fitted affinity under model misspecification is an apparent number. The simulation tests a review workflow, and does not establish affinity for any actual molecule.",
+             "模型设定失配时，拟合只给出表观亲和力。本案例验证复核流程，真实分子的亲和力需用独立实验确定。"],
+        ],
+    },
+    "sec-stability": {
+        "title": ["SEC Stability Comparability", "SEC 稳定性与可比性复核"],
+        "field": ["Biologics analytical development / Simulated chromatography", "生物制品分析开发 / 合成色谱"],
+        "question": ["Can retention drift hide a growing early-eluting peak?", "保留时间漂移会掩盖早洗脱峰增长吗？"],
+        "controls": [("shift", "Shift-only control", "仅漂移对照"), ("increase", "Shift + peak growth", "漂移并伴有峰增长")],
+        "selector": ["Paired lot", "配对批次"],
+        "methods": [
+            ["Simulate two arms of 12 lots over five weekly timepoints. Both arms shift in retention time. Only one has a growing early peak. The generator fixes the peak shapes and imposes the drift.",
+             "模拟两组各 12 批样本，在五个周时间点测量。两组均出现保留时间漂移，仅一组的早洗脱峰增长。峰形和漂移由生成器设定。"],
+            ["Fit a baseline from off-peak windows, then compare fixed integration windows with windows shifted using the monomer apex. Bootstrap the paired end-minus-start changes by lot.",
+             "先用峰外窗口估计基线，再对比固定积分窗与按单体峰顶移动后的积分窗。按批次对末期减初期的配对变化做自助重抽样。"],
+            ["The readout is early-peak area fraction in a simulated method. Orthogonal evidence would be needed to identify real species. It supplies neither a shelf-life claim nor an acceptance specification.",
+             "读数是合成方法下的早峰面积比例。实际组分鉴别需正交证据；该实验的范围是验证分析流程。"],
+        ],
+    },
+}
+
+def bilingual(en, zh):
+    return f'<span class="bio-en" lang="en">{escape(en)}</span><span class="bio-zh" lang="zh-Hans">{escape(zh)}</span>'
+
+
+def pair(slug, report):
+    if slug == "intact-mass":
+        return (f'{report["ppm"]:.2f} ppm',
+                f'{len(report["accepted"])}/2', f'{report["single_false"]}')
+    if slug == "sensorgram-review":
+        return (f'{report["surfaces"]["reference"]["rmse"]:.3f} RU',
+                f'{report["surfaces"]["distorted"]["rmse"]:.3f} RU',
+                f'{report["surfaces"]["distorted"]["apparent_kd"]:.3f} nM')
+    row = report["deltas"]["increase"]
+    return (f'{row["fixed"]["mean"]:+.3f} pp', f'{row["aligned"]["mean"]:+.3f} pp',
+            f'{report["deltas"]["shift"]["aligned"]["mean"]:+.3f} pp')
+
+
+METRICS = {
+    "intact-mass": [("Estimated m/z offset", "估计 m/z 轴偏移"), ("True candidates retained", "保留的真实候选"),
+                    ("Decoys with a single hit or more", "出现至少一个峰匹配的诱饵")],
+    "sensorgram-review": [("Reference holdout RMSE", "参考留出 RMSE"), ("Stress holdout RMSE", "压力场景留出 RMSE"),
+                         ("Stress apparent affinity Kᴅ", "压力场景表观 Kᴅ")],
+    "sec-stability": [("Peak growth arm / fixed windows", "峰增长组 / 固定积分窗"),
+                      ("Peak growth arm / aligned windows", "峰增长组 / 对齐积分窗"),
+                      ("Shift-only arm / aligned windows", "仅漂移组 / 对齐积分窗")],
+}
+
+def figure(slug, r, path):
+    fig, (a,b) = plt.subplots(1,2,figsize=(9.6,3.2),layout="constrained",facecolor="#edf3f9")
+    for ax in (a,b):
+        ax.spines[["top","right"]].set_visible(False)
+        ax.grid(alpha=.19)
+        ax.set_axisbelow(True)
+    blue, teal, rust = "#315f9c", "#007d77", "#a34b2b"
+    if slug == "intact-mass":
+        peaks=np.array(r["peaks"])
+        a.vlines(peaks[:,0],0,peaks[:,1],color=blue,lw=.8)
+        a.set(xlabel="Observed m/z",ylabel="Relative intensity",title="A  Centroid spectrum")
+        for i,item in enumerate(r["calibrated"]):
+            b.scatter([m["z"] for m in item["matches"]],[i]*len(item["matches"]),c=teal if item["accepted"] else rust,s=34)
+        b.set(yticks=range(len(r["calibrated"])),yticklabels=[v["mass"] for v in r["calibrated"]],
+              xticks=range(10,17),xlabel="Charge state",ylabel="Candidate mass (Da)",title="B  Calibrated charge support")
+    elif slug == "sensorgram-review":
+        u=r["held"]
+        for key,c in (("reference",teal),("distorted",rust)):
+            surface=r["surfaces"][key]
+            y=np.array(surface["measured"][u])
+            fit=np.array(surface["prediction"][u])
+            a.plot(r["times"],y,color=c,label=key)
+            a.plot(r["times"],fit,c=c,ls="--")
+            b.plot(r["times"],y-fit,c=c,label=key)
+        a.axvline(r["phase_change"],c="#aaa")
+        a.legend(loc="upper right",fontsize=7)
+        a.set(xlabel="Time (s)",ylabel="Response (RU)",title="A  Held-out 16 nM / trace and fit")
+        b.axhline(0,c="#777",lw=.6)
+        b.set(xlabel="Time (s)",ylabel="Observed − predicted (RU)",title="B  Prediction residuals")
+    else:
+        lot=r["lots"][-1]
+        for i,v in enumerate(lot["visits"]):
+            a.plot(r["x"],np.array(v["trace"])+i*.22,lw=1,label=f"Week {i}")
+        a.legend(fontsize=7)
+        a.set(xlabel="Retention time (min)",ylabel="Response + offset",title="A  Peak growth and retention drift")
+        for i,(arm,method) in enumerate((("shift","fixed"),("shift","aligned"),("increase","fixed"),("increase","aligned"))):
+            value=r["deltas"][arm][method]
+            m=value["mean"]
+            lo,hi=value["interval"]
+            b.errorbar(m,i,xerr=[[m-lo],[hi-m]],fmt="o",color=blue if method=="fixed" else teal,capsize=3)
+        b.axvline(0,c="#555",lw=.7)
+        b.set(yticks=range(4),yticklabels=["Shift / fixed","Shift / aligned","Growth / fixed","Growth / aligned"],
+              xlabel="Paired change (percentage points)",title="B  Lot bootstrap 95% intervals")
+    fig.savefig(path,dpi=165,metadata={"Software":"Matplotlib"})
+    plt.close(fig)
+
+
+def report_page(slug, r):
+    c=CASES_COPY[slug]
+    tr=bilingual
+    title=tr(*c["title"])
+    stats="".join(f'<div><dt>{tr(*label)}</dt><dd>{value}</dd></div>' for label,value in zip(METRICS[slug],pair(slug,r)))
+    buttons="".join(f'<button type="button" data-bio-mode="{key}" aria-pressed="{str(i==0).lower()}">{tr(en,zh)}</button>'
+                    for i,(key,en,zh) in enumerate(c["controls"]))
+    notes="".join(f'<p>{tr(*line)}</p>' for line in c["methods"])
+    if slug == "intact-mass":
+        outcome=tr(f'No candidate passed before calibration. After correction, the two true candidates passed and all four decoys were rejected.',
+                   '校准前无候选通过。校准后两个真实候选通过，四个诱饵全部被排除。')
+    elif slug == "sensorgram-review":
+        outcome=tr(f'The reference fit recovered {r["surfaces"]["reference"]["apparent_kd"]} nM against the simulated {r["truth_kd"]} nM. The stress residuals and the biased apparent estimate show why that fit should not be interpreted as binding affinity.',
+                   f'参考组拟合为 {r["surfaces"]["reference"]["apparent_kd"]} nM，模拟真值为 {r["truth_kd"]} nM。压力组的残差形状与表观偏差提示该拟合不宜作亲和力解释。')
+    else:
+        interval=r["deltas"]["increase"]["aligned"]["interval"]
+        outcome=tr(f'The growth arm changes direction after alignment. Its aligned 95% paired bootstrap interval runs from {interval[0]:.3f} to {interval[1]:.3f} percentage points. The shift-only arm interval spans zero.',
+                   f'峰增长组对齐后的变化方向翻转，配对自助法 95% 区间为 {interval[0]:.3f} 至 {interval[1]:.3f} 个百分点。仅漂移组对齐后区间跨零。')
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(c["title"][0])} | Yan Pan</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../locale.css"><link rel="stylesheet" href="../biologics.css">
+<script src="../../locale.js" defer></script><script src="../biologics.js" defer></script></head>
+<body><a class="skip" href="#main">{tr("Skip to content","跳至正文")}</a><header class="mast wrap"><a class="wordmark" href="../../">{tr("Yan Pan","潘彦")}</a><nav><a href="../">{tr("Project index","作品索引")}</a><a href="{ROOT}">{tr("Source on GitHub ↗","GitHub 源码 ↗")}</a></nav></header>
+<main id="main" class="wrap bio-report" data-study="{slug}" data-title-zh="{escape(c["title"][1])}">
+<header class="bio-head"><p class="eyebrow">{tr(*c["field"])}</p><h1>{title}</h1><p>{tr(*c["question"])}</p></header>
+<section class="bio-console" aria-label="Interactive measured evidence"><div class="bio-controls"><div class="bio-modes">{buttons}</div><label>{tr(*c["selector"])} <select id="bio-choice" disabled></select></label></div>
+<div class="bio-plots"><figure><figcaption id="bio-a-label"></figcaption><canvas id="bio-a" role="img" aria-labelledby="bio-a-label"></canvas></figure><figure><figcaption id="bio-b-label"></figcaption><canvas id="bio-b" role="img" aria-labelledby="bio-b-label"></canvas></figure></div>
+<p id="bio-evidence" role="status"></p><dl class="bio-metrics">{stats}</dl></section>
+<section class="bio-section" id="checks"><h2>{tr("Validation design","验证设计")}</h2>{notes}</section>
+<section class="bio-section" id="results"><h2>{tr("Measured result","测量结果")}</h2><p>{outcome}</p><figure><a href="evidence.png"><img src="evidence.png" alt="{escape(c["title"][0])} measured plots"></a></figure>
+<p><a href="results.json">{tr("Signal, fitted output and exact values (JSON) ↗","信号、拟合输出和精确数值（JSON）↗")}</a></p></section>
+<section class="bio-section" id="reproduce"><h2>{tr("Reproduce","复跑")}</h2><p><a href="{ROOT}">{tr("Generation code, commands, tests and sources ↗","生成代码、命令、测试及参考来源 ↗")}</a></p></section>
+</main></body></html>'''
+
+
+def build(out):
+    save(out)
+    for slug in CASES:
+        folder=out/slug
+        data=json.loads((folder/"results.json").read_text(encoding="utf8"))
+        figure(slug,data,folder/"evidence.png")
+        (folder/"index.html").write_bytes((report_page(slug,data)+"\n").encode())
+    for name in ("biologics.js","biologics.css"):
+        shutil.copyfile(Path(__file__).with_name(name),out/name)
+
+
+if __name__ == "__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out",type=Path,required=True)
+    build(parser.parse_args().out)

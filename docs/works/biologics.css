@@ -1,0 +1,25 @@
+html[data-language="zh"] .bio-en,html:not([data-language="zh"]) .bio-zh { display:none; }
+.bio-head { margin: 1.7rem 0 1.1rem; }
+.bio-head h1 { margin: .2rem 0 .35rem; font-size: clamp(1.65rem,4vw,2.7rem); }
+.bio-head p { margin: .25rem 0; }
+.bio-console { background: #f0f5fa; border: 1px solid #8eaec9; border-top: 4px solid #235978; }
+.bio-controls { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.65rem; padding:.8rem; background:#132940; color:#edf7ff; }
+.bio-controls button,.bio-controls select { padding:.45rem .6rem; min-height:2rem; font:inherit; font-size:.82rem; border:1px solid #83afc5; color:#edf7ff; background:#213e59; }
+.bio-controls button { cursor:pointer; }
+.bio-controls button[aria-pressed="true"] { background:#cdf0f3; color:#15394d; }
+.bio-controls button:focus-visible,.bio-controls select:focus-visible { outline:2px solid #fcd48c; outline-offset:2px; }
+.bio-modes { display:flex; flex-wrap:wrap; gap:.4rem; }
+.bio-plots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; padding:.8rem .8rem 0; }
+.bio-plots figure { min-width:0; margin:0; background:#fff; border:1px solid #bacdde; }
+.bio-plots figcaption { color:#163b57; padding:.55rem .7rem 0; font-weight:650; }
+.bio-plots canvas { display:block; width:100%; height:clamp(200px,25vw,300px); }
+#bio-evidence { padding:.55rem .85rem; margin:0; font-size:.83rem; color:#244760; overflow-wrap:anywhere; }
+.bio-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:.7rem .8rem; gap:.45rem; background:#dbe7f1; margin:0; }
+.bio-metrics div { border-inline-start:2px solid #387589; padding:.2rem .45rem; min-width:0; }
+.bio-metrics dt { font-size:.78rem; line-height:1.25; }
+.bio-metrics dd { margin:.15rem 0 0; font-weight:750; }
+.bio-section { border-top:1px solid #a3b8cb; padding:.85rem 0 .3rem; margin:1.3rem 0; max-width:88ch; }
+.bio-section h2 { margin:0 0 .4rem; font-size:1.25rem; }
+.bio-section figure { margin:.7rem 0; }
+.bio-section img { width:100%; height:auto; }
+@media (max-width:740px) { .bio-plots { grid-template-columns:minmax(0,1fr); gap:.45rem; } }
