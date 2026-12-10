@@ -122,6 +122,16 @@ def build(results, out):
         int(comparisons[group]["frozen_dino"]["small"].split("/")[0])
     ))
     first_models = comparisons[first_group]
+    fig, axes = plt.subplots(1, 3, figsize=(9, 3), layout="constrained")
+    fig.patch.set_facecolor("#122237")
+    for ax, key, caption in zip(axes, ("input", "tiny_unet", "frozen_dino"),
+                                ("Input field", "Tiny U-Net", "DINOv2 + head")):
+        ax.imshow(plt.imread(out / "model-comparison" / f"{first_group}-{key}.png"), interpolation="nearest")
+        ax.set_title(caption if key == "input" else f"{caption} · {first_models[key]['small']} small targets",
+                     color="#edf6ff", fontsize=10, pad=3)
+        ax.axis("off")
+    fig.savefig(out / "comparison-preview.png", dpi=135, metadata={"Software": "Matplotlib"})
+    plt.close(fig)
     field_options = "".join(f'<option value="{group}" {"selected" if group == first_group else ""}>{group}</option>'
                             for group in comparisons)
     for name in ("model-comparison.css", "model-comparison.js"):

@@ -38,9 +38,10 @@
         <h2 id="skills-title">技能与应用</h2>
         <div class="skill-grid">
             <a href="works/protein-validation/#viewer"><strong>蛋白结构分析</strong><span>PDB · AlphaFold DB</span><p>把实验与预测结构叠加到同一个三维视图。</p><span class="skill-link">看三维叠加 ↗</span></a>
-            <a href="works/microscopy-segmentation/#cpu"><strong>图像分割与部署</strong><span>OpenCV · PyTorch · ONNX</span><p>训练显微分割模型，对比误检、漏检和 CPU 推理。</p><span class="skill-link">看模型部署 ↗</span></a>
-            <a href="works/sec-stability/#integration-demo"><strong>生物分析数据可视化</strong><span>Python · NumPy · Matplotlib</span><p>用交互曲线呈现色谱、质谱和结合数据。</p><span class="skill-link">看色谱演示 ↗</span></a>
+            <a href="works/microscopy-segmentation/#compare"><strong>图像分割与部署</strong><span>OpenCV · PyTorch · ONNX</span><p>训练显微分割模型，对比误检、漏检和 CPU 推理。</p><span class="skill-link">对比分割结果 ↗</span></a>
+            <a href="works/sec-stability/#integration-demo"><strong>生物分析数据可视化</strong><span>Python · NumPy · Matplotlib</span><p>用保留时间对齐复核色谱峰面积和批次变化。</p><span class="skill-link">看色谱演示 ↗</span></a>
             <a href="works/clinical-data-uat/#walkthrough"><strong>数据质控与验收</strong><span>Python · SQLite · UAT</span><p>识别异常记录，回放修正与放行决定。</p><span class="skill-link">看质控演示 ↗</span></a>
+            <a href="works/gauge-rr-drift/#demo"><strong>测量系统分析</strong><span>Gauge R&amp;R · 控制图</span><p>区分读数的重复性与相对参考值的偏移。</p><span class="skill-link">试加测量偏差 ↗</span></a>
         </div>
     </section>
 
@@ -48,11 +49,11 @@
         <div class="featured-heading"><h2 id="structure-series-title">更多项目演示</h2><a href="works/">作品索引 ↗</a></div>
         <div class="showcase-grid">
             <article>
-                <a class="showcase-image" href="works/microscopy-segmentation/external/#failure"><img src="works/microscopy-segmentation/external/worst_dino.png" alt="显微原图与三种模型的误检、漏检叠加图" width="1650" height="435" loading="lazy"></a>
+                <a class="showcase-image" href="works/microscopy-segmentation/#compare"><img src="works/microscopy-segmentation/comparison-preview.png" alt="同一合成显微视野的原图与两种分割模型" width="1215" height="405" loading="lazy"></a>
                 <div class="showcase-detail">
                     <p class="eyebrow">影像 AI 与部署</p>
-                    <h3><a href="works/microscopy-segmentation/external/#failure">看模型漏掉了什么 ↗</a></h3>
-                    <p>用同一批 50 个公开显微视野对比三种方法，切换彩色叠加图看漏检和误检。</p>
+                    <h3><a href="works/microscopy-segmentation/#compare">看模型漏掉了什么 ↗</a></h3>
+                    <p>在同一合成视野切换模型。默认示例里，整体重叠分数更高的模型漏掉了全部三个小目标。</p>
                 </div>
             </article>
             <article>
@@ -75,8 +76,8 @@
                 <a class="showcase-image showcase-wide-preview" href="works/gauge-rr-drift/#demo"><img src="works/gauge-rr-drift/measurement-preview.png" alt="三维测量轨迹与参考值漂移" loading="lazy"></a>
                 <div class="showcase-detail">
                     <p class="eyebrow">测量系统与器件工程</p>
-                    <h3><a href="works/gauge-rr-drift/#demo">在三维测量台上定位漂移 ↗</a></h3>
-                    <p>旋转测量轨迹，切换重复测量和稳定参考，查看报警从何时开始。</p>
+                    <h3><a href="works/gauge-rr-drift/#demo">看读数稳定时，量具为何仍可能偏高 ↗</a></h3>
+                    <p>施加 +0.160 mm 固定偏差，观察三维测点升高，Gauge R&R 仍是 10.29%。</p>
                 </div>
             </article>
         </div>

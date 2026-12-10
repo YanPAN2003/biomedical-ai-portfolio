@@ -31,7 +31,7 @@ DIRECTIONS = (
 
 DIRECTION_PREVIEWS = {
     "structures": ("protein-validation/structure-index.png", "切换实验参考，定位蛋白局部偏差"),
-    "imaging": ("microscopy-segmentation/external/worst_dino.png", "检查模型漏检，再验证部署"),
+    "imaging": ("microscopy-segmentation/comparison-preview.png", "检查模型漏检，再验证部署"),
     "biologics": ("sec-stability/integration-preview.png", "对齐色谱峰，比较稳定性结论"),
     "quality": ("clinical-data-uat/walkthrough-preview.png", "从异常记录追到放行决定"),
     "measurement": ("gauge-rr-drift/measurement-preview.png", "在三维读数里辨认漂移"),
@@ -46,6 +46,7 @@ STRUCTURE_BRANCHES = (
 
 ENTRY_ANCHORS = {
     "protein-validation": "viewer",
+    "microscopy-segmentation": "compare",
     "microscopy-segmentation/external": "failure",
     "sec-stability": "integration-demo",
     "clinical-data-uat": "walkthrough", "lab-batch-review": "demo", "gauge-rr-drift": "demo",
@@ -93,6 +94,10 @@ def render_index(index, transfer=None):
                 image = "protein-validation/structure-index.png"
                 preview_label = "旋转三维叠加 ↗"
                 alt = "GFP 实验与预测结构的三维叠加"
+            if key == "microscopy-segmentation":
+                image = "microscopy-segmentation/comparison-preview.png"
+                preview_label = "对比分割结果 ↗"
+                alt = "同一合成显微视野的原图与两种分割模型"
             if key == "microscopy-segmentation/external":
                 image = "microscopy-segmentation/external/worst_dino.png"
                 alt = "显微原图与三种模型的误检、漏检叠加图"

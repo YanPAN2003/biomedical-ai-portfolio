@@ -13,7 +13,7 @@
 .showcase-secondary { font-size:.86rem; font-weight:650; color:#204a72; padding:.4rem 0; }
 .showcase-skills { border-block:1px solid #9bb1c7; padding: .8rem 0 1.1rem; }
 .showcase-skills h2,.showcase-work h2 { font-size:clamp(1.35rem,2.5vw,1.85rem); margin:0; }
-.skill-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.65rem; margin-top:.65rem; }
+.skill-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.65rem; margin-top:.65rem; }
 .skill-grid a {
     display:flex; flex-direction:column; min-width:0; padding:.65rem .7rem;
     background:#f8fbfe; border:1px solid #a6bdd1; border-top:3px solid #527fa1;
@@ -38,10 +38,14 @@
 .showcase-detail h3 a { text-decoration:none; }
 .showcase-detail h3 a:hover { text-decoration:underline; }
 .showcase-detail p:last-child { margin-top:.25rem; color:var(--muted); font-size:.86rem; line-height:1.5; }
+@media (min-width:741px) and (max-width:900px) {
+    .skill-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
 @media (max-width:740px) {
     .showcase-hero { grid-template-columns:1fr; gap:.85rem; }
     .showcase-hero .hero-structure iframe { height:350px; }
     .skill-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .skill-grid a:last-child { grid-column:1/-1; }
 }
 @media (max-width:500px) {
     .showcase-grid { grid-template-columns:1fr; }

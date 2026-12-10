@@ -789,5 +789,15 @@
   "正确前景": "Correct foreground",
   "案例详情": "Case details",
   "人工复核 ↘": "Human review ↘",
-  "CPU 部署 ↘": "CPU deployment ↘"
+  "CPU 部署 ↘": "CPU deployment ↘",
+  "对比分割结果 ↗": "Compare segmentation results ↗",
+  "用保留时间对齐复核色谱峰面积和批次变化。": "Align retention times to review peak areas and batch changes.",
+  "测量系统分析": "Measurement systems analysis",
+  "Gauge R&R · 控制图": "Gauge R&R · control charts",
+  "区分读数的重复性与相对参考值的偏移。": "Distinguish repeatability from bias against a known reference.",
+  "试加测量偏差 ↗": "Apply a measurement bias ↗",
+  "同一合成显微视野的原图与两种分割模型": "One synthetic microscopy field and two segmentation outputs",
+  "在同一合成视野切换模型。默认示例里，整体重叠分数更高的模型漏掉了全部三个小目标。": "Switch models on the same synthetic field. In the opening example, the model with higher overall overlap missed all three small targets.",
+  "看读数稳定时，量具为何仍可能偏高 ↗": "See why consistent readings can still be high ↗",
+  "施加 +0.160 mm 固定偏差，观察三维测点升高，Gauge R&R 仍是 10.29%。": "Apply a fixed +0.160 mm bias and watch the 3D points rise while Gauge R&R stays at 10.29%."
 }
