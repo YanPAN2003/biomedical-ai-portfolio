@@ -6,6 +6,8 @@ import shutil
 from html import escape
 from pathlib import Path
 
+from walkthrough import render_walkthrough
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -71,7 +73,10 @@ def build(source, output):
     for filename in ("results.json", "fixture.json", "expected-corrections.json", "queries.csv",
                      "queries.json", "audit.jsonl", "uat.csv"):
         shutil.copyfile(source/filename, output/filename)
-    shutil.copyfile(Path(__file__).with_name("replay.js"), output/"replay.js")
+    for name in ("replay.js", "walkthrough.js", "walkthrough.css"):
+        shutil.copyfile(Path(__file__).with_name(name), output/name)
+    events = [json.loads(line) for line in (source/"audit.jsonl").read_text(encoding="utf-8").splitlines()]
+    walkthrough = render_walkthrough(result, read_json(source/"queries.json"), events)
     plot(result, output)
     triage = ai_section(source, output)
     rules = table(("Rule","Failure mode","Severity","Seeded","Release 1","Release 2"),
@@ -85,13 +90,14 @@ def build(source, output):
     triage_nav = '<a href="#triage">AI triage</a>' if triage else ""
     html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clinical Data Quality and Release UAT | Yan Pan</title><link rel="stylesheet" href="../../style.css"><script src="replay.js" defer></script></head>
+<title>Clinical Data Quality and Release UAT | Yan Pan</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="walkthrough.css"><script src="walkthrough.js" defer></script><script src="replay.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="wordmark" href="../../">Yan Pan</a><nav aria-label="Primary"><a href="../">Project index</a><a href="{REPO}">Source on GitHub ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading"><p class="eyebrow">Pharma data systems · Synthetic study</p>
 <h1>Clinical Data Quality and Release UAT</h1><p class="abstract">An end-to-end acceptance test of clinical data checks, query resolution and a release gate. The expanded checks matched {second["detected"]}/{result["injected"]} injected defects, compared with {first["detected"]}/{result["injected"]} for the baseline release.</p></header>
-<div class="report-layout"><aside class="report-nav"><nav aria-label="Report sections"><a href="#problem">Problem</a><a href="#checks">Checks</a><a href="#results">Results</a><a href="#uat">UAT matrix</a><a href="#replay">Query replay</a>{triage_nav}<a href="#reproduce">Reproduce</a></nav></aside>
+{walkthrough}
+<div class="report-layout"><aside class="report-nav"><nav aria-label="Report sections"><a href="#walkthrough">Walkthrough</a><a href="#problem">Problem</a><a href="#checks">Checks</a><a href="#results">Results</a><a href="#uat">UAT matrix</a><a href="#replay">Query replay</a>{triage_nav}<a href="#reproduce">Reproduce</a></nav></aside>
 <div class="report-body">
-<section class="report-section" id="problem"><h2>Problem</h2><p>Checking individual fields can miss inconsistent records across an entire study. This case asks whether a proposed system release can detect known defects, keep unresolved queries open and support an evidence-based release decision.</p></section>
+<section class="report-section" id="problem"><h2>Problem</h2><p>Checking individual fields can miss inconsistent records across an entire study. This case asks whether a proposed system release can detect known defects, keep unresolved queries open and support an evidence-based release decision.</p><p><a href="#walkthrough">Replay the recorded release gate ↗</a></p></section>
 <section class="report-section" id="checks"><h2>Checks</h2><p>The held-out cohort contains {cohort["subjects"]} fictional participants, {cohort["visits"]} visit records, {cohort["labs"]} laboratory rows and {cohort["sites"]} site master records. The generator injects six defect families into separate subjects and writes the ground truth to a separate ledger. SQLite edit checks use the generated tables. The same inputs are used for both releases.</p>
 <p>Each query links to a rule, an evidence record and a responsible function. Synthetic corrections specify the expected prior row, so a stale change is rejected. Closure requires a new rule run. A partial-correction control deliberately leaves one critical unit mismatch open.</p></section>
 <section class="report-section" id="results"><h2>Results</h2>

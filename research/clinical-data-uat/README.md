@@ -1,6 +1,6 @@
 # Clinical Data Quality and Release UAT
 
-[Read the English case report and replay a query](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/)
+[Replay the recorded release gate in English](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/#walkthrough)
 
 This simulated study shows how to validate a system release against incomplete visits, duplicate records, incorrect laboratory units, missing values, out-of-window visits and inactive site master data. It uses generated records only. The prototype is an exercise in clinical data quality and user acceptance testing.
 

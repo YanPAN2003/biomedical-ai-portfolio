@@ -13,7 +13,7 @@ Promise.all([read("queries.json", "json"), read("audit.jsonl","text")]).then(([c
     const log = raw.trim().split("\n").map(line => JSON.parse(line));
     const keyed = new Map(cases.map(item => [item.query_id, item]));
     choices.replaceChildren(...cases.map(item => new Option(item.query_id, item.query_id)));
-    choices.value = cases.find(item => item.rule === "R03")?.query_id ?? cases[0].query_id;
+    choices.value = document.getElementById("walkthrough")?.dataset.query ?? cases[0].query_id;
     function show() {
         const item = keyed.get(choices.value);
         notice.textContent = item.title + " · " + item.owner + " · " + item.state_after;

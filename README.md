@@ -12,7 +12,9 @@
 
 ### Pharma data systems
 
-**Clinical Data Quality and Release UAT**. Tested two SQLite releases on the same fictional clinical dataset. Exact defect detection rose from 12/36 to 36/36. The release stayed on hold with a critical query outstanding. All 14 UAT scenarios passed. [English report and query replay](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/) · [Code and reproduction](research/clinical-data-uat/)
+**Clinical Data Quality and Release UAT**. Tested two SQLite releases on the same fictional clinical dataset. Exact defect detection rose from 12/36 to 36/36. The release stayed on hold with a critical query outstanding. All 14 UAT scenarios passed. [English visual walkthrough and audit replay](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/#walkthrough) · [Code and reproduction](research/clinical-data-uat/)
+
+[![Recorded UAT walkthrough showing one remaining critical query and a HOLD release decision](docs/works/clinical-data-uat/walkthrough-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/#walkthrough)
 
 显微分割、科研质控 Agent、光学缺陷与其他工程案例使用合成数据。蛋白项目复核公开结构。
 

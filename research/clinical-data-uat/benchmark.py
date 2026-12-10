@@ -91,7 +91,7 @@ def run(out):
               "injected": len(expected), "release_1": score(old, expected), "release_2": score(candidate, expected),
               "clean_false_alerts": len(controls), "gate_before": release(candidate), "gate_partial": partial_gate,
               "gate_after": final_gate, "closed": sum(x["state_after"] == "CLOSED" for x in query_rows),
-              "open_partial": len(still_open), "audit_events": len(log), "audit_head": log[-1]["hash"], "open_after": len(remaining),
+              "partial_open_query_id": omitted, "open_partial": len(still_open), "audit_events": len(log), "audit_head": log[-1]["hash"], "open_after": len(remaining),
               "uat_passed": sum(item["status"] == "PASS" for item in uat), "uat_total": len(uat),
               "fixture_sha256": fingerprint(seeded), "rules": per_rule}
     out.mkdir(parents=True, exist_ok=True)

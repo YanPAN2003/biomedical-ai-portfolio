@@ -11,6 +11,7 @@
   "injected": 36,
   "open_after": 0,
   "open_partial": 1,
+  "partial_open_query_id": "R03:VAL-119:LAB-VAL-119-WEEK_2",
   "release_1": {
     "detected": 12,
     "expected": 36,

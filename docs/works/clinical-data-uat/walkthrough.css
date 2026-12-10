@@ -1,0 +1,49 @@
+.uat-cover {
+    --uat-line: #ccd8e4;
+    --uat-hold: #8b3d26;
+    --uat-pass: #14604c;
+    margin: 0 0 34px;
+    padding: clamp(15px, 3vw, 29px);
+    border: 1px solid #aabed0;
+    border-top: 3px solid #1d527c;
+    background: #eef4f8;
+}
+.uat-cover-head { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px; }
+.uat-cover h2 { margin:0; font-size:clamp(23px, 3vw, 34px); line-height:1.2; }
+.uat-cover .eyebrow { margin:0 0 6px; }
+.uat-cover button { cursor:pointer; }
+#uat-play { flex:none; padding:8px 12px; border:1px solid #1d527c; background:#fff; color:#174b75; font:inherit; }
+.uat-stage-list,.uat-stage-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.uat-stage-list { margin-bottom:10px; }
+.uat-stage-list button {
+    display:flex; align-items:center; gap:10px; text-align:left; padding:10px 11px;
+    color:#193653; background:#f7fbff; border:1px solid var(--uat-line); font:inherit;
+}
+.uat-stage-list button[aria-pressed="true"] { border-color:#1d527c; background:#1d527c; color:#fff; }
+.uat-stage-list strong,.uat-stage-list small { display:block; }
+.uat-step-id { font-size:12px; font-variant-numeric:tabular-nums; }
+.uat-stage-list small { font-size:11px; line-height:1.25; }
+.uat-panel { min-width:0; border:1px solid var(--uat-line); padding:12px; background:#fff; }
+.uat-panel h3 { margin:0 0 7px; color:#234668; font:600 13px/1.25 system-ui,sans-serif; }
+.uat-id,.uat-finding { min-height:2.4em; margin:0; font-size:13px; overflow-wrap:anywhere; }
+.uat-id { font-family:monospace; }
+.uat-panel dl { margin:0; }
+.uat-panel dl div { display:flex; justify-content:space-between; gap:6px; padding:4px 0; border-top:1px solid #e4edf3; font-size:12px; }
+.uat-panel dd { margin:0; font-weight:700; }
+.uat-gate { border-top:3px solid var(--uat-hold); background:#fff8f4; }
+.uat-gate #uat-gate { display:block; margin:0 0 6px; color:var(--uat-hold); font:700 27px/1.1 system-ui,sans-serif; }
+[data-gate="PASS"] .uat-gate { border-top-color:var(--uat-pass); background:#f4fcf8; }
+[data-gate="PASS"] #uat-gate { color:var(--uat-pass); }
+.uat-explanation { margin:13px 0 4px; max-width:78ch; min-height:2.5em; font-size:14px; line-height:1.4; }
+.uat-cover-links { display:flex; gap:14px; flex-wrap:wrap; margin:5px 0 0; font-size:13px; }
+@media (max-width:630px) {
+    .uat-cover-head { align-items:flex-start; }
+    .uat-cover h2 { font-size:21px; }
+    #uat-play { padding:5px 7px; font-size:12px; }
+    .uat-stage-list button { display:block; padding:5px 7px; font-size:12px; min-height:48px; }
+    .uat-stage-list small { display:none; }
+    .uat-stage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .uat-gate { display:grid; grid-template-columns:1fr auto; align-items:center; grid-column:1/-1; gap:5px; }
+    .uat-gate h3,.uat-gate #uat-gate { margin:0; }
+    .uat-gate dl { grid-column:1/-1; }
+}
