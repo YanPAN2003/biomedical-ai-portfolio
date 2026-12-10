@@ -1,0 +1,251 @@
+{
+  "rows": [
+    {
+      "case": "Visit exactly 3 days early",
+      "expected": [],
+      "hardened": [],
+      "id": "S01",
+      "input_changes": {
+        "visits": {
+          "VAL-001-WEEK_2": {
+            "date": "2026-07-05"
+          }
+        }
+      },
+      "r1": [],
+      "r2": []
+    },
+    {
+      "case": "Visit exactly 3 days late",
+      "expected": [],
+      "hardened": [],
+      "id": "S02",
+      "input_changes": {
+        "visits": {
+          "VAL-001-WEEK_2": {
+            "date": "2026-07-11"
+          }
+        }
+      },
+      "r1": [],
+      "r2": []
+    },
+    {
+      "case": "Visit 4 days early",
+      "expected": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "hardened": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "id": "S03",
+      "input_changes": {
+        "visits": {
+          "VAL-001-WEEK_2": {
+            "date": "2026-07-04"
+          }
+        }
+      },
+      "r1": [],
+      "r2": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ]
+    },
+    {
+      "case": "Visit 4 days late",
+      "expected": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "hardened": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "id": "S04",
+      "input_changes": {
+        "visits": {
+          "VAL-001-WEEK_2": {
+            "date": "2026-07-12"
+          }
+        }
+      },
+      "r1": [],
+      "r2": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ]
+    },
+    {
+      "case": "Missing visit date",
+      "expected": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "hardened": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "id": "S05",
+      "input_changes": {
+        "visits": {
+          "VAL-001-WEEK_2": {
+            "date": null
+          }
+        }
+      },
+      "r1": [],
+      "r2": []
+    },
+    {
+      "case": "Unparseable visit date",
+      "expected": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "hardened": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "id": "S06",
+      "input_changes": {
+        "visits": {
+          "VAL-001-WEEK_2": {
+            "date": "bad-date"
+          }
+        }
+      },
+      "r1": [],
+      "r2": []
+    },
+    {
+      "case": "Impossible calendar date",
+      "expected": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "hardened": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "id": "S07",
+      "input_changes": {
+        "visits": {
+          "VAL-001-WEEK_2": {
+            "date": "2026-06-31"
+          }
+        }
+      },
+      "r1": [],
+      "r2": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ]
+    },
+    {
+      "case": "Noncanonical date format",
+      "expected": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "hardened": [
+        "R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "id": "S08",
+      "input_changes": {
+        "visits": {
+          "VAL-001-WEEK_2": {
+            "date": "2026-07-08 00:00:00"
+          }
+        }
+      },
+      "r1": [],
+      "r2": []
+    },
+    {
+      "case": "Unit and result missing on the same lab row",
+      "expected": [
+        "R03:VAL-001:LAB-VAL-001-WEEK_2",
+        "R04:VAL-001:LAB-VAL-001-WEEK_2"
+      ],
+      "hardened": [
+        "R03:VAL-001:LAB-VAL-001-WEEK_2",
+        "R04:VAL-001:LAB-VAL-001-WEEK_2"
+      ],
+      "id": "S09",
+      "input_changes": {
+        "labs": {
+          "LAB-VAL-001-WEEK_2": {
+            "unit": null,
+            "value": null
+          }
+        }
+      },
+      "r1": [
+        "R04:VAL-001:LAB-VAL-001-WEEK_2"
+      ],
+      "r2": [
+        "R03:VAL-001:LAB-VAL-001-WEEK_2",
+        "R04:VAL-001:LAB-VAL-001-WEEK_2"
+      ]
+    },
+    {
+      "case": "Duplicate visit and unknown site on the same subject",
+      "expected": [
+        "R02:VAL-001:WEEK_2",
+        "R06:VAL-001:VAL-001"
+      ],
+      "hardened": [
+        "R02:VAL-001:WEEK_2",
+        "R06:VAL-001:VAL-001"
+      ],
+      "id": "S10",
+      "input_changes": {
+        "subjects": {
+          "VAL-001": {
+            "site": "SITE-UNKNOWN"
+          }
+        },
+        "visits": {
+          "VAL-001-WEEK_2-COPY": {
+            "date": "2026-07-10",
+            "id": "VAL-001-WEEK_2-COPY",
+            "subject": "VAL-001",
+            "visit": "WEEK_2"
+          }
+        }
+      },
+      "r1": [
+        "R02:VAL-001:WEEK_2"
+      ],
+      "r2": [
+        "R02:VAL-001:WEEK_2",
+        "R06:VAL-001:VAL-001"
+      ]
+    }
+  ],
+  "versions": {
+    "hardened": {
+      "detected": 10,
+      "expected": 10,
+      "false_alerts": 0,
+      "missed_ids": [],
+      "unexpected_ids": []
+    },
+    "r1": {
+      "detected": 2,
+      "expected": 10,
+      "false_alerts": 0,
+      "missed_ids": [
+        "S03|R05:VAL-001:VAL-001-WEEK_2",
+        "S04|R05:VAL-001:VAL-001-WEEK_2",
+        "S05|R05:VAL-001:VAL-001-WEEK_2",
+        "S06|R05:VAL-001:VAL-001-WEEK_2",
+        "S07|R05:VAL-001:VAL-001-WEEK_2",
+        "S08|R05:VAL-001:VAL-001-WEEK_2",
+        "S09|R03:VAL-001:LAB-VAL-001-WEEK_2",
+        "S10|R06:VAL-001:VAL-001"
+      ],
+      "unexpected_ids": []
+    },
+    "r2": {
+      "detected": 7,
+      "expected": 10,
+      "false_alerts": 0,
+      "missed_ids": [
+        "S05|R05:VAL-001:VAL-001-WEEK_2",
+        "S06|R05:VAL-001:VAL-001-WEEK_2",
+        "S08|R05:VAL-001:VAL-001-WEEK_2"
+      ],
+      "unexpected_ids": []
+    }
+  }
+}

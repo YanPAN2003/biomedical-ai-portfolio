@@ -20,6 +20,10 @@ Promise.all([read("queries.json", "json"), read("audit.jsonl","text")]).then(([c
         trace.textContent = JSON.stringify({query: item, events: log.filter(row => row.query_id === choices.value)}, null, 2);
     }
     choices.addEventListener("change", show);
+    document.getElementById("uat-replay-link").addEventListener("click", event => {
+        choices.value = event.currentTarget.dataset.queryId;
+        show();
+    });
     window.addEventListener("portfolio:language", show);
     show();
 }).catch(() => {notice.textContent = "Replay data could not be loaded. Download the evidence files below.";});

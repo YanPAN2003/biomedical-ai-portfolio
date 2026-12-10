@@ -12,9 +12,9 @@
 
 ### Pharma data systems
 
-**Clinical Data Quality and Release UAT**. Tested two SQLite releases on the same fictional clinical dataset. Exact defect detection rose from 12/36 to 36/36. The release stayed on hold with a critical query outstanding. All 14 UAT scenarios passed. [English 3D release walkthrough](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=en#walkthrough) · [中文三维放行演示](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=zh#walkthrough) · [Code and reproduction](research/clinical-data-uat/)
+**Clinical Data Quality and Release UAT**. Tested two SQLite releases on the same fictional clinical dataset. Exact defect detection rose from 12/36 to 36/36. The release stayed on hold with a critical query outstanding. All 14 original UAT scenarios passed. An independent synthetic challenge exposed three missed date cases and measured the hardened rule at 10/10 versus 7/10. [English release review](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=en#walkthrough) · [中文放行复核](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=zh#walkthrough) · [Code and reproduction](research/clinical-data-uat/)
 
-[![Rotatable 3D UAT board showing one remaining critical query and a HOLD release decision](docs/works/clinical-data-uat/walkthrough-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/#walkthrough)
+[![Rule coverage and the selected record’s correction and release evidence](docs/works/clinical-data-uat/walkthrough-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/#walkthrough)
 
 **Laboratory Assay Batch Review**. Inspect and rotate a 96-well synthetic plate, then compare the held input and verified recheck. Full review held 12/12 affected plates, compared with 6/12 for two raw checks. [English 3D demonstration](https://yanpan2003.github.io/biomedical-ai-portfolio/works/lab-batch-review/?lang=en#demo) · [中文三维孔板](https://yanpan2003.github.io/biomedical-ai-portfolio/works/lab-batch-review/?lang=zh#demo) · [Code and reproduction](research/lab-batch-review/)
 

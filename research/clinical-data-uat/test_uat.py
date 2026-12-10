@@ -6,6 +6,7 @@ from pathlib import Path
 
 from benchmark import run
 from quality import CANDIDATE, apply_patch, detect, event, release, resolve, verify_audit
+from stress import run as stress_run
 from synthetic import generate
 from walkthrough import walkthrough_payload
 
@@ -57,11 +58,26 @@ class ClinicalTests(unittest.TestCase):
             rows = json.loads((out/"queries.json").read_text(encoding="utf-8"))
             events = [json.loads(line) for line in (out/"audit.jsonl").read_text(encoding="utf-8").splitlines()]
             cover = walkthrough_payload(result, rows, events)
-            self.assertEqual(cover["query"]["query_id"], result["partial_open_query_id"])
+            self.assertEqual(cover["withheld"], result["partial_open_query_id"])
+            self.assertEqual(len(cover["queries"]), 36)
             steps = cover["stages"]
             self.assertEqual([(s["open"], s["gate"]) for s in steps], [(36,"HOLD"),(1,"HOLD"),(0,"PASS")])
-            self.assertEqual(len({s["value"] for s in steps}), 1)
-            self.assertNotEqual(steps[1]["unit"], steps[2]["unit"])
+            trace = next(row for row in cover["queries"] if row["query_id"] == cover["withheld"])
+            self.assertEqual(trace["before"]["value"], trace["after"]["value"])
+            self.assertNotEqual(trace["before"]["unit"], trace["after"]["unit"])
+            self.assertEqual([row["action"] for row in trace["events"]],
+                             ["OPEN", "CORRECTION_APPLIED", "CLOSED_AFTER_RECHECK"])
+
+    def test_hardened_date_rule_closes_known_blind_spots_without_false_alerts(self):
+        report = stress_run()
+        versions = report["versions"]
+        self.assertEqual(versions["r2"]["detected"], 7)
+        self.assertEqual([item.split("|")[0] for item in versions["r2"]["missed_ids"]], ["S05", "S06", "S08"])
+        self.assertEqual(versions["hardened"]["detected"], 10)
+        self.assertEqual(versions["hardened"]["false_alerts"], 0)
+        self.assertEqual(report["rows"][0]["hardened"], [])
+        self.assertEqual(report["rows"][1]["hardened"], [])
+        self.assertEqual(len(report["rows"][8]["hardened"]), 2)
 
 
 if __name__ == "__main__":

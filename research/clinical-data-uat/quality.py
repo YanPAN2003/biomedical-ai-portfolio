@@ -43,7 +43,7 @@ FIELDS = {"sites": ("id", "active"), "subjects": ("id", "site", "enrolled"),
           "visits": ("id", "subject", "visit", "date"), "labs": ("id", "subject", "visit_id", "analyte", "value", "unit")}
 
 
-def detect(dataset, version):
+def detect(dataset, version, checks=CHECKS):
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("PRAGMA foreign_keys = ON")
         db.executescript(SCHEMA)
@@ -55,7 +55,7 @@ def detect(dataset, version):
         findings = {}
         for rule in version:
             title, severity, owner = RULES[rule]
-            for sid, key, evidence in db.execute(CHECKS[rule]):
+            for sid, key, evidence in db.execute(checks[rule]):
                 id_ = f"{rule}:{sid}:{key}"
                 findings[id_] = {"query_id": id_, "rule": rule, "subject": sid, "title": title,
                                  "severity": severity, "owner": owner, "evidence": evidence}

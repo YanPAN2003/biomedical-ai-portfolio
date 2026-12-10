@@ -1,8 +1,8 @@
 # Clinical Data Quality and Release UAT
 
-[Interactive 3D release gate (English)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=en#walkthrough) · [三维放行复核演示](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=zh#walkthrough)
+[Interactive release review (English)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=en#walkthrough) · [放行复核演示](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=zh#walkthrough)
 
-The cover renders one block per recorded query, showing the 36, 1 and 0 open-query states. Drag the board or use its rotation slider. The outlined block opens the documented R03 inspection. The board is generated in the browser from the same replay payload used for the record and gate panels.
+The release review links six edit rules to all 36 recorded queries, with field-level correction evidence and links into the audit log. The release replay compares initial checks, partial correction and full recheck. The separate challenge compares 10 exact expected findings across 10 synthetic scenarios. Release 2 detects 7. The hardened visit-date rule detects all 10 with zero unexpected queries in that challenge.
 
 This simulated study shows how to validate a system release against incomplete visits, duplicate records, incorrect laboratory units, missing values, out-of-window visits and inactive site master data. It uses generated records only. The prototype is an exercise in clinical data quality and user acceptance testing.
 
@@ -28,6 +28,7 @@ Use Python 3.12 or later. Run from `research/clinical-data-uat`.
 ```sh
 python -m unittest -v
 python benchmark.py --out rerun
+python stress.py --out rerun/stress.json
 python -m pip install -r requirements.txt
 python build_page.py --results rerun --out ../../docs/works/clinical-data-uat
 ```

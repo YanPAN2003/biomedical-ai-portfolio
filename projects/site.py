@@ -244,12 +244,14 @@ def main():
                   "optical-defects/inspection-evidence.png"))
 
     clinical = json.loads((ROOT/"works/clinical-data-uat/results.json").read_text(encoding="utf-8"))
+    challenge = json.loads((ROOT/"works/clinical-data-uat/stress.json").read_text(encoding="utf-8"))["versions"]
+    before, after = challenge["r2"], challenge["hardened"]
     index.append(("Clinical Data Quality and Release UAT", "Pharma data systems · Synthetic UAT", "clinical-data-uat/",
-                  "Can the release detect seeded defects and stay on hold while a critical query is open?",
+                  "Can the release detect seeded defects, explain corrections and catch invalid visit dates?",
                   f"Exact detection: {clinical['release_1']['detected']}/{clinical['injected']} → "
-                  f"{clinical['release_2']['detected']}/{clinical['injected']}. "
-                  f"{clinical['uat_passed']}/{clinical['uat_total']} UAT checks passed.",
-                  "clinical-data-uat/uat-evidence.png"))
+                  f"{clinical['release_2']['detected']}/{clinical['injected']} on the holdout. "
+                  f"The hardened date check raised challenge coverage from {before['detected']}/{before['expected']} to {after['detected']}/{after['expected']}.",
+                  "clinical-data-uat/walkthrough-preview.png"))
 
     lab = json.loads((ROOT/"works/lab-batch-review/results.json").read_text(encoding="utf-8"))
     index.append(("Laboratory Assay Batch Review", "Laboratory quality · 3D batch review", "lab-batch-review/",

@@ -65,18 +65,43 @@ Median batch time was {model["median_elapsed_s"]:.2f} s. All three runs agreed o
 <p class="work-links"><a href="triage.json">Measured model output by batch and seed</a><a href="../qc-agent/">Related MCP audit case</a></p></section>'''
 
 
+def stress_section(stress):
+    versions = stress["versions"]
+    options = "".join(
+        f'<option value="{row["id"]}" {"selected" if row["id"] == "S05" else ""}>{row["id"]} · {escape(row["case"])}</option>'
+        for row in stress["rows"])
+    labels = {"expected": "Expected", "r1": "Release 1", "r2": "Release 2", "hardened": "Hardened R05"}
+    summary = table(("Rule set", "Exact matches", "Missed", "False alerts"), [
+        (labels[name], f'{row["detected"]}/{row["expected"]}', len(row["missed_ids"]), row["false_alerts"])
+        for name, row in versions.items()
+    ])
+    display = "".join(f'<div><dt>{label}</dt><dd id="uat-stress-{name}">—</dd></div>' for name, label in labels.items())
+    payload = json.dumps(stress, ensure_ascii=False).replace("<", "\\u003c")
+    return f'''<section class="report-section" id="stress"><h2>Date boundaries and overlapping defects</h2>
+<p>Ten independently specified synthetic scenarios test the inclusive ±3-day visit window, invalid date inputs and two defects on the same row or subject. Match exact query IDs within each scenario.</p>
+{summary}
+<p>Release 2 missed a missing date, unparseable text and a parseable timestamp outside the required date-only format. The original date comparison can evaluate to SQL NULL, which a WHERE clause excludes. A parseable timestamp takes a different path and can pass the window check.</p>
+<p>The hardened R05 explicitly checks for missing values and requires calendar normalization to match the stored date. It then checks the original visit window. Exactly 3 days early and late remain valid. The same-row lab case still reports both distinct queries.</p>
+<div class="qc-stress-table"><label for="uat-stress-case">Inspect a challenge input</label><select id="uat-stress-case">{options}</select>
+<dl>{display}</dl><pre id="uat-stress-input"></pre></div>
+<p><a href="stress.json">Challenge inputs and exact matches JSON ↗</a></p>
+<script id="uat-stress-data" type="application/json">{payload}</script>
+</section>'''
+
+
 def build(source, output):
     result = read_json(source/"results.json")
+    stress = read_json(source/"stress.json")
     if result["uat_total"] != result["uat_passed"]:
         raise ValueError("Cannot publish a failed acceptance run")
     output.mkdir(parents=True, exist_ok=True)
     for filename in ("results.json", "fixture.json", "expected-corrections.json", "queries.csv",
-                     "queries.json", "audit.jsonl", "uat.csv"):
+                     "queries.json", "audit.jsonl", "uat.csv", "stress.json"):
         shutil.copyfile(source/filename, output/filename)
     for name in ("replay.js", "walkthrough.js", "walkthrough.css"):
         shutil.copyfile(Path(__file__).with_name(name), output/name)
     events = [json.loads(line) for line in (source/"audit.jsonl").read_text(encoding="utf-8").splitlines()]
-    walkthrough = render_walkthrough(result, read_json(source/"queries.json"), events)
+    walkthrough = render_walkthrough(result, read_json(source/"queries.json"), events, stress)
     plot(result, output)
     triage = ai_section(source, output)
     rules = table(("Rule","Failure mode","Severity","Seeded","Release 1","Release 2"),
@@ -95,7 +120,7 @@ def build(source, output):
 <main class="wrap work-article" id="main"><header class="work-heading report-heading"><p class="eyebrow">Pharma data systems · Synthetic study</p>
 <h1>Clinical Data Quality and Release UAT</h1><p class="abstract">An end-to-end acceptance test of clinical data checks, query resolution and a release gate. The expanded checks matched {second["detected"]}/{result["injected"]} injected defects, compared with {first["detected"]}/{result["injected"]} for the baseline release.</p></header>
 {walkthrough}
-<div class="report-layout"><aside class="report-nav"><nav aria-label="Report sections"><a href="#walkthrough">Walkthrough</a><a href="#problem">Problem</a><a href="#checks">Checks</a><a href="#results">Results</a><a href="#uat">UAT matrix</a><a href="#replay">Query replay</a>{triage_nav}<a href="#reproduce">Reproduce</a></nav></aside>
+<div class="report-layout"><aside class="report-nav"><nav aria-label="Report sections"><a href="#walkthrough">Release review</a><a href="#problem">Problem</a><a href="#checks">Checks</a><a href="#results">Results</a><a href="#stress">Stress checks</a><a href="#uat">UAT matrix</a><a href="#replay">Query replay</a>{triage_nav}<a href="#reproduce">Reproduce</a></nav></aside>
 <div class="report-body">
 <section class="report-section" id="problem"><h2>Problem</h2><p>Checking individual fields can miss inconsistent records across an entire study. This case asks whether a proposed system release can detect known defects, keep unresolved queries open and support an evidence-based release decision.</p><p><a href="#walkthrough">Replay the recorded release gate ↗</a></p></section>
 <section class="report-section" id="checks"><h2>Checks</h2><p>The held-out cohort contains {cohort["subjects"]} fictional participants, {cohort["visits"]} visit records, {cohort["labs"]} laboratory rows and {cohort["sites"]} site master records. The generator injects six defect families into separate subjects and writes the ground truth to a separate ledger. SQLite edit checks use the generated tables. The same inputs are used for both releases.</p>
@@ -103,6 +128,7 @@ def build(source, output):
 <section class="report-section" id="results"><h2>Results</h2>
 <figure class="work-figure"><a href="uat-evidence.png"><img src="uat-evidence.png" alt="Exact matches for six rules in two releases, and open query counts before and after recheck"></a><figcaption>The two releases were tested against the same labeled defects. The release remains on hold with one unresolved critical query.</figcaption></figure>
 {rules}<p>Release 2 returned {result["clean_false_alerts"]} false alerts on the clean control. After controlled corrections, {result["closed"]} queries closed on recheck and {result["open_after"]} remained open. The candidate decision changed from <strong>{result["gate_before"]}</strong> to <strong>{result["gate_after"]}</strong>. The partial correction remained <strong>{result["gate_partial"]}</strong>.</p></section>
+{stress_section(stress)}
 <section class="report-section" id="uat"><h2>User acceptance tests</h2><p><strong>{result["uat_passed"]}/{result["uat_total"]} checks passed.</strong> The matrix records each acceptance condition and its observed output. These results cover the six simulated defect families.</p>{acceptance}
 <p class="work-links"><a href="uat.csv" download>UAT matrix CSV</a><a href="results.json">Evaluation JSON</a></p></section>
 <section class="report-section" id="replay"><h2>Query and correction replay</h2><p>Choose a recorded query to inspect its evidence, previous and corrected rows, and recorded closure event.</p>
