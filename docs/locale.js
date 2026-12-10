@@ -166,7 +166,7 @@
             }));
         }
         window.PortfolioLocale.ready = true;
-        const current = inherited || initial || source;
+        const current = inherited || preference() || source;
         if (!embedded && !preference()) {
             try { localStorage.setItem(key, current); } catch { /* URL fallback */ }
         }
