@@ -49,6 +49,7 @@ ENTRY_ANCHORS = {
     "microscopy-segmentation": "compare",
     "microscopy-segmentation/external": "failure",
     "sec-stability": "integration-demo",
+    "sensorgram-review": "binding-demo", "intact-mass": "mass-demo",
     "clinical-data-uat": "walkthrough", "lab-batch-review": "demo", "gauge-rr-drift": "demo",
     "protein-state": "evidence", "protein-audit": "method",
 }

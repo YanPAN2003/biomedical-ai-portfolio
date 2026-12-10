@@ -138,6 +138,27 @@ def figure(slug, r, path):
     plt.close(fig)
 
 
+DEMO_NAV = (
+    ("sec-stability", "integration-demo", "SEC stability", "SEC 稳定性",
+     "Did the peak grow or just move?", "色谱峰是增大了，还是只移动了？"),
+    ("sensorgram-review", "binding-demo", "SPR binding", "SPR 结合曲线",
+     "Does the fitted model predict unseen data?", "拟合模型能否预测没见过的读数？"),
+    ("intact-mass", "mass-demo", "Intact mass", "完整蛋白质谱",
+     "Do adjacent charges support the mass?", "相邻电荷态能否支持质量归属？"),
+)
+
+
+def demo_nav(active):
+    links = []
+    for slug, anchor, en, zh, question, question_zh in DEMO_NAV:
+        content = f'<strong>{bilingual(en, zh)}</strong><span>{bilingual(question, question_zh)}</span>'
+        if slug == active:
+            links.append(f'<span class="bio-route" aria-current="page">{content}</span>')
+        else:
+            links.append(f'<a class="bio-route" href="../{slug}/#{anchor}">{content}</a>')
+    return f'<nav class="bio-demo-nav" aria-label="Biologics demos / 生物制品表征演示">{"".join(links)}</nav>'
+
+
 def report_page(slug, r):
     c=CASES_COPY[slug]
     tr=bilingual
@@ -158,16 +179,19 @@ def report_page(slug, r):
         outcome=tr(f'The growth arm changes direction after alignment. Its aligned 95% paired bootstrap interval runs from {interval[0]:.3f} to {interval[1]:.3f} percentage points. The shift-only arm interval spans zero.',
                    f'峰增长组对齐后的变化方向翻转，配对自助法 95% 区间为 {interval[0]:.3f} 至 {interval[1]:.3f} 个百分点。仅漂移组对齐后区间跨零。')
     challenge_section = render_challenge(r["challenge"]) + "\n" if "challenge" in r else ""
-    dashboard=sec_dashboard(buttons) if slug=="sec-stability" else f'''<section class="bio-console" aria-label="Interactive measured evidence"><div class="bio-controls"><div class="bio-modes">{buttons}</div><label>{tr(*c["selector"])} <select id="bio-choice" disabled></select></label></div>
-<div class="bio-plots"><figure><figcaption id="bio-a-label"></figcaption><canvas id="bio-a" role="img" aria-labelledby="bio-a-label"></canvas></figure><figure><figcaption id="bio-b-label"></figcaption><canvas id="bio-b" role="img" aria-labelledby="bio-b-label"></canvas></figure></div>
-<p id="bio-evidence" role="status"></p><dl class="bio-metrics">{stats}</dl></section>'''
-    stats_block=f'<dl class="bio-metrics">{stats}</dl>' if slug=="sec-stability" else ""
-    related=""
-    if slug=="sec-stability":
-        related=f'''<section class="bio-section" aria-labelledby="bio-more">
-<h2 id="bio-more">{tr("Explore related demos","同方向演示")}</h2>
-<p class="work-links"><a href="../sensorgram-review/">{tr("Compare binding curves ↗","对照 SPR 结合曲线 ↗")}</a>
-<a href="../intact-mass/">{tr("Review intact mass evidence ↗","查看完整蛋白质谱 ↗")}</a></p></section>'''
+    demo_id = "mass-demo" if slug=="intact-mass" else "binding-demo"
+    comparison = ""
+    evidence = '<p id="bio-evidence" role="status"></p>'
+    if slug == "sensorgram-review":
+        comparison = f'''<div class="bio-binding-summary"><p>{tr("Compare prediction error at the same concentration","对照同一浓度下的预测误差")}</p>
+<dl><div><dt>{tr("Single-site reference","单位点参考")}</dt><dd id="bio-rmse-reference">—</dd></div>
+<div><dt>{tr("Mixed-response stress","混合响应")}</dt><dd id="bio-rmse-distorted">—</dd></div></dl>
+<small>{tr("Both modes use the same axis scales at each concentration.","同一浓度下，两种模式使用相同的坐标刻度。")}</small></div>{evidence}'''
+        evidence = ""
+    dashboard=sec_dashboard(buttons) if slug=="sec-stability" else f'''<section class="bio-console" id="{demo_id}" aria-label="Interactive measured evidence"><div class="bio-controls"><div class="bio-modes">{buttons}</div><label>{tr(*c["selector"])} <select id="bio-choice" disabled></select></label></div>
+{comparison}<div class="bio-plots"><figure><figcaption id="bio-a-label"></figcaption><canvas id="bio-a" role="img" aria-labelledby="bio-a-label"></canvas></figure><figure><figcaption id="bio-b-label"></figcaption><canvas id="bio-b" role="img" aria-labelledby="bio-b-label"></canvas></figure></div>
+{evidence}</section>'''
+    stats_block=f'<dl class="bio-metrics">{stats}</dl>'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(c["title"][0])} | Yan Pan</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../locale.css"><link rel="stylesheet" href="../biologics.css">
@@ -176,11 +200,11 @@ def report_page(slug, r):
 <main id="main" class="wrap bio-report" data-study="{slug}" data-title-zh="{escape(c["title"][1])}">
 <header class="bio-head"><p class="eyebrow">{tr(*c["field"])}</p><h1>{title}</h1><p>{tr(*c["question"])}</p></header>
 {dashboard}
+{demo_nav(slug)}
 <section class="bio-section" id="results"><h2>{tr("Measured result","测量结果")}</h2><p>{outcome}</p>{stats_block}<figure><a href="evidence.png"><img src="evidence.png" alt="{escape(c["title"][0])} measured plots"></a></figure>
 <p><a href="results.json">{tr("Signal, fitted output and exact values (JSON) ↗","信号、拟合输出和精确数值（JSON）↗")}</a></p></section>
 <section class="bio-section" id="checks"><h2>{tr("Validation design","验证设计")}</h2>{notes}</section>
 {challenge_section}<section class="bio-section" id="reproduce"><h2>{tr("Reproduce","复跑")}</h2><p><a href="{ROOT}">{tr("Generation code, commands, tests and sources ↗","生成代码、命令、测试及参考来源 ↗")}</a></p></section>
-{related}
 </main></body></html>'''
 
 

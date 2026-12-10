@@ -1,6 +1,6 @@
 # Biologics analytical evidence / 生物制品分析证据
 
-[完整蛋白质谱](https://yanpan2003.github.io/biomedical-ai-portfolio/works/intact-mass/) · [结合传感曲线](https://yanpan2003.github.io/biomedical-ai-portfolio/works/sensorgram-review/) · [SEC 稳定性](https://yanpan2003.github.io/biomedical-ai-portfolio/works/sec-stability/) · [岗位依据 / Role evidence](ROLE-EVIDENCE.md)
+[完整蛋白质谱](https://yanpan2003.github.io/biomedical-ai-portfolio/works/intact-mass/#mass-demo) · [结合传感曲线](https://yanpan2003.github.io/biomedical-ai-portfolio/works/sensorgram-review/#binding-demo) · [SEC 稳定性](https://yanpan2003.github.io/biomedical-ai-portfolio/works/sec-stability/) · [岗位依据 / Role evidence](ROLE-EVIDENCE.md)
 
 Three independently generated, fictional signal studies. Each page has a bilingual interactive reader and a standalone scientific figure. The code reports what was measured in these simulations. There are no biological sequences, instrument runs or product dossiers in the inputs.
 

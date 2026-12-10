@@ -88,10 +88,18 @@
     }
 
     function binding() {
-        const idx=Number(select.value), s=data.surfaces[mode], y=s.measured[idx], fit=s.prediction[idx];
-        const error=y.map((v,i)=>v-fit[i]);
-        const yHi=Math.max(20,Math.ceil(Math.max(...y,...fit)/10)*10+2);
-        const spread=Math.max(2,Math.ceil(Math.max(...error.map(Math.abs))));
+        const idx=Number(select.value);
+        const traces = ["reference", "distorted"].map(key => {
+            const surface = data.surfaces[key];
+            const y = surface.measured[idx], fit = surface.prediction[idx];
+            const error = y.map((value, i) => value - fit[i]);
+            const rmse = Math.sqrt(error.reduce((sum,value) => sum + value**2, 0)/error.length).toFixed(3);
+            document.getElementById("bio-rmse-" + key).textContent = rmse + " RU";
+            return {key, surface, y, fit, error, rmse};
+        });
+        const {surface, y, fit, error, rmse} = traces.find(trace => trace.key === mode);
+        const yHi = Math.max(20, Math.ceil(Math.max(...traces.flatMap(trace => [...trace.y, ...trace.fit]))/10)*10+2);
+        const spread = Math.max(2, Math.ceil(Math.max(...traces.flatMap(trace => trace.error.map(Math.abs)))));
         labels[0].textContent=words("A · Recorded response (solid) and prediction (dashed)","A · 模拟读数（实线）和预测（虚线）");
         labels[1].textContent=words("B · Residual by time · observed − predicted","B · 时序残差 · 观测减预测");
         const time=words("Time (s)","时间 (s)");
@@ -103,10 +111,9 @@
         plot.stroke(data.times.map((t,i)=>[t,fit[i]]),colors.teal,2,[4,3]);
         residual.stroke([[0,0],[170,0]],colors.ink,.8);
         residual.stroke(data.times.map((t,i)=>[t,error[i]]),colors.rust,1.7);
-        const rmse=Math.sqrt(error.reduce((sum,v)=>sum+v*v,0)/error.length).toFixed(3);
         evidence.textContent=data.concentrations[idx]+" nM · "+(idx===data.held ?
             words("Held out during fitting","拟合时留出") : words("Used during fitting","参与拟合"))+
-            " · RMSE "+rmse+" RU · "+words("Apparent Kᴅ","表观 Kᴅ")+" "+s.apparent_kd+" nM";
+            " · RMSE "+rmse+" RU · "+words("Apparent Kᴅ","表观 Kᴅ")+" "+surface.apparent_kd+" nM";
     }
 
     function sec() {

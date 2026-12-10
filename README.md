@@ -16,7 +16,7 @@
 
 ### Pharma data systems
 
-**生物制品分析 / Biologics analytical evidence** · [完整蛋白质谱 / Intact mass](https://yanpan2003.github.io/biomedical-ai-portfolio/works/intact-mass/) · [结合传感曲线 / Sensorgrams](https://yanpan2003.github.io/biomedical-ai-portfolio/works/sensorgram-review/) · [SEC 稳定性 / SEC stability](https://yanpan2003.github.io/biomedical-ai-portfolio/works/sec-stability/) · [岗位依据、代码与复跑 / Role evidence and code](research/biologics-analytics/)
+**生物制品分析 / Biologics analytical evidence** · [完整蛋白质谱 / Intact mass](https://yanpan2003.github.io/biomedical-ai-portfolio/works/intact-mass/#mass-demo) · [结合传感曲线 / Sensorgrams](https://yanpan2003.github.io/biomedical-ai-portfolio/works/sensorgram-review/#binding-demo) · [SEC 稳定性 / SEC stability](https://yanpan2003.github.io/biomedical-ai-portfolio/works/sec-stability/) · [岗位依据、代码与复跑 / Role evidence and code](research/biologics-analytics/)
 
 **Clinical Data Quality and Release UAT**. Tested two SQLite releases on the same fictional clinical dataset. Exact defect detection rose from 12/36 to 36/36. The release stayed on hold with a critical query outstanding. All 14 original UAT scenarios passed. An independent synthetic challenge exposed three missed date cases and measured the hardened rule at 10/10 versus 7/10. [English release review](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=en#walkthrough) · [中文放行复核](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/?lang=zh#walkthrough) · [Code and reproduction](research/clinical-data-uat/)
 

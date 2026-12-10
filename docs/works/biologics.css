@@ -49,3 +49,17 @@ html[data-language="zh"] .bio-en,html:not([data-language="zh"]) .bio-zh { displa
 .sec-readout #bio-evidence { color:#d5e9f7; padding:.15rem 0; }
 @media (max-width:680px){.sec-exhibit-body { grid-template-columns:1fr; }.sec-windows { grid-template-columns:repeat(2,minmax(0,1fr)); }}
 @media (max-width:740px) { .bio-plots { grid-template-columns:minmax(0,1fr); gap:.45rem; } }
+
+.bio-demo-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.65rem 0 1rem}
+.bio-demo-nav .bio-route{display:grid;gap:.16rem;min-width:0;padding:.52rem .68rem;background:#f5f9fc;border:1px solid #9ab5c9;color:#234965;text-decoration:none}
+.bio-route strong{font-size:.85rem}
+.bio-route>span{font-size:.76rem;line-height:1.25}
+.bio-demo-nav [aria-current="page"]{border-color:#245f7d;background:#e4f1f6}
+.bio-demo-nav a:hover,.bio-demo-nav a:focus-visible{border-color:#245f7d;background:#d7ebf2;text-decoration:underline}
+.bio-binding-summary{padding:.6rem .8rem .1rem;color:#234965}
+.bio-binding-summary p{margin:0;font-size:.86rem;font-weight:700}
+.bio-binding-summary dl{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin:.4rem 0}
+.bio-binding-summary dl div{min-width:8.8rem;border-inline-start:2px solid #247388;background:#e0edf4;padding:.3rem .55rem}
+.bio-binding-summary dt,.bio-binding-summary small{font-size:.74rem}
+.bio-binding-summary dd{margin:.09rem 0;font-size:1.1rem;font-weight:750;font-variant-numeric:tabular-nums}
+@media(max-width:580px){.bio-demo-nav{grid-template-columns:1fr}.bio-demo-nav .bio-route{grid-template-columns:minmax(6.5rem,.45fr) minmax(0,1fr);align-items:baseline}}
