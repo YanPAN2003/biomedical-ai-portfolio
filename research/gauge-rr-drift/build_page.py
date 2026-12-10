@@ -82,9 +82,20 @@ def build(source,out):
         [(levels[row["condition"]],tr("One point","单点") if row["rule"]=="single" else tr("Three consecutive","连续三点"),
           row["runs"],row["false_alarms"],row["detected"] if row["condition"]!="stable" else "—",
           f'{row["median_lag"]:.0f}' if row["median_lag"] is not None else "—") for row in report["monitor_trials"]])
-    tabs="".join(f'<button type="button" data-mode="{key}" aria-pressed="{str(key=="drift").lower()}">{tr(en,zh)}</button>'
-                 for key,en,zh in (("before","Before drift","漂移前"),("drift","During drift","漂移中"),
-                                   ("after","After adjustment","校准后"),("gage","Gauge R&R","Gauge R&R 分析")))
+    tabs="".join(f'<button type="button" data-mode="{key}" aria-pressed="{str(key=="gage").lower()}">{tr(en,zh)}</button>'
+                 for key,en,zh in (("gage","Repeatability","重复性"),("before","Before drift","漂移前"),("drift","During drift","漂移中"),
+                                   ("after","After adjustment","校准后")))
+    bias_mm = report["constant_bias_challenge"]["bias_mm"]
+    recovery_check = min(row["check"] for row in replay["drift"] if row["phase"] == "after")
+    milestones = "".join(
+        f'<button type="button" data-jump="{check}" data-phase="{phase}">'
+        f'{tr(f"{label} · {check}", f"第 {check} 次 · {cn}")}</button>'
+        for check, phase, label, cn in (
+            (report["onset_check"], "drift", "Shift begins", "偏移开始"),
+            (report["first_alarm_check"], "drift", "Alarm", "触发告警"),
+            (recovery_check, "after", "After adjustment", "校准后首次检查")
+        )
+    )
     text=f'''<!doctype html><html lang="en" data-language="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Measurement System Analysis and Drift Verification | Yan Pan</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="measurement.css"><script src="measurement.js" defer></script></head>
 <body><a class="skip" href="#main">{tr("Skip to content","跳至正文")}</a>
@@ -95,15 +106,18 @@ def build(source,out):
 <h1>{tr("Measurement System Analysis and Drift Verification","测量系统分析与漂移验证")}</h1></header>
 <section class="ms-cover" id="demo" aria-labelledby="visual-title">
 <h2 id="visual-title">{tr("Can a consistent gauge still be wrong?","读数很稳定，测量还会错吗？")}</h2>
-<p>{tr("Rotate the three reference lanes and switch phases. Height shows error from the known reference. In the R&R view, each colored lane is an operator and each triplet is three repeat readings.","旋转三条参考件轨迹，切换漂移前后。高度表示相对参考值的误差。Gauge R&R 视图中，每条彩色轨迹对应一名操作者，每组三个点是三次重复读数。")}</p>
+<p>{tr("Add a fixed bias to all repeat readings and watch the points rise together. Then use the reference checks to see when a separate drift scenario was detected and corrected.","给所有重复读数加上同一个偏差，观察测点怎样整体升高。再查看独立的参考件漂移案例，了解何时发现偏移、校准后有何变化。")}</p>
 <div class="ms-controls" role="group" aria-label="View / 视图">{tabs}</div>
 <div class="ms-stage"><div class="ms-canvas"><canvas id="measurement-view" role="img" tabindex="0" aria-label="Interactive 3D measurement error"></canvas>
-<p class="ms-legend"><span class="ms-dot" style="--tone:#7dd4eb">REF-A / O1</span><span class="ms-dot" style="--tone:#a7d9aa">REF-B / O2</span><span class="ms-dot" style="--tone:#d8aeef">REF-C / O3</span><span class="ms-dot" style="--tone:#ffb184">{tr("Check mean outside limits","检查均值越界")}</span></p>
+<p class="ms-legend"><span id="bias-legend" class="ms-dot" style="--tone:#ffffa8" hidden>{tr("Original reading (selected point)","原始读数（所选测点）")}</span><span class="ms-dot" style="--tone:#7dd4eb">REF-A / O1</span><span class="ms-dot" style="--tone:#a7d9aa">REF-B / O2</span><span class="ms-dot" style="--tone:#d8aeef">REF-C / O3</span><span class="ms-dot" style="--tone:#ffb184">{tr("Check mean outside limits","检查均值越界")}</span></p>
 <div class="ms-camera"><label for="measurement-yaw">{tr("Rotate","旋转")} <input id="measurement-yaw" type="range" min="-180" max="180" value="-24"></label><button type="button" id="measurement-reset">{tr("Reset view","重置视角")}</button></div></div>
 <aside class="ms-panel"><p class="eyebrow">{tr("Measurement decision","测量判定")}</p><h3 id="phase-name">{tr("Bias detected","检出系统偏移")}</h3><span id="phase-status" data-state="alarm" role="status"></span><p id="phase-metric"></p>
+<div class="ms-bias" id="bias-controls" hidden><p>{tr("Mean signed error","平均有符号误差")} <output id="bias-mean" aria-live="polite"></output></p>
+<button type="button" id="bias-demo" aria-pressed="false">{tr(f"Apply {bias_mm:+.3f} mm bias", f"施加 {bias_mm:+.3f} mm 偏差")}</button></div>
 <label for="measurement-select">{tr("Inspect reading","检查读数")} <select id="measurement-select"></select></label>
 <p id="measurement-point"></p><output id="point-value"></output><p id="station-label"></p><p id="point-status" role="status"></p>
-</aside></div><noscript><p>{tr("Enable JavaScript for the 3D view. The figures and downloads below remain available.","开启 JavaScript 可使用三维视图，下方图表和数据可直接查看。")}</p></noscript>
+</aside></div>
+<div class="ms-milestones" role="group" aria-label="Reference check timeline / 参考件检查时间线"><span>{tr("Jump to a reference check","跳转至参考件检查")}</span>{milestones}</div><noscript><p>{tr("Enable JavaScript for the 3D view. The figures and downloads below remain available.","开启 JavaScript 可使用三维视图，下方图表和数据可直接查看。")}</p></noscript>
 <script type="application/json" id="measurement-data">{payload}</script></section>
 <div class="report-layout"><aside class="report-nav"><nav aria-label="Report / 报告">{link("#demo","3D demonstration","三维演示")}{link("#problem","Problem","问题")}{link("#methods","Checks","检查")}{link("#results","Results","结果")}{link("#reproduce","Reproduce","复跑")}</nav></aside><div class="report-body">
 <section class="report-section" id="problem"><h2>{tr("Problem","问题")}</h2><p>{tr("Repeat readings can agree while all of them are systematically high. This case separates measurement variation from bias against a known reference.","重复读数可以很一致，同时整体偏高。本案例分别检验测量变差，以及相对已知参考值的系统偏移。")}</p></section>

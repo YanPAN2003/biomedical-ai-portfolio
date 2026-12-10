@@ -19,7 +19,11 @@ const labels={
       alarm:"同侧连续三点越界，触发告警",quiet:"本窗口未出现连续三点告警",
       series:"阶段均值",between:"同一件样品的重复测量差异",z:"测量误差（毫米）"}
 };
-let mode="drift", lang="en", yaw=-24, tilt=.64, points=[], hitPoints=[], gesture;
+const bias=r.constant_bias_challenge;
+const baselineMean=data.grr.reduce((sum,item)=>sum+item.error_mm,0)/data.grr.length;
+const biasButton=E("bias-demo");
+let biased=false;
+let mode="gage", lang="en", yaw=-24, tilt=.64, points=[], hitPoints=[], gesture;
 
 function num(mm){return (mm>=0?"+":"")+mm.toFixed(3)+" mm";}
 function map(item,index){
@@ -31,6 +35,9 @@ function map(item,index){
     const min={before:1,drift:21,after:41}[mode];
     return {...item,x:(item.check-min-9.5)*.66,y:(Number("ABC".indexOf(item.reference.at(-1)))-1)*2.7,
             lane:"ABC".indexOf(item.reference.at(-1)),key:String(index)};
+}
+function displayedError(item){
+    return item.error_mm+(mode==="gage"&&biased?bias.bias_mm:0);
 }
 function description(point){
     const L=labels[lang];
@@ -77,12 +84,18 @@ function render(){
             });
         }
     }
-    hitPoints=points.map(item=>({item,pos:p(item.x,item.y,item.error_mm*12),foot:p(item.x,item.y)}))
+    hitPoints=points.map(item=>({item,pos:p(item.x,item.y,displayedError(item)*12),foot:p(item.x,item.y)}))
                     .sort((a,b)=>a.pos.depth-b.pos.depth);
     for(const {item,pos,foot} of hitPoints){
         const chosen=item.key===control.value;
         const tone=mode!=="gage"&&item.outside?"#ffb184":colors[item.lane];
         line(foot,pos,chosen?"#e5f5fe":"#4c728c",chosen?1.6:.65);
+        if(chosen&&mode==="gage"&&biased){
+            const original=p(item.x,item.y,item.error_mm*12);
+            line(original,pos,"#ffffa8",2);
+            ctx.beginPath();ctx.arc(original.x,original.y,5,0,Math.PI*2);
+            ctx.strokeStyle="#ffffa8";ctx.lineWidth=2;ctx.stroke();
+        }
         ctx.beginPath();ctx.arc(pos.x,pos.y,chosen?6:mode==="gage"?3.2:3.7,0,Math.PI*2);
         ctx.fillStyle=tone;ctx.fill();
         if(chosen){ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();}
@@ -100,7 +113,7 @@ function showPoint(){
     if(!item)return;
     const L=labels[lang];
     E("measurement-point").textContent=description(item);
-    E("point-value").textContent=num(item.error_mm);
+    E("point-value").textContent=num(displayedError(item));
     const info=mode==="gage" ? L.between : (item.outside?L.outside:L.inside);
     E("point-status").textContent=info;
     if(mode==="gage"){
@@ -122,11 +135,15 @@ function setMode(next,preserve=false){
     else if(mode==="drift")control.value=String((r.first_alarm_check-r.onset_check)*3+1);
     else control.selectedIndex=points.length>20?18:0;
     const L=labels[lang];
+    E("bias-controls").hidden=mode!=="gage";
+    E("bias-legend").hidden=mode!=="gage"||!biased;
     E("phase-name").textContent=L[mode];
     const badge=E("phase-status");
     if(mode==="gage"){
         badge.dataset.state="review";
-        badge.textContent=r.gage.gage_pct_study_variation.toFixed(2)+"%";
+        badge.textContent=(biased?bias.shifted_gage_pct_study_variation:r.gage.gage_pct_study_variation).toFixed(2)+"%";
+        biasButton.setAttribute("aria-pressed",String(biased));
+        E("bias-mean").textContent=num(baselineMean+(biased?bias.bias_mm:0));
         E("phase-metric").textContent=lang==="zh"?"测量系统占研究变差": "Gauge share of study variation";
     }else{
         const phase=r.phases[mode];
@@ -147,6 +164,17 @@ function language(next){
     setMode(mode,true);
 }
 for(const button of tabs)button.addEventListener("click",()=>setMode(button.dataset.mode));
+biasButton.addEventListener("click",()=>{
+    biased=!biased;
+    setMode("gage",true);
+});
+for(const button of document.querySelectorAll("[data-jump]")){
+    button.addEventListener("click",()=>{
+        setMode(button.dataset.phase);
+        const point=points.find(item=>item.check===Number(button.dataset.jump)&&item.lane===1);
+        if(point){control.value=point.key;showPoint();}
+    });
+}
 control.addEventListener("change",showPoint);
 window.addEventListener("portfolio:language", event => language(event.detail));
 E("measurement-yaw").addEventListener("input",e=>{yaw=Number(e.target.value);render();});
@@ -181,4 +209,4 @@ scene.addEventListener("pointerup",e=>{
 });
 scene.addEventListener("pointercancel",()=>{gesture=null;});
 new ResizeObserver(render).observe(scene);
-setMode("drift");
+setMode("gage");

@@ -24,3 +24,12 @@ html:not([data-language="zh"]) .zh,html[data-language="zh"] .en{display:none!imp
 #measurement-point{font-weight:650;font-size:13px;margin:8px 0 2px}
 #point-value{font:700 22px system-ui,sans-serif}
 @media(max-width:740px){.ms-stage{grid-template-columns:minmax(0,1fr)}.ms-panel{padding:9px}.ms-controls button{padding:6px}.ms-legend{font-size:11px}.ms-mast{flex-wrap:wrap}}
+
+.ms-bias{margin:11px 0;padding:9px 10px;background:#edf5fa;border-left:2px solid #3c7297}
+.ms-bias p{font:600 13px/1.4 system-ui,sans-serif;margin:0 0 6px}
+.ms-bias output{display:block;color:#234a69;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}
+.ms-bias button,.ms-milestones button{cursor:pointer;border:1px solid #52738f;color:#214866;background:#fff;font:600 12px system-ui,sans-serif;padding:7px 9px}
+.ms-bias button[aria-pressed=true]{color:#fff;background:#245b82}
+.ms-milestones{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font:600 12px system-ui,sans-serif}
+.ms-milestones>span{margin-right:4px}
+.ms-bias[hidden],#bias-legend[hidden]{display:none}
