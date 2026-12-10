@@ -12,20 +12,24 @@ const legends = {
 const viewParams = new URLSearchParams(location.search);
 const multiReference = viewParams.get("mode") === "multi-reference";
 const compact = viewParams.get("compact") === "1";
+const guided = multiReference && !compact && viewParams.get("guide") === "1";
 document.body.classList.toggle("compact-view", compact);
 if (compact) canvas.setAttribute("aria-label", "已拟合的实验与预测 Cα 轨迹。拖动或用方向键旋转。");
 const profile = $("profile");
 let models = [];
 let vertices = [];
 let gesture = null;
+let guide = null;
+let guideStep = null;
 
 function current() {
     return models[Number($("protein").value)];
 }
 
 function project(model, width, height) {
-    const center = [0, 1, 2].map((k) => model.reference.reduce((sum,p) => sum + p[k], 0) / model.positions.length);
-    const extent = Math.max(...model.reference.map((p) => Math.hypot(...p.map((v,k) => v - center[k]))));
+    const frame = guide && guide.indices.includes(Number($("protein").value)) ? models[guide.indices[0]] : model;
+    const center = [0, 1, 2].map((k) => frame.reference.reduce((sum,p) => sum + p[k], 0) / frame.positions.length);
+    const extent = Math.max(...frame.reference.map((p) => Math.hypot(...p.map((v,k) => v - center[k]))));
     const scale = Math.min(width,height) * 0.40 * Number($("zoom").value) / 100 / extent;
     const a = Number($("yaw").value) * Math.PI / 180;
     const b = Number($("pitch").value) * Math.PI / 180;
@@ -86,6 +90,18 @@ function render() {
     const positionIndex = Number($("position").value);
     const choice = vertices[positionIndex];
     if (choice) {
+        if (guideStep && guideStep !== "overview" && $("reference").checked) {
+            const endpoint = transform(model.reference[positionIndex]);
+            context.strokeStyle = "#ffba73";
+            context.lineWidth = 2;
+            context.beginPath(); context.moveTo(endpoint.x,endpoint.y); context.lineTo(choice.x,choice.y); context.stroke();
+            context.fillStyle = "#ffba73";
+            context.beginPath(); context.arc(endpoint.x,endpoint.y,3,0,Math.PI*2); context.fill();
+            context.font = "600 12px system-ui";
+            const x = Math.min(width - 36, Math.max(8, choice.x + 10));
+            const y = Math.max(17, choice.y - 10);
+            context.fillText(String(guide.position),x,y);
+        }
         context.fillStyle="#f4feff";
         context.strokeStyle="#1090ab";
         context.lineWidth=2.5;
@@ -124,6 +140,7 @@ profile.addEventListener("click", e => {
     const x = e.clientX - profile.getBoundingClientRect().left;
     const idx = Math.max(0, Math.min(model.positions.length - 1,
         Math.round((x - 12)/(profile.clientWidth - 24)*(model.positions.length - 1))));
+    manualExplore();
     $("position").value = String(idx);
     updatePosition();
 });
@@ -150,6 +167,66 @@ function updateProtein() {
     updatePosition();
 }
 
+function guideNote() {
+    if (!guide) return;
+    const zh = window.PortfolioLocale?.language !== "en";
+    const distances = guide.indices.map(i=>{
+        const model=models[i];
+        return model.metrics[model.positions.indexOf(guide.position)].fitted_error_a.toFixed(2);
+    });
+    const text = {
+        overview: zh ? "灰色是实验结构，蓝色是预测结构。先看整体轮廓，再定位第 158 位。" :
+            "Gray is the experimental trace and blue is the prediction. Start with the overall shape, then select residue 158.",
+        first: zh ? `第 158 位 · 1GFL：${distances[0]} Å。橙线连接实验与预测位置。` :
+            `Residue 158 · 1GFL: ${distances[0]} Å. The orange line connects the experimental and predicted positions.`,
+        second: zh ? `同一残基：1GFL 为 ${distances[0]} Å，换成 1W7S 后为 ${distances[1]} Å。` :
+            `Same residue: ${distances[0]} Å with 1GFL, ${distances[1]} Å with 1W7S.`,
+        manual: zh ? "可继续旋转、换参照，或点击残基查看读数。" :
+            "Continue rotating, change the reference, or select a residue to read its values."
+    };
+    $("guide-note").textContent=text[guideStep || "manual"];
+}
+
+function markStep(step) {
+    guideStep=step;
+    for (const button of $("structure-guide").querySelectorAll("[data-step]")) {
+        button.setAttribute("aria-pressed",String(button.dataset.step===step));
+    }
+    guideNote();
+}
+
+function chooseStep(step) {
+    const modelIndex=guide.indices[step==="second"?1:0];
+    $("protein").value=String(modelIndex);
+    $("scheme").value=step==="overview"?"trace":"error";
+    if (step==="overview") $("zoom").value=String(initial.zoom);
+    else if (!guideStep || guideStep==="overview") $("zoom").value="145";
+    $("reference").checked=true;
+    markStep(step);
+    updateProtein();
+    if (step!=="overview") {
+        $("position").value=String(current().positions.indexOf(guide.position));
+        updatePosition();
+    }
+}
+
+function initGuide(data) {
+    const indices=data.references.map(label=>models.findIndex(model=>model.label===label));
+    if (indices.some(i=>i<0 || !models[i].positions.includes(data.position))) return;
+    const target=models[indices[1]];
+    for (const key of ["reference","prediction"]) {
+        target[key]=target[key].map(point=>data.translation.map((shift,axis)=>
+            shift+point.reduce((value,x,i)=>value+x*data.rotation[i][axis],0)));
+    }
+    guide={...data,indices};
+    $("structure-guide").hidden=false;
+    $("structure-guide").addEventListener("click",event=>{
+        const step=event.target.closest("[data-step]")?.dataset.step;
+        if (step) chooseStep(step);
+    });
+    chooseStep("overview");
+}
+
 function rotate(dx,dy) {
     const yaw = Number($("yaw").value) + dx;
     const pitch = Number($("pitch").value) + dy;
@@ -158,8 +235,10 @@ function rotate(dx,dy) {
     render();
 }
 
-$("protein").addEventListener("change",updateProtein);
-$("position").addEventListener("change",updatePosition);
+function manualExplore() { if (guide && guideStep) markStep(null); }
+$("protein").addEventListener("change",()=>{manualExplore();updateProtein();});
+$("position").addEventListener("change",()=>{manualExplore();updatePosition();});
+window.addEventListener("portfolio:language",guideNote);
 for (const id of ["yaw","pitch","zoom","scheme","reference"]) $(id).addEventListener("input",render);
 $("reset").addEventListener("click",() => {
     for (const [name,v] of Object.entries(initial)) $(name).value=v;
@@ -186,7 +265,7 @@ canvas.addEventListener("pointerup",(e) => {
             const d=Math.hypot(p.x-x,p.y-y);
             if (d<limit) {best=i;limit=d;}
         }
-        if (best>=0) { $("position").value=String(best); updatePosition(); }
+        if (best>=0) { manualExplore(); $("position").value=String(best); updatePosition(); }
     }
     gesture=null;
 });
@@ -208,6 +287,12 @@ fetch(multiReference ? "../protein-validation/viewer-data.json" : "viewer-data.j
     }
     updateProtein();
     $("status").textContent="仅显示配对成功的 Cα。初始高亮为该参照下位移最大的位置。";
+    if (guided) {
+        fetch("../protein-validation/guide-data.json").then(result=>{
+            if (!result.ok) throw new Error("Guide unavailable");
+            return result.json();
+        }).then(initGuide).catch(()=>{});
+    }
 }).catch(() => {
     $("status").classList.add("load-error");
     $("status").textContent="暂时无法加载坐标。可在完整报告中查看静态叠加图。";

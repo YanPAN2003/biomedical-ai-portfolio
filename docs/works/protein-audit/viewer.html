@@ -9,6 +9,14 @@
 </head>
 <body>
 <header><div><p class="eyebrow">STRUCTURAL AUDIT / Cα</p><h1>荧光蛋白三维叠加</h1></div><label id="reference-label">蛋白 <select id="protein"><option value="0">GFP · P42212</option><option value="1">DsRed · Q9U6Y8</option></select></label></header>
+<section id="structure-guide" aria-label="三维演示步骤" hidden>
+ <div class="guide-steps">
+  <button type="button" data-step="overview" aria-pressed="true">看整体叠加</button>
+  <button type="button" data-step="first" aria-pressed="false">定位 158 位点</button>
+  <button type="button" data-step="second" aria-pressed="false">换参照看差异</button>
+ </div>
+ <p id="guide-note" aria-live="polite"></p>
+</section>
 <div class="viewport">
  <canvas id="structure" role="img" aria-label="已拟合的实验与预测 Cα 轨迹。可用下方滑块旋转。" tabindex="0"></canvas>
  <div id="overlay-label" class="overlay-label"></div>

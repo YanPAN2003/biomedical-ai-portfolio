@@ -16,3 +16,9 @@ canvas{display:block;width:100%;height:clamp(260px,50vw,400px);cursor:grab;touch
 .compact-view h1{font-size:17px}
 .compact-view header .eyebrow,.compact-view .view-controls,.compact-view .readout,.compact-view #status:not(.load-error){display:none}
 .compact-view #structure{height:clamp(220px,43vw,352px);touch-action:pan-y}
+#structure-guide{margin:0 0 9px;padding:8px;border:1px solid #39566e;background:#14263a}
+.guide-steps{display:flex;flex-wrap:wrap;gap:6px}
+.guide-steps button{padding:4px 9px;min-height:36px}
+.guide-steps button[aria-pressed="true"]{background:#bcecf2;color:#0f334b;border-color:#bcecf2;font-weight:700}
+#guide-note{margin:5px 1px 0;color:#d6e8f3;font-size:12px}
+@media(max-width:450px){.guide-steps button{flex:1 1 auto}}

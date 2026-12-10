@@ -47,12 +47,31 @@ def chart(data, out):
     plt.close(fig)
 
 
+def demo_guide(viewer):
+    """Place the two fitted predictions in one camera frame for visual comparison."""
+    first, second = (next(m for m in viewer if m["pdb"] == pdb and m["chain"] == "A/A")
+                     for pdb in ("1GFL", "1W7S"))
+    maps = [{position:i for i,position in enumerate(model["positions"])} for model in (first,second)]
+    shared = sorted(maps[0].keys() & maps[1].keys())
+    target,moving = (np.array([model["prediction"][indices[p]] for p in shared])
+                     for model,indices in zip((first,second),maps))
+    a,b = target.mean(axis=0),moving.mean(axis=0)
+    u,_,vt = np.linalg.svd((moving-b).T @ (target-a))
+    handedness = np.linalg.det(u @ vt)
+    rotation = u @ np.diag([1,1,handedness]) @ vt
+    translation = a-b @ rotation
+    return {"position":158,"references":[first["label"],second["label"]],
+            "rotation":rotation.tolist(),"translation":translation.tolist()}
+
+
 def build(results, out):
     data = json.loads((results / "folds.json").read_text(encoding="utf-8"))
     out.mkdir(parents=True, exist_ok=True)
     chart(data, out)
     for name in ("folds.json", "viewer-data.json"):
         shutil.copyfile(results / name, out / name)
+    guide = demo_guide(json.loads((results/"viewer-data.json").read_text(encoding="utf-8")))
+    (out/"guide-data.json").write_text(json.dumps(guide,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     display = {"P42212": "GFP", "Q9U6Y8": "DsRed"}
     states = {"Off-like": "暗态样", "On-like": "亮态样", "Abstain": "无法区分"}
     reported = {"Off": "暗态", "On": "亮态", "Minor conformer": "低占有率构象",
@@ -73,11 +92,13 @@ def build(results, out):
 <nav aria-label="主导航"><a href="../">作品索引</a><a href="{ROOT}">GitHub 代码 ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading">
 <p class="eyebrow">01 / 结构生物信息 · 公开数据复核</p><h1>荧光蛋白三维结构的多参考验证</h1>
-<p class="abstract">用不同实验研究复核固定预测结构。全局吻合、局部残差与构象判定采用逐项证据和明确的拒判规则。</p></header>
+<p class="abstract">先看荧光蛋白整体叠加，再切换两条实验链，看看同一个残基的偏差会不会改变。</p></header>
+<section id="viewer" aria-label="三维检查">
+<div class="hero-structure"><iframe data-structure-viewer src="../protein-audit/viewer.html?mode=multi-reference&amp;guide=1" title="荧光蛋白多参考旋转、残基选择及残差"></iframe></div>
+</section>
 <div class="report-layout"><aside class="report-nav"><nav aria-label="报告目录"><a href="#problem">问题</a><a href="#viewer">三维对照</a><a href="#results">结果</a><a href="#reproduce">复跑</a></nav></aside><div class="report-body">
-<section class="report-section" id="problem"><h2>问题</h2><p>换一个晶体参考，模型上超出局部误差阈值的位置会改变多少？跨实验资料判断构象时，整体最近的端态与局部证据能否一致？</p></section>
-<section class="report-section" id="viewer"><h2>三维检查</h2><p>选择实验参考后，三维叠加和逐残基残差会同步更新。两个参考共享所选残基时，切换后保留该位置。直接点击轨迹或残差图也能定位。</p>
-<div class="hero-structure"><iframe data-structure-viewer src="../protein-audit/viewer.html?mode=multi-reference" title="荧光蛋白多参考旋转、残基选择及残差"></iframe></div>
+<section class="report-section" id="problem"><h2>问题</h2><p>换一个晶体参考，模型上超出局部误差阈值的位置会改变多少？跨实验资料判断构象时，整体最近的端态与局部证据能否一致？</p>
+<p>选择实验参考后，三维叠加和逐残基残差会同步更新。两个参考共享所选残基时，切换后保留该位置。直接点击轨迹或残差图也能定位。</p>
 <p>固定预测来自 AlphaFold DB。每折以同一蛋白的其他研究定义可比位置，用所有被比较链均有坐标的交集做配对，保留覆盖信息。以链内逐位计算、条目内取中位汇报，同一论文的链共用一个研究单位。</p>
 <p>构象部分按论文 DOI 将每项实验研究整组留出，端态锚点只能来自另一研究。分别比较两种局部几何投影，意见冲突或偏离端态规则时保留不判定。替代构象与所属条目同组。</p></section>
 <section id="results" class="report-section"><h2>结果</h2><figure class="work-figure"><a href="reference-evidence.png"><img src="reference-evidence.png" alt="不同研究参考导致的阈值标记变化，以及 rsEGFP2 留出研究的两路几何投影"></a>
