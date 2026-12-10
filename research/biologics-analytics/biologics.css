@@ -24,4 +24,28 @@ html[data-language="zh"] .bio-en,html:not([data-language="zh"]) .bio-zh { displa
 .bio-section img { width:100%; height:auto; }
 .sec-stress { max-width: none; }
 .sec-stress .table-scroll { margin-top: .65rem; }
+.sec-exhibit-body { display:grid; grid-template-columns:minmax(0,1.38fr) minmax(0,.75fr); padding:.65rem; gap:.65rem; }
+.sec-plot { min-width:0; background:white; border:1px solid #a9c1d7; }
+.sec-plot figcaption { font-size:.85rem; font-weight:700; color:#173d5d; padding:.5rem .65rem 0; }
+.sec-plot canvas { display:block; width:100%; height:clamp(225px,27vw,320px); }
+.sec-curve-key { display:flex; gap:.7rem; padding:.15rem .65rem; font-size:.75rem; color:#244760; }
+.sec-curve-key span::before { content:""; display:inline-block; width:.9rem; margin-inline-end:.24rem; vertical-align:middle; border-top:2px dashed #255ea7; }
+.sec-curve-key span+span::before { border-top:2px solid #007e75; }
+.sec-time { display:flex; align-items:center; gap:.55rem; padding:.3rem .65rem .55rem; font-size:.81rem; }
+.sec-time input { flex:1; min-width:1.8rem; accent-color:#007e75; }
+.sec-time output { font-weight:750; min-width:1ch; }
+.sec-readout { display:flex; flex-direction:column; justify-content:center; gap:.4rem; background:#142b42; color:#e5f3fb; padding:clamp(.7rem,2.5vw,1.3rem); }
+.sec-readout h2 { font-size:clamp(1.2rem,2.5vw,1.7rem); margin:0; }
+.sec-readout p,.sec-readout a { font-size:.82rem; }
+.sec-readout a { color:#beedf4; font-weight:700; }
+.sec-windows { display:grid; gap:.35rem; }
+.sec-windows button { display:grid; text-align:left; padding:.32rem .62rem; border:1px solid #64829a; background:#1a3854; color:#f1f9fd; min-height:45px; font-size:.78rem; }
+.sec-windows button[aria-pressed="true"] { background:#e5f0f7; color:#15394e; border-color:#9cd9e5; }
+.sec-windows strong { font-size:clamp(1rem,2.2vw,1.45rem); }
+.sec-windows [data-sign="down"] { color:#ffbc9a; }
+.sec-windows [data-sign="up"] { color:#9fe7d8; }
+.sec-windows button[aria-pressed="true"] [data-sign="down"] { color:#993d24; }
+.sec-windows button[aria-pressed="true"] [data-sign="up"] { color:#176e60; }
+.sec-readout #bio-evidence { color:#d5e9f7; padding:.15rem 0; }
+@media (max-width:680px){.sec-exhibit-body { grid-template-columns:1fr; }.sec-windows { grid-template-columns:repeat(2,minmax(0,1fr)); }}
 @media (max-width:740px) { .bio-plots { grid-template-columns:minmax(0,1fr); gap:.45rem; } }

@@ -10,7 +10,8 @@
     const evidence = document.getElementById("bio-evidence");
     const words = (en,zh) => window.PortfolioLocale.language === "zh" ? zh : en;
     const colors = {blue:"#255ea7", teal:"#007e75", rust:"#b4502f", grid:"#d9e3ee", ink:"#1d3b59", pale:"#b8c8d7"};
-    let mode = buttons[0].dataset.bioMode;
+    let mode = buttons.find(button=>button.getAttribute("aria-pressed")==="true").dataset.bioMode;
+    let windowKind = "fixed";
     let data;
 
     function chart(canvas,x,y,labelX,labelY,ticksX,ticksY) {
@@ -26,11 +27,13 @@
         const px = a => left + (a-x[0])/(x[1]-x[0])*(right-left);
         const py = a => bottom - (a-y[0])/(y[1]-y[0])*(bottom-top);
         function stroke(points,color,width=1,dash=[]) {
+            ctx.save();
+            ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);ctx.clip();
             ctx.beginPath();
             for (const [i,[a,b]] of points.entries()) {
                 if (i===0) ctx.moveTo(px(a),py(b)); else ctx.lineTo(px(a),py(b));
             }
-            ctx.strokeStyle=color; ctx.lineWidth=width; ctx.setLineDash(dash); ctx.stroke(); ctx.setLineDash([]);
+            ctx.strokeStyle=color; ctx.lineWidth=width; ctx.setLineDash(dash); ctx.stroke(); ctx.restore();
         }
         const ticks = (range,n) => Array.from({length:n+1},(_,i)=>+(range[0]+(range[1]-range[0])*i/n).toFixed(2));
         ctx.fillStyle=colors.ink;
@@ -54,7 +57,9 @@
         return {
             stroke,
             dot(a,b,color,r=4) { ctx.beginPath();ctx.arc(px(a),py(b),r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill(); },
-            band(a,b,color) { ctx.fillStyle=color;ctx.fillRect(px(a),top,px(b)-px(a),bottom-top); },
+            band(a,b,color) {
+                ctx.fillStyle=color;ctx.fillRect(px(Math.max(a,x[0])),top,px(Math.min(b,x[1]))-px(Math.max(a,x[0])),bottom-top);
+            },
         };
     }
 
@@ -105,28 +110,26 @@
     }
 
     function sec() {
-        const lot=data.lots.find(l=>l.arm===mode&&l.lot===Number(select.value)), last=lot.visits.at(-1);
-        labels[0].textContent=words("A · Longitudinal chromatograms · offset by week","A · 纵向色谱瀑布图 · 按周错开");
-        labels[1].textContent=words("B · Paired change · bootstrap intervals","B · 批次配对变化与自助区间");
-        const retention=chart(canvases[0],[3.8,8.5],[0,2.9],words("Retention (min)","保留时间 (min)"),
-            words("Response + offset","响应 + 偏移"),[4,5,6,7,8]);
-        const x=data.x;
-        retention.band(data.early-.46,data.early+.46,"#eaf1f8");
-        retention.band(data.early+last.aligned_center-.46,data.early+last.aligned_center+.46,"#dcf2ed");
-        const sweep=["#3b5c83","#365e99","#2d7e9b","#277d80","#046961"];
-        for (const [i,visit] of lot.visits.entries()) retention.stroke(x.map((t,j)=>[t,visit.trace[j]+i*.24]),sweep[i],1.6);
-        const stats=chart(canvases[1],[-2.5,4],[0,3],words("Change (percentage points)","变化（百分点）"),"",
-            [-2,-1,0,1,2,3,4],[[2,words("Fixed","固定窗")],[1,words("Aligned","对齐窗")]]);
-        stats.stroke([[0,0],[0,3]],colors.ink,1,[4,4]);
-        for (const [i,method] of ["fixed","aligned"].entries()) {
-            const y=2-i, summary=data.deltas[mode][method], color=i?colors.teal:colors.blue;
-            stats.stroke([[summary.interval[0],y],[summary.interval[1],y]],color,3);
-            for (const end of summary.interval) stats.stroke([[end,y-.075],[end,y+.075]],color,1);
-            stats.dot(summary.mean,y,color,5);
+        const week=Number(document.getElementById("sec-week").value);
+        const lot=data.lots.find(l=>l.arm===mode&&l.lot===Number(select.value));
+        const start=lot.visits[0], later=lot.visits[week];
+        const center=data.early+(windowKind==="aligned"?later.aligned_center:0);
+        const retention=chart(canvases[0],[4.75,6.55],[0,.27],words("Retention (min)","保留时间 (分钟)"),
+            words("Signal","信号"),[5,5.25,5.5,5.75,6,6.25,6.5],[0,.05,.1,.15,.2,.25]);
+        retention.band(center-.46,center+.46,windowKind==="aligned"?"#d1f0e9":"#e2eaf9");
+        retention.stroke(data.x.map((t,i)=>[t,start.trace[i]]),colors.blue,2,[5,4]);
+        retention.stroke(data.x.map((t,i)=>[t,later.trace[i]]),colors.teal,2.35);
+        const change=method=>later[method]-start[method];
+        const formatted=value=>value.toLocaleString(window.PortfolioLocale.language,{signDisplay:"exceptZero",maximumFractionDigits:2,minimumFractionDigits:2});
+        const unit=words(" pp"," 个百分点");
+        for (const key of ["fixed","aligned"]) {
+            const value=change(key);
+            const output=document.getElementById("sec-"+key+"-value");
+            output.textContent=formatted(value)+unit;
+            output.dataset.sign=value<0?"down":"up";
         }
-        const arm=data.deltas[mode];
-        evidence.textContent=words("Pale band: fixed window · Green band: aligned week 4 window","浅蓝：固定积分窗 · 绿色：第 4 周对齐窗")+
-            " · "+words("Fixed","固定")+" "+arm.fixed.mean+" pp · "+words("Aligned","对齐")+" "+arm.aligned.mean+" pp";
+        document.getElementById("sec-week-label").textContent=week;
+        evidence.textContent=words("Change from week 0 to week ","第 0 周至第 ")+week+words(" in early-peak area share."," 周的早峰面积占比变化。");
     }
 
     const render = () => {
@@ -162,6 +165,13 @@
     });
 
     if (study === "sec-stability") {
+        const windows = [...document.querySelectorAll("[data-window]")];
+        for (const button of windows) button.addEventListener("click",()=>{
+            windowKind = button.dataset.window;
+            for (const item of windows) item.setAttribute("aria-pressed",String(item===button));
+            render();
+        });
+        document.getElementById("sec-week").addEventListener("input",render);
         const scenario = document.getElementById("sec-challenge-choice");
         const lot = document.getElementById("sec-challenge-lot");
         const model = document.getElementById("sec-model");

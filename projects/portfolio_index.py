@@ -39,6 +39,7 @@ STRUCTURE_BRANCHES = (
 ENTRY_ANCHORS = {
     "protein-validation": "viewer",
     "microscopy-segmentation/external": "failure",
+    "sec-stability": "integration-demo",
     "clinical-data-uat": "walkthrough", "lab-batch-review": "demo", "gauge-rr-drift": "demo",
     "protein-state": "evidence", "protein-audit": "method",
 }
@@ -84,6 +85,7 @@ def render_index(index, transfer=None):
                 image = "microscopy-segmentation/external/worst_dino.png"
                 alt = "显微原图与三种模型的误检、漏检叠加图"
             if key == "sec-stability":
+                image = "sec-stability/integration-preview.png"
                 challenge_link = '<a href="sec-stability/#stress">查看压力测试 ↗</a>'
             panels.append(f'''<article class="direction-preview" id="{preview_id}"{visibility}>
 <figure class="direction-figure"><a href="{results}"><img src="{image}" alt="{escape(alt)}" loading="{'eager' if slug=='structures' and i==0 else 'lazy'}"></a></figure>

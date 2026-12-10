@@ -143,8 +143,9 @@ def report_page(slug, r):
     tr=bilingual
     title=tr(*c["title"])
     stats="".join(f'<div><dt>{tr(*label)}</dt><dd>{value}</dd></div>' for label,value in zip(METRICS[slug],pair(slug,r)))
-    buttons="".join(f'<button type="button" data-bio-mode="{key}" aria-pressed="{str(i==0).lower()}">{tr(en,zh)}</button>'
-                    for i,(key,en,zh) in enumerate(c["controls"]))
+    featured="increase" if slug=="sec-stability" else c["controls"][0][0]
+    buttons="".join(f'<button type="button" data-bio-mode="{key}" aria-pressed="{str(key==featured).lower()}">{tr(en,zh)}</button>'
+                    for key,en,zh in c["controls"])
     notes="".join(f'<p>{tr(*line)}</p>' for line in c["methods"])
     if slug == "intact-mass":
         outcome=tr(f'No candidate passed before calibration. After correction, the two true candidates passed and all four decoys were rejected.',
@@ -157,6 +158,16 @@ def report_page(slug, r):
         outcome=tr(f'The growth arm changes direction after alignment. Its aligned 95% paired bootstrap interval runs from {interval[0]:.3f} to {interval[1]:.3f} percentage points. The shift-only arm interval spans zero.',
                    f'峰增长组对齐后的变化方向翻转，配对自助法 95% 区间为 {interval[0]:.3f} 至 {interval[1]:.3f} 个百分点。仅漂移组对齐后区间跨零。')
     challenge_section = render_challenge(r["challenge"]) + "\n" if "challenge" in r else ""
+    dashboard=sec_dashboard(buttons) if slug=="sec-stability" else f'''<section class="bio-console" aria-label="Interactive measured evidence"><div class="bio-controls"><div class="bio-modes">{buttons}</div><label>{tr(*c["selector"])} <select id="bio-choice" disabled></select></label></div>
+<div class="bio-plots"><figure><figcaption id="bio-a-label"></figcaption><canvas id="bio-a" role="img" aria-labelledby="bio-a-label"></canvas></figure><figure><figcaption id="bio-b-label"></figcaption><canvas id="bio-b" role="img" aria-labelledby="bio-b-label"></canvas></figure></div>
+<p id="bio-evidence" role="status"></p><dl class="bio-metrics">{stats}</dl></section>'''
+    stats_block=f'<dl class="bio-metrics">{stats}</dl>' if slug=="sec-stability" else ""
+    related=""
+    if slug=="sec-stability":
+        related=f'''<section class="bio-section" aria-labelledby="bio-more">
+<h2 id="bio-more">{tr("Explore related demos","同方向演示")}</h2>
+<p class="work-links"><a href="../sensorgram-review/">{tr("Compare binding curves ↗","对照 SPR 结合曲线 ↗")}</a>
+<a href="../intact-mass/">{tr("Review intact mass evidence ↗","查看完整蛋白质谱 ↗")}</a></p></section>'''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(c["title"][0])} | Yan Pan</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../locale.css"><link rel="stylesheet" href="../biologics.css">
@@ -164,14 +175,36 @@ def report_page(slug, r):
 <body><a class="skip" href="#main">{tr("Skip to content","跳至正文")}</a><header class="mast wrap"><a class="wordmark" href="../../">{tr("Yan Pan","潘彦")}</a><nav><a href="../">{tr("Project index","作品索引")}</a><a href="{ROOT}">{tr("Source on GitHub ↗","GitHub 源码 ↗")}</a></nav></header>
 <main id="main" class="wrap bio-report" data-study="{slug}" data-title-zh="{escape(c["title"][1])}">
 <header class="bio-head"><p class="eyebrow">{tr(*c["field"])}</p><h1>{title}</h1><p>{tr(*c["question"])}</p></header>
-<section class="bio-console" aria-label="Interactive measured evidence"><div class="bio-controls"><div class="bio-modes">{buttons}</div><label>{tr(*c["selector"])} <select id="bio-choice" disabled></select></label></div>
-<div class="bio-plots"><figure><figcaption id="bio-a-label"></figcaption><canvas id="bio-a" role="img" aria-labelledby="bio-a-label"></canvas></figure><figure><figcaption id="bio-b-label"></figcaption><canvas id="bio-b" role="img" aria-labelledby="bio-b-label"></canvas></figure></div>
-<p id="bio-evidence" role="status"></p><dl class="bio-metrics">{stats}</dl></section>
-<section class="bio-section" id="checks"><h2>{tr("Validation design","验证设计")}</h2>{notes}</section>
-<section class="bio-section" id="results"><h2>{tr("Measured result","测量结果")}</h2><p>{outcome}</p><figure><a href="evidence.png"><img src="evidence.png" alt="{escape(c["title"][0])} measured plots"></a></figure>
+{dashboard}
+<section class="bio-section" id="results"><h2>{tr("Measured result","测量结果")}</h2><p>{outcome}</p>{stats_block}<figure><a href="evidence.png"><img src="evidence.png" alt="{escape(c["title"][0])} measured plots"></a></figure>
 <p><a href="results.json">{tr("Signal, fitted output and exact values (JSON) ↗","信号、拟合输出和精确数值（JSON）↗")}</a></p></section>
+<section class="bio-section" id="checks"><h2>{tr("Validation design","验证设计")}</h2>{notes}</section>
 {challenge_section}<section class="bio-section" id="reproduce"><h2>{tr("Reproduce","复跑")}</h2><p><a href="{ROOT}">{tr("Generation code, commands, tests and sources ↗","生成代码、命令、测试及参考来源 ↗")}</a></p></section>
+{related}
 </main></body></html>'''
+
+
+def sec_dashboard(buttons):
+    tr=bilingual
+    return f'''<section class="bio-console sec-exhibit" id="integration-demo" aria-labelledby="sec-demo-title">
+<div class="bio-controls"><div class="bio-modes">{buttons}</div>
+<label>{tr("Paired lot","选择批次")} <select id="bio-choice" disabled></select></label></div>
+<div class="sec-exhibit-body">
+<div class="sec-plot">
+<figure><figcaption id="bio-a-label">{tr("Early peak and integration window","早洗脱峰与积分窗")}</figcaption><canvas id="bio-a" role="img" aria-labelledby="bio-a-label"></canvas></figure>
+<div class="sec-curve-key"><span>{tr("Week 0","第 0 周")}</span><span>{tr("Selected week","所选周次")}</span></div>
+<label class="sec-time" for="sec-week">{tr("Compare with week","比较周次")} <input id="sec-week" type="range" min="1" max="4" value="4"><output id="sec-week-label" for="sec-week">4</output></label>
+</div>
+<div class="sec-readout">
+<h2 id="sec-demo-title">{tr("Same lot, two readings","同一批次，两种读数")}</h2>
+<p>{tr("Switch the window to see how much of the peak it captures.","切换积分窗，直接看它截住了多少峰。")}</p>
+<div class="sec-windows" role="group" aria-label="Integration window">
+<button type="button" data-window="fixed" aria-pressed="true"><span>{tr("Fixed window","固定积分窗")}</span><strong id="sec-fixed-value">—</strong></button>
+<button type="button" data-window="aligned" aria-pressed="false"><span>{tr("Track the peak","跟随峰位")}</span><strong id="sec-aligned-value">—</strong></button>
+</div>
+<p id="bio-evidence" role="status"></p>
+<a href="#results">{tr("See all-lot results ↘","查看全部批次结果 ↘")}</a>
+</div></div></section>'''
 
 
 CHALLENGE_LABELS = {
