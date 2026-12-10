@@ -80,12 +80,24 @@ def build(results, out):
     omissions = sum(bool(row.get("uncited_observations")) for row in records if row["engine"] == "agent")
     content = f'''<!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>可审计科研质控 Agent｜潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"><script src="replay.js" defer></script></head>
+<title>可审计科研质控 Agent｜潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"><script src="replay.js" defer></script><link rel="stylesheet" href="../quality-route.css"><script src="../quality-route.js" defer></script></head>
 <body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
 <nav aria-label="主导航"><a href="../">作品索引</a><a href="{REPO}">GitHub 代码 ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading">
 <p class="eyebrow">03 / AI Agent · 合成显微数据</p><h1>可审计科研质控 Agent</h1>
 <p class="abstract">用真实本地模型调用 MCP 只读工具，逐项核对样本清单、图像库存和掩膜配准。固定规则与模型流程在同一批留出案例上对照。</p></header>
+<section class="agent-replay" id="replay" aria-labelledby="agent-replay-title">
+<h2 id="agent-replay-title">同一个案例，两种检查流程</h2>
+<p>回放已记录的合成数据检查。对照模型与固定规则，看工具返回的异常有没有进入最终报告。</p>
+<div class="agent-controls"><label for="run-select">运行记录 <select id="run-select">{options}</select></label>
+<button type="button" id="agent-compare" disabled>切换对照流程</button></div>
+<dl class="agent-readout"><div><dt>注入异常被检出</dt><dd id="agent-detected">—</dd></div>
+<div><dt>工具发现但未引用</dt><dd id="agent-uncited">—</dd></div>
+<div><dt>处理结果</dt><dd id="run-summary" role="status">—</dd></div></dl>
+<details class="agent-details"><summary>查看工具调用与返回证据</summary><ol id="tool-trace"></ol></details>
+<details class="agent-details"><summary>查看最终报告与引用</summary><pre id="report-trace" tabindex="0"></pre></details>
+</section>
+<div data-quality-route="qc-agent"></div>
 <div class="report-layout"><aside class="report-nav"><nav aria-label="报告目录"><a href="#problem">问题</a><a href="#check">检查</a><a href="#results">结果</a><a href="#replay">运行回放</a><a href="#reproduce">复跑</a></nav></aside><div class="report-body">
 <section class="report-section" id="problem"><h2>问题</h2><p>当记录缺失、检查超时或来源互相矛盾时，科研 Agent 能否跑完必要的检查，并为每项结论给出可以追溯的证据？</p></section>
 <section class="report-section" id="check"><h2>检查</h2><p>用新的合成视野和样本表构造编号重复、图像缺失、单位混用、掩膜错配、可重试超时和来源冲突。两组使用同一个 MCP 工具实现。固定规则按顺序执行，Agent 自主发出工具调用，并提交证据 ID。伪引用、检查不全或工具观察到的异常未被引用时保留待复核。</p>
@@ -95,9 +107,6 @@ def build(results, out):
 <p>模型完成全部检查的次数为 {findings["complete"]} / {findings["n"]}，与预期异常清单完全匹配的次数为 {findings["exact"]} / {findings["n"]}。其中 {omissions} 次运行出现工具已返回异常、模型未引用的情况，由证据核验层记录并触发复核。两行分别是每个案固定规则运行一次和模型运行三次后的累计计数。</p>
 <p>本地模型使用 {escape(report["model"])}。三次运行在 {agreement} / {len(report["cases"])} 个案例给出了相同的证据、检查覆盖和复核状态。Agent 共处理 {findings["prompt_tokens"]:,} 个输入 tokens。当地硬件推理无第三方调用账单，未计量电耗。</p>
 <p class="work-links"><a href="results.json">实测指标 JSON</a><a href="trace.jsonl">逐条 MCP 轨迹 JSONL</a></p></section>
-<section class="report-section" id="replay"><h2>运行回放</h2><p>使用已保存的实测轨迹回放。页面显示每步工具输出、原始证据引用和最终报告。</p>
-<label for="run-select">运行记录</label> <select id="run-select">{options}</select>
-<p id="run-summary" role="status"></p><ol id="tool-trace"></ol><pre id="report-trace" tabindex="0"></pre></section>
 <section class="report-section" id="reproduce"><h2>复跑</h2><p>在本地运行 Ollama、MCP 与 FastAPI。公开代码包括合成生成器、开发组和盲测协议、失败测试和记录命令。全部样本和运行结果用于工具调用可靠性演示。</p><p class="work-links"><a href="{REPO}">代码、环境与预期输出 ↗</a></p></section>
 </div></div></main></body></html>'''
     (out / "index.html").write_text(content + "\n", encoding="utf-8")

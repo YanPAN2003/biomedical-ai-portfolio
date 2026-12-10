@@ -108,7 +108,7 @@
 <nav class="direction-links" aria-label="方向内的案例"><a href="sec-stability/#integration-demo">SEC 稳定性 ↗</a><a href="sensorgram-review/#binding-demo">SPR 结合曲线 ↗</a><a href="intact-mass/#mass-demo">完整蛋白质谱 ↗</a></nav></section><section class="direction" id="quality" aria-labelledby="quality-title">
 <header class="direction-head"><div><p class="eyebrow">临床数据、实验室质控与 AI · 合成数据</p><h2 id="quality-title">数据质控与系统验收</h2><p>把多个复核项目串到同一条证据链上，从样本和记录核对，经异常分流，到复查与放行。</p></div>
 <dl class="direction-readings"><div><dt>临床数据 · 基线检出</dt><dd>12/36</dd></div><div><dt>临床数据 · 扩展规则检出</dt><dd>36/36</dd></div><div><dt>加固前后 · 边界场景检出</dt><dd>7/10 → 10/10</dd></div></dl></header>
-<div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="quality-clinical-data-uat" aria-controls="quality-clinical-data-uat" aria-pressed="true">临床数据放行</button><button type="button" data-preview="quality-lab-batch-review" aria-controls="quality-lab-batch-review" aria-pressed="false">实验室批次复核</button><button type="button" data-preview="quality-qc-agent" aria-controls="quality-qc-agent" aria-pressed="false">AI 证据分流</button><button type="button" data-preview="quality-group_split" aria-controls="quality-group_split" aria-pressed="false">统计泄漏验证</button><button type="button" data-preview="quality-biotables" aria-controls="quality-biotables" aria-pressed="false">样本与批次追溯</button><button type="button" data-preview="quality-assay" aria-controls="quality-assay" aria-pressed="false">空白与重复质控</button></div>
+<div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="quality-clinical-data-uat" aria-controls="quality-clinical-data-uat" aria-pressed="true">临床数据放行</button><button type="button" data-preview="quality-lab-batch-review" aria-controls="quality-lab-batch-review" aria-pressed="false">实验室批次复核</button><button type="button" data-preview="quality-qc-agent" aria-controls="quality-qc-agent" aria-pressed="false">AI 工具证据复核</button><button type="button" data-preview="quality-group_split" aria-controls="quality-group_split" aria-pressed="false">统计泄漏验证</button><button type="button" data-preview="quality-biotables" aria-controls="quality-biotables" aria-pressed="false">样本与批次追溯</button><button type="button" data-preview="quality-assay" aria-controls="quality-assay" aria-pressed="false">空白与重复质控</button></div>
 <div class="direction-previews"><article class="direction-preview" id="quality-clinical-data-uat">
 <figure class="direction-figure"><a href="clinical-data-uat/#walkthrough"><img src="clinical-data-uat/walkthrough-preview.png" alt="Exact detection: 12/36 → 36/36 on the holdout. The hardened date check raised challenge coverage from 7/10 to 10/10." loading="lazy"></a></figure>
 <div class="direction-result">
@@ -122,11 +122,11 @@
 <p class="direction-finding">Batch review held 12/12 affected plates, versus 6/12 with the two-well baseline.</p>
 <div class="direction-actions"><a href="lab-batch-review/#demo">打开案例 ↗</a><a href="lab-batch-review/#reproduce">代码与复跑 ↗</a></div>
 </div></article><article class="direction-preview" id="quality-qc-agent" hidden>
-<figure class="direction-figure"><a href="qc-agent/"><img src="qc-agent/audit-evidence.png" alt="固定规则检出 16/16 项异常，模型多次运行共检出 30/48 项。可回放真实工具轨迹。" loading="lazy"></a></figure>
+<figure class="direction-figure"><a href="qc-agent/#replay"><img src="qc-agent/audit-evidence.png" alt="固定规则检出 16/16 项异常，模型多次运行共检出 30/48 项。可回放真实工具轨迹。" loading="lazy"></a></figure>
 <div class="direction-result">
-<p class="direction-context">AI Agent · MCP 与证据追溯</p><h3><a href="qc-agent/">可审计科研质控 Agent <span aria-hidden="true">↗</span></a></h3>
+<p class="direction-context">AI Agent · MCP 与证据追溯</p><h3><a href="qc-agent/#replay">可审计科研质控 Agent <span aria-hidden="true">↗</span></a></h3>
 <p class="direction-finding">固定规则检出 16/16 项异常，模型多次运行共检出 30/48 项。可回放真实工具轨迹。</p>
-<div class="direction-actions"><a href="qc-agent/">打开案例 ↗</a><a href="qc-agent/#reproduce">代码与复跑 ↗</a></div>
+<div class="direction-actions"><a href="qc-agent/#replay">对照 AI 与固定规则 ↗</a><a href="qc-agent/#reproduce">代码与复跑 ↗</a></div>
 </div></article><article class="direction-preview" id="quality-group_split" hidden>
 <figure class="direction-figure"><a href="group_split/"><img src="group_split/figure.svg" alt="逐行随机拆分共享 69 个对象，准确率 100%；按对象留出后重叠为 0，准确率 60%。两种测试集均含 100 条记录。" loading="lazy"></a></figure>
 <div class="direction-result">
@@ -146,7 +146,7 @@
 <p class="direction-finding">纳入全部样本时，A 与 B 的均值分别为 0.607 和 0.560；剔除带异常标签的样本后，均值为 0.446 和 0.576，排序翻转。</p>
 <div class="direction-actions"><a href="assay/">打开案例 ↗</a><a href="assay/#reproduce">代码与复跑 ↗</a></div>
 </div></article></div>
-<nav class="direction-links" aria-label="方向内的案例"><a href="clinical-data-uat/#walkthrough">临床数据放行 ↗</a><a href="lab-batch-review/#demo">实验室批次复核 ↗</a><a href="qc-agent/">AI 证据分流 ↗</a><a href="group_split/">统计泄漏验证 ↗</a><a href="biotables/">样本与批次追溯 ↗</a><a href="assay/">空白与重复质控 ↗</a></nav></section><section class="direction" id="measurement" aria-labelledby="measurement-title">
+<nav class="direction-links" aria-label="方向内的案例"><a href="clinical-data-uat/#walkthrough">临床数据放行 ↗</a><a href="lab-batch-review/#demo">实验室批次复核 ↗</a><a href="qc-agent/#replay">AI 工具证据复核 ↗</a><a href="group_split/">统计泄漏验证 ↗</a><a href="biotables/">样本与批次追溯 ↗</a><a href="assay/">空白与重复质控 ↗</a></nav></section><section class="direction" id="measurement" aria-labelledby="measurement-title">
 <header class="direction-head"><div><p class="eyebrow">仪器研发、信号与可靠性 · 合成与课程模型</p><h2 id="measurement-title">测量系统与器件工程</h2><p>从量具漂移切入，沿着信号采样、器件可靠性、灵敏度与光学重建追查误差来源。</p></div>
 <dl class="direction-readings"><div><dt>Gauge R&amp;R · 研究变异比例</dt><dd>10.29%</dd></div><div><dt>稳定参考 · 漂移开始到报警</dt><dd>21 → 23</dd></div></dl></header>
 <div class="direction-controls" role="group" aria-label="切换案例证据" hidden><button type="button" data-preview="measurement-gauge-rr-drift" aria-controls="measurement-gauge-rr-drift" aria-pressed="true">量具 R&amp;R 与漂移</button><button type="button" data-preview="measurement-reliability" aria-controls="measurement-reliability" aria-pressed="false">循环加载可靠性</button><button type="button" data-preview="measurement-pulse" aria-controls="measurement-pulse" aria-pressed="false">生理信号采样</button><button type="button" data-preview="measurement-mems" aria-controls="measurement-mems" aria-pressed="false">MEMS 灵敏度</button><button type="button" data-preview="measurement-optics" aria-controls="measurement-optics" aria-pressed="false">角谱相位重建</button></div>

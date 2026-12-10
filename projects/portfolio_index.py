@@ -20,7 +20,7 @@ DIRECTIONS = (
     ("quality", "数据质控与系统验收", "临床数据、实验室质控与 AI · 合成数据",
      "把多个复核项目串到同一条证据链上，从样本和记录核对，经异常分流，到复查与放行。",
      (("12/36", "临床数据 · 基线检出"), ("36/36", "临床数据 · 扩展规则检出"), ("7/10 → 10/10", "加固前后 · 边界场景检出")),
-     (("clinical-data-uat", "临床数据放行"), ("lab-batch-review", "实验室批次复核"), ("qc-agent", "AI 证据分流"),
+     (("clinical-data-uat", "临床数据放行"), ("lab-batch-review", "实验室批次复核"), ("qc-agent", "AI 工具证据复核"),
       ("group_split", "统计泄漏验证"), ("biotables", "样本与批次追溯"), ("assay", "空白与重复质控"))),
     ("measurement", "测量系统与器件工程", "仪器研发、信号与可靠性 · 合成与课程模型",
      "从量具漂移切入，沿着信号采样、器件可靠性、灵敏度与光学重建追查误差来源。",
@@ -50,6 +50,7 @@ ENTRY_ANCHORS = {
     "microscopy-segmentation/external": "failure",
     "sec-stability": "integration-demo",
     "sensorgram-review": "binding-demo", "intact-mass": "mass-demo",
+    "qc-agent": "replay",
     "clinical-data-uat": "walkthrough", "lab-batch-review": "demo", "gauge-rr-drift": "demo",
     "pulse": "sampling-demo", "mems": "design-demo", "reliability": "cycle-demo",
     "protein-state": "evidence", "protein-audit": "method",
@@ -109,6 +110,8 @@ def render_index(index, transfer=None):
                 preview_label = "调节器件参数 ↗"
             if key == "reliability":
                 preview_label = "回放加载与告警 ↗"
+            if key == "qc-agent":
+                preview_label = "对照 AI 与固定规则 ↗"
             if key == "sec-stability":
                 image = "sec-stability/integration-preview.png"
                 challenge_link = '<a href="sec-stability/#stress">查看压力测试 ↗</a>'

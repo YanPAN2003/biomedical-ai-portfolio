@@ -846,5 +846,15 @@
   "漂移判定": "Drift decision",
   "等待确认": "Awaiting confirmation",
   "橙线是 0.20 Ω 的卸载阈值。连续三轮越界才确认漂移。橙点标记瞬时尖峰。": "The orange line marks the 0.20 Ω unloaded threshold. Confirmation requires three consecutive crossings. Orange dots mark isolated spikes.",
-  "回放加载与告警 ↗": "Replay load cycles and alerts ↗"
+  "回放加载与告警 ↗": "Replay load cycles and alerts ↗",
+  "同一个案例，两种检查流程": "One case, two review workflows",
+  "回放已记录的合成数据检查。对照模型与固定规则，看工具返回的异常有没有进入最终报告。": "Replay recorded checks on synthetic data. Compare the model with fixed rules and see which tool findings reached the final report.",
+  "切换对照流程": "Compare the other workflow",
+  "注入异常被检出": "Injected defects detected",
+  "工具发现但未引用": "Tool findings left uncited",
+  "处理结果": "Outcome",
+  "查看工具调用与返回证据": "Inspect tool calls and returned evidence",
+  "查看最终报告与引用": "Inspect the final report and citations",
+  "AI 工具证据复核": "AI tool evidence review",
+  "对照 AI 与固定规则 ↗": "Compare AI with fixed rules ↗"
 }

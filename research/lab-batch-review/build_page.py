@@ -55,7 +55,7 @@ def build(source, out):
     total = result["fault_plates"]
     html=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Laboratory Assay Batch Review | Yan Pan</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="plate.css"><script src="plate.js" defer></script></head>
+<title>Laboratory Assay Batch Review | Yan Pan</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="plate.css"><script src="plate.js" defer></script><link rel="stylesheet" href="../quality-route.css"><script src="../quality-route.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="wordmark" href="../../">Yan Pan</a><nav aria-label="Primary"><a href="../">Project index</a><a href="{REPO}">Source on GitHub ↗</a></nav></header>
 <main id="main" class="wrap work-article"><header class="work-heading report-heading"><p class="eyebrow">Laboratory quality · Synthetic assay</p>
 <h1>Laboratory Assay Batch Review</h1></header>
@@ -74,6 +74,7 @@ def build(source, out):
 <p id="well-evidence" role="status"></p></aside></div>
 <noscript><p>Interactive rendering requires JavaScript. <a href="readouts.csv">Download the well data</a>.</p></noscript>
 <script id="plate-data" type="application/json">{data}</script></section>
+<div data-quality-route="lab-batch-review"></div>
 <div class="report-layout"><aside class="report-nav"><nav aria-label="Report sections"><a href="#demo">3D plate</a><a href="#problem">Problem</a><a href="#checks">Review checks</a><a href="#results">Results</a><a href="#reproduce">Reproduce</a></nav></aside><div class="report-body">
 <section class="report-section" id="problem"><h2>Problem</h2><p>A plate can appear within range at its first two control wells and still contain an unreliable sample result. The case tests whether batch review can detect abnormal controls, inconsistent repeat readings and discrepant sample records before release.</p></section>
 <section class="report-section" id="checks"><h2>Review checks</h2><p>Each synthetic plate contains four blanks, four reference controls and 44 paired samples. Limits were set on {result["development_plates"]} development plates. The same {result["test_plates"]} held-out plates were run through a two-well baseline and a review using blank correction, control checks, relative percent difference and planned-vs-recorded IDs.</p>
