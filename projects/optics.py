@@ -62,6 +62,24 @@ def run():
             "target_phase_rad": phase, "cases": results}
 
 
+def demo_data(result):
+    phase = result["target_phase_rad"]
+    propagated = backprop([[cmath.exp(1j * v) for v in row] for row in phase], Z)
+    cases = {}
+    for distance_um in (140, 160, 180, 200, 220):
+        distance = distance_um * 1e-6
+        correction = cmath.exp(-2j * math.pi * (Z-distance) / WAVELENGTH)
+        field = [[value * correction for value in row]
+                 for row in backprop(propagated, -distance)]
+        cases[str(distance_um)] = {
+            "rmse": round(phase_rmse(phase, field), 7),
+            "phase": [[round(cmath.phase(value), 5) for value in row] for row in field],
+        }
+    limited = result["cases"][1]
+    cases["limited"] = {"rmse": limited["phase_rmse_rad"], "phase": limited["phase_rad"]}
+    return {"reference": [[round(value, 5) for value in row] for row in phase], "cases": cases}
+
+
 def figure(result):
     parts = [text(32, 73, "Phase maps share the same scale: -1 to +1 rad", 15)]
     maps = [("Original phase", result["target_phase_rad"])]

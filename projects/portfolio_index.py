@@ -52,7 +52,7 @@ ENTRY_ANCHORS = {
     "sensorgram-review": "binding-demo", "intact-mass": "mass-demo",
     "qc-agent": "replay",
     "clinical-data-uat": "walkthrough", "lab-batch-review": "demo", "gauge-rr-drift": "demo",
-    "pulse": "sampling-demo", "mems": "design-demo", "reliability": "cycle-demo",
+    "pulse": "sampling-demo", "mems": "design-demo", "reliability": "cycle-demo", "optics": "phase-demo",
     "protein-state": "evidence", "protein-audit": "method",
 }
 REPRODUCE_ANCHORS = {"microscopy-segmentation": "replay", "protein-audit": "interview"}
@@ -112,6 +112,8 @@ def render_index(index, transfer=None):
                 preview_label = "回放加载与告警 ↗"
             if key == "qc-agent":
                 preview_label = "对照 AI 与固定规则 ↗"
+            if key == "optics":
+                preview_label = "对照相位重建 ↗"
             if key == "sec-stability":
                 image = "sec-stability/integration-preview.png"
                 challenge_link = '<a href="sec-stability/#stress">查看压力测试 ↗</a>'

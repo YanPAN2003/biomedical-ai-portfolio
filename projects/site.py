@@ -5,6 +5,7 @@ from html import escape
 from .evidence import NOTES, comparison, trace_notes
 from .reliability import demo_data as reliability_demo_data, threshold_detail
 from .pulse import demo_data as pulse_demo_data
+from .optics import demo_data as optics_demo_data
 from pathlib import Path
 from .export import generate
 from .portfolio_index import render_index
@@ -197,6 +198,31 @@ def reliability_demo(value):
 </section>'''
 
 
+def optics_demo(value):
+    demo = optics_demo_data(value)
+    payload = json.dumps(demo, separators=(",", ":"))
+    return f'''<section class="optics-demo" id="phase-demo" aria-labelledby="phase-title">
+<h2 id="phase-title">焦平面偏了，重建哪里变了？</h2>
+<p>从同一个合成复光场重建相位。切换回传距离，或在正确距离下限制空间频谱。</p>
+<div class="optics-controls"><label for="optics-choice">重建条件 <select id="optics-choice">
+<option value="140">140 µm</option><option value="160">160 µm</option><option value="180">180 µm</option>
+<option value="200">200 µm</option><option value="220" selected>220 µm</option><option value="limited">180 µm · 限制频谱</option>
+</select></label><button type="button" id="optics-reference">恢复正确距离</button></div>
+<div class="optics-panels">
+<figure><canvas id="optics-target" role="img" aria-labelledby="optics-target-title" width="24" height="24"></canvas><figcaption id="optics-target-title">参考相位</figcaption></figure>
+<figure><canvas id="optics-recovered" role="img" aria-labelledby="optics-recovered-title" width="24" height="24"></canvas><figcaption id="optics-recovered-title">重建相位</figcaption></figure>
+<figure><canvas id="optics-error" role="img" aria-labelledby="optics-error-title" width="24" height="24"></canvas><figcaption id="optics-error-title">逐像素相位误差</figcaption></figure>
+</div>
+<div class="optics-results">
+<div class="optics-scale" aria-label="共用色标，从负一到正一弧度"><span>−1 rad</span><span>0</span><span>+1 rad</span></div>
+<p>相位 RMSE <output id="optics-rmse" aria-live="polite">{demo["cases"]["220"]["rmse"]:.4f} rad</output></p>
+</div>
+<p class="optics-note">三图共用色标。比较距离偏差时，已补偿传播路径带来的均匀相位偏移。</p>
+<noscript><a href="#figure">查看静态相位图</a></noscript>
+<script id="optics-data" type="application/json">{payload}</script>
+</section>'''
+
+
 def publish_case(slug, number, settings, value, directory):
     title, category, question, method, boundary = settings
     if slug == "mask":
@@ -259,7 +285,7 @@ def publish_case(slug, number, settings, value, directory):
     input_note, check_note, limitations = NOTES[slug]
     test_file, test_class = TESTS[slug]
     test_command = f"python -m unittest discover -s tests -k {test_class} -v"
-    demos = {"pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo}
+    demos = {"pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo, "optics": optics_demo}
     demo = "\n " + demos[slug](value) if slug in demos else ""
     body = f'''<article class="work-article">
  <header class="work-heading report-heading"><p class="eyebrow">{number:02} / {category}</p><h1>{title}</h1><p class="abstract">{summary}</p></header>{demo}

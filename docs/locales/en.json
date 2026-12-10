@@ -856,5 +856,18 @@
   "查看工具调用与返回证据": "Inspect tool calls and returned evidence",
   "查看最终报告与引用": "Inspect the final report and citations",
   "AI 工具证据复核": "AI tool evidence review",
-  "对照 AI 与固定规则 ↗": "Compare AI with fixed rules ↗"
+  "对照 AI 与固定规则 ↗": "Compare AI with fixed rules ↗",
+  "焦平面偏了，重建哪里变了？": "What changes when the focus plane shifts?",
+  "从同一个合成复光场重建相位。切换回传距离，或在正确距离下限制空间频谱。": "Reconstruct phase from the same synthetic complex field. Change the back-propagation distance or limit the spectrum at the correct distance.",
+  "重建条件": "Reconstruction setting",
+  "180 µm · 限制频谱": "180 µm · limited spectrum",
+  "恢复正确距离": "Restore correct distance",
+  "参考相位": "Reference phase",
+  "重建相位": "Reconstructed phase",
+  "逐像素相位误差": "Per-pixel phase error",
+  "共用色标，从负一到正一弧度": "Shared color scale from minus one to plus one radian",
+  "相位 RMSE": "Phase RMSE",
+  "三图共用色标。比较距离偏差时，已补偿传播路径带来的均匀相位偏移。": "All three maps share a scale. The uniform phase offset from the path-length change is removed when comparing distances.",
+  "查看静态相位图": "View static phase maps",
+  "对照相位重建 ↗": "Compare phase reconstructions ↗"
 }

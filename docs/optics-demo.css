@@ -1,0 +1,17 @@
+.optics-demo{margin:0 0 1.5rem;padding:clamp(.62rem,2vw,1.15rem);background:#142640;color:#ecf6ff;border-top:3px solid #6aabd2}
+.optics-demo h2{margin:0;font-size:clamp(1.2rem,2.6vw,1.72rem)}
+.optics-demo>p{margin:.26rem 0 .65rem;color:#d3e4f4;font-size:.84rem}
+.optics-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.36rem .59rem;margin-bottom:.62rem}
+.optics-controls label{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;font-size:.8rem}
+.optics-controls select,.optics-controls button{padding:.34rem .54rem;min-height:36px;border:1px solid #7ca8c3;background:#e8f3fc;color:#153956;font:600 .8rem system-ui,sans-serif}
+.optics-controls button{cursor:pointer;background:#244f72;color:#eef8ff}
+.optics-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.optics-panels figure{margin:0;min-width:0;border:1px solid #597693;background:#1b3551}
+.optics-panels canvas{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated}
+.optics-panels figcaption{padding:.27rem .38rem;color:#e6f3ff;font-size:clamp(.68rem,1.7vw,.86rem);font-weight:650;line-height:1.22}
+.optics-results{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.42rem 1rem;margin-top:.7rem}
+.optics-scale{display:flex;justify-content:space-between;position:relative;min-width:min(100%,13.3rem);padding-top:.6rem;font-size:.7rem}
+.optics-scale::before{content:"";position:absolute;inset:0 0 auto;height:.38rem;background:linear-gradient(90deg,#4caee1,#19243a,#fda865)}
+.optics-results p{margin:0;font-size:.83rem}
+.optics-results output{font-size:1.15rem;font-weight:750;font-variant-numeric:tabular-nums}
+.optics-demo>.optics-note{margin:.52rem 0 0;font-size:.77rem}
