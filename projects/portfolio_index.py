@@ -44,13 +44,16 @@ ENTRY_ANCHORS = {
 REPRODUCE_ANCHORS = {"microscopy-segmentation": "replay", "protein-audit": "interview"}
 
 
-def render_index(index):
+def render_index(index, transfer=None):
     cases = {href.rstrip("/"): (title,category,question,summary,image)
              for title,category,href,question,summary,image in index}
     cases.update(dict(zip(("protein-state","protein-audit"), STRUCTURE_BRANCHES)))
     nav = []
     sections = []
     for slug, title, category, hook, metrics, branches in DIRECTIONS:
+        if slug == "imaging" and transfer:
+            metrics = tuple((f'{transfer["summary"][str(scale)]["tiny_unet"]["delta_vs_opencv"]:+.3f}'.replace("-", "−"),
+                             f"{scale} px · U-Net 相对 OpenCV 的 Dice 差") for scale in transfer["scales"])
         available = [(key, label) for key, label in branches if key in cases]
         if not available:
             continue

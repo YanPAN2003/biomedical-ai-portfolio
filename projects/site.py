@@ -222,7 +222,7 @@ def main():
          "protein-validation/reference-evidence.png"),
         ("显微影像分割、失效检测与 CPU 部署", "图像算法 · 迁移学习与推理部署", "microscopy-segmentation/",
          "在失焦、条纹和信号相关噪声下，模型能否保住小目标并识别严重失效？",
-         f"组合退化 Dice：Tiny U-Net {combined['tiny_unet']['dice']:.3f}，冻结 DINOv2 加轻量头 {combined['frozen_dino']['dice']:.3f}。附逐组结果、复核曲线及 ONNX 验收。",
+         f"组合退化 Dice 接近。Tiny U-Net 覆盖 {combined['tiny_unet']['small_recovered']} 个小目标，冻结 DINOv2 覆盖 {combined['frozen_dino']['small_recovered']} 个。附失效复核与 ONNX 验收。",
          "microscopy-segmentation/shift-evidence.png"),
     ]
     qc_file = ROOT/"works/qc-agent/results.json"
@@ -239,6 +239,7 @@ def main():
         index.append(publish_case(slug,len(index)+1,settings,generate(slug,directory),directory))
     optics = json.loads((ROOT/"works/optical-defects/report.json").read_text(encoding="utf-8"))
     external = ROOT/"works/microscopy-segmentation/external/report.json"
+    transfer = None
     if external.exists():
         transfer = json.loads(external.read_text(encoding="utf-8"))
         index.append(("BBBC039 外部显微迁移复核", "医学图像算法 · 公开荧光图像", "microscopy-segmentation/external/",
@@ -289,7 +290,7 @@ def main():
         if (ROOT/"works"/slug/"results.json").exists():
             index.append((title, category, slug+"/", question, summary, slug+"/evidence.png"))
 
-    write(ROOT/"works"/"index.html", shell("作品索引", render_index(index), "../",
+    write(ROOT/"works"/"index.html", shell("作品索引", render_index(index, transfer), "../",
           '<link rel="stylesheet" href="index.css"><script src="index.js" defer></script>'))
 
 
