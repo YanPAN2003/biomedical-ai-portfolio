@@ -16,6 +16,10 @@
 
 [![Recorded UAT walkthrough showing one remaining critical query and a HOLD release decision](docs/works/clinical-data-uat/walkthrough-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/clinical-data-uat/#walkthrough)
 
+**Laboratory Assay Batch Review**. Inspect and rotate a 96-well synthetic plate, then compare the held input and verified recheck. Full review held 12/12 affected plates, compared with 6/12 for two raw checks. [English 3D demonstration](https://yanpan2003.github.io/biomedical-ai-portfolio/works/lab-batch-review/#demo) · [Code and reproduction](research/lab-batch-review/)
+
+[![3D assay plate with a highlighted replicate disagreement and a HOLD decision](docs/works/lab-batch-review/plate-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/lab-batch-review/#demo)
+
 显微分割、科研质控 Agent、光学缺陷与其他工程案例使用合成数据。蛋白项目复核公开结构。
 
 ## 在干净克隆中复跑

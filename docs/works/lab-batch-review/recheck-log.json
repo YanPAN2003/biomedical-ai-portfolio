@@ -1,0 +1,5204 @@
+[
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-1",
+      "signal": 0.152,
+      "well": "A01"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-1",
+      "signal": 0.047,
+      "well": "A01"
+    },
+    "well": "A01"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-2",
+      "signal": 0.1455,
+      "well": "A02"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-2",
+      "signal": 0.0405,
+      "well": "A02"
+    },
+    "well": "A02"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-3",
+      "signal": 0.1407,
+      "well": "A03"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-3",
+      "signal": 0.0357,
+      "well": "A03"
+    },
+    "well": "A03"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-4",
+      "signal": 0.1396,
+      "well": "A04"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-4",
+      "signal": 0.0346,
+      "well": "A04"
+    },
+    "well": "A04"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.6857,
+      "well": "A05"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5807,
+      "well": "A05"
+    },
+    "well": "A05"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.6872,
+      "well": "A06"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5822,
+      "well": "A06"
+    },
+    "well": "A06"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.6913,
+      "well": "A07"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5863,
+      "well": "A07"
+    },
+    "well": "A07"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.6837,
+      "well": "A08"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5787,
+      "well": "A08"
+    },
+    "well": "A08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S01",
+      "signal": 0.6867,
+      "well": "A09"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S01",
+      "signal": 0.5817,
+      "well": "A09"
+    },
+    "well": "A09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S01",
+      "signal": 0.7001,
+      "well": "A10"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S01",
+      "signal": 0.5951,
+      "well": "A10"
+    },
+    "well": "A10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S02",
+      "signal": 0.8857,
+      "well": "A11"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S02",
+      "signal": 0.7807,
+      "well": "A11"
+    },
+    "well": "A11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S02",
+      "signal": 0.884,
+      "well": "A12"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S02",
+      "signal": 0.779,
+      "well": "A12"
+    },
+    "well": "A12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S03",
+      "signal": 0.9049,
+      "well": "B01"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S03",
+      "signal": 0.7999,
+      "well": "B01"
+    },
+    "well": "B01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S03",
+      "signal": 0.9018,
+      "well": "B02"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S03",
+      "signal": 0.7968,
+      "well": "B02"
+    },
+    "well": "B02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S04",
+      "signal": 0.6661,
+      "well": "B03"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S04",
+      "signal": 0.5611,
+      "well": "B03"
+    },
+    "well": "B03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S04",
+      "signal": 0.6638,
+      "well": "B04"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S04",
+      "signal": 0.5588,
+      "well": "B04"
+    },
+    "well": "B04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S05",
+      "signal": 0.4547,
+      "well": "B05"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S05",
+      "signal": 0.3497,
+      "well": "B05"
+    },
+    "well": "B05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S05",
+      "signal": 0.462,
+      "well": "B06"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S05",
+      "signal": 0.357,
+      "well": "B06"
+    },
+    "well": "B06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S06",
+      "signal": 0.7918,
+      "well": "B07"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S06",
+      "signal": 0.6868,
+      "well": "B07"
+    },
+    "well": "B07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S06",
+      "signal": 0.7865,
+      "well": "B08"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S06",
+      "signal": 0.6815,
+      "well": "B08"
+    },
+    "well": "B08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S07",
+      "signal": 0.926,
+      "well": "B09"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S07",
+      "signal": 0.821,
+      "well": "B09"
+    },
+    "well": "B09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S07",
+      "signal": 0.9236,
+      "well": "B10"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S07",
+      "signal": 0.8186,
+      "well": "B10"
+    },
+    "well": "B10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S08",
+      "signal": 0.7017,
+      "well": "B11"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S08",
+      "signal": 0.5967,
+      "well": "B11"
+    },
+    "well": "B11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S08",
+      "signal": 0.6908,
+      "well": "B12"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S08",
+      "signal": 0.5858,
+      "well": "B12"
+    },
+    "well": "B12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S09",
+      "signal": 0.8979,
+      "well": "C01"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S09",
+      "signal": 0.7929,
+      "well": "C01"
+    },
+    "well": "C01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S09",
+      "signal": 0.8936,
+      "well": "C02"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S09",
+      "signal": 0.7886,
+      "well": "C02"
+    },
+    "well": "C02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S10",
+      "signal": 0.7461,
+      "well": "C03"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S10",
+      "signal": 0.6411,
+      "well": "C03"
+    },
+    "well": "C03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S10",
+      "signal": 0.739,
+      "well": "C04"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S10",
+      "signal": 0.634,
+      "well": "C04"
+    },
+    "well": "C04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S11",
+      "signal": 0.6755,
+      "well": "C05"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S11",
+      "signal": 0.5705,
+      "well": "C05"
+    },
+    "well": "C05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S11",
+      "signal": 0.6755,
+      "well": "C06"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S11",
+      "signal": 0.5705,
+      "well": "C06"
+    },
+    "well": "C06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S12",
+      "signal": 0.8596,
+      "well": "C07"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S12",
+      "signal": 0.7546,
+      "well": "C07"
+    },
+    "well": "C07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S12",
+      "signal": 0.8589,
+      "well": "C08"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S12",
+      "signal": 0.7539,
+      "well": "C08"
+    },
+    "well": "C08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S13",
+      "signal": 0.8388,
+      "well": "C09"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S13",
+      "signal": 0.7338,
+      "well": "C09"
+    },
+    "well": "C09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S13",
+      "signal": 0.8371,
+      "well": "C10"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S13",
+      "signal": 0.7321,
+      "well": "C10"
+    },
+    "well": "C10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S14",
+      "signal": 0.9324,
+      "well": "C11"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S14",
+      "signal": 0.8274,
+      "well": "C11"
+    },
+    "well": "C11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S14",
+      "signal": 0.9255,
+      "well": "C12"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S14",
+      "signal": 0.8205,
+      "well": "C12"
+    },
+    "well": "C12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S15",
+      "signal": 0.7363,
+      "well": "D01"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S15",
+      "signal": 0.6313,
+      "well": "D01"
+    },
+    "well": "D01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S15",
+      "signal": 0.7364,
+      "well": "D02"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S15",
+      "signal": 0.6314,
+      "well": "D02"
+    },
+    "well": "D02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S16",
+      "signal": 0.4594,
+      "well": "D03"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S16",
+      "signal": 0.3544,
+      "well": "D03"
+    },
+    "well": "D03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S16",
+      "signal": 0.4595,
+      "well": "D04"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S16",
+      "signal": 0.3545,
+      "well": "D04"
+    },
+    "well": "D04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S17",
+      "signal": 0.6928,
+      "well": "D05"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S17",
+      "signal": 0.5878,
+      "well": "D05"
+    },
+    "well": "D05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S17",
+      "signal": 0.6864,
+      "well": "D06"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S17",
+      "signal": 0.5814,
+      "well": "D06"
+    },
+    "well": "D06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S18",
+      "signal": 0.6496,
+      "well": "D07"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S18",
+      "signal": 0.5446,
+      "well": "D07"
+    },
+    "well": "D07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S18",
+      "signal": 0.6515,
+      "well": "D08"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S18",
+      "signal": 0.5465,
+      "well": "D08"
+    },
+    "well": "D08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S19",
+      "signal": 0.495,
+      "well": "D09"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S19",
+      "signal": 0.39,
+      "well": "D09"
+    },
+    "well": "D09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S19",
+      "signal": 0.4955,
+      "well": "D10"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S19",
+      "signal": 0.3905,
+      "well": "D10"
+    },
+    "well": "D10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S20",
+      "signal": 0.6255,
+      "well": "D11"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S20",
+      "signal": 0.5205,
+      "well": "D11"
+    },
+    "well": "D11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S20",
+      "signal": 0.6295,
+      "well": "D12"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S20",
+      "signal": 0.5245,
+      "well": "D12"
+    },
+    "well": "D12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S21",
+      "signal": 0.7646,
+      "well": "E01"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S21",
+      "signal": 0.6596,
+      "well": "E01"
+    },
+    "well": "E01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S21",
+      "signal": 0.756,
+      "well": "E02"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S21",
+      "signal": 0.651,
+      "well": "E02"
+    },
+    "well": "E02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S22",
+      "signal": 0.8303,
+      "well": "E03"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S22",
+      "signal": 0.7253,
+      "well": "E03"
+    },
+    "well": "E03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S22",
+      "signal": 0.8257,
+      "well": "E04"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S22",
+      "signal": 0.7207,
+      "well": "E04"
+    },
+    "well": "E04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S23",
+      "signal": 0.5092,
+      "well": "E05"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S23",
+      "signal": 0.4042,
+      "well": "E05"
+    },
+    "well": "E05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S23",
+      "signal": 0.5083,
+      "well": "E06"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S23",
+      "signal": 0.4033,
+      "well": "E06"
+    },
+    "well": "E06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S24",
+      "signal": 0.6412,
+      "well": "E07"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S24",
+      "signal": 0.5362,
+      "well": "E07"
+    },
+    "well": "E07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S24",
+      "signal": 0.6531,
+      "well": "E08"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S24",
+      "signal": 0.5481,
+      "well": "E08"
+    },
+    "well": "E08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S25",
+      "signal": 0.9526,
+      "well": "E09"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S25",
+      "signal": 0.8476,
+      "well": "E09"
+    },
+    "well": "E09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S25",
+      "signal": 0.9483,
+      "well": "E10"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S25",
+      "signal": 0.8433,
+      "well": "E10"
+    },
+    "well": "E10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S26",
+      "signal": 0.7739,
+      "well": "E11"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S26",
+      "signal": 0.6689,
+      "well": "E11"
+    },
+    "well": "E11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S26",
+      "signal": 0.7825,
+      "well": "E12"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S26",
+      "signal": 0.6775,
+      "well": "E12"
+    },
+    "well": "E12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S27",
+      "signal": 0.6254,
+      "well": "F01"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S27",
+      "signal": 0.5204,
+      "well": "F01"
+    },
+    "well": "F01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S27",
+      "signal": 0.6357,
+      "well": "F02"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S27",
+      "signal": 0.5307,
+      "well": "F02"
+    },
+    "well": "F02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S28",
+      "signal": 0.887,
+      "well": "F03"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S28",
+      "signal": 0.782,
+      "well": "F03"
+    },
+    "well": "F03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S28",
+      "signal": 0.8872,
+      "well": "F04"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S28",
+      "signal": 0.7822,
+      "well": "F04"
+    },
+    "well": "F04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S29",
+      "signal": 0.8276,
+      "well": "F05"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S29",
+      "signal": 0.7226,
+      "well": "F05"
+    },
+    "well": "F05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S29",
+      "signal": 0.8382,
+      "well": "F06"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S29",
+      "signal": 0.7332,
+      "well": "F06"
+    },
+    "well": "F06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S30",
+      "signal": 0.6638,
+      "well": "F07"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S30",
+      "signal": 0.5588,
+      "well": "F07"
+    },
+    "well": "F07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S30",
+      "signal": 0.6521,
+      "well": "F08"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S30",
+      "signal": 0.5471,
+      "well": "F08"
+    },
+    "well": "F08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S31",
+      "signal": 0.4586,
+      "well": "F09"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S31",
+      "signal": 0.3536,
+      "well": "F09"
+    },
+    "well": "F09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S31",
+      "signal": 0.4694,
+      "well": "F10"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S31",
+      "signal": 0.3644,
+      "well": "F10"
+    },
+    "well": "F10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S32",
+      "signal": 0.8013,
+      "well": "F11"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S32",
+      "signal": 0.6963,
+      "well": "F11"
+    },
+    "well": "F11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S32",
+      "signal": 0.7989,
+      "well": "F12"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S32",
+      "signal": 0.6939,
+      "well": "F12"
+    },
+    "well": "F12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S33",
+      "signal": 0.5846,
+      "well": "G01"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S33",
+      "signal": 0.4796,
+      "well": "G01"
+    },
+    "well": "G01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S33",
+      "signal": 0.5899,
+      "well": "G02"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S33",
+      "signal": 0.4849,
+      "well": "G02"
+    },
+    "well": "G02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S34",
+      "signal": 0.7441,
+      "well": "G03"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S34",
+      "signal": 0.6391,
+      "well": "G03"
+    },
+    "well": "G03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S34",
+      "signal": 0.7369,
+      "well": "G04"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S34",
+      "signal": 0.6319,
+      "well": "G04"
+    },
+    "well": "G04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S35",
+      "signal": 0.8277,
+      "well": "G05"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S35",
+      "signal": 0.7227,
+      "well": "G05"
+    },
+    "well": "G05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S35",
+      "signal": 0.8263,
+      "well": "G06"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S35",
+      "signal": 0.7213,
+      "well": "G06"
+    },
+    "well": "G06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S36",
+      "signal": 0.7322,
+      "well": "G07"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S36",
+      "signal": 0.6272,
+      "well": "G07"
+    },
+    "well": "G07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S36",
+      "signal": 0.7312,
+      "well": "G08"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S36",
+      "signal": 0.6262,
+      "well": "G08"
+    },
+    "well": "G08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S37",
+      "signal": 0.5519,
+      "well": "G09"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S37",
+      "signal": 0.4469,
+      "well": "G09"
+    },
+    "well": "G09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S37",
+      "signal": 0.5484,
+      "well": "G10"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S37",
+      "signal": 0.4434,
+      "well": "G10"
+    },
+    "well": "G10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S38",
+      "signal": 0.5207,
+      "well": "G11"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S38",
+      "signal": 0.4157,
+      "well": "G11"
+    },
+    "well": "G11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S38",
+      "signal": 0.5157,
+      "well": "G12"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S38",
+      "signal": 0.4107,
+      "well": "G12"
+    },
+    "well": "G12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S39",
+      "signal": 0.7872,
+      "well": "H01"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S39",
+      "signal": 0.6822,
+      "well": "H01"
+    },
+    "well": "H01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S39",
+      "signal": 0.7866,
+      "well": "H02"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S39",
+      "signal": 0.6816,
+      "well": "H02"
+    },
+    "well": "H02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S40",
+      "signal": 0.7756,
+      "well": "H03"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S40",
+      "signal": 0.6706,
+      "well": "H03"
+    },
+    "well": "H03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S40",
+      "signal": 0.7777,
+      "well": "H04"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S40",
+      "signal": 0.6727,
+      "well": "H04"
+    },
+    "well": "H04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S41",
+      "signal": 0.7203,
+      "well": "H05"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S41",
+      "signal": 0.6153,
+      "well": "H05"
+    },
+    "well": "H05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S41",
+      "signal": 0.7177,
+      "well": "H06"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S41",
+      "signal": 0.6127,
+      "well": "H06"
+    },
+    "well": "H06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S42",
+      "signal": 0.7843,
+      "well": "H07"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S42",
+      "signal": 0.6793,
+      "well": "H07"
+    },
+    "well": "H07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S42",
+      "signal": 0.7944,
+      "well": "H08"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S42",
+      "signal": 0.6894,
+      "well": "H08"
+    },
+    "well": "H08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S43",
+      "signal": 0.8773,
+      "well": "H09"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S43",
+      "signal": 0.7723,
+      "well": "H09"
+    },
+    "well": "H09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S43",
+      "signal": 0.8801,
+      "well": "H10"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S43",
+      "signal": 0.7751,
+      "well": "H10"
+    },
+    "well": "H10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S44",
+      "signal": 0.7054,
+      "well": "H11"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S44",
+      "signal": 0.6004,
+      "well": "H11"
+    },
+    "well": "H11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S44",
+      "signal": 0.7036,
+      "well": "H12"
+    },
+    "plate": "TEST-01",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-01-S44",
+      "signal": 0.5986,
+      "well": "H12"
+    },
+    "well": "H12"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-1",
+      "signal": 0.1385,
+      "well": "A01"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-1",
+      "signal": 0.0335,
+      "well": "A01"
+    },
+    "well": "A01"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-2",
+      "signal": 0.1429,
+      "well": "A02"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-2",
+      "signal": 0.0379,
+      "well": "A02"
+    },
+    "well": "A02"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-3",
+      "signal": 0.1379,
+      "well": "A03"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-3",
+      "signal": 0.0329,
+      "well": "A03"
+    },
+    "well": "A03"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-4",
+      "signal": 0.1362,
+      "well": "A04"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-4",
+      "signal": 0.0312,
+      "well": "A04"
+    },
+    "well": "A04"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.6862,
+      "well": "A05"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5812,
+      "well": "A05"
+    },
+    "well": "A05"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.6879,
+      "well": "A06"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5829,
+      "well": "A06"
+    },
+    "well": "A06"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.684,
+      "well": "A07"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.579,
+      "well": "A07"
+    },
+    "well": "A07"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.6814,
+      "well": "A08"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5764,
+      "well": "A08"
+    },
+    "well": "A08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S01",
+      "signal": 0.6527,
+      "well": "A09"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S01",
+      "signal": 0.5477,
+      "well": "A09"
+    },
+    "well": "A09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S01",
+      "signal": 0.6414,
+      "well": "A10"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S01",
+      "signal": 0.5364,
+      "well": "A10"
+    },
+    "well": "A10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S02",
+      "signal": 0.8701,
+      "well": "A11"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S02",
+      "signal": 0.7651,
+      "well": "A11"
+    },
+    "well": "A11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S02",
+      "signal": 0.8728,
+      "well": "A12"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S02",
+      "signal": 0.7678,
+      "well": "A12"
+    },
+    "well": "A12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S03",
+      "signal": 0.5861,
+      "well": "B01"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S03",
+      "signal": 0.4811,
+      "well": "B01"
+    },
+    "well": "B01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S03",
+      "signal": 0.5878,
+      "well": "B02"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S03",
+      "signal": 0.4828,
+      "well": "B02"
+    },
+    "well": "B02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S04",
+      "signal": 0.9303,
+      "well": "B03"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S04",
+      "signal": 0.8253,
+      "well": "B03"
+    },
+    "well": "B03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S04",
+      "signal": 0.932,
+      "well": "B04"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S04",
+      "signal": 0.827,
+      "well": "B04"
+    },
+    "well": "B04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S05",
+      "signal": 0.7238,
+      "well": "B05"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S05",
+      "signal": 0.6188,
+      "well": "B05"
+    },
+    "well": "B05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S05",
+      "signal": 0.7163,
+      "well": "B06"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S05",
+      "signal": 0.6113,
+      "well": "B06"
+    },
+    "well": "B06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S06",
+      "signal": 0.8788,
+      "well": "B07"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S06",
+      "signal": 0.7738,
+      "well": "B07"
+    },
+    "well": "B07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S06",
+      "signal": 0.8895,
+      "well": "B08"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S06",
+      "signal": 0.7845,
+      "well": "B08"
+    },
+    "well": "B08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S07",
+      "signal": 0.5079,
+      "well": "B09"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S07",
+      "signal": 0.4029,
+      "well": "B09"
+    },
+    "well": "B09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S07",
+      "signal": 0.5086,
+      "well": "B10"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S07",
+      "signal": 0.4036,
+      "well": "B10"
+    },
+    "well": "B10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S08",
+      "signal": 0.5965,
+      "well": "B11"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S08",
+      "signal": 0.4915,
+      "well": "B11"
+    },
+    "well": "B11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S08",
+      "signal": 0.5933,
+      "well": "B12"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S08",
+      "signal": 0.4883,
+      "well": "B12"
+    },
+    "well": "B12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S09",
+      "signal": 0.4548,
+      "well": "C01"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S09",
+      "signal": 0.3498,
+      "well": "C01"
+    },
+    "well": "C01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S09",
+      "signal": 0.4533,
+      "well": "C02"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S09",
+      "signal": 0.3483,
+      "well": "C02"
+    },
+    "well": "C02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S10",
+      "signal": 0.6528,
+      "well": "C03"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S10",
+      "signal": 0.5478,
+      "well": "C03"
+    },
+    "well": "C03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S10",
+      "signal": 0.6537,
+      "well": "C04"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S10",
+      "signal": 0.5487,
+      "well": "C04"
+    },
+    "well": "C04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S11",
+      "signal": 0.9474,
+      "well": "C05"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S11",
+      "signal": 0.8424,
+      "well": "C05"
+    },
+    "well": "C05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S11",
+      "signal": 0.9485,
+      "well": "C06"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S11",
+      "signal": 0.8435,
+      "well": "C06"
+    },
+    "well": "C06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S12",
+      "signal": 0.8127,
+      "well": "C07"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S12",
+      "signal": 0.7077,
+      "well": "C07"
+    },
+    "well": "C07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S12",
+      "signal": 0.8181,
+      "well": "C08"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S12",
+      "signal": 0.7131,
+      "well": "C08"
+    },
+    "well": "C08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S13",
+      "signal": 0.6328,
+      "well": "C09"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S13",
+      "signal": 0.5278,
+      "well": "C09"
+    },
+    "well": "C09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S13",
+      "signal": 0.6217,
+      "well": "C10"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S13",
+      "signal": 0.5167,
+      "well": "C10"
+    },
+    "well": "C10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S14",
+      "signal": 0.7526,
+      "well": "C11"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S14",
+      "signal": 0.6476,
+      "well": "C11"
+    },
+    "well": "C11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S14",
+      "signal": 0.7536,
+      "well": "C12"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S14",
+      "signal": 0.6486,
+      "well": "C12"
+    },
+    "well": "C12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S15",
+      "signal": 0.9479,
+      "well": "D01"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S15",
+      "signal": 0.8429,
+      "well": "D01"
+    },
+    "well": "D01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S15",
+      "signal": 0.9484,
+      "well": "D02"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S15",
+      "signal": 0.8434,
+      "well": "D02"
+    },
+    "well": "D02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S16",
+      "signal": 0.6401,
+      "well": "D03"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S16",
+      "signal": 0.5351,
+      "well": "D03"
+    },
+    "well": "D03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S16",
+      "signal": 0.6307,
+      "well": "D04"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S16",
+      "signal": 0.5257,
+      "well": "D04"
+    },
+    "well": "D04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S17",
+      "signal": 0.9256,
+      "well": "D05"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S17",
+      "signal": 0.8206,
+      "well": "D05"
+    },
+    "well": "D05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S17",
+      "signal": 0.9255,
+      "well": "D06"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S17",
+      "signal": 0.8205,
+      "well": "D06"
+    },
+    "well": "D06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S18",
+      "signal": 0.8835,
+      "well": "D07"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S18",
+      "signal": 0.7785,
+      "well": "D07"
+    },
+    "well": "D07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S18",
+      "signal": 0.8887,
+      "well": "D08"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S18",
+      "signal": 0.7837,
+      "well": "D08"
+    },
+    "well": "D08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S19",
+      "signal": 0.4603,
+      "well": "D09"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S19",
+      "signal": 0.3553,
+      "well": "D09"
+    },
+    "well": "D09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S19",
+      "signal": 0.4655,
+      "well": "D10"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S19",
+      "signal": 0.3605,
+      "well": "D10"
+    },
+    "well": "D10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S20",
+      "signal": 0.7017,
+      "well": "D11"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S20",
+      "signal": 0.5967,
+      "well": "D11"
+    },
+    "well": "D11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S20",
+      "signal": 0.7038,
+      "well": "D12"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S20",
+      "signal": 0.5988,
+      "well": "D12"
+    },
+    "well": "D12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S21",
+      "signal": 0.8962,
+      "well": "E01"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S21",
+      "signal": 0.7912,
+      "well": "E01"
+    },
+    "well": "E01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S21",
+      "signal": 0.8928,
+      "well": "E02"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S21",
+      "signal": 0.7878,
+      "well": "E02"
+    },
+    "well": "E02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S22",
+      "signal": 0.6297,
+      "well": "E03"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S22",
+      "signal": 0.5247,
+      "well": "E03"
+    },
+    "well": "E03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S22",
+      "signal": 0.6175,
+      "well": "E04"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S22",
+      "signal": 0.5125,
+      "well": "E04"
+    },
+    "well": "E04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S23",
+      "signal": 0.7184,
+      "well": "E05"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S23",
+      "signal": 0.6134,
+      "well": "E05"
+    },
+    "well": "E05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S23",
+      "signal": 0.7263,
+      "well": "E06"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S23",
+      "signal": 0.6213,
+      "well": "E06"
+    },
+    "well": "E06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S24",
+      "signal": 0.8767,
+      "well": "E07"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S24",
+      "signal": 0.7717,
+      "well": "E07"
+    },
+    "well": "E07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S24",
+      "signal": 0.8769,
+      "well": "E08"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S24",
+      "signal": 0.7719,
+      "well": "E08"
+    },
+    "well": "E08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S25",
+      "signal": 0.7067,
+      "well": "E09"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S25",
+      "signal": 0.6017,
+      "well": "E09"
+    },
+    "well": "E09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S25",
+      "signal": 0.713,
+      "well": "E10"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S25",
+      "signal": 0.608,
+      "well": "E10"
+    },
+    "well": "E10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S26",
+      "signal": 0.9484,
+      "well": "E11"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S26",
+      "signal": 0.8434,
+      "well": "E11"
+    },
+    "well": "E11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S26",
+      "signal": 0.9507,
+      "well": "E12"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S26",
+      "signal": 0.8457,
+      "well": "E12"
+    },
+    "well": "E12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S27",
+      "signal": 0.474,
+      "well": "F01"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S27",
+      "signal": 0.369,
+      "well": "F01"
+    },
+    "well": "F01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S27",
+      "signal": 0.4795,
+      "well": "F02"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S27",
+      "signal": 0.3745,
+      "well": "F02"
+    },
+    "well": "F02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S28",
+      "signal": 0.5289,
+      "well": "F03"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S28",
+      "signal": 0.4239,
+      "well": "F03"
+    },
+    "well": "F03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S28",
+      "signal": 0.5376,
+      "well": "F04"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S28",
+      "signal": 0.4326,
+      "well": "F04"
+    },
+    "well": "F04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S29",
+      "signal": 0.7695,
+      "well": "F05"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S29",
+      "signal": 0.6645,
+      "well": "F05"
+    },
+    "well": "F05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S29",
+      "signal": 0.7858,
+      "well": "F06"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S29",
+      "signal": 0.6808,
+      "well": "F06"
+    },
+    "well": "F06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S30",
+      "signal": 0.8853,
+      "well": "F07"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S30",
+      "signal": 0.7803,
+      "well": "F07"
+    },
+    "well": "F07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S30",
+      "signal": 0.8762,
+      "well": "F08"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S30",
+      "signal": 0.7712,
+      "well": "F08"
+    },
+    "well": "F08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S31",
+      "signal": 0.5014,
+      "well": "F09"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S31",
+      "signal": 0.3964,
+      "well": "F09"
+    },
+    "well": "F09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S31",
+      "signal": 0.4961,
+      "well": "F10"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S31",
+      "signal": 0.3911,
+      "well": "F10"
+    },
+    "well": "F10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S32",
+      "signal": 0.9145,
+      "well": "F11"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S32",
+      "signal": 0.8095,
+      "well": "F11"
+    },
+    "well": "F11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S32",
+      "signal": 0.9184,
+      "well": "F12"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S32",
+      "signal": 0.8134,
+      "well": "F12"
+    },
+    "well": "F12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S33",
+      "signal": 0.5259,
+      "well": "G01"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S33",
+      "signal": 0.4209,
+      "well": "G01"
+    },
+    "well": "G01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S33",
+      "signal": 0.5269,
+      "well": "G02"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S33",
+      "signal": 0.4219,
+      "well": "G02"
+    },
+    "well": "G02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S34",
+      "signal": 0.8256,
+      "well": "G03"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S34",
+      "signal": 0.7206,
+      "well": "G03"
+    },
+    "well": "G03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S34",
+      "signal": 0.8209,
+      "well": "G04"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S34",
+      "signal": 0.7159,
+      "well": "G04"
+    },
+    "well": "G04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S35",
+      "signal": 0.4728,
+      "well": "G05"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S35",
+      "signal": 0.3678,
+      "well": "G05"
+    },
+    "well": "G05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S35",
+      "signal": 0.4812,
+      "well": "G06"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S35",
+      "signal": 0.3762,
+      "well": "G06"
+    },
+    "well": "G06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S36",
+      "signal": 0.888,
+      "well": "G07"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S36",
+      "signal": 0.783,
+      "well": "G07"
+    },
+    "well": "G07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S36",
+      "signal": 0.888,
+      "well": "G08"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S36",
+      "signal": 0.783,
+      "well": "G08"
+    },
+    "well": "G08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S37",
+      "signal": 0.7788,
+      "well": "G09"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S37",
+      "signal": 0.6738,
+      "well": "G09"
+    },
+    "well": "G09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S37",
+      "signal": 0.7838,
+      "well": "G10"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S37",
+      "signal": 0.6788,
+      "well": "G10"
+    },
+    "well": "G10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S38",
+      "signal": 0.4446,
+      "well": "G11"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S38",
+      "signal": 0.3396,
+      "well": "G11"
+    },
+    "well": "G11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S38",
+      "signal": 0.4408,
+      "well": "G12"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S38",
+      "signal": 0.3358,
+      "well": "G12"
+    },
+    "well": "G12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S39",
+      "signal": 0.5868,
+      "well": "H01"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S39",
+      "signal": 0.4818,
+      "well": "H01"
+    },
+    "well": "H01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S39",
+      "signal": 0.5997,
+      "well": "H02"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S39",
+      "signal": 0.4947,
+      "well": "H02"
+    },
+    "well": "H02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S40",
+      "signal": 0.8485,
+      "well": "H03"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S40",
+      "signal": 0.7435,
+      "well": "H03"
+    },
+    "well": "H03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S40",
+      "signal": 0.8554,
+      "well": "H04"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S40",
+      "signal": 0.7504,
+      "well": "H04"
+    },
+    "well": "H04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S41",
+      "signal": 0.4742,
+      "well": "H05"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S41",
+      "signal": 0.3692,
+      "well": "H05"
+    },
+    "well": "H05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S41",
+      "signal": 0.4705,
+      "well": "H06"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S41",
+      "signal": 0.3655,
+      "well": "H06"
+    },
+    "well": "H06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S42",
+      "signal": 0.7139,
+      "well": "H07"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S42",
+      "signal": 0.6089,
+      "well": "H07"
+    },
+    "well": "H07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S42",
+      "signal": 0.7284,
+      "well": "H08"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S42",
+      "signal": 0.6234,
+      "well": "H08"
+    },
+    "well": "H08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S43",
+      "signal": 0.5324,
+      "well": "H09"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S43",
+      "signal": 0.4274,
+      "well": "H09"
+    },
+    "well": "H09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S43",
+      "signal": 0.5362,
+      "well": "H10"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S43",
+      "signal": 0.4312,
+      "well": "H10"
+    },
+    "well": "H10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S44",
+      "signal": 0.6096,
+      "well": "H11"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S44",
+      "signal": 0.5046,
+      "well": "H11"
+    },
+    "well": "H11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S44",
+      "signal": 0.6095,
+      "well": "H12"
+    },
+    "plate": "TEST-02",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-02-S44",
+      "signal": 0.5045,
+      "well": "H12"
+    },
+    "well": "H12"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-1",
+      "signal": 0.1461,
+      "well": "A01"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-1",
+      "signal": 0.0411,
+      "well": "A01"
+    },
+    "well": "A01"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-2",
+      "signal": 0.1464,
+      "well": "A02"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-2",
+      "signal": 0.0414,
+      "well": "A02"
+    },
+    "well": "A02"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-3",
+      "signal": 0.1372,
+      "well": "A03"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-3",
+      "signal": 0.0322,
+      "well": "A03"
+    },
+    "well": "A03"
+  },
+  {
+    "as_received": {
+      "kind": "blank",
+      "recorded_id": "BLK-4",
+      "signal": 0.1511,
+      "well": "A04"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "blank",
+      "recorded_id": "BLK-4",
+      "signal": 0.0461,
+      "well": "A04"
+    },
+    "well": "A04"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.6821,
+      "well": "A05"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5771,
+      "well": "A05"
+    },
+    "well": "A05"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.681,
+      "well": "A06"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.576,
+      "well": "A06"
+    },
+    "well": "A06"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.6865,
+      "well": "A07"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5815,
+      "well": "A07"
+    },
+    "well": "A07"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.6862,
+      "well": "A08"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5812,
+      "well": "A08"
+    },
+    "well": "A08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S01",
+      "signal": 0.4863,
+      "well": "A09"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S01",
+      "signal": 0.3813,
+      "well": "A09"
+    },
+    "well": "A09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S01",
+      "signal": 0.4816,
+      "well": "A10"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S01",
+      "signal": 0.3766,
+      "well": "A10"
+    },
+    "well": "A10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S02",
+      "signal": 0.8315,
+      "well": "A11"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S02",
+      "signal": 0.7265,
+      "well": "A11"
+    },
+    "well": "A11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S02",
+      "signal": 0.837,
+      "well": "A12"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S02",
+      "signal": 0.732,
+      "well": "A12"
+    },
+    "well": "A12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S03",
+      "signal": 0.9544,
+      "well": "B01"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S03",
+      "signal": 0.8494,
+      "well": "B01"
+    },
+    "well": "B01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S03",
+      "signal": 0.9601,
+      "well": "B02"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S03",
+      "signal": 0.8551,
+      "well": "B02"
+    },
+    "well": "B02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S04",
+      "signal": 0.6887,
+      "well": "B03"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S04",
+      "signal": 0.5837,
+      "well": "B03"
+    },
+    "well": "B03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S04",
+      "signal": 0.6783,
+      "well": "B04"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S04",
+      "signal": 0.5733,
+      "well": "B04"
+    },
+    "well": "B04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S05",
+      "signal": 0.5946,
+      "well": "B05"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S05",
+      "signal": 0.4896,
+      "well": "B05"
+    },
+    "well": "B05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S05",
+      "signal": 0.5964,
+      "well": "B06"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S05",
+      "signal": 0.4914,
+      "well": "B06"
+    },
+    "well": "B06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S06",
+      "signal": 0.7876,
+      "well": "B07"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S06",
+      "signal": 0.6826,
+      "well": "B07"
+    },
+    "well": "B07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S06",
+      "signal": 0.7717,
+      "well": "B08"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S06",
+      "signal": 0.6667,
+      "well": "B08"
+    },
+    "well": "B08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S07",
+      "signal": 0.5943,
+      "well": "B09"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S07",
+      "signal": 0.4893,
+      "well": "B09"
+    },
+    "well": "B09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S07",
+      "signal": 0.5995,
+      "well": "B10"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S07",
+      "signal": 0.4945,
+      "well": "B10"
+    },
+    "well": "B10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S08",
+      "signal": 0.6822,
+      "well": "B11"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S08",
+      "signal": 0.5772,
+      "well": "B11"
+    },
+    "well": "B11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S08",
+      "signal": 0.6918,
+      "well": "B12"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S08",
+      "signal": 0.5868,
+      "well": "B12"
+    },
+    "well": "B12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S09",
+      "signal": 0.8894,
+      "well": "C01"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S09",
+      "signal": 0.7844,
+      "well": "C01"
+    },
+    "well": "C01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S09",
+      "signal": 0.8854,
+      "well": "C02"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S09",
+      "signal": 0.7804,
+      "well": "C02"
+    },
+    "well": "C02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S10",
+      "signal": 0.8845,
+      "well": "C03"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S10",
+      "signal": 0.7795,
+      "well": "C03"
+    },
+    "well": "C03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S10",
+      "signal": 0.8943,
+      "well": "C04"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S10",
+      "signal": 0.7893,
+      "well": "C04"
+    },
+    "well": "C04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S11",
+      "signal": 0.6286,
+      "well": "C05"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S11",
+      "signal": 0.5236,
+      "well": "C05"
+    },
+    "well": "C05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S11",
+      "signal": 0.6377,
+      "well": "C06"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S11",
+      "signal": 0.5327,
+      "well": "C06"
+    },
+    "well": "C06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S12",
+      "signal": 0.5228,
+      "well": "C07"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S12",
+      "signal": 0.4178,
+      "well": "C07"
+    },
+    "well": "C07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S12",
+      "signal": 0.5102,
+      "well": "C08"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S12",
+      "signal": 0.4052,
+      "well": "C08"
+    },
+    "well": "C08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S13",
+      "signal": 0.4646,
+      "well": "C09"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S13",
+      "signal": 0.3596,
+      "well": "C09"
+    },
+    "well": "C09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S13",
+      "signal": 0.4692,
+      "well": "C10"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S13",
+      "signal": 0.3642,
+      "well": "C10"
+    },
+    "well": "C10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S14",
+      "signal": 0.8619,
+      "well": "C11"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S14",
+      "signal": 0.7569,
+      "well": "C11"
+    },
+    "well": "C11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S14",
+      "signal": 0.853,
+      "well": "C12"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S14",
+      "signal": 0.748,
+      "well": "C12"
+    },
+    "well": "C12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S15",
+      "signal": 0.7064,
+      "well": "D01"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S15",
+      "signal": 0.6014,
+      "well": "D01"
+    },
+    "well": "D01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S15",
+      "signal": 0.7141,
+      "well": "D02"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S15",
+      "signal": 0.6091,
+      "well": "D02"
+    },
+    "well": "D02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S16",
+      "signal": 0.8484,
+      "well": "D03"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S16",
+      "signal": 0.7434,
+      "well": "D03"
+    },
+    "well": "D03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S16",
+      "signal": 0.8455,
+      "well": "D04"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S16",
+      "signal": 0.7405,
+      "well": "D04"
+    },
+    "well": "D04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S17",
+      "signal": 0.5441,
+      "well": "D05"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S17",
+      "signal": 0.4391,
+      "well": "D05"
+    },
+    "well": "D05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S17",
+      "signal": 0.5299,
+      "well": "D06"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S17",
+      "signal": 0.4249,
+      "well": "D06"
+    },
+    "well": "D06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S18",
+      "signal": 0.784,
+      "well": "D07"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S18",
+      "signal": 0.679,
+      "well": "D07"
+    },
+    "well": "D07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S18",
+      "signal": 0.7838,
+      "well": "D08"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S18",
+      "signal": 0.6788,
+      "well": "D08"
+    },
+    "well": "D08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S19",
+      "signal": 0.8838,
+      "well": "D09"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S19",
+      "signal": 0.7788,
+      "well": "D09"
+    },
+    "well": "D09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S19",
+      "signal": 0.8821,
+      "well": "D10"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S19",
+      "signal": 0.7771,
+      "well": "D10"
+    },
+    "well": "D10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S20",
+      "signal": 0.7065,
+      "well": "D11"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S20",
+      "signal": 0.6015,
+      "well": "D11"
+    },
+    "well": "D11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S20",
+      "signal": 0.7039,
+      "well": "D12"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S20",
+      "signal": 0.5989,
+      "well": "D12"
+    },
+    "well": "D12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S21",
+      "signal": 0.898,
+      "well": "E01"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S21",
+      "signal": 0.793,
+      "well": "E01"
+    },
+    "well": "E01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S21",
+      "signal": 0.8948,
+      "well": "E02"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S21",
+      "signal": 0.7898,
+      "well": "E02"
+    },
+    "well": "E02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S22",
+      "signal": 0.8519,
+      "well": "E03"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S22",
+      "signal": 0.7469,
+      "well": "E03"
+    },
+    "well": "E03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S22",
+      "signal": 0.843,
+      "well": "E04"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S22",
+      "signal": 0.738,
+      "well": "E04"
+    },
+    "well": "E04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S23",
+      "signal": 0.6746,
+      "well": "E05"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S23",
+      "signal": 0.5696,
+      "well": "E05"
+    },
+    "well": "E05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S23",
+      "signal": 0.6592,
+      "well": "E06"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S23",
+      "signal": 0.5542,
+      "well": "E06"
+    },
+    "well": "E06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S24",
+      "signal": 0.6558,
+      "well": "E07"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S24",
+      "signal": 0.5508,
+      "well": "E07"
+    },
+    "well": "E07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S24",
+      "signal": 0.6571,
+      "well": "E08"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S24",
+      "signal": 0.5521,
+      "well": "E08"
+    },
+    "well": "E08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S25",
+      "signal": 0.7241,
+      "well": "E09"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S25",
+      "signal": 0.6191,
+      "well": "E09"
+    },
+    "well": "E09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S25",
+      "signal": 0.7289,
+      "well": "E10"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S25",
+      "signal": 0.6239,
+      "well": "E10"
+    },
+    "well": "E10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S26",
+      "signal": 0.7828,
+      "well": "E11"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S26",
+      "signal": 0.6778,
+      "well": "E11"
+    },
+    "well": "E11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S26",
+      "signal": 0.7706,
+      "well": "E12"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S26",
+      "signal": 0.6656,
+      "well": "E12"
+    },
+    "well": "E12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S27",
+      "signal": 0.6671,
+      "well": "F01"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S27",
+      "signal": 0.5621,
+      "well": "F01"
+    },
+    "well": "F01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S27",
+      "signal": 0.6574,
+      "well": "F02"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S27",
+      "signal": 0.5524,
+      "well": "F02"
+    },
+    "well": "F02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S28",
+      "signal": 0.476,
+      "well": "F03"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S28",
+      "signal": 0.371,
+      "well": "F03"
+    },
+    "well": "F03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S28",
+      "signal": 0.4812,
+      "well": "F04"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S28",
+      "signal": 0.3762,
+      "well": "F04"
+    },
+    "well": "F04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S29",
+      "signal": 0.8506,
+      "well": "F05"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S29",
+      "signal": 0.7456,
+      "well": "F05"
+    },
+    "well": "F05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S29",
+      "signal": 0.8512,
+      "well": "F06"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S29",
+      "signal": 0.7462,
+      "well": "F06"
+    },
+    "well": "F06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S30",
+      "signal": 0.7584,
+      "well": "F07"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S30",
+      "signal": 0.6534,
+      "well": "F07"
+    },
+    "well": "F07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S30",
+      "signal": 0.7425,
+      "well": "F08"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S30",
+      "signal": 0.6375,
+      "well": "F08"
+    },
+    "well": "F08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S31",
+      "signal": 0.8735,
+      "well": "F09"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S31",
+      "signal": 0.7685,
+      "well": "F09"
+    },
+    "well": "F09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S31",
+      "signal": 0.8767,
+      "well": "F10"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S31",
+      "signal": 0.7717,
+      "well": "F10"
+    },
+    "well": "F10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S32",
+      "signal": 0.5591,
+      "well": "F11"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S32",
+      "signal": 0.4541,
+      "well": "F11"
+    },
+    "well": "F11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S32",
+      "signal": 0.5562,
+      "well": "F12"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S32",
+      "signal": 0.4512,
+      "well": "F12"
+    },
+    "well": "F12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S33",
+      "signal": 0.6771,
+      "well": "G01"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S33",
+      "signal": 0.5721,
+      "well": "G01"
+    },
+    "well": "G01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S33",
+      "signal": 0.6816,
+      "well": "G02"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S33",
+      "signal": 0.5766,
+      "well": "G02"
+    },
+    "well": "G02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S34",
+      "signal": 0.4542,
+      "well": "G03"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S34",
+      "signal": 0.3492,
+      "well": "G03"
+    },
+    "well": "G03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S34",
+      "signal": 0.46,
+      "well": "G04"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S34",
+      "signal": 0.355,
+      "well": "G04"
+    },
+    "well": "G04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S35",
+      "signal": 0.4666,
+      "well": "G05"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S35",
+      "signal": 0.3616,
+      "well": "G05"
+    },
+    "well": "G05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S35",
+      "signal": 0.4742,
+      "well": "G06"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S35",
+      "signal": 0.3692,
+      "well": "G06"
+    },
+    "well": "G06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S36",
+      "signal": 0.5551,
+      "well": "G07"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S36",
+      "signal": 0.4501,
+      "well": "G07"
+    },
+    "well": "G07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S36",
+      "signal": 0.5545,
+      "well": "G08"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S36",
+      "signal": 0.4495,
+      "well": "G08"
+    },
+    "well": "G08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S37",
+      "signal": 0.6534,
+      "well": "G09"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S37",
+      "signal": 0.5484,
+      "well": "G09"
+    },
+    "well": "G09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S37",
+      "signal": 0.6479,
+      "well": "G10"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S37",
+      "signal": 0.5429,
+      "well": "G10"
+    },
+    "well": "G10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S38",
+      "signal": 0.537,
+      "well": "G11"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S38",
+      "signal": 0.432,
+      "well": "G11"
+    },
+    "well": "G11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S38",
+      "signal": 0.5383,
+      "well": "G12"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S38",
+      "signal": 0.4333,
+      "well": "G12"
+    },
+    "well": "G12"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S39",
+      "signal": 0.5998,
+      "well": "H01"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S39",
+      "signal": 0.4948,
+      "well": "H01"
+    },
+    "well": "H01"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S39",
+      "signal": 0.5975,
+      "well": "H02"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S39",
+      "signal": 0.4925,
+      "well": "H02"
+    },
+    "well": "H02"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S40",
+      "signal": 0.7204,
+      "well": "H03"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S40",
+      "signal": 0.6154,
+      "well": "H03"
+    },
+    "well": "H03"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S40",
+      "signal": 0.7171,
+      "well": "H04"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S40",
+      "signal": 0.6121,
+      "well": "H04"
+    },
+    "well": "H04"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S41",
+      "signal": 0.7972,
+      "well": "H05"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S41",
+      "signal": 0.6922,
+      "well": "H05"
+    },
+    "well": "H05"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S41",
+      "signal": 0.7996,
+      "well": "H06"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S41",
+      "signal": 0.6946,
+      "well": "H06"
+    },
+    "well": "H06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S42",
+      "signal": 0.6717,
+      "well": "H07"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S42",
+      "signal": 0.5667,
+      "well": "H07"
+    },
+    "well": "H07"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S42",
+      "signal": 0.672,
+      "well": "H08"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S42",
+      "signal": 0.567,
+      "well": "H08"
+    },
+    "well": "H08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S43",
+      "signal": 0.7085,
+      "well": "H09"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S43",
+      "signal": 0.6035,
+      "well": "H09"
+    },
+    "well": "H09"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S43",
+      "signal": 0.6978,
+      "well": "H10"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S43",
+      "signal": 0.5928,
+      "well": "H10"
+    },
+    "well": "H10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S44",
+      "signal": 0.517,
+      "well": "H11"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S44",
+      "signal": 0.412,
+      "well": "H11"
+    },
+    "well": "H11"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S44",
+      "signal": 0.5268,
+      "well": "H12"
+    },
+    "plate": "TEST-03",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-03-S44",
+      "signal": 0.4218,
+      "well": "H12"
+    },
+    "well": "H12"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7463,
+      "well": "A05"
+    },
+    "plate": "TEST-04",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5763,
+      "well": "A05"
+    },
+    "well": "A05"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7375,
+      "well": "A06"
+    },
+    "plate": "TEST-04",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5675,
+      "well": "A06"
+    },
+    "well": "A06"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7368,
+      "well": "A07"
+    },
+    "plate": "TEST-04",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5668,
+      "well": "A07"
+    },
+    "well": "A07"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7431,
+      "well": "A08"
+    },
+    "plate": "TEST-04",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5731,
+      "well": "A08"
+    },
+    "well": "A08"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7493,
+      "well": "A05"
+    },
+    "plate": "TEST-05",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5793,
+      "well": "A05"
+    },
+    "well": "A05"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7431,
+      "well": "A06"
+    },
+    "plate": "TEST-05",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5731,
+      "well": "A06"
+    },
+    "well": "A06"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7419,
+      "well": "A07"
+    },
+    "plate": "TEST-05",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5719,
+      "well": "A07"
+    },
+    "well": "A07"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7586,
+      "well": "A08"
+    },
+    "plate": "TEST-05",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5886,
+      "well": "A08"
+    },
+    "well": "A08"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7551,
+      "well": "A05"
+    },
+    "plate": "TEST-06",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5851,
+      "well": "A05"
+    },
+    "well": "A05"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7467,
+      "well": "A06"
+    },
+    "plate": "TEST-06",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5767,
+      "well": "A06"
+    },
+    "well": "A06"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7509,
+      "well": "A07"
+    },
+    "plate": "TEST-06",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5809,
+      "well": "A07"
+    },
+    "well": "A07"
+  },
+  {
+    "as_received": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.7513,
+      "well": "A08"
+    },
+    "plate": "TEST-06",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "control",
+      "recorded_id": "QC-REFERENCE",
+      "signal": 0.5813,
+      "well": "A08"
+    },
+    "well": "A08"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-07-S43",
+      "signal": 0.8266,
+      "well": "H10"
+    },
+    "plate": "TEST-07",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-07-S43",
+      "signal": 0.5666,
+      "well": "H10"
+    },
+    "well": "H10"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-08-S05",
+      "signal": 0.9647,
+      "well": "B06"
+    },
+    "plate": "TEST-08",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-08-S05",
+      "signal": 0.7047,
+      "well": "B06"
+    },
+    "well": "B06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-09-S11",
+      "signal": 0.7246,
+      "well": "C06"
+    },
+    "plate": "TEST-09",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-09-S11",
+      "signal": 0.4646,
+      "well": "C06"
+    },
+    "well": "C06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-10-MISMATCH",
+      "signal": 0.5202,
+      "well": "D06"
+    },
+    "plate": "TEST-10",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-10-S17",
+      "signal": 0.5202,
+      "well": "D06"
+    },
+    "well": "D06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-11-MISMATCH",
+      "signal": 0.5522,
+      "well": "E06"
+    },
+    "plate": "TEST-11",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-11-S23",
+      "signal": 0.5522,
+      "well": "E06"
+    },
+    "well": "E06"
+  },
+  {
+    "as_received": {
+      "kind": "sample",
+      "recorded_id": "TEST-12-MISMATCH",
+      "signal": 0.8368,
+      "well": "F06"
+    },
+    "plate": "TEST-12",
+    "source": "synthetic reference repeat",
+    "verified_recheck": {
+      "kind": "sample",
+      "recorded_id": "TEST-12-S29",
+      "signal": 0.8368,
+      "well": "F06"
+    },
+    "well": "F06"
+  }
+]

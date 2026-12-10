@@ -251,6 +251,13 @@ def main():
                   f"{clinical['uat_passed']}/{clinical['uat_total']} UAT checks passed.",
                   "clinical-data-uat/uat-evidence.png"))
 
+    lab = json.loads((ROOT/"works/lab-batch-review/results.json").read_text(encoding="utf-8"))
+    index.append(("Laboratory Assay Batch Review", "Laboratory quality · English 3D case study", "lab-batch-review/",
+                  "Which well or record keeps a batch on hold?",
+                  f"Batch review held {lab['review_detected']}/{lab['fault_plates']} affected plates, "
+                  f"versus {lab['baseline_detected']}/{lab['fault_plates']} with the two-well baseline.",
+                  "lab-batch-review/review-evidence.png"))
+
     reproduce_sections={"microscopy-segmentation/":"replay"}
     items = "".join(
         f'<li id="work-{i:02}"><a class="index-figure" href="{href}" aria-label="{title}"><img src="{figure}" alt="" loading="lazy"></a>'

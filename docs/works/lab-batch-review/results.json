@@ -1,0 +1,49 @@
+{
+  "baseline_detected": 6,
+  "baseline_false_holds": 0,
+  "by_family": [
+    {
+      "baseline_holds": 3,
+      "key": "blank",
+      "name": "Blank offset",
+      "review_holds": 3,
+      "total": 3
+    },
+    {
+      "baseline_holds": 3,
+      "key": "drift",
+      "name": "Control drift",
+      "review_holds": 3,
+      "total": 3
+    },
+    {
+      "baseline_holds": 0,
+      "key": "replicate",
+      "name": "Replicate disagreement",
+      "review_holds": 3,
+      "total": 3
+    },
+    {
+      "baseline_holds": 0,
+      "key": "identity",
+      "name": "Sample identity conflict",
+      "review_holds": 3,
+      "total": 3
+    }
+  ],
+  "clean_plates": 8,
+  "development_plates": 10,
+  "exact_family": 12,
+  "fault_plates": 12,
+  "rechecks_passed": 12,
+  "review_detected": 12,
+  "review_false_holds": 0,
+  "settings": {
+    "max_blank": 0.05965,
+    "max_rpd_pct": 15.0,
+    "qc_center": 0.544725,
+    "qc_tolerance": 0.055
+  },
+  "test_plates": 20,
+  "unresolved_stayed_held": 12
+}

@@ -1,0 +1,27 @@
+.plate-cover{margin:0 0 32px;border:1px solid #afbfd0;border-top:3px solid #1b527e;background:#f3f7fb;padding:clamp(10px,2.4vw,24px)}
+.plate-cover h2{margin:0 0 5px;font-size:clamp(23px,3vw,32px);line-height:1.15}
+.plate-intro{margin:4px 0 12px;font-size:14px;line-height:1.45}
+.plate-controls{display:flex;gap:10px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin-bottom:9px}
+.plate-controls label,.plate-inspector label{font:600 13px system-ui,sans-serif;display:flex;gap:7px;align-items:center}
+.plate-controls select,.plate-inspector select{max-width:100%;font:inherit}
+.plate-switch{display:flex;gap:5px}
+.plate-switch button,.plate-rotation button{cursor:pointer;background:#fff;border:1px solid #486b88;color:#214b68;padding:6px 9px;font:600 12px system-ui,sans-serif}
+.plate-switch button[aria-pressed=true]{background:#20577c;color:white;border-color:#20577c}
+.plate-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.34fr);gap:10px}
+.plate-stage{background:radial-gradient(ellipse at 45% 32%,#23425d,#0b2136 72%);color:#edfbff;min-width:0;border:1px solid #264b69}
+#plate-view{display:block;width:100%;height:clamp(220px,36vw,420px);touch-action:none;cursor:grab}
+#plate-view:active{cursor:grabbing}
+.plate-legend,.plate-rotation{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px 10px;margin:0;font:12px system-ui,sans-serif}
+.plate-legend span::before{content:"";display:inline-block;width:9px;height:9px;background:var(--pin);margin-right:4px;border-radius:50%}
+.plate-rotation{justify-content:space-between}
+.plate-rotation input{vertical-align:middle;max-width:110px}
+.plate-inspector{border:1px solid #ccd8e4;background:#fff;padding:11px;min-width:0}
+.plate-inspector h3{margin:8px 0 4px;font-size:16px}
+.plate-inspector dl{margin:0}
+.plate-inspector dl div{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #e2eaf2;font-size:12px;padding:5px 0}
+.plate-inspector dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+#well-evidence,#plate-metrics,#plate-caption{font-size:12px;line-height:1.4;margin:7px 0}
+#plate-gate{display:inline-block;font:700 15px system-ui,sans-serif;padding:4px 7px;border:1px solid;color:#8c3d24;background:#fff4ec}
+#plate-gate[data-decision=PASS]{color:#17654c;background:#eaf8f2}
+.plate-outcome{border-bottom:1px solid #d7e2ed;margin-bottom:8px}
+@media(max-width:700px){.plate-scene{grid-template-columns:minmax(0,1fr)}.plate-controls{gap:6px}.plate-inspector dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 9px}.plate-inspector dl div{display:block}.plate-inspector dd{text-align:left}.plate-stage .plate-legend{font-size:11px}}
