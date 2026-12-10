@@ -202,7 +202,8 @@ def run(data, models, checkpoint, out):
             "plate_counts":{plate:sum(plate_map[name]==plate for name in test) for plate in sorted(plates)},
             "scales":list(SCALES),"thresholds":thresholds,
             "hashes":{name:digest(data/name) for name in ("images.zip","masks.zip","metadata.zip")},
-            "model_hashes":{name:digest(models/name) for name in ("report.json","tiny_unet.pt","frozen_dino.pt")},
+            "model_hashes":{**{name:digest(models/name) for name in ("tiny_unet.pt","frozen_dino.pt")},
+                            "report.json":hashlib.sha256((models/"report.json").read_bytes().replace(b"\r\n",b"\n")).hexdigest()},
             "encoder":{"revision":config["revision"],"local_files":{name:digest(checkpoint/name)
                        for name in ("config.json","model.safetensors")}},
             "torch":str(torch.__version__),"opencv":str(cv2.__version__),"numpy":str(np.__version__),

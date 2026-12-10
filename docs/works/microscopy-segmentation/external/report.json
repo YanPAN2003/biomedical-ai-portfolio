@@ -19,7 +19,7 @@
   "license": "CC0",
   "model_hashes": {
     "frozen_dino.pt": "6d698a3aaf35ab618c6f57d0f4975a6d2fe8ffc9e0413b2a82b0ae0c5ad38498",
-    "report.json": "0233d28bcd9615c594698095ebc016b0fd894f3ed0724d52b5979f21ffbd3cfb",
+    "report.json": "699600d019a03e5e86a6abcf85811a2ccdd8b62443242ebc20ca55aa84bc185c",
     "tiny_unet.pt": "8af18359b42574d33645aab4653cf93357b9876e2d73b6b14b3f791e747649e6"
   },
   "n": 50,
