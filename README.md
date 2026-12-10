@@ -20,6 +20,10 @@
 
 [![3D assay plate with a highlighted replicate disagreement and a HOLD decision](docs/works/lab-batch-review/plate-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/lab-batch-review/#demo)
 
+**Measurement System Analysis and Drift Verification**. A crossed Gauge R&R and check-standard study on synthetic data. The 3D replay shows why constant bias can leave R&R unchanged. [English 3D case](https://yanpan2003.github.io/biomedical-ai-portfolio/works/gauge-rr-drift/#demo) · [中文三维案例](https://yanpan2003.github.io/biomedical-ai-portfolio/works/gauge-rr-drift/?lang=zh#demo) · [Code and reproduction](research/gauge-rr-drift/)
+
+[![Three-dimensional check-standard drift trace and review decision](docs/works/gauge-rr-drift/measurement-preview.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/gauge-rr-drift/#demo)
+
 显微分割、科研质控 Agent、光学缺陷与其他工程案例使用合成数据。蛋白项目复核公开结构。
 
 ## 在干净克隆中复跑

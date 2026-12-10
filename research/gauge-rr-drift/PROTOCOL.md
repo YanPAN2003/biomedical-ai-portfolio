@@ -1,0 +1,9 @@
+# Study protocol
+
+A balanced crossed Gauge R&R study assigns 12 synthetic parts to each of three operators for three repeats (108 readings). Fit a fixed full two-way random-effects method-of-moments model with part-by-operator interaction. Report estimated variance and the raw estimates before zero truncation. Percent contribution uses variances. Percent study variation is the ratio of standard deviations. This experiment does not use a production tolerance.
+
+For stability, take the mean residual of three simulated check standards at each time. Freeze 2.5-SD limits using 36 independent stable checks. Compare a one-point alarm to a three-consecutive-point rule on the same side of the limits. Across 120 paired synthetic runs per setting, inject no shift, a +0.055 mm shift or a +0.160 mm shift starting at check 21. Score the first alarm only. An alarm before the shift is a false alarm and invalidates that run as a successful detection. Report latency conditional on detection. Do not use these synthetic operating characteristics as production limits.
+
+One separately seeded 60-check replay starts its strong shift at check 21. At check 41 apply the estimated correction obtained from 12 independent simulated check-standard triplets sampled under the shifted condition. Keep the original chart limits. Report residual mean, RMSE and limit excursions before, during and after the simulated adjustment. A constant added bias is also applied to the Gauge R&R readings as a regression test. It changes residual levels while leaving the variance decomposition unchanged.
+
+Methods: [NIST Gauge R&R](https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc4.htm) and [crossed ANOVA formulas](https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/how-to/gage-study/crossed-gage-r-r-study/methods-and-formulas/gage-r-r-table/).

@@ -258,6 +258,13 @@ def main():
                   f"versus {lab['baseline_detected']}/{lab['fault_plates']} with the two-well baseline.",
                   "lab-batch-review/review-evidence.png"))
 
+    grr = json.loads((ROOT/"works/gauge-rr-drift/results.json").read_text(encoding="utf-8"))
+    index.append(("Measurement System Analysis and Drift Verification", "Measurement engineering · EN / 中文", "gauge-rr-drift/",
+                  "Can a consistent gauge still be biased?",
+                  f"Crossed Gauge R&R estimated {grr['gage']['gage_pct_study_variation']:.2f}% of study variation. "
+                  f"The stable-reference monitor alarmed at check {grr['first_alarm_check']} after drift began at {grr['onset_check']}.",
+                  "gauge-rr-drift/measurement-evidence.png"))
+
     reproduce_sections={"microscopy-segmentation/":"replay"}
     items = "".join(
         f'<li id="work-{i:02}"><a class="index-figure" href="{href}" aria-label="{title}"><img src="{figure}" alt="" loading="lazy"></a>'
