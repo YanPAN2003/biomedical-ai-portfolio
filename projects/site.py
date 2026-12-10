@@ -3,7 +3,7 @@ import csv
 import json
 from html import escape
 from .evidence import NOTES, comparison, trace_notes
-from .reliability import threshold_detail
+from .reliability import demo_data as reliability_demo_data, threshold_detail
 from .pulse import demo_data as pulse_demo_data
 from pathlib import Path
 from .export import generate
@@ -169,6 +169,34 @@ def mems_demo(value):
 </section>'''
 
 
+def reliability_demo(value):
+    data = reliability_demo_data(value)
+    first = value["sustained_drift_cycle"]
+    confirmed = data["confirmation"]
+    spike = value["impulses"][0][0]
+    payload = json.dumps(data, separators=(",", ":"))
+    return f'''<section class="reliability-demo" id="cycle-demo" aria-labelledby="cycle-title">
+<h2 id="cycle-title">一次越界，还是持续漂移？</h2>
+<p>逐轮检查卸载后的残余电阻。加载中的单次尖峰单独标记。</p>
+<div class="cycle-controls">
+<label for="cycle-slider">循环编号 <input type="range" id="cycle-slider" min="0" max="{len(data["rest"])-1}" value="{first}"></label>
+<output id="cycle-number" for="cycle-slider">{first}</output>
+<div class="cycle-jumps" role="group" aria-label="跳转到关键循环">
+<button type="button" data-cycle="{spike}">瞬时尖峰</button><button type="button" data-cycle="{first}">首次越界</button><button type="button" data-cycle="{confirmed}">确认漂移</button>
+</div></div>
+<div class="cycle-charts">
+<figure><figcaption id="cycle-rest-title">跨循环卸载残差（Ω）</figcaption><canvas id="cycle-rest" role="img" aria-labelledby="cycle-rest-title"></canvas></figure>
+<figure><figcaption id="cycle-load-title">所选循环的加载与卸载读数（Ω）</figcaption><canvas id="cycle-load" role="img" aria-labelledby="cycle-load-title"></canvas></figure>
+</div><dl class="cycle-readout" aria-live="polite">
+<div><dt>当前卸载残差</dt><dd id="cycle-error">{data["rest"][first]:.3f} Ω</dd></div>
+<div><dt>连续越界 / 确认所需</dt><dd id="cycle-run">1 / {data["required"]}</dd></div>
+<div><dt>漂移判定</dt><dd id="cycle-status">等待确认</dd></div>
+</dl>
+<p class="cycle-note">橙线是 0.20 Ω 的卸载阈值。连续三轮越界才确认漂移。橙点标记瞬时尖峰。</p>
+<script id="cycle-data" type="application/json">{payload}</script>
+</section>'''
+
+
 def publish_case(slug, number, settings, value, directory):
     title, category, question, method, boundary = settings
     if slug == "mask":
@@ -231,7 +259,7 @@ def publish_case(slug, number, settings, value, directory):
     input_note, check_note, limitations = NOTES[slug]
     test_file, test_class = TESTS[slug]
     test_command = f"python -m unittest discover -s tests -k {test_class} -v"
-    demos = {"pulse": pulse_demo, "mems": mems_demo}
+    demos = {"pulse": pulse_demo, "mems": mems_demo, "reliability": reliability_demo}
     demo = "\n " + demos[slug](value) if slug in demos else ""
     body = f'''<article class="work-article">
  <header class="work-heading report-heading"><p class="eyebrow">{number:02} / {category}</p><h1>{title}</h1><p class="abstract">{summary}</p></header>{demo}

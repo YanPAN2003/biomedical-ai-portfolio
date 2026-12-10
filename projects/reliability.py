@@ -5,6 +5,8 @@ from .figures import chart, dot, line, polyline, text
 CYCLES = 28
 SPIKES = {(8, 3), (23, 6)}
 DRIFT_START = 12
+REST_THRESHOLD = .20
+REQUIRED_CYCLES = 3
 LOADS = (0., .25, .50, .75, 1., .75, .50, .25, 0.)
 
 
@@ -28,18 +30,24 @@ def diagnose(cycles):
             curvature = row[j] - (row[j-1]+row[j+1])/2
             if curvature > .65:
                 spikes.append([cycle,j])
-    sustained = next((i for i in range(len(rest)-2)
-                      if all(value > .20 for value in rest[i:i+3])), None)
+    sustained = next((i for i in range(len(rest)-REQUIRED_CYCLES+1)
+                      if all(value > REST_THRESHOLD for value in rest[i:i+REQUIRED_CYCLES])), None)
     lag = [row[6] - row[2] for row in cycles]
     return {"rest": [round(v,5) for v in rest], "impulses": spikes,
             "sustained_drift_cycle": sustained, "median_hysteresis": round(median(lag),4),
-            "loaded_points_above_rest_threshold": sum(v-baseline > .2 for row in cycles[:12] for v in row[1:-1])}
+            "loaded_points_above_rest_threshold": sum(v-baseline > REST_THRESHOLD for row in cycles[:12] for v in row[1:-1])}
 
 
 def run():
     cycles = synthesize()
     return {**diagnose(cycles), "true_drift_start_cycle": DRIFT_START, "true_impulses": sorted(SPIKES),
             "cycle_8_readouts": cycles[8]}
+
+
+def demo_data(result):
+    return {"rest": result["rest"], "readouts": synthesize(), "impulses": result["impulses"],
+            "threshold": REST_THRESHOLD, "required": REQUIRED_CYCLES,
+            "confirmation": result["sustained_drift_cycle"] + REQUIRED_CYCLES - 1}
 
 
 def figure(result):

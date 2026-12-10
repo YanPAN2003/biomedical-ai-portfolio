@@ -51,7 +51,7 @@ ENTRY_ANCHORS = {
     "sec-stability": "integration-demo",
     "sensorgram-review": "binding-demo", "intact-mass": "mass-demo",
     "clinical-data-uat": "walkthrough", "lab-batch-review": "demo", "gauge-rr-drift": "demo",
-    "pulse": "sampling-demo", "mems": "design-demo",
+    "pulse": "sampling-demo", "mems": "design-demo", "reliability": "cycle-demo",
     "protein-state": "evidence", "protein-audit": "method",
 }
 REPRODUCE_ANCHORS = {"microscopy-segmentation": "replay", "protein-audit": "interview"}
@@ -107,6 +107,8 @@ def render_index(index, transfer=None):
                 preview_label = "切换采样条件 ↗"
             if key == "mems":
                 preview_label = "调节器件参数 ↗"
+            if key == "reliability":
+                preview_label = "回放加载与告警 ↗"
             if key == "sec-stability":
                 image = "sec-stability/integration-preview.png"
                 challenge_link = '<a href="sec-stability/#stress">查看压力测试 ↗</a>'

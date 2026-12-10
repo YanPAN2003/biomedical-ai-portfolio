@@ -831,5 +831,20 @@
   "固有频率": "Natural frequency",
   "位移": "Displacement",
   "课程背景下的简化力学与电容模型。": "Simplified mechanical and capacitive model based on coursework.",
-  "调节器件参数 ↗": "Adjust device parameters ↗"
+  "调节器件参数 ↗": "Adjust device parameters ↗",
+  "一次越界，还是持续漂移？": "One threshold crossing or sustained drift?",
+  "逐轮检查卸载后的残余电阻。加载中的单次尖峰单独标记。": "Review residual resistance after each load cycle. Isolated spikes during loading are marked separately.",
+  "循环编号": "Cycle index",
+  "跳转到关键循环": "Jump to a key cycle",
+  "瞬时尖峰": "Isolated spike",
+  "首次越界": "First threshold crossing",
+  "确认漂移": "Drift confirmation",
+  "跨循环卸载残差（Ω）": "Unloaded residual across cycles (Ω)",
+  "所选循环的加载与卸载读数（Ω）": "Load and unload readings in the selected cycle (Ω)",
+  "当前卸载残差": "Current unloaded residual",
+  "连续越界 / 确认所需": "Consecutive crossings / required",
+  "漂移判定": "Drift decision",
+  "等待确认": "Awaiting confirmation",
+  "橙线是 0.20 Ω 的卸载阈值。连续三轮越界才确认漂移。橙点标记瞬时尖峰。": "The orange line marks the 0.20 Ω unloaded threshold. Confirmation requires three consecutive crossings. Orange dots mark isolated spikes.",
+  "回放加载与告警 ↗": "Replay load cycles and alerts ↗"
 }
