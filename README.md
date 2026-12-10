@@ -2,13 +2,15 @@
 
 [个人网页](https://yanpan2003.github.io/biomedical-ai-portfolio/?lang=zh) · [English portfolio](https://yanpan2003.github.io/biomedical-ai-portfolio/?lang=en) · [全作品索引](https://yanpan2003.github.io/biomedical-ai-portfolio/works/)
 
+[蛋白结构与构象验证](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#structures) · [影像 AI 与部署](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#imaging) · [生物制品表征](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#biologics) · [数据质控与系统验收](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#quality) · [测量系统与器件工程](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#measurement)
+
 ## 精选研发项目
 
-| 01 · 荧光蛋白三维结构的多参考验证 | 02 · 显微影像分割、失效检测与 CPU 部署 | 03 · 可审计科研质控 Agent |
+| 01 · 荧光蛋白三维结构的多参考验证 | 02 · 显微影像分割、失效检测与 CPU 部署 | 03 · SEC 稳定性与可比性复核 |
 | --- | --- | --- |
-| [![预测与实验坐标叠加和逐残基误差](docs/works/protein-validation/reference-evidence.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/protein-validation/) | [![三种分割方法的测试、小目标检出与复核风险](docs/works/microscopy-segmentation/shift-evidence.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/) | [![MCP 检查与证据引用验证图](docs/works/qc-agent/audit-evidence.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/qc-agent/) |
-| 14 条晶体链验证对实验参考的敏感性，另做构象的研究级留出验证。 | 用相同标注量比较传统算法、轻量模型与冻结视觉骨干，测量失效复核代价和 ONNX CPU 推理表现。 | 同一盲测方案下对照固定规则与真实模型。附三种子评测和逐步回放。 |
-| [三维展台与报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/protein-validation/) · [代码与结果](research/protein-multireference/) | [漂移评估与失败图例](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/) · [训练、复核与 ONNX 验收](research/microscopy-segmentation/) | [实测结果与运行回放](https://yanpan2003.github.io/biomedical-ai-portfolio/works/qc-agent/) · [代码与本地 API](research/qc-agent/) |
+| [![预测与实验坐标叠加和逐残基误差](docs/works/protein-validation/reference-evidence.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/protein-validation/) | [![三种分割方法的测试、小目标检出与复核风险](docs/works/microscopy-segmentation/shift-evidence.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/) | [![不同积分窗得到的色谱配对变化及自助区间](docs/works/sec-stability/evidence.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/sec-stability/) |
+| 14 条晶体链验证对实验参考的敏感性，另做构象的研究级留出验证。 | 用相同标注量比较传统算法、轻量模型与冻结视觉骨干，测量失效复核代价和 ONNX CPU 推理表现。 | 比较固定窗与峰位对齐窗，峰增长组从 −0.645 翻转为 +3.092 个百分点。附批次配对和自助区间。 |
+| [三维展台与报告](https://yanpan2003.github.io/biomedical-ai-portfolio/works/protein-validation/) · [代码与结果](research/protein-multireference/) | [漂移评估与失败图例](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/) · [训练、复核与 ONNX 验收](research/microscopy-segmentation/) | [色谱复核与配对区间](https://yanpan2003.github.io/biomedical-ai-portfolio/works/sec-stability/) · [代码与复跑](research/biologics-analytics/) |
 
 ### Pharma data systems
 

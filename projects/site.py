@@ -6,6 +6,7 @@ from .evidence import NOTES, comparison, trace_notes
 from .reliability import threshold_detail
 from pathlib import Path
 from .export import generate
+from .portfolio_index import render_index
 
 REPOSITORY = "https://github.com/YanPAN2003/biomedical-ai-portfolio"
 ROOT = Path("docs")
@@ -281,15 +282,8 @@ def main():
         if (ROOT/"works"/slug/"results.json").exists():
             index.append((title, category, slug+"/", question, summary, slug+"/evidence.png"))
 
-    reproduce_sections={"microscopy-segmentation/":"replay"}
-    items = "".join(
-        f'<li id="work-{i:02}"><a class="index-figure" href="{href}" aria-label="{title}"><img src="{figure}" alt="" loading="lazy"></a>'
-        f'<div><p class="eyebrow">{i:02} / {category}</p><h2><a href="{href}">{title} <span aria-hidden="true">↗</span></a></h2>'
-        f'<p>{question}</p><p class="index-finding">{summary}</p><p class="index-links"><a href="{href}#results">核对记录</a><a href="{href}#{reproduce_sections.get(href,"reproduce")}">代码与测试</a></p></div></li>'
-        for i,(title,category,href,question,summary,figure) in enumerate(index,1))
-    write(ROOT/"works"/"index.html",shell("作品索引",
-          f'<section class="work-index"><header class="work-heading"><h1>作品索引</h1><p>{len(index)} 项技术案例，每项附图形证据、核对记录、复跑命令和测试。</p></header><ol class="work-list evidence-index">{items}</ol></section>',
-          "../"))
+    write(ROOT/"works"/"index.html", shell("作品索引", render_index(index), "../",
+          '<link rel="stylesheet" href="index.css"><script src="index.js" defer></script>'))
 
 
 if __name__=="__main__":

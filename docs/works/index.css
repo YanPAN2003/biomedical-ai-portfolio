@@ -1,0 +1,63 @@
+.portfolio-index { padding-top: clamp(1.35rem,3vw,2.6rem); }
+.portfolio-index [hidden] { display: none; }
+.index-heading { max-width: none; padding-bottom: 1.1rem; }
+.index-heading h1 { margin: 0 0 .24rem; font-size: clamp(1.8rem,4vw,2.65rem); }
+.index-heading p { margin: 0; max-width: 65ch; }
+.index-directions {
+    display: flex; flex-wrap: wrap; gap: .45rem .55rem; margin-top: .95rem;
+}
+.index-directions a {
+    display: inline-flex; align-items: center; padding: .28rem .57rem; min-height: 32px;
+    border: 1px solid #a0b4c9; background: #f6f9fc; color: #233f60;
+    text-decoration: none; font-size: .81rem; font-weight: 650;
+}
+.index-directions a:hover { background: #dcecf6; border-color: var(--direction); }
+.direction { --direction: #275d83; --direction-fill: #e4f0f7; padding: 1.35rem 0 1.7rem; border-top: 2px solid var(--direction); scroll-margin-top: .7rem; }
+.direction#structures { --direction: #173d69; --direction-fill: #dee9f7; }
+.direction#imaging { --direction: #1c6775; --direction-fill: #deeff3; }
+.direction#biologics { --direction: #3b6160; --direction-fill: #dfefeb; }
+.direction#quality { --direction: #72572f; --direction-fill: #f2eadc; }
+.direction#measurement { --direction: #536083; --direction-fill: #e7ebf6; }
+.direction-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.82fr); align-items: end; gap: 1rem; margin-bottom: .95rem; }
+.direction-head h2 { font-size: clamp(1.38rem,2.7vw,1.95rem); margin: .08rem 0 .32rem; line-height: 1.2; }
+.direction-head .eyebrow { color: var(--direction); margin: 0; font-weight: 700; }
+.direction-head p:not(.eyebrow) { margin: 0; color: var(--muted); font-size: .88rem; }
+.direction-readings {
+    display: flex; flex-wrap: wrap; gap: .52rem; margin: 0; padding: .56rem;
+    background: var(--direction-fill); border-left: 2px solid var(--direction);
+}
+.direction-readings div { display: flex; flex: 1 1 88px; flex-direction: column-reverse; min-width: 0; gap: .12rem; padding: 0 .25rem; }
+.direction-readings dt { color: #304760; font-size: .72rem; line-height: 1.27; }
+.direction-readings dd {
+    margin: 0; color: var(--direction); line-height: 1.1; font-size: clamp(1rem,2.3vw,1.44rem);
+    font-variant-numeric: tabular-nums; font-weight: 750; white-space: nowrap;
+}
+.direction-controls { display: flex; flex-wrap: wrap; gap: 1px; background: #bfd0e0; border: 1px solid #bfd0e0; }
+.direction-controls button {
+    flex: 1 0 auto; font: inherit; font-size: .81rem; color: #284561; background: #f9fbfd;
+    border: 0; padding: .45rem .58rem; min-height: 38px; cursor: pointer;
+}
+.direction-controls button:hover { background: var(--direction-fill); }
+.direction-controls button[aria-pressed="true"] { background: var(--direction); color: white; font-weight: 700; }
+.direction-controls button:focus-visible, .portfolio-index a:focus-visible { outline: 2px solid #67492b; outline-offset: -2px; }
+.direction-preview {
+    display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); align-items: center;
+    gap: 1.05rem; padding: .8rem; border: 1px solid #b2c5d7; background: #f8fbfe;
+}
+.direction-figure { display: grid; margin: 0; background: #fff; border: 1px solid #c0cfdd; }
+.direction-figure a { display: grid; align-items: center; }
+.direction-figure img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; }
+.direction-result { min-width: 0; }
+.direction-context { color: var(--direction); font-size: .73rem; font-weight: 700; }
+.direction-result h3 { font: 700 clamp(1.04rem,2.2vw,1.38rem)/1.24 var(--serif); margin: .17rem 0 .42rem; }
+.direction-result h3 a { text-decoration: none; }
+.direction-result h3 a:hover { text-decoration: underline; }
+.direction-result p { margin: .3rem 0; line-height: 1.45; font-size: .86rem; }
+.direction-finding { border-inline-start: 2px solid var(--direction); padding: .3rem .5rem; background: var(--direction-fill); }
+.direction-actions,.direction-links { display: flex; flex-wrap: wrap; gap: .3rem .75rem; font-size: .8rem; margin-top: .55rem; }
+.direction-actions a,.direction-links a { color: var(--direction); text-underline-offset: .17em; }
+@media (max-width: 720px) {
+    .direction-head { grid-template-columns: 1fr; gap: .55rem; }
+    .direction-preview { grid-template-columns: 1fr; gap: .5rem; padding: .6rem; }
+    .direction-controls button { min-height: 42px; }
+}
