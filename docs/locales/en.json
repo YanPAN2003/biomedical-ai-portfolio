@@ -799,5 +799,19 @@
   "同一合成显微视野的原图与两种分割模型": "One synthetic microscopy field and two segmentation outputs",
   "在同一合成视野切换模型。默认示例里，整体重叠分数更高的模型漏掉了全部三个小目标。": "Switch models on the same synthetic field. In the opening example, the model with higher overall overlap missed all three small targets.",
   "看读数稳定时，量具为何仍可能偏高 ↗": "See why consistent readings can still be high ↗",
-  "施加 +0.160 mm 固定偏差，观察三维测点升高，Gauge R&R 仍是 10.29%。": "Apply a fixed +0.160 mm bias and watch the 3D points rise while Gauge R&R stays at 10.29%."
+  "施加 +0.160 mm 固定偏差，观察三维测点升高，Gauge R&R 仍是 10.29%。": "Apply a fixed +0.160 mm bias and watch the 3D points rise while Gauge R&R stays at 10.29%.",
+  "同一个脉冲，三种采样结果": "One pulse, three sampling outcomes",
+  "切换采样条件，观察 2.21 秒附近的峰值如何推迟，又如何在缺段时消失。": "Switch sampling conditions to see how the peak near 2.21 seconds is detected later, then disappears when samples are missing.",
+  "采样条件": "Sampling condition",
+  "查看整段波形": "Show full waveform",
+  "合成脉冲的采样波形、参考峰位和检出时点": "Synthetic pulse samples, reference peaks and detection times",
+  "参考峰位": "Reference peak",
+  "检出时点": "Detection time",
+  "缺失区间": "Missing samples",
+  "2.21 秒事件": "Event at 2.21 s",
+  "整段命中": "Events detected",
+  "匹配事件平均时点误差": "Mean timing error of matched events",
+  "查看静态波形图": "View static waveform",
+  "漏掉的事件不计入平均时点误差，请和命中数一起看。": "Mean timing error includes matched events only. Read it alongside the detection count.",
+  "切换采样条件 ↗": "Switch sampling conditions ↗"
 }

@@ -4,6 +4,7 @@ import json
 from html import escape
 from .evidence import NOTES, comparison, trace_notes
 from .reliability import threshold_detail
+from .pulse import demo_data as pulse_demo_data
 from pathlib import Path
 from .export import generate
 from .portfolio_index import render_index
@@ -118,6 +119,29 @@ TESTS = {
 }
 
 
+def pulse_demo(value):
+    payload = json.dumps(pulse_demo_data(value), separators=(",", ":"))
+    return f'''<section class="pulse-demo" id="sampling-demo" aria-labelledby="sampling-title">
+<h2 id="sampling-title">同一个脉冲，三种采样结果</h2>
+<p>切换采样条件，观察 2.21 秒附近的峰值如何推迟，又如何在缺段时消失。</p>
+<div class="pulse-controls" role="group" aria-label="采样条件">
+<button type="button" data-pulse-case="0" aria-pressed="true">100 Hz 完整</button>
+<button type="button" data-pulse-case="1" aria-pressed="false">12 Hz 完整</button>
+<button type="button" data-pulse-case="2" aria-pressed="false">12 Hz 缺段</button>
+<button type="button" id="pulse-full" aria-pressed="false">查看整段波形</button>
+</div>
+<div class="pulse-layout">
+<figure><canvas id="pulse-chart" role="img" aria-label="合成脉冲的采样波形、参考峰位和检出时点"></canvas>
+<figcaption><span>参考峰位</span><span>检出时点</span><span>缺失区间</span></figcaption></figure>
+<dl class="pulse-readout" aria-live="polite"><div><dt>2.21 秒事件</dt><dd id="pulse-event">2.210 s</dd></div>
+<div><dt>整段命中</dt><dd id="pulse-count">7/7</dd></div>
+<div><dt>匹配事件平均时点误差</dt><dd id="pulse-error">0.0 ms</dd></div></dl>
+</div><p class="pulse-note">漏掉的事件不计入平均时点误差，请和命中数一起看。</p>
+<noscript><p><a href="#figure">查看静态波形图</a></p></noscript>
+<script id="pulse-data" type="application/json">{payload}</script>
+</section>'''
+
+
 def publish_case(slug, number, settings, value, directory):
     title, category, question, method, boundary = settings
     if slug == "mask":
@@ -180,8 +204,9 @@ def publish_case(slug, number, settings, value, directory):
     input_note, check_note, limitations = NOTES[slug]
     test_file, test_class = TESTS[slug]
     test_command = f"python -m unittest discover -s tests -k {test_class} -v"
+    demo = "\n " + pulse_demo(value) if slug == "pulse" else ""
     body = f'''<article class="work-article">
- <header class="work-heading report-heading"><p class="eyebrow">{number:02} / {category}</p><h1>{title}</h1><p class="abstract">{summary}</p></header>
+ <header class="work-heading report-heading"><p class="eyebrow">{number:02} / {category}</p><h1>{title}</h1><p class="abstract">{summary}</p></header>{demo}
  <div class="report-layout">
   <aside class="report-nav"><nav aria-label="报告目录">
    <a href="#question">问题与输入</a><a href="#protocol">检查方法</a><a href="#figure">图形证据</a>
@@ -201,6 +226,8 @@ def publish_case(slug, number, settings, value, directory):
  </div>
 </article>'''
     scripts = '<script src="../../site.js" defer></script>' if slug == "mask" else ""
+    if slug == "pulse":
+        scripts = '<link rel="stylesheet" href="../../pulse-demo.css"><script src="../../pulse-demo.js" defer></script>'
     write(directory/"index.html",shell(title,body,"../../",scripts))
     return title,category,f"{slug}/",question,summary,image.replace("../../","../") if slug=="mask" else f"{slug}/{image}"
 

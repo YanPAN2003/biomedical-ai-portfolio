@@ -79,3 +79,14 @@ def figure(result):
         parts += [text(711, base-66, f'{case["misses"]} missed', 14, anchor="end")]
     parts.append(text(711, 424, "Time: 0–6.2 s", 14, anchor="end"))
     return chart("Sampling and pulse-event detection", 453, parts)
+
+
+def demo_data(result):
+    focus = TRUTH[2]
+    cases = []
+    for case, (_, rate, missing) in zip(result["cases"], CASES):
+        nearby = [event for event in case["detected_seconds"] if abs(event - focus) <= WINDOW]
+        cases.append({**case, "focus_detection": min(nearby, key=lambda t: abs(t-focus), default=None),
+                      "samples": [(round(t, 6), round(y, 5) if y is not None else None)
+                                  for t, y in sample(rate, missing)]})
+    return {"duration": DURATION, "truth": TRUTH, "focus": focus, "cases": cases}
