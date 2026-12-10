@@ -107,13 +107,12 @@ def build(source,out):
 <section class="ms-cover" id="demo" aria-labelledby="visual-title">
 <h2 id="visual-title">{tr("Can a consistent gauge still be wrong?","读数很稳定，测量还会错吗？")}</h2>
 <p>{tr("Add a fixed bias to all repeat readings and watch the points rise together. Then use the reference checks to see when a separate drift scenario was detected and corrected.","给所有重复读数加上同一个偏差，观察测点怎样整体升高。再查看独立的参考件漂移案例，了解何时发现偏移、校准后有何变化。")}</p>
-<div class="ms-controls" role="group" aria-label="View / 视图">{tabs}</div>
+<div class="ms-controls" role="group" aria-label="View / 视图">{tabs}<button type="button" id="bias-demo" aria-pressed="false">{tr(f"Apply {bias_mm:+.3f} mm bias", f"施加 {bias_mm:+.3f} mm 偏差")}</button></div>
 <div class="ms-stage"><div class="ms-canvas"><canvas id="measurement-view" role="img" tabindex="0" aria-label="Interactive 3D measurement error"></canvas>
 <p class="ms-legend"><span id="bias-legend" class="ms-dot" style="--tone:#ffffa8" hidden>{tr("Original reading (selected point)","原始读数（所选测点）")}</span><span class="ms-dot" style="--tone:#7dd4eb">REF-A / O1</span><span class="ms-dot" style="--tone:#a7d9aa">REF-B / O2</span><span class="ms-dot" style="--tone:#d8aeef">REF-C / O3</span><span class="ms-dot" style="--tone:#ffb184">{tr("Check mean outside limits","检查均值越界")}</span></p>
 <div class="ms-camera"><label for="measurement-yaw">{tr("Rotate","旋转")} <input id="measurement-yaw" type="range" min="-180" max="180" value="-24"></label><button type="button" id="measurement-reset">{tr("Reset view","重置视角")}</button></div></div>
 <aside class="ms-panel"><p class="eyebrow">{tr("Measurement decision","测量判定")}</p><h3 id="phase-name">{tr("Bias detected","检出系统偏移")}</h3><span id="phase-status" data-state="alarm" role="status"></span><p id="phase-metric"></p>
-<div class="ms-bias" id="bias-controls" hidden><p>{tr("Mean signed error","平均有符号误差")} <output id="bias-mean" aria-live="polite"></output></p>
-<button type="button" id="bias-demo" aria-pressed="false">{tr(f"Apply {bias_mm:+.3f} mm bias", f"施加 {bias_mm:+.3f} mm 偏差")}</button></div>
+<div class="ms-bias" id="bias-controls" hidden><p>{tr("Mean signed error","平均有符号误差")} <output id="bias-mean" aria-live="polite"></output></p></div>
 <label for="measurement-select">{tr("Inspect reading","检查读数")} <select id="measurement-select"></select></label>
 <p id="measurement-point"></p><output id="point-value"></output><p id="station-label"></p><p id="point-status" role="status"></p>
 </aside></div>

@@ -136,6 +136,7 @@ function setMode(next,preserve=false){
     else control.selectedIndex=points.length>20?18:0;
     const L=labels[lang];
     E("bias-controls").hidden=mode!=="gage";
+    biasButton.hidden=mode!=="gage";
     E("bias-legend").hidden=mode!=="gage"||!biased;
     E("phase-name").textContent=L[mode];
     const badge=E("phase-status");
