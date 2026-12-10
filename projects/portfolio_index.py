@@ -29,6 +29,14 @@ DIRECTIONS = (
       ("mems", "MEMS 灵敏度"), ("optics", "角谱相位重建"))),
 )
 
+DIRECTION_PREVIEWS = {
+    "structures": ("protein-validation/structure-index.png", "切换实验参考，定位蛋白局部偏差"),
+    "imaging": ("microscopy-segmentation/external/worst_dino.png", "检查模型漏检，再验证部署"),
+    "biologics": ("sec-stability/integration-preview.png", "对齐色谱峰，比较稳定性结论"),
+    "quality": ("clinical-data-uat/walkthrough-preview.png", "从异常记录追到放行决定"),
+    "measurement": ("gauge-rr-drift/measurement-preview.png", "在三维读数里辨认漂移"),
+}
+
 STRUCTURE_BRANCHES = (
     ("rsEGFP2 构象验收", "公开结构 · 研究级复核", "整体最接近的端态是否与发色团和口袋两路局部证据一致？",
      "10 ns 结构在九组阈值下均保留不判定。", "protein-state/state_evidence.png"),
@@ -59,7 +67,11 @@ def render_index(index, transfer=None):
         available = [(key, label) for key, label in branches if key in cases]
         if not available:
             continue
-        nav.append(f'<a href="#{slug}">{escape(title)}</a>')
+        cover, capability = DIRECTION_PREVIEWS[slug]
+        nav.append(f'''<a class="index-route" href="#{slug}" data-area="{slug}">
+<img src="{cover}" alt="" loading="{"eager" if slug == "structures" else "lazy"}">
+<span class="index-route-copy"><strong>{escape(title)}</strong><span>{escape(capability)}</span></span>
+<span class="index-route-arrow" aria-hidden="true">↓</span></a>''')
         controls = []
         panels = []
         links = []
