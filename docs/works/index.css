@@ -32,17 +32,17 @@
     margin: 0; color: var(--direction); line-height: 1.1; font-size: clamp(1rem,2.3vw,1.44rem);
     font-variant-numeric: tabular-nums; font-weight: 750; white-space: nowrap;
 }
-.direction-controls { display: flex; flex-wrap: wrap; gap: 1px; background: #bfd0e0; border: 1px solid #bfd0e0; }
+.direction-controls { display: flex; flex-wrap: wrap; gap: .27rem; margin-bottom:.45rem; }
 .direction-controls button {
     flex: 1 0 auto; font: inherit; font-size: .81rem; color: #284561; background: #f9fbfd;
-    border: 0; padding: .45rem .58rem; min-height: 38px; cursor: pointer;
+    border: 1px solid #bfd0e0; border-radius:.3rem; padding: .45rem .58rem; min-height: 38px; cursor: pointer;
 }
 .direction-controls button:hover { background: var(--direction-fill); }
 .direction-controls button[aria-pressed="true"] { background: var(--direction); color: white; font-weight: 700; }
 .direction-controls button:focus-visible, .portfolio-index a:focus-visible { outline: 2px solid #67492b; outline-offset: -2px; }
 .direction-preview {
     display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); align-items: center;
-    gap: 1.05rem; padding: .8rem; border: 1px solid #b2c5d7; background: #f8fbfe;
+    gap: 1.05rem; padding: .8rem; border: 1px solid #b2c5d7; background: #f8fbfe; border-radius:.5rem;
 }
 .direction-figure { display: grid; margin: 0; background: #fff; border: 1px solid #c0cfdd; }
 .direction-figure a { display: grid; align-items: center; }
@@ -56,6 +56,9 @@
 .direction-finding { border-inline-start: 2px solid var(--direction); padding: .3rem .5rem; background: var(--direction-fill); }
 .direction-actions,.direction-links { display: flex; flex-wrap: wrap; gap: .3rem .75rem; font-size: .8rem; margin-top: .55rem; }
 .direction-actions a,.direction-links a { color: var(--direction); text-underline-offset: .17em; }
+.direction-actions { align-items:center; }
+.direction-actions a:first-child { display:inline-flex; align-items:center; min-height:35px; padding:.1rem .6rem; border-radius:.25rem; background:var(--direction); color:#fff; font-weight:700; text-decoration:none; }
+.direction-actions a:first-child:hover { text-decoration:underline; }
 @media (max-width: 720px) {
     .direction-head { grid-template-columns: 1fr; gap: .55rem; }
     .direction-preview { grid-template-columns: 1fr; gap: .5rem; padding: .6rem; }

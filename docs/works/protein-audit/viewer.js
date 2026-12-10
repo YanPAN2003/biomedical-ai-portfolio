@@ -9,7 +9,11 @@ const legends = {
     error: "蓝色：位移较小 · 橙色：位移 ≥ 1 Å",
     confidence: "蓝色：pLDDT ≥ 90 · 绿色：70–90 · 橙色：低于 70",
 };
-const multiReference = new URLSearchParams(location.search).get("mode") === "multi-reference";
+const viewParams = new URLSearchParams(location.search);
+const multiReference = viewParams.get("mode") === "multi-reference";
+const compact = viewParams.get("compact") === "1";
+document.body.classList.toggle("compact-view", compact);
+if (compact) canvas.setAttribute("aria-label", "已拟合的实验与预测 Cα 轨迹。拖动或用方向键旋转。");
 const profile = $("profile");
 let models = [];
 let vertices = [];
@@ -200,11 +204,12 @@ fetch(multiReference ? "../protein-validation/viewer-data.json" : "viewer-data.j
     if (multiReference) {
         $("protein").replaceChildren(...models.map((model,i) => new Option(model.label,String(i))));
         $("reference-label").firstChild.textContent = "实验参考 ";
-        $("profile-block").hidden = false;
+        $("profile-block").hidden = compact;
     }
     updateProtein();
     $("status").textContent="仅显示配对成功的 Cα。初始高亮为该参照下位移最大的位置。";
 }).catch(() => {
+    $("status").classList.add("load-error");
     $("status").textContent="暂时无法加载坐标。可在完整报告中查看静态叠加图。";
 });
 

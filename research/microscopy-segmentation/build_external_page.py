@@ -124,7 +124,7 @@ def html(report,synthetic):
 <p>{tr(f'At 192 px, DINOv2 minus Tiny U-Net averaged {contrast["delta"]:+.3f} Dice (plate-cluster interval {signed(contrast["plate_ci"])}). At 320 px the contrast was {secondary["dino_minus_unet"]["delta"]:+.3f}. These runs evaluate the frozen pipelines. A nucleus-specific retraining or method ranking would require a separate protocol.',
        f'在 192 像素切块下，DINOv2 相对 Tiny U-Net 的平均 Dice 差为 {contrast["delta"]:+.3f}，孔板簇区间为 {signed(contrast["plate_ci"])}。320 像素切块下的差值为 {secondary["dino_minus_unet"]["delta"]:+.3f}。本测试评估冻结流程，细胞核专用训练与算法排名需要独立方案。')}</p>
 </div></section>
-<section class="work-section external-section"><h2>{tr("Failure evidence","失效图像")}</h2><div>
+<section class="work-section external-section" id="failure"><h2>{tr("Failure evidence","失效图像")}</h2><div>
 <label for="field-picker">{tr("Selection rule","选择规则")}</label>
 <select id="field-picker"><option value="worst_dino" data-field="{escape(report["examples"]["worst_dino"])}">Lowest DINOv2 Dice</option><option value="largest_dino_loss" data-field="{escape(report["examples"]["largest_dino_loss"])}">Largest DINOv2 loss versus OpenCV</option></select>
 <figure class="work-figure"><a id="field-figure-link" href="worst_dino.png"><img id="field-example" src="worst_dino.png" alt="Raw field and error overlays for all three methods"></a>

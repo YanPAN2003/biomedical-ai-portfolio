@@ -7,6 +7,7 @@
 <meta name="color-scheme" content="light">
 <title>潘彦 · 生物医学工程作品集</title><link rel="stylesheet" href="locale.css"><script src="locale.js" defer></script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="showcase.css">
 <script src="site.js" defer></script>
 <script src="works/protein-audit/embed.js" defer></script>
 </head>
@@ -14,43 +15,61 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
     <a class="wordmark" href="./">潘彦 <span>YAN PAN</span></a>
-    <nav aria-label="主导航"><a href="#structure-series-title">精选项目</a><a href="works/">作品索引</a><a href="#background">研究背景</a></nav>
+    <nav aria-label="主导航"><a href="#skills">技能</a><a href="#structure-series-title">项目演示</a><a href="works/">作品索引</a></nav>
 </header>
 <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="hero-name">
+    <section class="hero showcase-hero" aria-labelledby="hero-name">
         <div class="hero-copy">
             <p class="eyebrow">生物医学工程硕士</p>
             <h1 id="hero-name">潘彦</h1>
-            <p class="hero-statement">结构与测量的<br>可复现验证。</p>
-            <p class="intro">从 GFP 和 DsRed 的 14 条晶体链到 rsEGFP2 的跨研究构象。可旋转结构、切换实验参考并核对逐残基误差。</p>
-            <a class="primary" href="works/protein-validation/">查看结构验收报告 <span aria-hidden="true">↗</span></a>
+            <p class="hero-statement">三维蛋白、影像 AI<br>与检测数据</p>
+            <p class="intro">旋转荧光蛋白模型，直接对照实验与预测结构。</p>
+            <div class="showcase-actions">
+                <a class="primary" href="works/protein-validation/#viewer">打开完整三维演示 <span aria-hidden="true">↗</span></a>
+                <a class="showcase-secondary" href="works/">浏览全部作品 <span aria-hidden="true">↗</span></a>
+            </div>
         </div>
         <div class="hero-structure">
-            <iframe data-structure-viewer src="works/protein-audit/viewer.html?mode=multi-reference" title="可旋转的 GFP 与 DsRed 实验和预测结构"></iframe>
+            <iframe data-structure-viewer src="works/protein-audit/viewer.html?mode=multi-reference&amp;compact=1" title="可旋转的 GFP 与 DsRed 实验和预测结构"></iframe>
         </div>
     </section>
 
-    <section class="featured structure-series" aria-labelledby="structure-series-title">
-        <div class="featured-heading"><h2 id="structure-series-title">精选研发项目</h2></div>
-        <ol class="work-list">
-            <li><p class="eyebrow">01 / 三维结构与研究级验证</p><div><h3><a href="works/protein-validation/">荧光蛋白三维结构的多参考验证 ↗</a></h3><p>切换不同实验参考验收固定预测，并按论文整组留出核对构象判定。</p></div></li>
-            <li><p class="eyebrow">02 / 图像模型训练与部署</p><div><h3><a href="works/microscopy-segmentation/">显微影像分割、失效检测与 CPU 部署 ↗</a></h3><p>比较 OpenCV、Tiny U-Net 与冻结 DINOv2。追踪成像漂移下的小目标漏检、人工复核与 ONNX 推理性能。</p></div></li>
-
-            <li><p class="eyebrow">生物制品表征</p><div><h3><a href="works/sec-stability/">SEC 稳定性与可比性复核 ↗</a></h3><p>保留时间对齐后，峰增长组的变化从 −0.645 翻转为 +3.092 个百分点。</p></div></li>
-        </ol>
+    <section class="showcase-skills" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">技能与应用</h2>
+        <div class="skill-grid">
+            <a href="works/protein-validation/#viewer"><strong>蛋白结构分析</strong><span>PDB · AlphaFold DB</span><p>把实验与预测结构叠加到同一个三维视图。</p><span class="skill-link">看三维叠加 ↗</span></a>
+            <a href="works/microscopy-segmentation/#cpu"><strong>图像分割与部署</strong><span>OpenCV · PyTorch · ONNX</span><p>训练显微分割模型，对比误检、漏检和 CPU 推理。</p><span class="skill-link">看模型部署 ↗</span></a>
+            <a href="works/sec-stability/"><strong>生物分析数据可视化</strong><span>Python · NumPy · Matplotlib</span><p>用交互曲线呈现色谱、质谱和结合数据。</p><span class="skill-link">看色谱演示 ↗</span></a>
+            <a href="works/clinical-data-uat/#walkthrough"><strong>数据质控与验收</strong><span>Python · SQLite · UAT</span><p>识别异常记录，回放修正与放行决定。</p><span class="skill-link">看质控演示 ↗</span></a>
+        </div>
     </section>
 
-    <div class="featured-heading" id="case"><a class="text-link" href="works/">按五个研发方向查看案例与证据 ↗</a></div>
+    <section class="featured showcase-work" aria-labelledby="structure-series-title">
+        <div class="featured-heading"><h2 id="structure-series-title">更多项目演示</h2><a href="works/">作品索引 ↗</a></div>
+        <div class="showcase-grid">
+            <article>
+                <a class="showcase-image" href="works/microscopy-segmentation/external/#failure"><img src="works/microscopy-segmentation/external/worst_dino.png" alt="显微原图与三种模型的误检、漏检叠加图" width="1650" height="435" loading="lazy"></a>
+                <div class="showcase-detail">
+                    <p class="eyebrow">影像 AI 与部署</p>
+                    <h3><a href="works/microscopy-segmentation/external/#failure">看模型漏掉了什么 ↗</a></h3>
+                    <p>用同一批 50 个公开显微视野对比三种方法，切换彩色叠加图看漏检和误检。</p>
+                </div>
+            </article>
+            <article>
+                <a class="showcase-image" href="works/sec-stability/#main"><img src="works/sec-stability/evidence.png" alt="SEC 色谱曲线和积分前后的批次变化" width="1584" height="528" loading="lazy"></a>
+                <div class="showcase-detail">
+                    <p class="eyebrow">生物制品表征</p>
+                    <h3><a href="works/sec-stability/#main">看色谱漂移如何反转结论 ↗</a></h3>
+                    <p>切换批次，对照固定积分和峰位对齐。原来看似下降的早峰，对齐后显示增长。</p>
+                </div>
+            </article>
+        </div>
+    </section>
 
     <section id="background" class="background" aria-labelledby="background-title">
         <div><p class="eyebrow">教育与能力</p><h2 id="background-title">研究背景</h2></div>
         <div>
             <dl class="education"><div><dt>香港城市大学</dt><dd>生物医学工程硕士 · 2025–2026</dd></div><div><dt>武汉工程大学</dt><dd>生物工程本科 · 2021–2025</dd></div></dl>
-            <dl class="capabilities">
-                <div><dt>数据分析</dt><dd>用 Python 生成合成案例，逐像素计算交集、并集与交并比。</dd></div>
-                <div><dt>空间质控</dt><dd>核对网格原点与间距，将掩膜投影到同一坐标系。</dd></div>
-                <div><dt>验证与复算</dt><dd>构造等面积对照，测试对齐、偏移及需要重采样的情况。</dd></div>
-            </dl>
         </div>
     </section>
 </main>

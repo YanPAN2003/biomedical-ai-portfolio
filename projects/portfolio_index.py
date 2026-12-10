@@ -38,6 +38,7 @@ STRUCTURE_BRANCHES = (
 
 ENTRY_ANCHORS = {
     "protein-validation": "viewer",
+    "microscopy-segmentation/external": "failure",
     "clinical-data-uat": "walkthrough", "lab-batch-review": "demo", "gauge-rr-drift": "demo",
     "protein-state": "evidence", "protein-audit": "method",
 }
@@ -62,7 +63,7 @@ def render_index(index, transfer=None):
         panels = []
         links = []
         for i,(key, label) in enumerate(available):
-            case_title, case_category, question, summary, image = cases[key]
+            case_title, case_category, _, summary, image = cases[key]
             preview_id = f"{slug}-{key.replace('/', '-')}"
             href = key + "/"
             target = ENTRY_ANCHORS.get(key)
@@ -79,13 +80,16 @@ def render_index(index, transfer=None):
                 image = "protein-validation/structure-index.png"
                 preview_label = "旋转三维叠加 ↗"
                 alt = "GFP 实验与预测结构的三维叠加"
+            if key == "microscopy-segmentation/external":
+                image = "microscopy-segmentation/external/worst_dino.png"
+                alt = "显微原图与三种模型的误检、漏检叠加图"
             if key == "sec-stability":
                 challenge_link = '<a href="sec-stability/#stress">查看压力测试 ↗</a>'
             panels.append(f'''<article class="direction-preview" id="{preview_id}"{visibility}>
 <figure class="direction-figure"><a href="{results}"><img src="{image}" alt="{escape(alt)}" loading="{'eager' if slug=='structures' and i==0 else 'lazy'}"></a></figure>
 <div class="direction-result">
 <p class="direction-context">{escape(case_category)}</p><h3><a href="{results}">{escape(case_title)} <span aria-hidden="true">↗</span></a></h3>
-<p>{escape(question)}</p><p class="direction-finding">{escape(summary)}</p>
+<p class="direction-finding">{escape(summary)}</p>
 <div class="direction-actions"><a href="{results}">{preview_label}</a>{challenge_link}<a href="{reproduce}">代码与复跑 ↗</a></div>
 </div></article>''')
         readings = "".join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>' for value,label in metrics)
@@ -96,6 +100,6 @@ def render_index(index, transfer=None):
 <div class="direction-previews">{"".join(panels)}</div>
 <nav class="direction-links" aria-label="方向内的案例">{"".join(links)}</nav></section>''')
     return f'''<section class="work-index portfolio-index"><header class="work-heading index-heading">
-<h1>作品索引</h1><p>按研发问题浏览。每个方向先看主案例，再切换分支核对证据和复跑方法。</p>
+<h1>作品索引</h1><p>选一个方向，看演示、结果和代码。</p>
 <nav class="index-directions" aria-label="作品方向">{"".join(nav)}</nav>
 </header>{"".join(sections)}</section>'''
