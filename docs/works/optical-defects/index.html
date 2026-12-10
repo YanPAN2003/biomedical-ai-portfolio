@@ -1,9 +1,30 @@
 <!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>合成光学缺陷检测与定位｜潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"></head>
+<title>合成光学缺陷检测与定位｜潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="inspection.css"><script src="inspection.js" defer></script></head>
 <body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a>
 <nav aria-label="主导航"><a href="../">作品索引</a><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/optical-defects">GitHub 代码 ↗</a></nav></header>
 <main class="wrap work-article" id="main"><header class="work-heading report-heading"><p class="eyebrow">计算光学 · 合成图像工程</p>
 <h1>合成光学缺陷检测与定位</h1><p class="abstract">用正常图像设定相同误报预算，比较 OpenCV 和轻量卷积网络在未知成像漂移下的实际误报、有效定位和整图延迟。</p></header>
+<section class="inspection-demo" id="inspection-demo" aria-labelledby="inspection-title">
+<h2 id="inspection-title">找到可疑位置，系统就一定会报警吗？</h2>
+<p>切换同一小缺陷的成像条件，或查看一张漂移后的正常图。十字标记两种方法的峰值位置。</p>
+<div class="inspection-controls"><label for="inspection-case">合成视野 <select id="inspection-case">
+<option value="shifted-defect">小缺陷 · 成像漂移</option><option value="routine-defect">同一小缺陷 · 常规成像</option>
+<option value="shifted-clean">无缺陷 · 成像漂移</option></select></label>
+<button type="button" id="inspection-recal" aria-pressed="false">使用重校准门槛</button></div>
+<div class="inspection-scene">
+<figure><div class="inspection-image"><img id="inspection-image" src="review-shifted-defect.png" alt="合成表面图像">
+<canvas id="inspection-overlay" width="96" height="96" aria-hidden="true"></canvas></div>
+<figcaption><span>参考缺陷</span><span>OpenCV</span><span>Light CNN</span></figcaption></figure>
+<div class="inspection-results">
+<p id="inspection-truth"></p>
+<table><thead><tr><th scope="col">方法</th><th scope="col">分数 / 门槛</th><th scope="col">峰值误差</th><th scope="col">报警</th></tr></thead>
+<tbody><tr><th scope="row">OpenCV</th><td id="inspection-opencv-score"></td><td id="inspection-opencv-error"></td><td id="inspection-opencv-alert"></td></tr>
+<tr><th scope="row">Light CNN</th><td id="inspection-light_cnn-score"></td><td id="inspection-light_cnn-error"></td><td id="inspection-light_cnn-alert"></td></tr></tbody></table>
+<p id="inspection-note" role="status"></p>
+</div></div>
+<noscript><a href="#results">查看静态定位证据</a></noscript>
+<script id="inspection-data" type="application/json">{"fixtures":{"routine-defect":{"group":13181,"view":"routine","truth":[[24,72],[24,73],[24,74],[25,72],[25,73],[25,74],[26,72],[26,73],[26,74]],"methods":{"opencv":{"score":0.06915426,"initial":true,"recalibrated":null,"peak":[73,25],"error":0.0},"light_cnn":{"score":0.31685492,"initial":false,"recalibrated":null,"peak":[73,25],"error":0.0}}},"shifted-defect":{"group":13181,"view":"shifted","truth":[[24,72],[24,73],[24,74],[25,72],[25,73],[25,74],[26,72],[26,73],[26,74]],"methods":{"opencv":{"score":0.07768178,"initial":true,"recalibrated":true,"peak":[73,24],"error":1.0},"light_cnn":{"score":0.91849905,"initial":true,"recalibrated":false,"peak":[72,26],"error":1.4142135623730951}}},"shifted-clean":{"group":13170,"view":"shifted","truth":[],"methods":{"opencv":{"score":0.08741537,"initial":true,"recalibrated":true,"peak":[50,0],"error":null},"light_cnn":{"score":0.94378006,"initial":true,"recalibrated":false,"peak":[51,31],"error":null}}}},"gates":{"opencv":0.05098158121109009,"light_cnn":0.6335622668266296},"shift_gates":{"opencv":0.07643622159957886,"light_cnn":0.9615703225135803}}</script>
+</section>
 <div class="report-layout"><aside class="report-nav"><nav aria-label="报告目录"><a href="#problem">问题</a><a href="#checks">检查</a><a href="#results">结果</a><a href="#deployment">整图部署</a><a href="#reproduce">复跑</a></nav></aside><div class="report-body">
 <section class="report-section" id="problem"><h2>问题</h2><p>在标准光照下标定的误报门槛，能否直接搬到非均匀照明、方向性失焦和传感器偏移的场景？图像有缺陷时，报警峰值是否真在缺陷附近？</p></section>
 <section class="report-section" id="checks"><h2>检查</h2><p>将光学点扩散近似为高斯模糊，并加入周期纹理、照明场和偏移。按独立生成对象划分训练、参数选择、正常图校准与成对终测。基线选择 OpenCV 高斯平滑和背景尺度。轻量网络学习缺陷响应图。两者用独立正常图设置同一个 5% 误报校准目标，固定后读取留出分布。</p>

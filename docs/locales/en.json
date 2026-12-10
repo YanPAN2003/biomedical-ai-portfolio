@@ -922,5 +922,19 @@
   "移出画面的像素": "Pixels shifted outside the frame",
   "像素间距 0.8 mm。移出画面的像素仍计入并集，避免裁剪抬高重叠分数。": "Pixel spacing is 0.8 mm. Off-frame pixels remain in the union so clipping cannot inflate overlap.",
   "查看静态掩膜图": "View static mask figures",
-  "平移掩膜并核对重叠 ↗": "Shift the mask and inspect overlap ↗"
+  "平移掩膜并核对重叠 ↗": "Shift the mask and inspect overlap ↗",
+  "找到可疑位置，系统就一定会报警吗？": "Does finding the defect always trigger an alert?",
+  "切换同一小缺陷的成像条件，或查看一张漂移后的正常图。十字标记两种方法的峰值位置。": "Compare the same small defect across imaging conditions, or inspect a shifted field with no defect. Crosshairs mark both response peaks.",
+  "合成视野": "Synthetic field",
+  "小缺陷 · 成像漂移": "Small defect · imaging shift",
+  "同一小缺陷 · 常规成像": "Same small defect · routine imaging",
+  "无缺陷 · 成像漂移": "No defect · imaging shift",
+  "使用重校准门槛": "Use recalibrated threshold",
+  "合成表面图像": "Synthetic surface image",
+  "参考缺陷": "Reference defect",
+  "分数 / 门槛": "Score / threshold",
+  "峰值误差": "Peak error",
+  "报警": "Alert",
+  "查看静态定位证据": "View static localization evidence",
+  "对照缺陷定位与报警 ↗": "Compare defect location and alerts ↗"
 }

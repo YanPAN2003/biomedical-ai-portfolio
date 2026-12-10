@@ -1,0 +1,24 @@
+.inspection-demo{margin:0 0 1.5rem;padding:clamp(.6rem,2vw,1.1rem);background:#142841;color:#ecf7ff;border-top:3px solid #68b5dd}
+.inspection-demo h2{margin:0;font-size:clamp(1.18rem,2.65vw,1.68rem)}
+.inspection-demo>p{margin:.2rem 0 .58rem;color:#d5e6f4;font-size:.84rem}
+.inspection-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;margin-bottom:.6rem}
+.inspection-controls label{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;font-size:.8rem}
+.inspection-controls select,.inspection-controls button{min-height:36px;max-width:100%;padding:.3rem .52rem;border:1px solid #789db9;background:#eaf4ff;color:#163752;font:600 .79rem system-ui,sans-serif}
+.inspection-controls button{cursor:pointer;background:#234665;color:#eff9ff}
+.inspection-controls button[aria-pressed=true]{background:#dff3fd;color:#163951}
+.inspection-controls button:disabled{opacity:.5;cursor:default}
+.inspection-scene{display:grid;grid-template-columns:minmax(0,.71fr) minmax(0,1fr);gap:.56rem;align-items:start}
+.inspection-scene figure{margin:0;min-width:0;background:#1e3b55;border:1px solid #6689a5}
+.inspection-image{display:grid;max-width:345px;margin:0 auto}
+.inspection-image img,.inspection-image canvas{grid-area:1/1;display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated}
+.inspection-scene figcaption{color:#e1f0fd;font-size:.72rem;padding:.33rem .48rem;display:flex;gap:.35rem .58rem;flex-wrap:wrap}
+.inspection-scene figcaption span::before{content:"";display:inline-block;background:#ffe292;width:.55rem;height:.55rem;margin-inline-end:.25rem}
+.inspection-scene figcaption span:nth-child(2)::before{background:#32d2fb}
+.inspection-scene figcaption span:nth-child(3)::before{background:#fd95b6}
+.inspection-results{padding:.48rem .53rem;background:#f5faff;color:#1c405c;min-width:0}
+.inspection-results p{margin:.22rem 0;font-size:.79rem;color:#244765}
+.inspection-results table{width:100%;margin:.45rem 0;font-size:clamp(.7rem,1.48vw,.85rem);font-variant-numeric:tabular-nums}
+.inspection-results th,.inspection-results td{text-align:start;padding:.29rem .19rem}
+.inspection-results td[data-alert]{font-weight:750}
+.inspection-results td[data-alert=true]{color:#973e23}
+@media(max-width:680px){.inspection-scene{grid-template-columns:1fr}}

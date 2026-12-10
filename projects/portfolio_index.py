@@ -46,7 +46,7 @@ STRUCTURE_BRANCHES = (
 
 ENTRY_ANCHORS = {
     "protein-validation": "viewer",
-    "microscopy-segmentation": "compare", "mask": "interactive-mask",
+    "microscopy-segmentation": "compare", "mask": "interactive-mask", "optical-defects": "inspection-demo",
     "microscopy-segmentation/external": "failure",
     "sec-stability": "integration-demo",
     "sensorgram-review": "binding-demo", "intact-mass": "mass-demo",
@@ -122,6 +122,8 @@ def render_index(index, transfer=None):
                 preview_label = "对照筛查前后 ↗"
             if key == "mask":
                 preview_label = "平移掩膜并核对重叠 ↗"
+            if key == "optical-defects":
+                preview_label = "对照缺陷定位与报警 ↗"
             if key == "sec-stability":
                 image = "sec-stability/integration-preview.png"
                 challenge_link = '<a href="sec-stability/#stress">查看压力测试 ↗</a>'
