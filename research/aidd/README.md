@@ -91,3 +91,8 @@ Interface references: Mol* Viewer, Schrödinger Maestro, ADMET-AI and NVIDIA Bio
 ### ATLAS 2.1 · Expanded therapeutic reference library and data exchange
 
 25 experimentally resolved drug-target complexes (21 distinct human target identifiers; representative nonhuman structures preserved with original species), six therapeutic categories, 450 model estimates and 41 exact observed property matches. All reference scaffold groups are excluded from training, calibration and testing. The data integration lab accepts RCSB identifiers/URLs, official PubChem CID and UniProt entry URLs, and local PDB/V2000 MOL/SDF/CSV/TSV/JSON. Local inputs remain client-side. Export the reference library, property dossiers, associations and provenance as CSV/JSON; the source PDB and CCD records are linked from each case.
+
+
+### ATLAS 2.2 · Multi-case evidence review
+
+Local persistent research queue, assay-level comparison of the 25 reference complexes across both models, paired observed-vs-estimated review, calibrated interval and held-out metrics, and CSV / JSON export. Each structure opens directly in the official Mol* Viewer via its documented PDB query parameter; up to four known reference structures can be opened together. See https://molstar.org/viewer-docs/query-parameters/.
