@@ -98,3 +98,6 @@ body:has(.portfolio-index) { background:#edf3f8; }
     .index-directions .index-route:first-child { grid-column:1/-1;grid-row:auto;min-height:150px; }
     .index-directions .index-route { min-height:94px; }
 }
+
+/* AIDD remains the first and visibly largest direction. Keep the original cover composition readable. */
+.index-route[data-area="aidd"]{background:#090a0c;border-color:#6f6247}.index-route[data-area="aidd"] img{object-fit:contain;object-position:center;opacity:.98}.index-route[data-area="aidd"]::before{background:linear-gradient(0deg,#08090be8 0%,#08090b20 44%,transparent 64%)}.direction#aidd{--direction:#665332;--direction-fill:#f4eddf}.direction#aidd .direction-figure{background:#090a0c}.direction#aidd .direction-figure img{aspect-ratio:9/5}

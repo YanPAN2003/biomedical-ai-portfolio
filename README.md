@@ -4,7 +4,7 @@
 
 **AIDD / ATLAS Drug Discovery Command Center / 智能药物研发指挥中心** — 17 interactive stations, 16 frontier directions, 25 experimental drug-target complexes, 450 independent property estimates, 41 OpenMM trajectory frames, 9 public measurement tasks, 21,248 canonical measurement records, 16,024 unique molecules; ChemFMv2, NVIDIA KERMT v2 (2026), LoRA, task-gated MMoE, generator quality, 3D conformers, known-drug redocking, independent validation, ONNX/FastAPI. [中文 / Chinese](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/atlas-new.html?lang=zh) · [English](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/atlas-new.html?lang=en) · [Reproduction](research/aidd/)
 
-[![AIDD experimental protein–ligand and conformer workbench](docs/works/aidd/cover.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/atlas-new.html)
+[![AIDD experimental protein–ligand and conformer workbench](docs/works/aidd/flagship-cover.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/atlas-new.html)
 
 
 [蛋白结构与构象验证](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#structures) · [影像 AI 与部署](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#imaging) · [生物制品表征](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#biologics) · [数据质控与系统验收](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#quality) · [测量系统与器件工程](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#measurement)
