@@ -1,0 +1,106 @@
+﻿Gene,Ensembl,Disease_ID,Disease_Name,Association_score,Database_total,Source
+CA2,ENSG00000104267,MONDO_0009818,autosomal recessive osteopetrosis 3,0.8207407891938181,880,https://platform.opentargets.org/target/ENSG00000104267
+CA2,ENSG00000104267,MONDO_0005041,glaucoma,0.6141560277088963,880,https://platform.opentargets.org/target/ENSG00000104267
+CA2,ENSG00000104267,MONDO_0005027,epilepsy,0.6076537836620107,880,https://platform.opentargets.org/target/ENSG00000104267
+CA2,ENSG00000104267,MONDO_0006875,ocular hypertension,0.6060701127626696,880,https://platform.opentargets.org/target/ENSG00000104267
+CA2,ENSG00000104267,MONDO_0005338,open-angle glaucoma,0.6020459778177314,880,https://platform.opentargets.org/target/ENSG00000104267
+ABL1,ENSG00000097007,MONDO_0011996,chronic myeloid leukemia,0.8255666818618372,1340,https://platform.opentargets.org/target/ENSG00000097007
+ABL1,ENSG00000097007,MONDO_0060532,congenital heart defects and skeletal malformations syndrome,0.8012317274634113,1340,https://platform.opentargets.org/target/ENSG00000097007
+ABL1,ENSG00000097007,MONDO_0004967,acute lymphoblastic leukemia,0.7150775830798172,1340,https://platform.opentargets.org/target/ENSG00000097007
+ABL1,ENSG00000097007,MONDO_0005070,neoplasm,0.6240657669717524,1340,https://platform.opentargets.org/target/ENSG00000097007
+ABL1,ENSG00000097007,MONDO_0011719,gastrointestinal stromal tumor,0.5885317945566818,1340,https://platform.opentargets.org/target/ENSG00000097007
+DPP4,ENSG00000197635,MONDO_0005148,type 2 diabetes mellitus,0.640955374494114,1418,https://platform.opentargets.org/target/ENSG00000197635
+DPP4,ENSG00000197635,MONDO_0005015,diabetes mellitus,0.6209821339688577,1418,https://platform.opentargets.org/target/ENSG00000197635
+DPP4,ENSG00000197635,MONDO_0005300,chronic kidney disease,0.4619496668727878,1418,https://platform.opentargets.org/target/ENSG00000197635
+DPP4,ENSG00000197635,MONDO_0005068,myocardial infarction,0.44906054534738304,1418,https://platform.opentargets.org/target/ENSG00000197635
+DPP4,ENSG00000197635,MONDO_0005559,neurodegenerative disease,0.43802547553871085,1418,https://platform.opentargets.org/target/ENSG00000197635
+HMGCR,ENSG00000113161,HP_0003124,Hypercholesterolemia,0.7488181785680491,1043,https://platform.opentargets.org/target/ENSG00000113161
+HMGCR,ENSG00000113161,MONDO_0021187,hyperlipidemia,0.7412897976086407,1043,https://platform.opentargets.org/target/ENSG00000113161
+HMGCR,ENSG00000113161,MONDO_0005010,coronary artery disorder,0.7218466236961751,1043,https://platform.opentargets.org/target/ENSG00000113161
+HMGCR,ENSG00000113161,MONDO_0005439,familial hypercholesterolemia,0.705764434204859,1043,https://platform.opentargets.org/target/ENSG00000113161
+HMGCR,ENSG00000113161,MONDO_0005098,stroke disorder,0.6848649342109748,1043,https://platform.opentargets.org/target/ENSG00000113161
+DHFR,ENSG00000228716,MONDO_0013456,constitutional megaloblastic anemia with severe neurologic disease,0.7851486902949714,626,https://platform.opentargets.org/target/ENSG00000228716
+DHFR,ENSG00000228716,MONDO_0008383,rheumatoid arthritis,0.6181185684061083,626,https://platform.opentargets.org/target/ENSG00000228716
+DHFR,ENSG00000228716,MONDO_0005233,non-small cell lung carcinoma,0.6154060574545362,626,https://platform.opentargets.org/target/ENSG00000228716
+DHFR,ENSG00000228716,MONDO_0004967,acute lymphoblastic leukemia,0.6054974422259557,626,https://platform.opentargets.org/target/ENSG00000228716
+DHFR,ENSG00000228716,MONDO_0005083,psoriasis,0.5962710556543184,626,https://platform.opentargets.org/target/ENSG00000228716
+PTGS2,ENSG00000073756,MONDO_0005178,osteoarthritis,0.6347715555724464,2778,https://platform.opentargets.org/target/ENSG00000073756
+PTGS2,ENSG00000073756,MONDO_0008383,rheumatoid arthritis,0.6346007358898467,2778,https://platform.opentargets.org/target/ENSG00000073756
+PTGS2,ENSG00000073756,MONDO_0005393,gout,0.6311309361062495,2778,https://platform.opentargets.org/target/ENSG00000073756
+PTGS2,ENSG00000073756,MONDO_0005277,migraine disorder,0.630741241112424,2778,https://platform.opentargets.org/target/ENSG00000073756
+PTGS2,ENSG00000073756,MONDO_0005101,ulcerative colitis,0.6276435624118285,2778,https://platform.opentargets.org/target/ENSG00000073756
+EGFR,ENSG00000146648,MONDO_0005233,non-small cell lung carcinoma,0.8503239816603523,5860,https://platform.opentargets.org/target/ENSG00000146648
+EGFR,ENSG00000146648,MONDO_0005061,lung adenocarcinoma,0.7744562914488016,5860,https://platform.opentargets.org/target/ENSG00000146648
+EGFR,ENSG00000146648,MONDO_0004992,cancer,0.7369034892013269,5860,https://platform.opentargets.org/target/ENSG00000146648
+EGFR,ENSG00000146648,MONDO_0010150,head and neck squamous cell carcinoma,0.7252247339566977,5860,https://platform.opentargets.org/target/ENSG00000146648
+EGFR,ENSG00000146648,MONDO_0008903,lung cancer,0.7173442514015181,5860,https://platform.opentargets.org/target/ENSG00000146648
+ALK,ENSG00000171094,MONDO_0005072,neuroblastoma,0.8374557148654282,1385,https://platform.opentargets.org/target/ENSG00000171094
+ALK,ENSG00000171094,MONDO_0013083,"neuroblastoma, susceptibility to, 3",0.7604815179686226,1385,https://platform.opentargets.org/target/ENSG00000171094
+ALK,ENSG00000171094,MONDO_0005233,non-small cell lung carcinoma,0.7571100689627466,1385,https://platform.opentargets.org/target/ENSG00000171094
+ALK,ENSG00000171094,MONDO_0004992,cancer,0.7567197931865057,1385,https://platform.opentargets.org/target/ENSG00000171094
+ALK,ENSG00000171094,MONDO_0005070,neoplasm,0.6658402231856095,1385,https://platform.opentargets.org/target/ENSG00000171094
+BRAF,ENSG00000157764,MONDO_0015280,cardiofaciocutaneous syndrome,0.8769907574145904,2928,https://platform.opentargets.org/target/ENSG00000157764
+BRAF,ENSG00000157764,MONDO_0018997,Noonan syndrome,0.8380641899091844,2928,https://platform.opentargets.org/target/ENSG00000157764
+BRAF,ENSG00000157764,MONDO_0005105,melanoma,0.8195482573153725,2928,https://platform.opentargets.org/target/ENSG00000157764
+BRAF,ENSG00000157764,MONDO_0007265,cardiofaciocutaneous syndrome 1,0.763583345508988,2928,https://platform.opentargets.org/target/ENSG00000157764
+BRAF,ENSG00000157764,MONDO_0013379,Noonan syndrome 7,0.7590493049852808,2928,https://platform.opentargets.org/target/ENSG00000157764
+PARP1,ENSG00000143799,MONDO_0008170,ovarian cancer,0.6213666842244865,1218,https://platform.opentargets.org/target/ENSG00000143799
+PARP1,ENSG00000143799,MONDO_0005070,neoplasm,0.587010435090866,1218,https://platform.opentargets.org/target/ENSG00000143799
+PARP1,ENSG00000143799,MONDO_0007254,breast cancer,0.5794008130398383,1218,https://platform.opentargets.org/target/ENSG00000143799
+PARP1,ENSG00000143799,MONDO_0005140,ovarian carcinoma,0.5711481319053181,1218,https://platform.opentargets.org/target/ENSG00000143799
+PARP1,ENSG00000143799,MONDO_0002158,fallopian tube cancer,0.5552866253251312,1218,https://platform.opentargets.org/target/ENSG00000143799
+CDK6,ENSG00000105810,MONDO_0007254,breast cancer,0.6222302498800572,664,https://platform.opentargets.org/target/ENSG00000105810
+CDK6,ENSG00000105810,MONDO_0008433,small cell lung carcinoma,0.6163312341348008,664,https://platform.opentargets.org/target/ENSG00000105810
+CDK6,ENSG00000105810,MONDO_0004989,breast carcinoma,0.6103199007798797,664,https://platform.opentargets.org/target/ENSG00000105810
+CDK6,ENSG00000105810,MONDO_0005070,neoplasm,0.5716810478324881,664,https://platform.opentargets.org/target/ENSG00000105810
+CDK6,ENSG00000105810,MONDO_0021100,breast neoplasm,0.5308008877353881,664,https://platform.opentargets.org/target/ENSG00000105810
+HDAC8,ENSG00000147099,MONDO_0016033,Cornelia de Lange syndrome,0.8296448772710107,480,https://platform.opentargets.org/target/ENSG00000147099
+HDAC8,ENSG00000147099,MONDO_0010665,Wilson-Turner syndrome,0.5954342103253529,480,https://platform.opentargets.org/target/ENSG00000147099
+HDAC8,ENSG00000147099,MONDO_0005070,neoplasm,0.5553860592418691,480,https://platform.opentargets.org/target/ENSG00000147099
+HDAC8,ENSG00000147099,MONDO_0009693,plasma cell myeloma,0.5478489042721297,480,https://platform.opentargets.org/target/ENSG00000147099
+HDAC8,ENSG00000147099,MONDO_0003847,hereditary disease,0.5362071584086942,480,https://platform.opentargets.org/target/ENSG00000147099
+ESR1,ENSG00000091831,MONDO_0007254,breast cancer,0.7471509015247016,3049,https://platform.opentargets.org/target/ENSG00000091831
+ESR1,ENSG00000091831,MONDO_0005298,osteoporosis,0.7283228792842783,3049,https://platform.opentargets.org/target/ENSG00000091831
+ESR1,ENSG00000091831,MONDO_0004989,breast carcinoma,0.7230357434871253,3049,https://platform.opentargets.org/target/ENSG00000091831
+ESR1,ENSG00000091831,MONDO_0005133,endometriosis,0.6778224239641788,3049,https://platform.opentargets.org/target/ENSG00000091831
+ESR1,ENSG00000091831,MONDO_0021100,breast neoplasm,0.6699978815221601,3049,https://platform.opentargets.org/target/ENSG00000091831
+ACHE,ENSG00000087085,MONDO_0004975,Alzheimer disease,0.634422581945941,2449,https://platform.opentargets.org/target/ENSG00000087085
+ACHE,ENSG00000087085,MONDO_0001627,dementia,0.6262189636813426,2449,https://platform.opentargets.org/target/ENSG00000087085
+ACHE,ENSG00000087085,MONDO_0005180,Parkinson disease,0.616576076869553,2449,https://platform.opentargets.org/target/ENSG00000087085
+ACHE,ENSG00000087085,MONDO_0009688,myasthenia gravis,0.6053354051943085,2449,https://platform.opentargets.org/target/ENSG00000087085
+ACHE,ENSG00000087085,MONDO_0005041,glaucoma,0.5456880402811141,2449,https://platform.opentargets.org/target/ENSG00000087085
+MAOB,ENSG00000069535,MONDO_0005180,Parkinson disease,0.6284120788112691,476,https://platform.opentargets.org/target/ENSG00000069535
+MAOB,ENSG00000069535,MONDO_0002009,major depressive disorder,0.5971376814227487,476,https://platform.opentargets.org/target/ENSG00000069535
+MAOB,ENSG00000069535,MONDO_0002050,depressive disorder,0.5028597830236976,476,https://platform.opentargets.org/target/ENSG00000069535
+MAOB,ENSG00000069535,MONDO_0005044,hypertensive disorder,0.47103833272895773,476,https://platform.opentargets.org/target/ENSG00000069535
+MAOB,ENSG00000069535,MONDO_0002444,melancholia,0.3695798546847018,476,https://platform.opentargets.org/target/ENSG00000069535
+REN,ENSG00000143839,MONDO_0013128,familial juvenile hyperuricemic nephropathy type 2,0.7604404615071195,1887,https://platform.opentargets.org/target/ENSG00000143839
+REN,ENSG00000143839,MONDO_0017609,renal tubular dysgenesis,0.7447054166151648,1887,https://platform.opentargets.org/target/ENSG00000143839
+REN,ENSG00000143839,MONDO_0009970,renal tubular dysgenesis of genetic origin,0.7338973618134289,1887,https://platform.opentargets.org/target/ENSG00000143839
+REN,ENSG00000143839,MONDO_0005044,hypertensive disorder,0.6688672346444174,1887,https://platform.opentargets.org/target/ENSG00000143839
+REN,ENSG00000143839,MONDO_0005098,stroke disorder,0.4695502045335155,1887,https://platform.opentargets.org/target/ENSG00000143839
+ACE,ENSG00000159640,MONDO_0005044,hypertensive disorder,0.7500965235354381,2447,https://platform.opentargets.org/target/ENSG00000159640
+ACE,ENSG00000159640,MONDO_0009970,renal tubular dysgenesis of genetic origin,0.7289746242656843,2447,https://platform.opentargets.org/target/ENSG00000159640
+ACE,ENSG00000159640,MONDO_0017609,renal tubular dysgenesis,0.7235763510024529,2447,https://platform.opentargets.org/target/ENSG00000159640
+ACE,ENSG00000159640,MONDO_0004995,cardiovascular disorder,0.7041662956844241,2447,https://platform.opentargets.org/target/ENSG00000159640
+ACE,ENSG00000159640,MONDO_0005016,diabetic kidney disease,0.6893141109284424,2447,https://platform.opentargets.org/target/ENSG00000159640
+F10,ENSG00000126218,MONDO_0002247,factor X deficiency,0.8302557260246203,603,https://platform.opentargets.org/target/ENSG00000126218
+F10,ENSG00000126218,MONDO_0005399,venous thromboembolism,0.7394394154005799,603,https://platform.opentargets.org/target/ENSG00000126218
+F10,ENSG00000126218,MONDO_0009212,congenital factor X deficiency,0.7323547525559707,603,https://platform.opentargets.org/target/ENSG00000126218
+F10,ENSG00000126218,MONDO_0005279,pulmonary embolism,0.6825981173019227,603,https://platform.opentargets.org/target/ENSG00000126218
+F10,ENSG00000126218,MONDO_0004981,atrial fibrillation,0.6324533337117106,603,https://platform.opentargets.org/target/ENSG00000126218
+PDE5A,ENSG00000138735,MONDO_0005010,coronary artery disorder,0.6656215312484671,710,https://platform.opentargets.org/target/ENSG00000138735
+PDE5A,ENSG00000138735,MONDO_0005362,erectile dysfunction,0.6146558976427056,710,https://platform.opentargets.org/target/ENSG00000138735
+PDE5A,ENSG00000138735,MONDO_0015924,pulmonary arterial hypertension,0.6090906079900817,710,https://platform.opentargets.org/target/ENSG00000138735
+PDE5A,ENSG00000138735,MONDO_0010811,benign prostatic hyperplasia,0.6067597621427674,710,https://platform.opentargets.org/target/ENSG00000138735
+PDE5A,ENSG00000138735,MONDO_0005149,pulmonary hypertension,0.5961875499074418,710,https://platform.opentargets.org/target/ENSG00000138735
+PPARG,ENSG00000132170,MONDO_0005148,type 2 diabetes mellitus,0.8609754807810533,1786,https://platform.opentargets.org/target/ENSG00000132170
+PPARG,ENSG00000132170,MONDO_0011448,PPARG-related familial partial lipodystrophy,0.8166649379529659,1786,https://platform.opentargets.org/target/ENSG00000132170
+PPARG,ENSG00000132170,MONDO_0005015,diabetes mellitus,0.7472776730224571,1786,https://platform.opentargets.org/target/ENSG00000132170
+PPARG,ENSG00000132170,MONDO_0005101,ulcerative colitis,0.6338623072300721,1786,https://platform.opentargets.org/target/ENSG00000132170
+PPARG,ENSG00000132170,MONDO_0005139,morbid obesity,0.6146766378924307,1786,https://platform.opentargets.org/target/ENSG00000132170
+SLC5A2,ENSG00000140675,EFO_1001151,renal glycosuria,0.7407185219556682,1379,https://platform.opentargets.org/target/ENSG00000140675
+SLC5A2,ENSG00000140675,MONDO_0005148,type 2 diabetes mellitus,0.6428440762557103,1379,https://platform.opentargets.org/target/ENSG00000140675
+SLC5A2,ENSG00000140675,MONDO_0005252,heart failure,0.6310378812946316,1379,https://platform.opentargets.org/target/ENSG00000140675
+SLC5A2,ENSG00000140675,MONDO_0005300,chronic kidney disease,0.6210404350542371,1379,https://platform.opentargets.org/target/ENSG00000140675
+SLC5A2,ENSG00000140675,MONDO_0005015,diabetes mellitus,0.6203952748491666,1379,https://platform.opentargets.org/target/ENSG00000140675

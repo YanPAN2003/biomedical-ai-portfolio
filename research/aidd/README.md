@@ -86,3 +86,8 @@ Browser QA was performed with desktop (1440 px) and mobile (390 px) widths, Chin
 The standalone bilingual command center organizes 10 workstations and 16 research directions. Six reference drug–target complexes use experimental RCSB PDB coordinates and CCD ligand graphs, with Open Targets human-target association records. The reference dossiers contain 108 model estimates and 19 exact canonical-SMILES observations across nine assays; reference scaffold groups are excluded from model fitting, calibration and testing. A separate short 2 ps OpenMM 8.6.1 trajectory of human ubiquitin (PDB 1UBQ) provides 41 C-alpha frames, RMSD, radius of gyration and energies. See target_atlas.py, target_evidence.py, reference_dossiers.py and md_trajectory.py and the published atlas-provenance.json.
 
 Interface references: Mol* Viewer, Schrödinger Maestro, ADMET-AI and NVIDIA BioNeMo. The frontier map links computed modules, related portfolio work and primary technology references.
+
+
+### ATLAS 2.1 · Expanded therapeutic reference library and data exchange
+
+25 experimentally resolved drug-target complexes (21 distinct human target identifiers; representative nonhuman structures preserved with original species), six therapeutic categories, 450 model estimates and 41 exact observed property matches. All reference scaffold groups are excluded from training, calibration and testing. The data integration lab accepts RCSB identifiers/URLs, official PubChem CID and UniProt entry URLs, and local PDB/V2000 MOL/SDF/CSV/TSV/JSON. Local inputs remain client-side. Export the reference library, property dossiers, associations and provenance as CSV/JSON; the source PDB and CCD records are linked from each case.

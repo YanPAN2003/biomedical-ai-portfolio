@@ -1,0 +1,26 @@
+{
+  "release": "2.1",
+  "experimental_complexes": 25,
+  "distinct_gene_symbols": 21,
+  "target_records": 21,
+  "property_predictions": 450,
+  "exact_measured_matches": 41,
+  "local_browser_tests": {
+    "desktop_1440": true,
+    "mobile_390": true,
+    "existing_modules": 10,
+    "new_data_integration": true,
+    "csv_quoted_fields": true,
+    "json_preview": true,
+    "local_example_pdb": true,
+    "source_download": true,
+    "provenance_export": true,
+    "language_switch": true,
+    "reject_unrecognized_url": true
+  },
+  "remote_link_checks": {
+    "RCSB_1UBQ": "PDB loaded",
+    "PubChem_CID_2244": "JSON loaded",
+    "UniProt_P04637": "JSON loaded"
+  }
+}
