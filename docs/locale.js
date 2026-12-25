@@ -79,7 +79,7 @@
             const url = new URL(href, location.href);
             if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) ||
                 !/(?:\/|\.html)$/.test(url.pathname)) continue;
-            if (useQuery) url.searchParams.set("lang", language);
+            if (useQuery || link.hasAttribute("data-explicit-language")) url.searchParams.set("lang", language);
             else url.searchParams.delete("lang");
             link.href = url.href;
         }
