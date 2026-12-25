@@ -96,3 +96,8 @@ Interface references: Mol* Viewer, Schrödinger Maestro, ADMET-AI and NVIDIA Bio
 ### ATLAS 2.2 · Multi-case evidence review
 
 Local persistent research queue, assay-level comparison of the 25 reference complexes across both models, paired observed-vs-estimated review, calibrated interval and held-out metrics, and CSV / JSON export. Each structure opens directly in the official Mol* Viewer via its documented PDB query parameter; up to four known reference structures can be opened together. See https://molstar.org/viewer-docs/query-parameters/.
+
+
+### Structure publication provenance
+
+25 archived PDB records were SHA256-verified against the exact coordinate records used for the ATLAS cases. Their EXPDTA and JRNL fields supplied experimental method, PDB title, citation, 25 PubMed identifiers and 24 DOI links. One cryo-EM complex is distinguished from X-ray structures. Data: structure-publications.json / CSV; parser: structure_publications.py.
