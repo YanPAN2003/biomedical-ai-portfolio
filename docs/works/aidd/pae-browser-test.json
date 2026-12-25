@@ -1,0 +1,171 @@
+{
+  "verified_at": "2026-12-25T14:27:05.484Z",
+  "results": [
+    {
+      "viewport": 1440,
+      "models": [
+        {
+          "accession": "P42212",
+          "entries": 56644,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 12,
+          "reverse": 3,
+          "experimental_distance": 36.77073202969992
+        },
+        {
+          "accession": "Q9U6Y8",
+          "entries": 50625,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 30,
+          "reverse": 12,
+          "experimental_distance": null
+        },
+        {
+          "accession": "P08659",
+          "entries": 302500,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 25,
+          "reverse": 6,
+          "experimental_distance": null
+        },
+        {
+          "accession": "P02144",
+          "entries": 23716,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 16,
+          "reverse": 3,
+          "experimental_distance": 24.567491080694424
+        },
+        {
+          "accession": "P02768",
+          "entries": 370881,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 29,
+          "reverse": 25,
+          "experimental_distance": null
+        },
+        {
+          "accession": "P02794",
+          "entries": 33489,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 30,
+          "reverse": 9,
+          "experimental_distance": null
+        },
+        {
+          "accession": "P68871",
+          "entries": 21609,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 12,
+          "reverse": 3,
+          "experimental_distance": 22.013928431790635
+        }
+      ],
+      "passed": true
+    },
+    {
+      "viewport": 390,
+      "models": [
+        {
+          "accession": "P42212",
+          "entries": 56644,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 12,
+          "reverse": 3,
+          "experimental_distance": 36.77073202969992
+        },
+        {
+          "accession": "Q9U6Y8",
+          "entries": 50625,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 30,
+          "reverse": 12,
+          "experimental_distance": null
+        },
+        {
+          "accession": "P08659",
+          "entries": 302500,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 25,
+          "reverse": 6,
+          "experimental_distance": null
+        },
+        {
+          "accession": "P02144",
+          "entries": 23716,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 16,
+          "reverse": 3,
+          "experimental_distance": 24.567491080694424
+        },
+        {
+          "accession": "P02768",
+          "entries": 370881,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 29,
+          "reverse": 25,
+          "experimental_distance": null
+        },
+        {
+          "accession": "P02794",
+          "entries": 33489,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 30,
+          "reverse": 9,
+          "experimental_distance": null
+        },
+        {
+          "accession": "P68871",
+          "entries": 21609,
+          "pair": [
+            2,
+            100
+          ],
+          "directional": 12,
+          "reverse": 3,
+          "experimental_distance": 22.013928431790635
+        }
+      ],
+      "passed": true
+    }
+  ]
+}
