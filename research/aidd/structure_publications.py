@@ -16,7 +16,7 @@ def main():
   if not re.fullmatch(r'10\.\d{4,9}/\S+',doi,re.I):doi=''
   if not pmid.isdigit():pmid=''
   m=field('EXPDTA');title=field('TITLE ')
-  out[c['id']]={'pdb':c['id'],'gene':c['gene'],'drug':c['drug'],'method':m,'title':title,'publication_title':j['TITL'],'authors':j['AUTH'],'journal_reference':j['REF'],'doi':doi,'pmid':pmid,'source':'https://www.rcsb.org/structure/'+c['id'],'pdb_sha256':c['pdb_sha256'],'resolution_A':c['resolution']}
+  out[c['id']]={'pdb':c['id'],'gene':c['gene'],'drug':c['drug'],'method':m,'title':title,'publication_title':j['TITL'],'authors':j['AUTH'],'journal_reference':j['REF'],'doi':doi,'pmid':pmid,'source':'https://www.rcsb.org/structure/'+c['id'],'pdb_sha256':c['pdb_sha256'],'resolution_A':c['resolution'],'experimental_organism':c['species'],'target_annotation_organism':'Homo sapiens','archive_doi':'10.2210/pdb'+c['id'].lower()+'/pdb','article_doi':doi}
  (O/'structure-publications.json').write_text(json.dumps({'method':'PDB archived JRNL/EXPDTA records; verified exact source SHA256','records':out},ensure_ascii=False,separators=(',',':')),encoding='utf8')
  with (O/'structure-publications.csv').open('w',encoding='utf-8-sig',newline='') as f:
   z=csv.DictWriter(f,fieldnames=list(next(iter(out.values()))));z.writeheader();z.writerows(out.values())
