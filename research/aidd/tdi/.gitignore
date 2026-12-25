@@ -1,0 +1,4 @@
+cyp-challenge-*.csv
+tdi-audit.json
+tdi-download-receipt.json
+__pycache__/

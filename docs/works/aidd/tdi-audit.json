@@ -1,0 +1,1263 @@
+{
+  "schema": "atlas-tdi-fixed-release-reliability-v1",
+  "source": {
+    "revision": "5ab9dd9daee4dd98840ad585455a2b5aa386f5d0",
+    "source": "https://huggingface.co/datasets/openadmet/cyp-challenge-train-test",
+    "retrieved": "2026-12-25T15:10:12.113172+00:00",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "name": "cyp-challenge-TRAIN_TDI.csv",
+        "url": "https://huggingface.co/datasets/openadmet/cyp-challenge-train-test/resolve/5ab9dd9daee4dd98840ad585455a2b5aa386f5d0/cyp-challenge-TRAIN_TDI.csv",
+        "sha256": "b458f599a792412292664386e8f18adc5d4a4129d6bd212ae80a60fb9b96bb60",
+        "rows": 6145,
+        "columns": [
+          "Molecule_Name",
+          "SMILES",
+          "CYP2D6_is_TDI",
+          "CYP3A4_is_TDI",
+          "CYP1A2_pIC50_TDI_condition",
+          "CYP2C9_pIC50_TDI_condition",
+          "CYP2D6_pIC50_TDI_condition",
+          "CYP3A4_pIC50_TDI_condition",
+          "CYP1A2_pIC50_TDI_condition_conf_high",
+          "CYP2C9_pIC50_TDI_condition_conf_high",
+          "CYP2D6_pIC50_TDI_condition_conf_high",
+          "CYP3A4_pIC50_TDI_condition_conf_high",
+          "CYP1A2_pIC50_TDI_condition_conf_low",
+          "CYP2C9_pIC50_TDI_condition_conf_low",
+          "CYP2D6_pIC50_TDI_condition_conf_low",
+          "CYP3A4_pIC50_TDI_condition_conf_low",
+          "CYP1A2_pIC50_TDI_condition_std",
+          "CYP2C9_pIC50_TDI_condition_std",
+          "CYP2D6_pIC50_TDI_condition_std",
+          "CYP3A4_pIC50_TDI_condition_std",
+          "CYP1A2_pIC50_direct_inhibition",
+          "CYP2C9_pIC50_direct_inhibition",
+          "CYP2D6_pIC50_direct_inhibition",
+          "CYP3A4_pIC50_direct_inhibition",
+          "CYP1A2_pIC50_direct_inhibition_conf_high",
+          "CYP2C9_pIC50_direct_inhibition_conf_high",
+          "CYP2D6_pIC50_direct_inhibition_conf_high",
+          "CYP3A4_pIC50_direct_inhibition_conf_high",
+          "CYP1A2_pIC50_direct_inhibition_conf_low",
+          "CYP2C9_pIC50_direct_inhibition_conf_low",
+          "CYP2D6_pIC50_direct_inhibition_conf_low",
+          "CYP3A4_pIC50_direct_inhibition_conf_low",
+          "CYP1A2_pIC50_direct_inhibition_std",
+          "CYP2C9_pIC50_direct_inhibition_std",
+          "CYP2D6_pIC50_direct_inhibition_std",
+          "CYP3A4_pIC50_direct_inhibition_std"
+        ]
+      },
+      {
+        "name": "cyp-challenge-TEST-UNBLINDED_TDI.csv",
+        "url": "https://huggingface.co/datasets/openadmet/cyp-challenge-train-test/resolve/5ab9dd9daee4dd98840ad585455a2b5aa386f5d0/cyp-challenge-TEST-UNBLINDED_TDI.csv",
+        "sha256": "b88b67961a1ae839be9eec25d4edc608a1ccb748dc61a4af75bd36810b994a3c",
+        "rows": 750,
+        "columns": [
+          "Molecule_Name",
+          "SMILES",
+          "CYP2D6_is_TDI",
+          "CYP3A4_is_TDI",
+          "CYP2D6_pIC50_TDI_condition",
+          "CYP3A4_pIC50_TDI_condition",
+          "CYP2D6_pIC50_TDI_condition_std",
+          "CYP3A4_pIC50_TDI_condition_std",
+          "CYP2D6_pIC50_direct_inhibition",
+          "CYP3A4_pIC50_direct_inhibition",
+          "CYP2D6_pIC50_direct_inhibition_std",
+          "CYP3A4_pIC50_direct_inhibition_std",
+          "CYP2D6_pIC50_TDI_condition_conf_high",
+          "CYP3A4_pIC50_TDI_condition_conf_high",
+          "CYP2D6_pIC50_TDI_condition_conf_low",
+          "CYP3A4_pIC50_TDI_condition_conf_low",
+          "CYP2D6_pIC50_direct_inhibition_conf_high",
+          "CYP3A4_pIC50_direct_inhibition_conf_high",
+          "CYP2D6_pIC50_direct_inhibition_conf_low",
+          "CYP3A4_pIC50_direct_inhibition_conf_low"
+        ]
+      },
+      {
+        "name": "cyp-challenge-TEST-BLINDED.csv",
+        "url": "https://huggingface.co/datasets/openadmet/cyp-challenge-train-test/resolve/5ab9dd9daee4dd98840ad585455a2b5aa386f5d0/cyp-challenge-TEST-BLINDED.csv",
+        "sha256": "a342f8444a8dcb531ca12f3685293f0bd6c36ae9073f491e44a9bc1cc4b741f9",
+        "rows": 750,
+        "columns": [
+          "Molecule_Name",
+          "SMILES"
+        ]
+      }
+    ]
+  },
+  "evaluated_utc": "2026-12-25T15:13:53.412087+00:00",
+  "challenge_results": "https://openadmet.ghost.io/heme-is-where-the-hit-is-what-our-blind-challenge-revealed-about-cyp-prediction/",
+  "challenge_reference_date": "2026-12-03",
+  "announcement": "https://openadmet.org/blog/announcing-openadmets-cyp-inhibition-blind-challenge/",
+  "scope": "Retrospective safety classification evaluation on the original held-out TDI challenge labels released November 4. Only CYP2D6 and CYP3A4 official binary is_TDI endpoints. Fixed published inputs; no candidate ranking or model weights. pIC50 fields used only for descriptive label audit, never as model features. Official scoring may include confidence rules; these are independent metrics.",
+  "method": {
+    "seed": 20261225,
+    "fit": "Fixed ten physicochemical RDKit descriptor logistic C=1, compared with fit prevalence; train-only StandardScaler; additional fixed exploratory radius-2 2048-bit Morgan logistic C=1 sensitivity baseline, no selecting a winner or holdout tuning.",
+    "group": "Connectivity block of InChIKey intersects removed globally before training; label-consistent train duplicate connectivity groups retained once, contradictory groups excluded. One fixed 5-fold stratified Murcko scaffold group split, first fold calibration, other four fit; acyclic structures grouped.",
+    "holdout": "Original 750 blinded Molecule_Name+SMILES exactly match unblinded file. Missing official labels excluded, no imputation. Retain all valid official test rows; report connectivity duplicates and bootstrap scaffold clusters.",
+    "confidence": "Class-conditional 90% split-conformal label sets via calibration nonconformity 1 - true-class probability; empirical holdout coverage, not guaranteed under shift. Fixed 0.2 probability bins and ECE; paired 500 scaffold-cluster bootstrap draws for logistic-minus-prevalence AP/Brier delta.",
+    "label_audit": "Simple 2-fold pIC50 shift consistency only where both measured, direct pIC50 >4; inferred positive category where direct <=4 and TDI >4+log10(2), without overwriting official labels."
+  },
+  "versions": {
+    "rdkit": "2026.09.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0"
+  },
+  "counts": {
+    "train_rows": 6145,
+    "official_test_rows": 750,
+    "blinded_rows": 750,
+    "blinded_exact_order_match": true,
+    "valid_train_structures": 6145,
+    "valid_test_structures": 750,
+    "exact_canonical_overlap": 0,
+    "connectivity_overlap": 0,
+    "removed_training_rows_connectivity_overlap": 0
+  },
+  "endpoints": {
+    "CYP2D6": {
+      "train_labels": 1497,
+      "train_positive": 324,
+      "test_labels": 748,
+      "test_positive": 44,
+      "train_missing": 4648,
+      "test_missing": 2,
+      "train_duplicate_rows_removed": 3,
+      "conflicting_connectivity_rows_excluded": 0,
+      "fit_n": 1194,
+      "fit_positive": 258,
+      "calibration_n": 300,
+      "calibration_positive": 66,
+      "test_n": 748,
+      "test_scaffold_seen_n": 42,
+      "test_scaffold_unseen_n": 706,
+      "test_scaffold_unique": 544,
+      "test_connectivity_duplicate_rows": 2,
+      "label_audit": {
+        "paired_measured_and_labeled": 741,
+        "direct_pIC50_gt4_and_paired": 262,
+        "simple_twofold_agreement_count": 262,
+        "inferred_positive_condition_count": 12,
+        "inferred_positive_official_true_count": 12
+      },
+      "models": {
+        "Training prevalence": {
+          "conformal_thresholds": [
+            0.2160804020100502,
+            0.7839195979899498
+          ],
+          "calibration": {
+            "n": 300,
+            "positives": 66,
+            "prevalence": 0.22,
+            "auroc": 0.5,
+            "average_precision": 0.22,
+            "brier": 0.17161536324840282,
+            "log_loss": 0.5269531136172696,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.003919597989949758,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 300,
+                "mean_probability": 0.21608040201005024,
+                "observed_rate": 0.22
+              }
+            ],
+            "coverage_90": 1.0,
+            "coverage_positive_90": 1.0,
+            "coverage_negative_90": 1.0,
+            "ambiguous_both": 1.0,
+            "empty_set": 0.0,
+            "mean_set_size": 2.0
+          },
+          "official_test": {
+            "n": 748,
+            "positives": 44,
+            "prevalence": 0.058823529411764705,
+            "auroc": 0.5,
+            "average_precision": 0.058823529411764705,
+            "brier": 0.08009304577870137,
+            "log_loss": 0.31925210521354197,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.15725687259828558,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 748,
+                "mean_probability": 0.21608040201005027,
+                "observed_rate": 0.058823529411764705
+              }
+            ],
+            "coverage_90": 1.0,
+            "coverage_positive_90": 1.0,
+            "coverage_negative_90": 1.0,
+            "ambiguous_both": 1.0,
+            "empty_set": 0.0,
+            "mean_set_size": 2.0
+          },
+          "fit_scaffold_seen": {
+            "n": 42,
+            "positives": 1,
+            "prevalence": 0.023809523809523808,
+            "auroc": 0.5,
+            "average_precision": 0.023809523809523808,
+            "brier": 0.06021072098948918,
+            "log_loss": 0.2741311006072404,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.1922708782005264,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 42,
+                "mean_probability": 0.21608040201005022,
+                "observed_rate": 0.023809523809523808
+              }
+            ],
+            "coverage_90": 1.0,
+            "coverage_positive_90": 1.0,
+            "coverage_negative_90": 1.0,
+            "ambiguous_both": 1.0,
+            "empty_set": 0.0,
+            "mean_set_size": 2.0
+          },
+          "fit_scaffold_unseen": {
+            "n": 706,
+            "positives": 43,
+            "prevalence": 0.060906515580736544,
+            "auroc": 0.5,
+            "average_precision": 0.060906515580736544,
+            "brier": 0.0812758469701276,
+            "log_loss": 0.32193635761221717,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.1551738864293137,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 706,
+                "mean_probability": 0.21608040201005024,
+                "observed_rate": 0.060906515580736544
+              }
+            ],
+            "coverage_90": 1.0,
+            "coverage_positive_90": 1.0,
+            "coverage_negative_90": 1.0,
+            "ambiguous_both": 1.0,
+            "empty_set": 0.0,
+            "mean_set_size": 2.0
+          }
+        },
+        "10-descriptor logistic": {
+          "conformal_thresholds": [
+            0.27223201991708135,
+            0.8367960122114412
+          ],
+          "calibration": {
+            "n": 300,
+            "positives": 66,
+            "prevalence": 0.22,
+            "auroc": 0.5382025382025382,
+            "average_precision": 0.26432749685186346,
+            "brier": 0.1712752972475948,
+            "log_loss": 0.5261619952343262,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.016912313502799835,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 118,
+                "mean_probability": 0.1783185367513856,
+                "observed_rate": 0.2033898305084746
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 182,
+                "mean_probability": 0.2423916559752937,
+                "observed_rate": 0.23076923076923078
+              }
+            ],
+            "coverage_90": 0.91,
+            "coverage_positive_90": 0.9242424242424242,
+            "coverage_negative_90": 0.905982905982906,
+            "ambiguous_both": 0.85,
+            "empty_set": 0.0,
+            "mean_set_size": 1.85
+          },
+          "official_test": {
+            "n": 748,
+            "positives": 44,
+            "prevalence": 0.058823529411764705,
+            "auroc": 0.44833096590909083,
+            "average_precision": 0.053670339184982485,
+            "brier": 0.08071445530540229,
+            "log_loss": 0.31888454970761915,
+            "mcc_at_0p5": -0.009147021665807529,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 0.9985795454545454,
+            "ece_fixed_bins": 0.15189863228876563,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 323,
+                "mean_probability": 0.1784988540195285,
+                "observed_rate": 0.06501547987616099
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 424,
+                "mean_probability": 0.23457969776604204,
+                "observed_rate": 0.054245283018867926
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 1,
+                "mean_probability": 0.5032552508871588,
+                "observed_rate": 0.0
+              }
+            ],
+            "coverage_90": 0.9251336898395722,
+            "coverage_positive_90": 0.8863636363636364,
+            "coverage_negative_90": 0.9275568181818182,
+            "ambiguous_both": 0.8636363636363636,
+            "empty_set": 0.0,
+            "mean_set_size": 1.8636363636363635
+          },
+          "fit_scaffold_seen": {
+            "n": 42,
+            "positives": 1,
+            "prevalence": 0.023809523809523808,
+            "auroc": 0.06097560975609756,
+            "average_precision": 0.025,
+            "brier": 0.06006384513373565,
+            "log_loss": 0.2706774604214478,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.182819354163625,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 24,
+                "mean_probability": 0.17811427133143076,
+                "observed_rate": 0.041666666666666664
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 18,
+                "mean_probability": 0.24464835349543948,
+                "observed_rate": 0.0
+              }
+            ],
+            "coverage_90": 0.9047619047619048,
+            "coverage_positive_90": 1.0,
+            "coverage_negative_90": 0.9024390243902439,
+            "ambiguous_both": 0.8809523809523809,
+            "empty_set": 0.0,
+            "mean_set_size": 1.880952380952381
+          },
+          "fit_scaffold_unseen": {
+            "n": 706,
+            "positives": 43,
+            "prevalence": 0.060906515580736544,
+            "auroc": 0.45452313304570485,
+            "average_precision": 0.05640970929553425,
+            "brier": 0.0819429618595241,
+            "log_loss": 0.3217523935461733,
+            "mcc_at_0p5": -0.009591419918364793,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 0.9984917043740573,
+            "ece_fixed_bins": 0.15005915591660687,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 299,
+                "mean_probability": 0.17852972353295446,
+                "observed_rate": 0.06688963210702341
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 406,
+                "mean_probability": 0.23413330416227565,
+                "observed_rate": 0.05665024630541872
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 1,
+                "mean_probability": 0.5032552508871588,
+                "observed_rate": 0.0
+              }
+            ],
+            "coverage_90": 0.9263456090651558,
+            "coverage_positive_90": 0.8837209302325582,
+            "coverage_negative_90": 0.9291101055806938,
+            "ambiguous_both": 0.8626062322946175,
+            "empty_set": 0.0,
+            "mean_set_size": 1.8626062322946175
+          }
+        },
+        "Morgan fingerprint logistic": {
+          "conformal_thresholds": [
+            0.5707270504793723,
+            0.9928857120184116
+          ],
+          "calibration": {
+            "n": 300,
+            "positives": 66,
+            "prevalence": 0.22,
+            "auroc": 0.5727790727790727,
+            "average_precision": 0.28729862714563104,
+            "brier": 0.19987428554468462,
+            "log_loss": 0.6975068993144651,
+            "mcc_at_0p5": 0.09826045801675802,
+            "sensitivity_at_0p5": 0.21212121212121213,
+            "specificity_at_0p5": 0.8717948717948718,
+            "ece_fixed_bins": 0.14254219172567376,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 206,
+                "mean_probability": 0.06041095896326828,
+                "observed_rate": 0.18446601941747573
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 39,
+                "mean_probability": 0.292090990074927,
+                "observed_rate": 0.2564102564102564
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 32,
+                "mean_probability": 0.5276276144204608,
+                "observed_rate": 0.28125
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 18,
+                "mean_probability": 0.7033262811727092,
+                "observed_rate": 0.4444444444444444
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 5,
+                "mean_probability": 0.8543619457299444,
+                "observed_rate": 0.2
+              }
+            ],
+            "coverage_90": 0.91,
+            "coverage_positive_90": 0.9242424242424242,
+            "coverage_negative_90": 0.905982905982906,
+            "ambiguous_both": 0.81,
+            "empty_set": 0.0,
+            "mean_set_size": 1.81
+          },
+          "official_test": {
+            "n": 748,
+            "positives": 44,
+            "prevalence": 0.058823529411764705,
+            "auroc": 0.6767497417355373,
+            "average_precision": 0.19400272300944504,
+            "brier": 0.10384452746158994,
+            "log_loss": 0.34824655515628733,
+            "mcc_at_0p5": 0.1379679927048998,
+            "sensitivity_at_0p5": 0.29545454545454547,
+            "specificity_at_0p5": 0.8934659090909091,
+            "ece_fixed_bins": 0.12257545519312638,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 521,
+                "mean_probability": 0.04937266136282441,
+                "observed_rate": 0.036468330134357005
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 98,
+                "mean_probability": 0.29322442198584125,
+                "observed_rate": 0.05102040816326531
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 65,
+                "mean_probability": 0.4892608232454409,
+                "observed_rate": 0.12307692307692308
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 36,
+                "mean_probability": 0.6848079099418986,
+                "observed_rate": 0.16666666666666666
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 28,
+                "mean_probability": 0.8847232961054486,
+                "observed_rate": 0.21428571428571427
+              }
+            ],
+            "coverage_90": 0.9224598930481284,
+            "coverage_positive_90": 0.9318181818181818,
+            "coverage_negative_90": 0.921875,
+            "ambiguous_both": 0.7593582887700535,
+            "empty_set": 0.0,
+            "mean_set_size": 1.7593582887700534
+          },
+          "fit_scaffold_seen": {
+            "n": 42,
+            "positives": 1,
+            "prevalence": 0.023809523809523808,
+            "auroc": 0.8780487804878049,
+            "average_precision": 0.16666666666666666,
+            "brier": 0.10049373139516007,
+            "log_loss": 0.3127851519915232,
+            "mcc_at_0p5": -0.057410616663949914,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 0.8780487804878049,
+            "ece_fixed_bins": 0.17186440598698696,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 27,
+                "mean_probability": 0.03932430925004553,
+                "observed_rate": 0.0
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 8,
+                "mean_probability": 0.315009969549536,
+                "observed_rate": 0.0
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 3,
+                "mean_probability": 0.4810663967555002,
+                "observed_rate": 0.3333333333333333
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 2,
+                "mean_probability": 0.7118156417939454,
+                "observed_rate": 0.0
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 2,
+                "mean_probability": 0.8848192357257718,
+                "observed_rate": 0.0
+              }
+            ],
+            "coverage_90": 0.9047619047619048,
+            "coverage_positive_90": 1.0,
+            "coverage_negative_90": 0.9024390243902439,
+            "ambiguous_both": 0.6666666666666666,
+            "empty_set": 0.0,
+            "mean_set_size": 1.6666666666666667
+          },
+          "fit_scaffold_unseen": {
+            "n": 706,
+            "positives": 43,
+            "prevalence": 0.060906515580736544,
+            "auroc": 0.6714020133992775,
+            "average_precision": 0.20515567375208305,
+            "brier": 0.10404386660435205,
+            "log_loss": 0.3503561570442761,
+            "mcc_at_0p5": 0.14608693537282486,
+            "sensitivity_at_0p5": 0.3023255813953488,
+            "specificity_at_0p5": 0.8944193061840121,
+            "ece_fixed_bins": 0.11964325132153693,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 494,
+                "mean_probability": 0.049921862794089646,
+                "observed_rate": 0.038461538461538464
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 90,
+                "mean_probability": 0.2912879288690684,
+                "observed_rate": 0.05555555555555555
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 62,
+                "mean_probability": 0.4896573277530187,
+                "observed_rate": 0.11290322580645161
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 34,
+                "mean_probability": 0.6832192198329547,
+                "observed_rate": 0.17647058823529413
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 26,
+                "mean_probability": 0.8847159161346545,
+                "observed_rate": 0.23076923076923078
+              }
+            ],
+            "coverage_90": 0.9235127478753541,
+            "coverage_positive_90": 0.9302325581395349,
+            "coverage_negative_90": 0.9230769230769231,
+            "ambiguous_both": 0.7648725212464589,
+            "empty_set": 0.0,
+            "mean_set_size": 1.7648725212464589
+          }
+        }
+      },
+      "paired_bootstrap_delta": {
+        "10-descriptor logistic": {
+          "scaffold_clusters": 544,
+          "bootstrap_draws": 500,
+          "brier_delta_ci95": [
+            -0.0010831862231670494,
+            0.0025801010950963726
+          ],
+          "ap_delta_ci95": [
+            -0.014721221175611799,
+            0.013742375506955246
+          ]
+        },
+        "Morgan fingerprint logistic": {
+          "scaffold_clusters": 544,
+          "bootstrap_draws": 500,
+          "brier_delta_ci95": [
+            0.010040793626117612,
+            0.0388156456968236
+          ],
+          "ap_delta_ci95": [
+            0.0579057442872809,
+            0.24768167793620427
+          ]
+        }
+      }
+    },
+    "CYP3A4": {
+      "train_labels": 3584,
+      "train_positive": 764,
+      "test_labels": 750,
+      "test_positive": 232,
+      "train_missing": 2561,
+      "test_missing": 0,
+      "train_duplicate_rows_removed": 1,
+      "conflicting_connectivity_rows_excluded": 0,
+      "fit_n": 2866,
+      "fit_positive": 611,
+      "calibration_n": 717,
+      "calibration_positive": 153,
+      "test_n": 750,
+      "test_scaffold_seen_n": 108,
+      "test_scaffold_unseen_n": 642,
+      "test_scaffold_unique": 546,
+      "test_connectivity_duplicate_rows": 2,
+      "label_audit": {
+        "paired_measured_and_labeled": 747,
+        "direct_pIC50_gt4_and_paired": 585,
+        "simple_twofold_agreement_count": 585,
+        "inferred_positive_condition_count": 13,
+        "inferred_positive_official_true_count": 13
+      },
+      "models": {
+        "Training prevalence": {
+          "conformal_thresholds": [
+            0.21318911374738314,
+            0.7868108862526169
+          ],
+          "calibration": {
+            "n": 717,
+            "positives": 153,
+            "prevalence": 0.21338912133891214,
+            "auroc": 0.5,
+            "average_precision": 0.21338912133891214,
+            "brier": 0.1678542442361558,
+            "log_loss": 0.5184126406815658,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.00020000759152907777,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 717,
+                "mean_probability": 0.21318911374738306,
+                "observed_rate": 0.21338912133891214
+              }
+            ],
+            "coverage_90": 1.0,
+            "coverage_positive_90": 1.0,
+            "coverage_negative_90": 1.0,
+            "ambiguous_both": 1.0,
+            "empty_set": 0.0,
+            "mean_set_size": 2.0
+          },
+          "official_test": {
+            "n": 750,
+            "positives": 232,
+            "prevalence": 0.30933333333333335,
+            "auroc": 0.5,
+            "average_precision": 0.30933333333333335,
+            "brier": 0.22288993318201358,
+            "log_loss": 0.6436973883467018,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.09614421958595026,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 750,
+                "mean_probability": 0.21318911374738309,
+                "observed_rate": 0.30933333333333335
+              }
+            ],
+            "coverage_90": 1.0,
+            "coverage_positive_90": 1.0,
+            "coverage_negative_90": 1.0,
+            "ambiguous_both": 1.0,
+            "empty_set": 0.0,
+            "mean_set_size": 2.0
+          },
+          "fit_scaffold_seen": {
+            "n": 108,
+            "positives": 42,
+            "prevalence": 0.3888888888888889,
+            "auroc": 0.5,
+            "average_precision": 0.3888888888888889,
+            "brier": 0.26852473197242993,
+            "log_loss": 0.7475816925266875,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.17569977514150584,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 108,
+                "mean_probability": 0.21318911374738306,
+                "observed_rate": 0.3888888888888889
+              }
+            ],
+            "coverage_90": 1.0,
+            "coverage_positive_90": 1.0,
+            "coverage_negative_90": 1.0,
+            "ambiguous_both": 1.0,
+            "empty_set": 0.0,
+            "mean_set_size": 2.0
+          },
+          "fit_scaffold_unseen": {
+            "n": 642,
+            "positives": 190,
+            "prevalence": 0.29595015576323985,
+            "auroc": 0.5,
+            "average_precision": 0.29595015576323985,
+            "brier": 0.2152130511425043,
+            "log_loss": 0.6262215240921247,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.08276104201585677,
+            "reliability_bins": [
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 642,
+                "mean_probability": 0.21318911374738309,
+                "observed_rate": 0.29595015576323985
+              }
+            ],
+            "coverage_90": 1.0,
+            "coverage_positive_90": 1.0,
+            "coverage_negative_90": 1.0,
+            "ambiguous_both": 1.0,
+            "empty_set": 0.0,
+            "mean_set_size": 2.0
+          }
+        },
+        "10-descriptor logistic": {
+          "conformal_thresholds": [
+            0.30487511462911776,
+            0.8496381201807426
+          ],
+          "calibration": {
+            "n": 717,
+            "positives": 153,
+            "prevalence": 0.21338912133891214,
+            "auroc": 0.6443007463032494,
+            "average_precision": 0.3011640632711168,
+            "brier": 0.16170584310921396,
+            "log_loss": 0.49977205472698244,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.023219174454662313,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 331,
+                "mean_probability": 0.15370043409644263,
+                "observed_rate": 0.13293051359516617
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 381,
+                "mean_probability": 0.2606265006875731,
+                "observed_rate": 0.28346456692913385
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 5,
+                "mean_probability": 0.41440023200714365,
+                "observed_rate": 0.2
+              }
+            ],
+            "coverage_90": 0.9037656903765691,
+            "coverage_positive_90": 0.9084967320261438,
+            "coverage_negative_90": 0.9024822695035462,
+            "ambiguous_both": 0.694560669456067,
+            "empty_set": 0.0,
+            "mean_set_size": 1.6945606694560669
+          },
+          "official_test": {
+            "n": 750,
+            "positives": 232,
+            "prevalence": 0.30933333333333335,
+            "auroc": 0.5388763147383837,
+            "average_precision": 0.3646170719962026,
+            "brier": 0.2216811075300153,
+            "log_loss": 0.6451113432544762,
+            "mcc_at_0p5": -0.024453340978591948,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 0.9980694980694981,
+            "ece_fixed_bins": 0.09261709867120786,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 323,
+                "mean_probability": 0.16446081501419357,
+                "observed_rate": 0.2724458204334365
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 420,
+                "mean_probability": 0.2534491138159355,
+                "observed_rate": 0.3357142857142857
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 7,
+                "mean_probability": 0.43318500795476317,
+                "observed_rate": 0.42857142857142855
+              }
+            ],
+            "coverage_90": 0.908,
+            "coverage_positive_90": 0.8577586206896551,
+            "coverage_negative_90": 0.9305019305019305,
+            "ambiguous_both": 0.7853333333333333,
+            "empty_set": 0.0,
+            "mean_set_size": 1.7853333333333334
+          },
+          "fit_scaffold_seen": {
+            "n": 108,
+            "positives": 42,
+            "prevalence": 0.3888888888888889,
+            "auroc": 0.38383838383838387,
+            "average_precision": 0.3263332035036856,
+            "brier": 0.28620692362806416,
+            "log_loss": 0.8066835357049689,
+            "mcc_at_0p5": 0.0,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 1.0,
+            "ece_fixed_bins": 0.2010396067925311,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 46,
+                "mean_probability": 0.16247120791842132,
+                "observed_rate": 0.45652173913043476
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 59,
+                "mean_probability": 0.2391866113929824,
+                "observed_rate": 0.3559322033898305
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 3,
+                "mean_probability": 0.43265439000890044,
+                "observed_rate": 0.0
+              }
+            ],
+            "coverage_90": 0.8611111111111112,
+            "coverage_positive_90": 0.7380952380952381,
+            "coverage_negative_90": 0.9393939393939394,
+            "ambiguous_both": 0.7870370370370371,
+            "empty_set": 0.0,
+            "mean_set_size": 1.787037037037037
+          },
+          "fit_scaffold_unseen": {
+            "n": 642,
+            "positives": 190,
+            "prevalence": 0.29595015576323985,
+            "auroc": 0.5709012575687005,
+            "average_precision": 0.3895383593283714,
+            "brier": 0.21082629734529681,
+            "log_loss": 0.6179309744310287,
+            "mcc_at_0p5": -0.025608171420996105,
+            "sensitivity_at_0p5": 0.0,
+            "specificity_at_0p5": 0.9977876106194691,
+            "ece_fixed_bins": 0.07832068956152537,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 277,
+                "mean_probability": 0.1647912190806395,
+                "observed_rate": 0.24187725631768953
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 361,
+                "mean_probability": 0.2557801045166397,
+                "observed_rate": 0.33240997229916897
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 4,
+                "mean_probability": 0.43358297141416013,
+                "observed_rate": 0.75
+              }
+            ],
+            "coverage_90": 0.9158878504672897,
+            "coverage_positive_90": 0.8842105263157894,
+            "coverage_negative_90": 0.9292035398230089,
+            "ambiguous_both": 0.7850467289719626,
+            "empty_set": 0.0,
+            "mean_set_size": 1.7850467289719627
+          }
+        },
+        "Morgan fingerprint logistic": {
+          "conformal_thresholds": [
+            0.6255730103519357,
+            0.984384961592763
+          ],
+          "calibration": {
+            "n": 717,
+            "positives": 153,
+            "prevalence": 0.21338912133891214,
+            "auroc": 0.6657164047652159,
+            "average_precision": 0.32885668598944096,
+            "brier": 0.19616222971997815,
+            "log_loss": 0.6669479268307643,
+            "mcc_at_0p5": 0.17124753360676487,
+            "sensitivity_at_0p5": 0.28104575163398693,
+            "specificity_at_0p5": 0.8723404255319149,
+            "ece_fixed_bins": 0.14180386101983117,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 471,
+                "mean_probability": 0.05289328337064726,
+                "observed_rate": 0.1592356687898089
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 102,
+                "mean_probability": 0.2907402511084864,
+                "observed_rate": 0.23529411764705882
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 54,
+                "mean_probability": 0.4977983378622891,
+                "observed_rate": 0.42592592592592593
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 42,
+                "mean_probability": 0.6921222872141617,
+                "observed_rate": 0.3333333333333333
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 48,
+                "mean_probability": 0.9162573520452039,
+                "observed_rate": 0.3541666666666667
+              }
+            ],
+            "coverage_90": 0.9037656903765691,
+            "coverage_positive_90": 0.9084967320261438,
+            "coverage_negative_90": 0.9024822695035462,
+            "ambiguous_both": 0.6234309623430963,
+            "empty_set": 0.0,
+            "mean_set_size": 1.6234309623430963
+          },
+          "official_test": {
+            "n": 750,
+            "positives": 232,
+            "prevalence": 0.30933333333333335,
+            "auroc": 0.7399439155904672,
+            "average_precision": 0.5581532405299037,
+            "brier": 0.19863666883665293,
+            "log_loss": 0.6390729384756314,
+            "mcc_at_0p5": 0.3114675556907513,
+            "sensitivity_at_0p5": 0.4267241379310345,
+            "specificity_at_0p5": 0.8571428571428571,
+            "ece_fixed_bins": 0.11182794027548641,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 408,
+                "mean_probability": 0.05779195377772435,
+                "observed_rate": 0.1715686274509804
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 121,
+                "mean_probability": 0.2918188357851562,
+                "observed_rate": 0.3305785123966942
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 77,
+                "mean_probability": 0.48323906544988493,
+                "observed_rate": 0.4675324675324675
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 62,
+                "mean_probability": 0.7023186392857091,
+                "observed_rate": 0.5645161290322581
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 82,
+                "mean_probability": 0.9025242414948188,
+                "observed_rate": 0.6219512195121951
+              }
+            ],
+            "coverage_90": 0.9133333333333333,
+            "coverage_positive_90": 0.9482758620689655,
+            "coverage_negative_90": 0.8976833976833977,
+            "ambiguous_both": 0.6426666666666667,
+            "empty_set": 0.0,
+            "mean_set_size": 1.6426666666666667
+          },
+          "fit_scaffold_seen": {
+            "n": 108,
+            "positives": 42,
+            "prevalence": 0.3888888888888889,
+            "auroc": 0.722943722943723,
+            "average_precision": 0.6226736266838332,
+            "brier": 0.2279905722193902,
+            "log_loss": 0.699428963412867,
+            "mcc_at_0p5": 0.2880895220899977,
+            "sensitivity_at_0p5": 0.42857142857142855,
+            "specificity_at_0p5": 0.8333333333333334,
+            "ece_fixed_bins": 0.13278832935857593,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 48,
+                "mean_probability": 0.05046356842459989,
+                "observed_rate": 0.22916666666666666
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 20,
+                "mean_probability": 0.30458663082888215,
+                "observed_rate": 0.4
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 15,
+                "mean_probability": 0.47015491961375633,
+                "observed_rate": 0.4666666666666667
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 14,
+                "mean_probability": 0.6991379700004995,
+                "observed_rate": 0.5714285714285714
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 11,
+                "mean_probability": 0.9104425543155727,
+                "observed_rate": 0.7272727272727273
+              }
+            ],
+            "coverage_90": 0.8981481481481481,
+            "coverage_positive_90": 0.9523809523809523,
+            "coverage_negative_90": 0.8636363636363636,
+            "ambiguous_both": 0.5833333333333334,
+            "empty_set": 0.0,
+            "mean_set_size": 1.5833333333333333
+          },
+          "fit_scaffold_unseen": {
+            "n": 642,
+            "positives": 190,
+            "prevalence": 0.29595015576323985,
+            "auroc": 0.7392931998136936,
+            "average_precision": 0.546523382586706,
+            "brier": 0.19369862901525783,
+            "log_loss": 0.6289195884861899,
+            "mcc_at_0p5": 0.31400315947190416,
+            "sensitivity_at_0p5": 0.4263157894736842,
+            "specificity_at_0p5": 0.8606194690265486,
+            "ece_fixed_bins": 0.10830189351384518,
+            "reliability_bins": [
+              {
+                "low": 0.0,
+                "high": 0.2,
+                "n": 360,
+                "mean_probability": 0.0587690718248076,
+                "observed_rate": 0.1638888888888889
+              },
+              {
+                "low": 0.2,
+                "high": 0.4,
+                "n": 101,
+                "mean_probability": 0.2892905595388739,
+                "observed_rate": 0.31683168316831684
+              },
+              {
+                "low": 0.4,
+                "high": 0.6000000000000001,
+                "n": 62,
+                "mean_probability": 0.48640458460378694,
+                "observed_rate": 0.46774193548387094
+              },
+              {
+                "low": 0.6000000000000001,
+                "high": 0.8,
+                "n": 48,
+                "mean_probability": 0.7032463344938952,
+                "observed_rate": 0.5625
+              },
+              {
+                "low": 0.8,
+                "high": 1.0,
+                "n": 71,
+                "mean_probability": 0.9012974606352654,
+                "observed_rate": 0.6056338028169014
+              }
+            ],
+            "coverage_90": 0.9158878504672897,
+            "coverage_positive_90": 0.9473684210526315,
+            "coverage_negative_90": 0.9026548672566371,
+            "ambiguous_both": 0.6526479750778816,
+            "empty_set": 0.0,
+            "mean_set_size": 1.6526479750778815
+          }
+        }
+      },
+      "paired_bootstrap_delta": {
+        "10-descriptor logistic": {
+          "scaffold_clusters": 546,
+          "bootstrap_draws": 500,
+          "brier_delta_ci95": [
+            -0.006345460752577033,
+            0.0036279908657803127
+          ],
+          "ap_delta_ci95": [
+            0.016070299947284785,
+            0.11757541904743815
+          ]
+        },
+        "Morgan fingerprint logistic": {
+          "scaffold_clusters": 546,
+          "bootstrap_draws": 500,
+          "brier_delta_ci95": [
+            -0.04672702989025824,
+            -0.002111236341569679
+          ],
+          "ap_delta_ci95": [
+            0.19511063038629597,
+            0.31699951528617665
+          ]
+        }
+      }
+    }
+  }
+}
