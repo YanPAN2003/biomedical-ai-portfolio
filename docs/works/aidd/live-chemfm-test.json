@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "canonical_smiles": "CCO",
+      "embedding_dimension": 640,
+      "prediction": -2.9309163093566895,
+      "unit": "log mol/L",
+      "model": "ChemFMv2-20M frozen encoder + validated ESOL ridge ONNX head",
+      "device": "cpu",
+      "elapsed_seconds": 1.8513,
+      "head_sha256": "2ff0a544b88362a856db5118f8460f8ed236405bf2ca9acb20bbe04221aabb36"
+    },
+    {
+      "canonical_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "embedding_dimension": 640,
+      "prediction": -1.9833406209945679,
+      "unit": "log mol/L",
+      "model": "ChemFMv2-20M frozen encoder + validated ESOL ridge ONNX head",
+      "device": "cpu",
+      "elapsed_seconds": 0.0104,
+      "head_sha256": "2ff0a544b88362a856db5118f8460f8ed236405bf2ca9acb20bbe04221aabb36"
+    },
+    {
+      "canonical_smiles": "CC(=O)Nc1ccc(O)cc1",
+      "embedding_dimension": 640,
+      "prediction": -1.1736648082733154,
+      "unit": "log mol/L",
+      "model": "ChemFMv2-20M frozen encoder + validated ESOL ridge ONNX head",
+      "device": "cpu",
+      "elapsed_seconds": 0.0097,
+      "head_sha256": "2ff0a544b88362a856db5118f8460f8ed236405bf2ca9acb20bbe04221aabb36"
+    }
+  ],
+  "invalid_input": 422
+}

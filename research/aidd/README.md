@@ -126,3 +126,8 @@ Client-side CSV or JSON intake supports up to 50 submitted molecular records, ca
 ### Reference-excluded live validation
 
 A second live model cohort excludes every one of the 25 declared therapeutic-reference scaffold groups before allocating independent whole-scaffold training/calibration/test partitions. All 25 reference descriptor vectors were recomputed using the identical browser RDKit engine. Exact canonical-SMILES linkage recovered 41 measured reference-assay labels. The user can switch between original scaffold holdout and reference-excluded cohorts; matching known reference input displays exact observations distinctly from estimates.
+
+
+## Full local ChemFM encoder
+
+The public site runs RDKit property heads and the standalone ChemFM embedding head in-browser. To run a complete raw-SMILES ChemFMv2 encoder locally, install the listed requirements, run python fetch_chemfm_local.py to retrieve the exact pinned public model snapshot, then run python live_chemfm_service.py. Open http://127.0.0.1:18733 for a bilingual local console. The service binds only to loopback, returns actual 640-dimensional embeddings and predicts aqueous solubility with the same validated ONNX ridge head. The published live-chemfm-test.json records actual CPU inference on ethanol, aspirin and acetaminophen, plus invalid-input rejection. No cloud service or private file upload is required.
