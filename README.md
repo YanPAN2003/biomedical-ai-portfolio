@@ -2,7 +2,7 @@
 
 [个人网页](https://yanpan2003.github.io/biomedical-ai-portfolio/?lang=zh) · [English portfolio](https://yanpan2003.github.io/biomedical-ai-portfolio/?lang=en) · [全作品索引](https://yanpan2003.github.io/biomedical-ai-portfolio/works/)
 
-**AIDD / ATLAS Drug Discovery Command Center / 智能药物研发指挥中心** — 12 interactive stations, 16 frontier directions, 25 experimental drug-target complexes, 450 independent property estimates, 41 OpenMM trajectory frames, 9 public measurement tasks, 21,248 canonical measurement records, 16,024 unique molecules; ChemFMv2, NVIDIA KERMT v2 (2026), LoRA, task-gated MMoE, generator quality, 3D conformers, known-drug redocking, independent validation, ONNX/FastAPI. [中文 / Chinese](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/?lang=zh) · [English](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/?lang=en) · [Reproduction](research/aidd/)
+**AIDD / ATLAS Drug Discovery Command Center / 智能药物研发指挥中心** — 13 interactive stations, 16 frontier directions, 25 experimental drug-target complexes, 450 independent property estimates, 41 OpenMM trajectory frames, 9 public measurement tasks, 21,248 canonical measurement records, 16,024 unique molecules; ChemFMv2, NVIDIA KERMT v2 (2026), LoRA, task-gated MMoE, generator quality, 3D conformers, known-drug redocking, independent validation, ONNX/FastAPI. [中文 / Chinese](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/?lang=zh) · [English](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/?lang=en) · [Reproduction](research/aidd/)
 
 [![AIDD experimental protein–ligand and conformer workbench](docs/works/aidd/cover.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/)
 

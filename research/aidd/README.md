@@ -101,3 +101,8 @@ Local persistent research queue, assay-level comparison of the 25 reference comp
 ### Structure publication provenance
 
 25 archived PDB records were SHA256-verified against the exact coordinate records used for the ATLAS cases. Their EXPDTA and JRNL fields supplied experimental method, PDB title, citation, 25 PubMed identifiers and 24 DOI links. One cryo-EM complex is distinguished from X-ray structures. Data: structure-publications.json / CSV; parser: structure_publications.py.
+
+
+### ATLAS 2.3 · Protein function–structure evidence lab
+
+Seven reviewed proteins with six curated, benign reference functions: fluorescent reporters, bioluminescence, oxygen storage and transport, serum albumin molecular transport, and ferritin iron storage. Function matching retrieves curated UniProt annotations and existing AlphaFold DB models, not new sequence design. Experimental chains are confirmed by PDB DBREF primary/secondary UniProt accession. Global exact-residue sequence alignment and rigid C-alpha Kabsch superposition yield independently calculated matched-residue RMSD, pLDDT and fixed-alignment threshold review. AlphaFold DB model files are credited to EMBL-EBI and Google DeepMind (CC BY 4.0); RCSB PDB experimental structures and UniProt records are linked in the workspace. Sources: https://alphafold.ebi.ac.uk/ and https://www.uniprot.org/.
