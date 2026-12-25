@@ -141,3 +141,8 @@ The nine frozen ChemFMv2 ridge heads were fit independently with every declared 
 ### Independent physical validity audit
 
 PoseBusters 0.6.5 standard redock configuration was applied to all 14 previously computed imatinib docking poses and the experimental reference. All 14 passed the 27 designated non-RMSD checks; 5 passed every one of the 28 checks including the experimental RMSD criterion. The original experimental reference passed 28/28. Non-designated full-report diagnostic booleans are not counted as validity checks. CSV and JSON are available in the structure station.
+
+
+### Evidence knowledge graph
+
+The cross-source graph contains 25 experimental record nodes, 21 human target nodes, 78 unique disease entities and 105 Open Targets disease-association edges. The 25 experimental mappings preserve structure species separately from human annotation organism. Focus-driven multi-hop inspection, provider links, original DOI/PMID and local JSON subgraph export are implemented; the graph includes only the five recorded associations per target, not the complete Open Targets database nor proof of causality or indication.
