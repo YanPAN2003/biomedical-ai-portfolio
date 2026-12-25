@@ -121,3 +121,8 @@ The exact same pinned RDKit.js runtime computes ten descriptors for 16,024 uniqu
 ### Batch data workflow
 
 Client-side CSV or JSON intake supports up to 50 submitted molecular records, canonicalizes with the pinned RDKit engine, identifies invalid inputs and duplicate structures, runs all nine property heads without upload, and exports every source row including exceptions, model estimates, calibrated bounds, units and flag counts.
+
+
+### Reference-excluded live validation
+
+A second live model cohort excludes every one of the 25 declared therapeutic-reference scaffold groups before allocating independent whole-scaffold training/calibration/test partitions. All 25 reference descriptor vectors were recomputed using the identical browser RDKit engine. Exact canonical-SMILES linkage recovered 41 measured reference-assay labels. The user can switch between original scaffold holdout and reference-excluded cohorts; matching known reference input displays exact observations distinctly from estimates.
