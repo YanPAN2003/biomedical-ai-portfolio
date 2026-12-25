@@ -106,3 +106,8 @@ Local persistent research queue, assay-level comparison of the 25 reference comp
 ### ATLAS 2.3 · Protein function–structure evidence lab
 
 Seven reviewed proteins with six curated, benign reference functions: fluorescent reporters, bioluminescence, oxygen storage and transport, serum albumin molecular transport, and ferritin iron storage. Function matching retrieves curated UniProt annotations and existing AlphaFold DB models, not new sequence design. Experimental chains are confirmed by PDB DBREF primary/secondary UniProt accession. Global exact-residue sequence alignment and rigid C-alpha Kabsch superposition yield independently calculated matched-residue RMSD, pLDDT and fixed-alignment threshold review. AlphaFold DB model files are credited to EMBL-EBI and Google DeepMind (CC BY 4.0); RCSB PDB experimental structures and UniProt records are linked in the workspace. Sources: https://alphafold.ebi.ac.uk/ and https://www.uniprot.org/.
+
+
+### ATLAS 2.4 · Live molecular property inference
+
+RDKit.js 2026.9.3 WebAssembly (BSD-3-Clause; npm SHA512 receipt) computes 10 descriptors directly from browser SMILES input. The standardized ridge model uses public ESOL records: 622 train, 392 calibration, 103 scaffold-disjoint test, MAE 0.930 log mol/L, nominal 90% half-width 1.615, observed test coverage 88.35%. Browser validation reruns all test features against Python fit outputs. The separate 640-dimensional ChemFMv2 head reuses the exact fused coefficients from the existing ONNX implementation, with 103 independent examples and numerical parity within 1e-4. New input is evaluated client-side without upload; the embedding path requires compatible precomputed features. No biological activity or therapeutic efficacy claim.
