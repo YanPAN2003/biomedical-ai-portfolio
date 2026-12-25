@@ -79,3 +79,10 @@ Controlled experimental measurements remain the validation reference. Dataset so
 
 
 Browser QA was performed with desktop (1440 px) and mobile (390 px) widths, Chinese/English language switching, the three structural sites, model/split switching, test-point review routing, fourteen docking poses, and homepage/catalog navigation. Install Playwright separately, start a local static server at the repository docs directory, and run node test_web.cjs and node test_navigation.cjs (set PORTFOLIO_BASE_URL and BROWSER_CHANNEL as needed).
+
+
+## ATLAS 2.0: interactive research environment
+
+The standalone bilingual command center organizes 10 workstations and 16 research directions. Six reference drug–target complexes use experimental RCSB PDB coordinates and CCD ligand graphs, with Open Targets human-target association records. The reference dossiers contain 108 model estimates and 19 exact canonical-SMILES observations across nine assays; reference scaffold groups are excluded from model fitting, calibration and testing. A separate short 2 ps OpenMM 8.6.1 trajectory of human ubiquitin (PDB 1UBQ) provides 41 C-alpha frames, RMSD, radius of gyration and energies. See target_atlas.py, target_evidence.py, reference_dossiers.py and md_trajectory.py and the published atlas-provenance.json.
+
+Interface references: Mol* Viewer, Schrödinger Maestro, ADMET-AI and NVIDIA BioNeMo. The frontier map links computed modules, related portfolio work and primary technology references.
