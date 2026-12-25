@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),N=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):"—";
 let lang=new URLSearchParams(location.search).get("lang")==="en"?"en":"zh",assays=null,focus="ESOL";
 const T=(z,e)=>lang==="en"?e:z,conclusion=x=>x==="ChemFM lower"?T("ChemFM 误差较低","Lower ChemFM error"):x==="RDKit lower"?T("RDKit 误差较低","Lower RDKit error"):T("方向未确定","Direction unresolved");
-function language(v){lang=v;document.documentElement.lang=v==="en"?"en":"zh-Hans";document.querySelectorAll("[data-zh]").forEach(x=>x.textContent=x.dataset[v]);$("zh").setAttribute("aria-pressed",v==="zh");$("en").setAttribute("aria-pressed",v==="en");$("back").href="./?lang="+v;$("infer").href="live-inference.html?lang="+v;$("cyp").href="cyp-blind.html?lang="+v;$("identity").href="identity-evidence.html?lang="+v;if(assays)render()}
+function language(v){lang=v;document.documentElement.lang=v==="en"?"en":"zh-Hans";document.querySelectorAll("[data-zh]").forEach(x=>x.textContent=x.dataset[v]);$("zh").setAttribute("aria-pressed",v==="zh");$("en").setAttribute("aria-pressed",v==="en");$("back").href="./?lang="+v;$("infer").href="live-inference.html?lang="+v;$("cyp").href="cyp-blind.html?lang="+v;$("identity").href="identity-evidence.html?lang="+v;$("cofold").href="cofold.html?lang="+v;if(assays)render()}
 $("zh").onclick=()=>language("zh");$("en").onclick=()=>language("en");language(lang);
 function metric(v,t){return '<div><b>'+E(v)+'</b><small>'+E(t)+'</small></div>'}
 function field(v,t){return '<div class="mq-field"><small>'+E(t)+'</small><b>'+E(v)+'</b></div>'}
