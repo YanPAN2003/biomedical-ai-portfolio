@@ -130,11 +130,37 @@ function bindDeploy(){}
 const renderers={command:renderCommand,targets:renderTargets,library:renderLibrary,models:renderModels,generate:renderGeneration,profile:renderProfile,structure:renderStructure,learn:renderLearn,frontier:renderFrontier,deploy:renderDeploy};
 const binders={command:()=>{bindTarget();bindScene(caseNow())},targets:bindTargets,library:bindLibrary,models:bindModels,generate:bindGeneration,profile:bindProfile,structure:bindStructure,learn:bindLearn,frontier:bindFrontier,deploy:bindDeploy};
 function bindGo(){document.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.preventDefault();if(b.dataset.go==="profile")profileRef=target;go(b.dataset.go)})}
-function render(){if(!ready)return;clearInterval(mdTimer);mdTimer=null;if(controller){controller.stop();controller=null}renderNavigation();renderHead();const content=$("work-content");content.innerHTML=renderers[current]();bindGo();binders[current]();content.classList.remove("fade-in");void content.offsetWidth;content.classList.add("fade-in");document.title=T("AIDD ATLAS · "+MOD.find(v=>v[0]===current)[1],"AIDD ATLAS · "+MOD.find(v=>v[0]===current)[2]);if(innerWidth<760){const rail=document.querySelector(".rail"),sel=rail.querySelector("[aria-current=page]");if(sel)rail.scrollLeft=sel.offsetLeft-rail.clientWidth/2+sel.clientWidth/2}}
+function renderLoaded(){clearInterval(mdTimer);mdTimer=null;if(controller){controller.stop();controller=null}renderNavigation();renderHead();$("search-open").disabled=!D.atlas;const content=$("work-content");content.innerHTML=renderers[current]();bindGo();binders[current]();content.classList.remove("fade-in");void content.offsetWidth;content.classList.add("fade-in");document.title=T("AIDD ATLAS · "+MOD.find(v=>v[0]===current)[1],"AIDD ATLAS · "+MOD.find(v=>v[0]===current)[2]);if(innerWidth<760){const rail=document.querySelector(".rail"),sel=rail.querySelector("[aria-current=page]");if(sel)rail.scrollLeft=sel.offsetLeft-rail.clientWidth/2+sel.clientWidth/2}}
+
+const stationFiles={command:["atlas","results","multitask","deployment","structure-publications"],targets:["atlas","target_evidence","structure-publications"],library:["atlas"],models:["atlas","results","multitask","lora","kermt"],generate:["atlas","generation"],profile:["atlas","results","reference_dossiers"],structure:["atlas","scene","docking","conformers","posebusters-audit","md_trajectory"],learn:["atlas","active_learning","external"],frontier:["atlas"],deploy:["atlas","deployment","service-tests"]};
+const pendingFiles=new Map();let renderVersion=0;
+function fileKey(f){return f.replace("-","_")}
+function loadFile(f){
+ const key=fileKey(f);if(Object.prototype.hasOwnProperty.call(D,key))return Promise.resolve(D[key]);
+ if(pendingFiles.has(f))return pendingFiles.get(f);
+ const job=fetch(f+".json",{signal:AbortSignal.timeout(45000)}).then(r=>{if(!r.ok)throw Error(f+" HTTP "+r.status);return r.json()}).then(v=>{
+  if(f==="atlas"){for(const c of v.cases)if(c.gene==="CA II")c.gene="CA2";const requested=new URLSearchParams(location.search).get("pdb");if(requested){const i=v.cases.findIndex(c=>c.id===requested.toUpperCase());if(i>=0){target=i;profileRef=i}}}
+  D[key]=v;pendingFiles.delete(f);return v;
+ }).catch(e=>{pendingFiles.delete(f);throw Error(f+".json: "+e.message)});
+ pendingFiles.set(f,job);return job;
+}
+function missingFor(route){return stationFiles[route].filter(f=>!Object.prototype.hasOwnProperty.call(D,fileKey(f)))}
+function loadingShell(route,missing,error){
+ clearInterval(mdTimer);mdTimer=null;if(controller){controller.stop();controller=null}
+ renderNavigation();renderHead();bindGo();$("search-open").disabled=!D.atlas;
+ const content=$("work-content");$("system-status").textContent=error?T("当前站点数据未就绪","STATION DATA NOT READY"):T("正在读取当前站点证据","LOADING STATION EVIDENCE");
+ content.innerHTML='<div class="loading"><b>'+T(error?"当前站点证据读取未完成":"正在加载当前站点",""+(error?"Station evidence loading failed":"Loading station evidence"))+'</b><span>'+E(error||missing.map(x=>x+".json").join(" · "))+'</span>'+(error?'<button id="station-retry">'+T("重试当前站点","Retry station")+'</button> ':'')+'<a href="evidence.html?lang='+language+'">'+T("原始实验证据","Technical evidence archive")+'</a></div>';
+ if(error)$("station-retry").onclick=()=>render();
+}
+function render(){
+ if(!ready)return;const route=current,version=++renderVersion,missing=missingFor(route);
+ if(!missing.length){renderLoaded();return}
+ loadingShell(route,missing,null);
+ Promise.all(missing.map(loadFile)).then(()=>{if(version===renderVersion&&current===route)renderLoaded()}).catch(e=>{if(version===renderVersion&&current===route)loadingShell(route,missingFor(route),e.message)});
+}
 function search(){let q=$("search-input").value.trim().toLowerCase(),matches=MOD.filter(m=>m.slice(1).join(" ").toLowerCase().includes(q)),refs=D.atlas?.cases.filter(c=>(c.drug+" "+c.drug_zh+" "+c.gene+" "+c.id).toLowerCase().includes(q))||[],fs=FRONT.filter(v=>(v.title.join(" ")+" "+v.tech).toLowerCase().includes(q));$("search-results").innerHTML=matches.map(m=>'<button type="button" data-search-go="'+m[0]+'"><span>'+E(T(m[1],m[2]))+'</span><small>'+E(m[3])+'</small></button>').join("")+refs.map(c=>'<button type="button" data-search-target="'+D.atlas.cases.indexOf(c)+'"><span>'+E(drug(c)+" / "+c.gene)+'</span><small>'+c.id+'</small></button>').join("")+fs.map(v=>'<button type="button" data-search-frontier="'+FRONT.indexOf(v)+'"><span>'+E(T(...v.title))+'</span><small>'+v.tag+'</small></button>').join("");$("search-results").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("search-dialog").close();if(b.dataset.searchGo)go(b.dataset.searchGo);else if(b.dataset.searchTarget!==undefined){target=+b.dataset.searchTarget;go("command")}else{frontierIndex=+b.dataset.searchFrontier;go("frontier")}})}
-function searchOpen(){if(!ready)return;$("search-dialog").showModal();$("search-input").value="";search();$("search-input").focus()}
+function searchOpen(){if(!ready||!D.atlas)return;$("search-dialog").showModal();$("search-input").value="";search();$("search-input").focus()}
 $("fullscreen").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.()};if(!document.fullscreenEnabled)$("fullscreen").hidden=true;$("search-open").onclick=searchOpen;$("search-input").oninput=search;$("search-input").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("search-results").querySelector("button")?.click()}};document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();searchOpen()}});
 $("zh").onclick=()=>setLang("zh");$("en").onclick=()=>setLang("en");window.addEventListener("popstate",()=>{current=getRoute();if(ready)render()});window.addEventListener("hashchange",()=>{const r=getRoute();if(r!==current){current=r;render()}});
-const files=["results","scene","conformers","docking","lora","kermt","multitask","generation","external","active_learning","deployment","service-tests","atlas","target_evidence","reference_dossiers","md_trajectory","structure-publications","posebusters-audit"];
-Promise.all(files.map(f=>fetch(f+".json").then(r=>{if(!r.ok)throw Error(f+" "+r.status);return r.json()}))).then(v=>{files.forEach((f,i)=>D[f.replace("-","_")]=v[i]);for(const c of D.atlas.cases)if(c.gene==="CA II")c.gene="CA2";const requested=new URLSearchParams(location.search).get("pdb");if(requested){const i=D.atlas.cases.findIndex(c=>c.id===requested.toUpperCase());if(i>=0){target=i;profileRef=i}}ready=true;setLang(language);if(location.hash==="#conformation"){simMode="conf";render()}}).catch(e=>{$("system-status").textContent="DATA CHECK FAILED";$("work-content").innerHTML='<div class="loading"><b>'+T("证据文件加载未完成","Evidence loading failed")+'</b><span>'+E(e.message)+'</span><button onclick="location.reload()">'+T("重新加载","Reload")+'</button><a href="evidence.html">'+T("原始实验证据","Technical evidence archive")+'</a></div>'});
+if(location.hash==="#conformation")simMode="conf";ready=true;setLang(language);
 })();
