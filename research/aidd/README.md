@@ -136,3 +136,8 @@ The public site runs RDKit property heads and the standalone ChemFM embedding he
 ### Full nine ChemFM property heads
 
 The nine frozen ChemFMv2 ridge heads were fit independently with every declared therapeutic reference scaffold excluded. Numeric fused-coefficient parity was checked on 3,739 full independent held-out rows, with 108 deterministic test feature vectors packaged for in-browser replay. The full local encoder console computes the 640-D vector once and applies all nine reference-excluded heads. The original ONNX ESOL head remains separate and explicitly labeled.
+
+
+### Independent physical validity audit
+
+PoseBusters 0.6.5 standard redock configuration was applied to all 14 previously computed imatinib docking poses and the experimental reference. All 14 passed the 27 designated non-RMSD checks; 5 passed every one of the 28 checks including the experimental RMSD criterion. The original experimental reference passed 28/28. Non-designated full-report diagnostic booleans are not counted as validity checks. CSV and JSON are available in the structure station.
