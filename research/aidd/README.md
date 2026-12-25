@@ -116,3 +116,8 @@ RDKit.js 2026.9.3 WebAssembly (BSD-3-Clause; npm SHA512 receipt) computes 10 des
 ### Nine live property heads
 
 The exact same pinned RDKit.js runtime computes ten descriptors for 16,024 unique public molecules and 21,248 canonical measured records across nine tasks. Each ridge head is fitted separately on scaffold-disjoint training sets, calibrated with separate scaffold groups, and evaluated against held-out measurements. The live application computes all nine outputs from a new SMILES and displays source units, calibrated nominal intervals, held-out coverage, and flags predictions outside obvious valid ranges. No clipping hides weak extrapolation; no activity or efficacy predictions.
+
+
+### Batch data workflow
+
+Client-side CSV or JSON intake supports up to 50 submitted molecular records, canonicalizes with the pinned RDKit engine, identifies invalid inputs and duplicate structures, runs all nine property heads without upload, and exports every source row including exceptions, model estimates, calibrated bounds, units and flag counts.
