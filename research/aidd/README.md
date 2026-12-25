@@ -146,3 +146,8 @@ PoseBusters 0.6.5 standard redock configuration was applied to all 14 previously
 ### Evidence knowledge graph
 
 The cross-source graph contains 25 experimental record nodes, 21 human target nodes, 78 unique disease entities and 105 Open Targets disease-association edges. The 25 experimental mappings preserve structure species separately from human annotation organism. Focus-driven multi-hop inspection, provider links, original DOI/PMID and local JSON subgraph export are implemented; the graph includes only the five recorded associations per target, not the complete Open Targets database nor proof of causality or indication.
+
+
+### Paired independent model qualification
+
+The RDKit and ChemFM reference-excluded heads were evaluated on identical 3,739 held-out rows across nine separate endpoints. The paired loss difference is ChemFM absolute error minus RDKit absolute error. A 2,000-replicate whole-scaffold cluster bootstrap estimates the interval for each endpoint, rather than treating correlated analogue measurements as independent. The results show lower ChemFM error for lipophilicity, lower RDKit error for PPBR and half-life, and unresolved direction for six tasks under these exploratory intervals. Coverage and interval widths are separately reported. Importantly, no post-hoc training, threshold tuning, or model selection was performed on the held-out results.
