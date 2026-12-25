@@ -1,0 +1,1312 @@
+{
+  "source": "https://open.fda.gov/apis/drug/label/",
+  "retrieved_utc": "2026-12-25T14:43:42.514785+00:00",
+  "scope": "Targeted latest-five OpenFDA SPL sample, single listed substance with exact source name or explicit name variant; a regulatory-label record is not proof of experimental target binding. No prescribing guidance or extracted clinical recommendations. Missing result means this query did not establish a match.",
+  "records": [
+    {
+      "pdb": "3HS4",
+      "drug": "Acetazolamide",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22ACETAZOLAMIDE%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 59,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "f07e3b7ae95cbb72a5f5e28a53fdf1bbfc887b15002bf023a55c018d934f66ed",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "ACETAZOLAMIDE",
+        "generic_name": [
+          "ACETAZOLAMIDE EXTENDED-RELEASE"
+        ],
+        "brand_name": [
+          "ACETAZOLAMIDE EXTENDED-RELEASE"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA207401"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261217",
+        "set_id": "78f78919-a6ba-4072-bc45-2ab3637ed894",
+        "label_id": "62d1ed27-731b-73fd-e063-6394a90ac6fe",
+        "version": "8",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": false,
+          "clinical_pharmacology": true,
+          "clinical_studies": false,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78f78919-a6ba-4072-bc45-2ab3637ed894"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/78f78919-a6ba-4072-bc45-2ab3637ed894.xml",
+        "checked_utc": "2026-12-25T14:47:54.451388+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78f78919-a6ba-4072-bc45-2ab3637ed894",
+        "page_http_status": 200,
+        "title": "DailyMed - ACETAZOLAMIDE EXTENDED-RELEASE- acetazolamide extended-release capsule",
+        "page_sha256": "5840fed3b4304d8c9b2e97959e9be171e5893f68cc7f1a89333762e33a34d80b",
+        "page_set_id": "78f78919-a6ba-4072-bc45-2ab3637ed894",
+        "page_updated_date": "December 17, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "1IEP",
+      "drug": "Imatinib",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22IMATINIB%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 20,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "5eac47d17880e2d1138e2876073bea01503e47f20242ccd67a90a416eef9faa7",
+      "selected": {
+        "status": "source substance name variant",
+        "substance": "IMATINIB MESYLATE",
+        "generic_name": [
+          "IMATINIB MESYLATE"
+        ],
+        "brand_name": [
+          "Gleevec"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA021588"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261208",
+        "set_id": "211ef2da-2868-4a77-8055-1cb2cd78e24b",
+        "label_id": "d67a6bb4-23a1-4e31-aad9-1dcd86cd16f4",
+        "version": "42",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=211ef2da-2868-4a77-8055-1cb2cd78e24b"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/211ef2da-2868-4a77-8055-1cb2cd78e24b.xml",
+        "checked_utc": "2026-12-25T14:47:54.451873+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=211ef2da-2868-4a77-8055-1cb2cd78e24b",
+        "page_http_status": 200,
+        "title": "DailyMed - GLEEVEC- imatinib mesylate tablet",
+        "page_sha256": "1406ee12ae05713b690c189f6c1b64321b005ed102dd2ba966b20214bfe8bf51",
+        "page_set_id": "211ef2da-2868-4a77-8055-1cb2cd78e24b",
+        "page_updated_date": "December 8, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "1X70",
+      "drug": "Sitagliptin",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22SITAGLIPTIN%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 58,
+      "retrieved": 5,
+      "matched_labels": 4,
+      "source_sha256": "e638a1858c5e7394a21df894b31c597e3fac3574a1da29faffa68a165befb448",
+      "selected": {
+        "status": "source substance name variant",
+        "substance": "SITAGLIPTIN PHOSPHATE ANHYDROUS",
+        "generic_name": [
+          "SITAGLIPTIN"
+        ],
+        "brand_name": [
+          "Sitagliptin"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA216086"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261203",
+        "set_id": "6809489b-cd3e-468a-b59c-3d8f88fe1b92",
+        "label_id": "87f8a427-fee6-41ed-b344-641f153cf36b",
+        "version": "2",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6809489b-cd3e-468a-b59c-3d8f88fe1b92"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/6809489b-cd3e-468a-b59c-3d8f88fe1b92.xml",
+        "checked_utc": "2026-12-25T14:47:54.452137+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6809489b-cd3e-468a-b59c-3d8f88fe1b92",
+        "page_http_status": 200,
+        "title": "DailyMed - SITAGLIPTIN tablet, film coated",
+        "page_sha256": "7644b494dde868ead87f7b994404fe404a4ca3646d4af6253167bf12407798f3",
+        "page_set_id": "6809489b-cd3e-468a-b59c-3d8f88fe1b92",
+        "page_updated_date": "December 3, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "1HWK",
+      "drug": "Atorvastatin",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22ATORVASTATIN%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 279,
+      "retrieved": 5,
+      "matched_labels": 4,
+      "source_sha256": "e48b5749393170d040b8b3b8388fb47b5ccf680087484e245e9b348e64c03b86",
+      "selected": {
+        "status": "source substance name variant",
+        "substance": "ATORVASTATIN CALCIUM PROPYLENE GLYCOL SOLVATE",
+        "generic_name": [
+          "ATORVASTATIN CALCIUM"
+        ],
+        "brand_name": [
+          "ATORVASTATIN CALCIUM"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA090548"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261221",
+        "set_id": "632834e7-fe29-7a26-e063-6294a90a0484",
+        "label_id": "632833df-ee33-3e2d-e063-6394a90a288e",
+        "version": "1",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=632834e7-fe29-7a26-e063-6294a90a0484"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/632834e7-fe29-7a26-e063-6294a90a0484.xml",
+        "checked_utc": "2026-12-25T14:47:56.910428+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=632834e7-fe29-7a26-e063-6294a90a0484",
+        "page_http_status": 200,
+        "title": "DailyMed - ATORVASTATIN CALCIUM tablet, film coated",
+        "page_sha256": "0bea87dde8b32c18daec04968155ebabfe8dcd790361eaff694728fd34129dee",
+        "page_set_id": "632834e7-fe29-7a26-e063-6294a90a0484",
+        "page_updated_date": "December 21, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "1U72",
+      "drug": "Methotrexate",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22METHOTREXATE%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 49,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "9f6781feb7bc98a4fba8d601451999d964740be1a93e242d430d8164d9e8d5ab",
+      "selected": {
+        "status": "source substance name variant",
+        "substance": "METHOTREXATE SODIUM",
+        "generic_name": [
+          "METHOTREXATE"
+        ],
+        "brand_name": [
+          "Methotrexate"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA210454"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261217",
+        "set_id": "2609da8f-80dc-448e-8eba-35d11488ce7f",
+        "label_id": "62e09363-b004-44cc-e063-6294a90a4199",
+        "version": "4",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": false,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2609da8f-80dc-448e-8eba-35d11488ce7f"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2609da8f-80dc-448e-8eba-35d11488ce7f.xml",
+        "checked_utc": "2026-12-25T14:47:57.124862+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2609da8f-80dc-448e-8eba-35d11488ce7f",
+        "page_http_status": 200,
+        "title": "DailyMed - METHOTREXATE tablet",
+        "page_sha256": "1a3b38e4f508e10c21efe80c5e332235c953683ce388995957ebb89a46e33d2d",
+        "page_set_id": "2609da8f-80dc-448e-8eba-35d11488ce7f",
+        "page_updated_date": "December 17, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "3LN1",
+      "drug": "Celecoxib",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22CELECOXIB%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 143,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "18d68c79f429d3ce19f872bf47485b5b9cadbfbdd5f96ca8ee01413aab6ce389",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "CELECOXIB",
+        "generic_name": [
+          "CELECOXIB"
+        ],
+        "brand_name": [
+          "CELECOXIB"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA207446"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261222",
+        "set_id": "ce61a585-5ac0-4185-99eb-a9511cd25a98",
+        "label_id": "353f42ac-8af6-4131-8d74-9b6954ec7a7f",
+        "version": "8",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce61a585-5ac0-4185-99eb-a9511cd25a98"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ce61a585-5ac0-4185-99eb-a9511cd25a98.xml",
+        "checked_utc": "2026-12-25T14:47:57.805215+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce61a585-5ac0-4185-99eb-a9511cd25a98",
+        "page_http_status": 200,
+        "title": "DailyMed - CELECOXIB capsule",
+        "page_sha256": "9b70758f269652b3d0f3f543b72b2d2106b1ecbb7c2ef36bc42589dba259a92e",
+        "page_set_id": "ce61a585-5ac0-4185-99eb-a9511cd25a98",
+        "page_updated_date": "December 22, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "1M17",
+      "drug": "Erlotinib",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22ERLOTINIB%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 8,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "2548d3e96065dec24ed3fb12bcd57f8b9b2e651fb8720746f59f44a682a4c2fc",
+      "selected": {
+        "status": "source substance name variant",
+        "substance": "ERLOTINIB HYDROCHLORIDE",
+        "generic_name": [
+          "ERLOTINIB"
+        ],
+        "brand_name": [
+          "ERLOTINIB"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA209267"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20240626",
+        "set_id": "a3b2d622-b4d5-4819-862b-f8fd3adcec6f",
+        "label_id": "1bca3db4-f885-5bed-e063-6294a90ae9fa",
+        "version": "1",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a3b2d622-b4d5-4819-862b-f8fd3adcec6f"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a3b2d622-b4d5-4819-862b-f8fd3adcec6f.xml",
+        "checked_utc": "2026-12-25T14:47:58.292332+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a3b2d622-b4d5-4819-862b-f8fd3adcec6f",
+        "page_http_status": 200,
+        "title": "DailyMed - ERLOTINIB- erlotinib tablet, film coated",
+        "page_sha256": "e41e305a16c620a5824ba8846dbfb12ad1e3854390cedf9c3799103a1be590d0",
+        "page_set_id": "a3b2d622-b4d5-4819-862b-f8fd3adcec6f",
+        "page_updated_date": "June 26, 2024",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "2ITY",
+      "drug": "Gefitinib",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22GEFITINIB%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 5,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "e0488394132f193aaa4d8be36aa95530b10d2e39f63a223210e48530c9cab0cc",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "GEFITINIB",
+        "generic_name": [
+          "GEFITINIB"
+        ],
+        "brand_name": [
+          "Gefitinib"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA212827"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20260310",
+        "set_id": "1a3c0ce7-06a1-4e04-9106-14ddb2a866a5",
+        "label_id": "5a5b1155-767f-4e57-bd89-c67c80b40972",
+        "version": "4",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a3c0ce7-06a1-4e04-9106-14ddb2a866a5"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1a3c0ce7-06a1-4e04-9106-14ddb2a866a5.xml",
+        "checked_utc": "2026-12-25T14:47:58.797797+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a3c0ce7-06a1-4e04-9106-14ddb2a866a5",
+        "page_http_status": 200,
+        "title": "DailyMed - GEFITINIB tablet, film coated",
+        "page_sha256": "229b4f62381090470197d94b5b39cf77f3563b5e74f130ce01e0f0b93cf3befb",
+        "page_set_id": "1a3c0ce7-06a1-4e04-9106-14ddb2a866a5",
+        "page_updated_date": "March 10, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "2XP2",
+      "drug": "Crizotinib",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22CRIZOTINIB%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 1,
+      "retrieved": 1,
+      "matched_labels": 1,
+      "source_sha256": "4d5f3b089715bb1a528aef0b35831fdb1784c6e7a3c5cfd5ca58e22e583614a0",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "CRIZOTINIB",
+        "generic_name": [
+          "CRIZOTINIB"
+        ],
+        "brand_name": [
+          "Xalkori"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA217581",
+          "NDA202570"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261029",
+        "set_id": "2a51b0de-47d6-455e-a94c-d2c737b04ff7",
+        "label_id": "1691e2f9-450c-4d47-9d31-2b73cc4af130",
+        "version": "47",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a51b0de-47d6-455e-a94c-d2c737b04ff7"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2a51b0de-47d6-455e-a94c-d2c737b04ff7.xml",
+        "checked_utc": "2026-12-25T14:47:59.770363+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a51b0de-47d6-455e-a94c-d2c737b04ff7",
+        "page_http_status": 200,
+        "title": "DailyMed - XALKORI- crizotinib capsule\nXALKORI- crizotinib capsule, coated pellets",
+        "page_sha256": "8cecee1fa921bcb38d50707d3d66f8da2b341bfd52b70252aac5d8f0d6601868",
+        "page_set_id": "2a51b0de-47d6-455e-a94c-d2c737b04ff7",
+        "page_updated_date": "October 29, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "3OG7",
+      "drug": "Vemurafenib",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22VEMURAFENIB%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 1,
+      "retrieved": 1,
+      "matched_labels": 1,
+      "source_sha256": "2768a98be7207e01c34a8bd21bb8940b08880fefef0b7c6baccf90b9c2166164",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "VEMURAFENIB",
+        "generic_name": [
+          "VEMURAFENIB"
+        ],
+        "brand_name": [
+          "ZELBORAF"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA202429"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20260828",
+        "set_id": "38eea320-7e0c-485a-bc30-98c3c45e2763",
+        "label_id": "fa75c9ca-ecdf-4906-9cd3-0552e59b91ca",
+        "version": "29",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=38eea320-7e0c-485a-bc30-98c3c45e2763"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/38eea320-7e0c-485a-bc30-98c3c45e2763.xml",
+        "checked_utc": "2026-12-25T14:47:59.846918+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=38eea320-7e0c-485a-bc30-98c3c45e2763",
+        "page_http_status": 200,
+        "title": "DailyMed - ZELBORAF- vemurafenib tablet, film coated",
+        "page_sha256": "f6dd3249782141f2f2f018a9fb4c2dbe9320c9a697a72926128072b23fe79361",
+        "page_set_id": "38eea320-7e0c-485a-bc30-98c3c45e2763",
+        "page_updated_date": "August 28, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "5DS3",
+      "drug": "Olaparib",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22OLAPARIB%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 1,
+      "retrieved": 1,
+      "matched_labels": 1,
+      "source_sha256": "1e778ac0287777c4f8d4a3cc56e6c97c48aea484077737599b37241fd02fa071",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "OLAPARIB",
+        "generic_name": [
+          "OLAPARIB"
+        ],
+        "brand_name": [
+          "Lynparza"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA208558"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20250710",
+        "set_id": "741ff3e3-dc1a-45a6-84e5-2481b27131aa",
+        "label_id": "0142c57f-6211-4638-8c48-c215686871b8",
+        "version": "38",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=741ff3e3-dc1a-45a6-84e5-2481b27131aa"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/741ff3e3-dc1a-45a6-84e5-2481b27131aa.xml",
+        "checked_utc": "2026-12-25T14:48:00.604246+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=741ff3e3-dc1a-45a6-84e5-2481b27131aa",
+        "page_http_status": 200,
+        "title": "DailyMed - LYNPARZA- olaparib tablet, film coated",
+        "page_sha256": "625130731ae5c03e4d65143bd75a5c437c6ada2bde418de20d56bddb047e3505",
+        "page_set_id": "741ff3e3-dc1a-45a6-84e5-2481b27131aa",
+        "page_updated_date": "July 10, 2025",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "5L2I",
+      "drug": "Palbociclib",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22PALBOCICLIB%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 3,
+      "retrieved": 3,
+      "matched_labels": 3,
+      "source_sha256": "da585d092d39aa33f48b609d30e964351a380a257227c93e7a6e62c0c09ce771",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "PALBOCICLIB",
+        "generic_name": [
+          "PALBOCICLIB"
+        ],
+        "brand_name": [
+          "Ibrance"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA212436"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261130",
+        "set_id": "89a142d5-7e61-48bf-9e77-e2cd124c4792",
+        "label_id": "9cfcd82f-15fa-4281-b27f-44e37fd5b934",
+        "version": "12",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89a142d5-7e61-48bf-9e77-e2cd124c4792"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/89a142d5-7e61-48bf-9e77-e2cd124c4792.xml",
+        "checked_utc": "2026-12-25T14:48:01.654838+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89a142d5-7e61-48bf-9e77-e2cd124c4792",
+        "page_http_status": 200,
+        "title": "DailyMed - IBRANCE- palbociclib tablet, film coated",
+        "page_sha256": "aefc110bd2e0279e16d84bc57b9ff9b4bf1aa54b4d8cf56faf163d4b76eb5b57",
+        "page_set_id": "89a142d5-7e61-48bf-9e77-e2cd124c4792",
+        "page_updated_date": "November 30, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "1T69",
+      "drug": "Vorinostat",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22VORINOSTAT%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 1,
+      "retrieved": 1,
+      "matched_labels": 1,
+      "source_sha256": "b4209c847230ca8dfb7fe42b360d0ed059cd2e0358d2143bef011d3c74aea835",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "VORINOSTAT",
+        "generic_name": [
+          "VORINOSTAT"
+        ],
+        "brand_name": [
+          "ZOLINZA"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA021991"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20241112",
+        "set_id": "cd86ee78-2781-468b-930c-3c4677bcc092",
+        "label_id": "282bf53e-60bb-4241-95fe-be81e81a1eb9",
+        "version": "28",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd86ee78-2781-468b-930c-3c4677bcc092"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/cd86ee78-2781-468b-930c-3c4677bcc092.xml",
+        "checked_utc": "2026-12-25T14:48:02.026126+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd86ee78-2781-468b-930c-3c4677bcc092",
+        "page_http_status": 200,
+        "title": "DailyMed - ZOLINZA- vorinostat capsule",
+        "page_sha256": "97932ebd4804270a752b4061dc80829f786b66ef66dd2074cb6cb5542da2e72a",
+        "page_set_id": "cd86ee78-2781-468b-930c-3c4677bcc092",
+        "page_updated_date": "November 12, 2024",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "3ERT",
+      "drug": "4-Hydroxytamoxifen",
+      "status": "no_api_result",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%224-HYDROXYTAMOXIFEN%22&limit=5&sort=effective_time%3Adesc",
+      "matched_labels": 0,
+      "retrieved": 0
+    },
+    {
+      "pdb": "3CS9",
+      "drug": "Nilotinib",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22NILOTINIB%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 11,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "201be8caa43d8f849d95ab3bc535a417df4c8547c0416e5b4cc4ebfe44cb6e2e",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "NILOTINIB",
+        "generic_name": [
+          "NILOTINIB"
+        ],
+        "brand_name": [
+          "Nilotinib"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA203640"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261214",
+        "set_id": "8283672c-619f-fe60-3d25-040f95ac1440",
+        "label_id": "577d3d0a-a631-6401-76c8-45794a5c809c",
+        "version": "11",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8283672c-619f-fe60-3d25-040f95ac1440"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8283672c-619f-fe60-3d25-040f95ac1440.xml",
+        "checked_utc": "2026-12-25T14:48:02.230504+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8283672c-619f-fe60-3d25-040f95ac1440",
+        "page_http_status": 200,
+        "title": "DailyMed - NILOTINIB capsule",
+        "page_sha256": "5ce14a7a67fd8f9a027a71f7485fc32d44e1f49730659473fe11cf4399adea2f",
+        "page_set_id": "8283672c-619f-fe60-3d25-040f95ac1440",
+        "page_updated_date": "December 14, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "4EY7",
+      "drug": "Donepezil",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22DONEPEZIL%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 53,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "57d3d808eb2306471b3d77661361a6b6ef97b37ca7045e5cbcfdc7b8ba7ac608",
+      "selected": {
+        "status": "source substance name variant",
+        "substance": "DONEPEZIL HYDROCHLORIDE",
+        "generic_name": [
+          "DONEPEZIL HYDROCHLORIDE"
+        ],
+        "brand_name": [
+          "donepezil hydrochloride"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA200292"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261119",
+        "set_id": "41c095b6-acd9-4627-a813-bbca7ecafee5",
+        "label_id": "60a34709-a512-3a08-e063-6294a90a2100",
+        "version": "16",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41c095b6-acd9-4627-a813-bbca7ecafee5"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/41c095b6-acd9-4627-a813-bbca7ecafee5.xml",
+        "checked_utc": "2026-12-25T14:48:03.370492+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41c095b6-acd9-4627-a813-bbca7ecafee5",
+        "page_http_status": 200,
+        "title": "DailyMed - DONEPEZIL HYDROCHLORIDE tablet, film coated",
+        "page_sha256": "c5e6b6d8f6141415f80f60f648217bd8ea95f557d0ca6946d8aa9b2b4e802c1f",
+        "page_set_id": "41c095b6-acd9-4627-a813-bbca7ecafee5",
+        "page_updated_date": "November 19, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "2V5Z",
+      "drug": "Safinamide",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22SAFINAMIDE%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 1,
+      "retrieved": 1,
+      "matched_labels": 1,
+      "source_sha256": "2dbc20ad21ea40150c0e57d07cc04f6b5923aabf9da87d02eca2d2a0f9c85359",
+      "selected": {
+        "status": "source substance name variant",
+        "substance": "SAFINAMIDE MESYLATE",
+        "generic_name": [
+          "SAFINAMIDE MESYLATE"
+        ],
+        "brand_name": [
+          "Xadago"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA207145"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261005",
+        "set_id": "c4d65f28-983f-42b4-bb23-023ae0fe81b2",
+        "label_id": "5d1a8d01-8b05-c3b1-e063-6294a90a48ca",
+        "version": "22",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4d65f28-983f-42b4-bb23-023ae0fe81b2"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/c4d65f28-983f-42b4-bb23-023ae0fe81b2.xml",
+        "checked_utc": "2026-12-25T14:48:03.467502+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4d65f28-983f-42b4-bb23-023ae0fe81b2",
+        "page_http_status": 200,
+        "title": "DailyMed - XADAGO- safinamide mesylate tablet, film coated",
+        "page_sha256": "5813857b1a6d2383fb1751624447e3d1eaa70848ea09cff54a3345fcd2058ea7",
+        "page_set_id": "c4d65f28-983f-42b4-bb23-023ae0fe81b2",
+        "page_updated_date": "October 5, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "2V0Z",
+      "drug": "Aliskiren",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22ALISKIREN%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 3,
+      "retrieved": 3,
+      "matched_labels": 3,
+      "source_sha256": "a6b332923b4e50d7e838fd5f85ccd8388baa11d080a009abece86b3365b486e4",
+      "selected": {
+        "status": "source substance name variant",
+        "substance": "ALISKIREN HEMIFUMARATE",
+        "generic_name": [
+          "ALISKIREN HEMIFUMARATE"
+        ],
+        "brand_name": [
+          "Tekturna"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA021985"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20240307",
+        "set_id": "3dd61fa5-1620-4ebf-bbdb-ede29b92fce2",
+        "label_id": "130d24ec-4b3b-0978-e063-6394a90af0c8",
+        "version": "16",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3dd61fa5-1620-4ebf-bbdb-ede29b92fce2"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/3dd61fa5-1620-4ebf-bbdb-ede29b92fce2.xml",
+        "checked_utc": "2026-12-25T14:48:03.759195+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3dd61fa5-1620-4ebf-bbdb-ede29b92fce2",
+        "page_http_status": 200,
+        "title": "DailyMed - TEKTURNA- aliskiren hemifumarate tablet, film coated",
+        "page_sha256": "8cfb370231e751a3b9753501ddee6ade6e213a419615711cf782bbedac66862b",
+        "page_set_id": "3dd61fa5-1620-4ebf-bbdb-ede29b92fce2",
+        "page_updated_date": "March 7, 2024",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "1O86",
+      "drug": "Lisinopril",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22LISINOPRIL%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 230,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "727c5419ba54edc0ac8cc25392142478f073cb20af600aebe12028d0973d3af9",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "LISINOPRIL",
+        "generic_name": [
+          "LISINOPRIL"
+        ],
+        "brand_name": [
+          "LISINOPRIL"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA076180"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261208",
+        "set_id": "4aa518e1-d989-1fde-e054-00144ff88e88",
+        "label_id": "6224a610-cc5f-09e3-e063-6394a90a7ccf",
+        "version": "6",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aa518e1-d989-1fde-e054-00144ff88e88"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4aa518e1-d989-1fde-e054-00144ff88e88.xml",
+        "checked_utc": "2026-12-25T14:48:04.863193+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4aa518e1-d989-1fde-e054-00144ff88e88",
+        "page_http_status": 200,
+        "title": "DailyMed - LISINOPRIL tablet",
+        "page_sha256": "de0530d78eef7f59a9cd4e53ebef61af20862babb7b7af29336f7365862c05b5",
+        "page_set_id": "4aa518e1-d989-1fde-e054-00144ff88e88",
+        "page_updated_date": "December 8, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "1UZE",
+      "drug": "Enalaprilat",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22ENALAPRILAT%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 3,
+      "retrieved": 3,
+      "matched_labels": 3,
+      "source_sha256": "2cf99a511cfacfaa7fbe90f28403a038ed08c640af6fdb3e0ae66cfeb90a5de8",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "ENALAPRILAT",
+        "generic_name": [
+          "ENALAPRILAT"
+        ],
+        "brand_name": [
+          "Enalaprilat"
+        ],
+        "route": [
+          "INTRAVENOUS"
+        ],
+        "application_number": [
+          "ANDA075578"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20240607",
+        "set_id": "5d398da1-020c-ccb1-a775-ce8e0b29d621",
+        "label_id": "d20e2c0a-b04d-5e4a-a28b-442e0a77f3b6",
+        "version": "6",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": false,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5d398da1-020c-ccb1-a775-ce8e0b29d621"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5d398da1-020c-ccb1-a775-ce8e0b29d621.xml",
+        "checked_utc": "2026-12-25T14:48:04.868908+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5d398da1-020c-ccb1-a775-ce8e0b29d621",
+        "page_http_status": 200,
+        "title": "DailyMed - ENALAPRILAT injection",
+        "page_sha256": "f53c5e09bab646bf1906fef291be0825c5bf9aa14b6b5aab6bbd914e4d8854db",
+        "page_set_id": "5d398da1-020c-ccb1-a775-ce8e0b29d621",
+        "page_updated_date": "June 7, 2024",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "2P16",
+      "drug": "Apixaban",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22APIXABAN%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 11,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "02b489a7444e691e9be0f5fe3d0ec8c7eb11566a58632f8f524fce1760e6a649",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "APIXABAN",
+        "generic_name": [
+          "APIXABAN"
+        ],
+        "brand_name": [
+          "ELIQUIS"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA202155"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261204",
+        "set_id": "7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e",
+        "label_id": "61d0bc23-f513-dc19-e063-6394a90a96bd",
+        "version": "3",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e.xml",
+        "checked_utc": "2026-12-25T14:48:05.192979+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e",
+        "page_http_status": 200,
+        "title": "DailyMed - ELIQUIS- apixaban tablet, film coated",
+        "page_sha256": "3a3c3e1bb7c925a6ad3846a1cc33e7afadc3b0561632eb4e33ed433afff98bac",
+        "page_set_id": "7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e",
+        "page_updated_date": "December 4, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "2W26",
+      "drug": "Rivaroxaban",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22RIVAROXABAN%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 28,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "180cf58959e765dd143294b5e6cab95f0edc125bf35f507144689b215cb8fc77",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "RIVAROXABAN",
+        "generic_name": [
+          "RIVAROXABAN"
+        ],
+        "brand_name": [
+          "Xarelto"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA022406"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261204",
+        "set_id": "d0e105f6-28f3-45ee-83bd-7d458835242b",
+        "label_id": "a07793c4-2256-4d15-a946-bba81fe80278",
+        "version": "29",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0e105f6-28f3-45ee-83bd-7d458835242b"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d0e105f6-28f3-45ee-83bd-7d458835242b.xml",
+        "checked_utc": "2026-12-25T14:48:06.415843+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0e105f6-28f3-45ee-83bd-7d458835242b",
+        "page_http_status": 200,
+        "title": "DailyMed - XARELTO- rivaroxaban tablet, film coated",
+        "page_sha256": "e34c2a9e8a3d7d8044889a0cfbcffa1c932750217865de84c774bb54c92d05ed",
+        "page_set_id": "d0e105f6-28f3-45ee-83bd-7d458835242b",
+        "page_updated_date": "December 4, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "1UDT",
+      "drug": "Sildenafil",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22SILDENAFIL%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 174,
+      "retrieved": 5,
+      "matched_labels": 5,
+      "source_sha256": "bb8e87b263273dde978761e3a254f4eeac4c4a19ca681e332a71fd04ce1680cb",
+      "selected": {
+        "status": "source substance name variant",
+        "substance": "SILDENAFIL CITRATE",
+        "generic_name": [
+          "SILDENAFIL CITRATE"
+        ],
+        "brand_name": [
+          "SILDENAFIL CITRATE"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "ANDA209302"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261218",
+        "set_id": "5846bff2-6a93-46a7-a547-04459c590814",
+        "label_id": "e491ea54-fb86-4e91-ba67-bd11a54208e3",
+        "version": "2",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5846bff2-6a93-46a7-a547-04459c590814"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5846bff2-6a93-46a7-a547-04459c590814.xml",
+        "checked_utc": "2026-12-25T14:48:06.620008+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5846bff2-6a93-46a7-a547-04459c590814",
+        "page_http_status": 200,
+        "title": "DailyMed - SILDENAFIL CITRATE tablet",
+        "page_sha256": "b8b85529bd262f9500a0ccb0a7c6bb217b6ae458f0d15a6f7d4c1cbaec61198d",
+        "page_set_id": "5846bff2-6a93-46a7-a547-04459c590814",
+        "page_updated_date": "December 18, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    },
+    {
+      "pdb": "3DZY",
+      "drug": "Rosiglitazone",
+      "status": "no_api_result",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22ROSIGLITAZONE%22&limit=5&sort=effective_time%3Adesc",
+      "matched_labels": 0,
+      "retrieved": 0
+    },
+    {
+      "pdb": "7VSI",
+      "drug": "Empagliflozin",
+      "status": "matched_label",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.substance_name%3A%22EMPAGLIFLOZIN%22&limit=5&sort=effective_time%3Adesc",
+      "api_total": 13,
+      "retrieved": 5,
+      "matched_labels": 4,
+      "source_sha256": "2f8db252f749746b4de03e6f55e4f05e3d89b51d2525ec9a7b1e0ef06bfeafa4",
+      "selected": {
+        "status": "exact source substance name",
+        "substance": "EMPAGLIFLOZIN",
+        "generic_name": [
+          "EMPAGLIFLOZIN"
+        ],
+        "brand_name": [
+          "Jardiance"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "application_number": [
+          "NDA204629"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "effective_date": "20261201",
+        "set_id": "5777b8a8-ada6-4950-8548-43a1de11f075",
+        "label_id": "e5882784-0053-4a4b-b94e-02a5b7b1d34c",
+        "version": "14",
+        "sections_present": {
+          "indications_and_usage": true,
+          "mechanism_of_action": true,
+          "clinical_pharmacology": true,
+          "clinical_studies": true,
+          "description": true,
+          "contraindications": true
+        },
+        "label_source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5777b8a8-ada6-4950-8548-43a1de11f075"
+      },
+      "dailymed": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5777b8a8-ada6-4950-8548-43a1de11f075.xml",
+        "checked_utc": "2026-12-25T14:48:07.600210+00:00",
+        "status": "set_id_verified",
+        "error": "HTTP Error 406: Not Acceptable",
+        "label_page": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5777b8a8-ada6-4950-8548-43a1de11f075",
+        "page_http_status": 200,
+        "title": "DailyMed - JARDIANCE- empagliflozin tablet, film coated",
+        "page_sha256": "18589e53f51dde2db14007a49368880bbf2c0a42c762caca290acc419cabaee0",
+        "page_set_id": "5777b8a8-ada6-4950-8548-43a1de11f075",
+        "page_updated_date": "December 1, 2026",
+        "verification_method": "DailyMed label HTML title and document download/RSS set ID",
+        "version_relation": "not verified from HTML"
+      }
+    }
+  ]
+}

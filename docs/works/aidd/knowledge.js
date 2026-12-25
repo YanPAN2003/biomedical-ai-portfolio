@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),E=x=>String(x??"").replace(/[&<>"']/g,c=
 let lang=new URLSearchParams(location.search).get("lang")==="en"?"en":"zh",ready=false,nodes=new Map(),links=[],focus="target:ABL1",targetData,pubs,subgraph=null;
 const T=(z,e)=>lang==="en"?e:z,COLOR={drug:"#68e2d9",target:"#6dadee",disease:"#e9b979"},TYPE={drug:["实验复合物","Experimental complex"],target:["人类靶点","Human target"],disease:["疾病关联","Disease association"]};
 const name=n=>lang==="zh"&&n.zh?n.zh:n.name,typ=k=>T(...TYPE[k]);
-function language(v){lang=v;document.documentElement.lang=v==="en"?"en":"zh-Hans";document.querySelectorAll("[data-zh]").forEach(x=>x.textContent=x.dataset[v]);$("back").href="./?lang="+v;$("zh").setAttribute("aria-pressed",v==="zh");$("en").setAttribute("aria-pressed",v==="en");$("export").textContent=T("导出当前图谱 JSON","Export focused graph JSON");if(ready)render()}
+function language(v){lang=v;document.documentElement.lang=v==="en"?"en":"zh-Hans";document.querySelectorAll("[data-zh]").forEach(x=>x.textContent=x.dataset[v]);$("back").href="./?lang="+v;$("mechanism-entry").href="mechanism.html?lang="+v;$("zh").setAttribute("aria-pressed",v==="zh");$("en").setAttribute("aria-pressed",v==="en");$("export").textContent=T("导出当前图谱 JSON","Export focused graph JSON");if(ready)render()}
 $("zh").onclick=()=>language("zh");$("en").onclick=()=>language("en");language(lang);
 function metric(v,label){return '<div><b>'+E(v)+'</b><small>'+E(label)+'</small></div>'}
 function setFocus(id){if(!nodes.has(id))return;focus=id;render()}
