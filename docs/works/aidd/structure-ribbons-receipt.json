@@ -1,0 +1,288 @@
+{
+  "summary": {
+    "references": 25,
+    "exact_ca_matches": 9548,
+    "annotated_helix_sheet": 6237,
+    "ambiguous": 0,
+    "fallback_vectors": 0
+  },
+  "source_atlas_sha256": "cc1de6e583076764df2cd4c1637920c6690fb57fd4323396b74c0f251ff77e60",
+  "derived_asset_sha256": "a048b18e3adac08cadb97b06def1e5846bb5298e49b2090c06ec5ee37731fd33",
+  "cases": {
+    "3HS4": {
+      "pdb_sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb",
+      "ca": 257,
+      "counts": {
+        "H": 50,
+        "E": 74,
+        "C": 133,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "1IEP": {
+      "pdb_sha256": "577386b4b8bc58a570facba0c8a843386842caef5ed7b60106c685d0f68d4218",
+      "ca": 274,
+      "counts": {
+        "H": 133,
+        "E": 41,
+        "C": 100,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "1X70": {
+      "pdb_sha256": "75863a40d896662e3f7f23690f3c72bbd49e26114de5127f85fdb74041c9ce99",
+      "ca": 728,
+      "counts": {
+        "H": 165,
+        "E": 265,
+        "C": 298,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "1HWK": {
+      "pdb_sha256": "1bb6fca0b4aa0e94016bfdcb89250e15e63d083948133e5f5933eaa1294a7eb2",
+      "ca": 801,
+      "counts": {
+        "H": 407,
+        "E": 186,
+        "C": 208,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "1U72": {
+      "pdb_sha256": "3a03a8a1aaadfdc54b0e1e88b537c2c048c04c744c574f36dab6a677f5fa237c",
+      "ca": 186,
+      "counts": {
+        "H": 49,
+        "E": 60,
+        "C": 77,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "3LN1": {
+      "pdb_sha256": "0276c4466dd9b4d0a23439c7432f789ec8e4d983d7cc7a50cfaaf1c35fa05262",
+      "ca": 552,
+      "counts": {
+        "H": 320,
+        "E": 28,
+        "C": 204,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "1M17": {
+      "pdb_sha256": "5b020cd186307d657de80611793554b074f6936a3443d33f81d9b1a58004962e",
+      "ca": 312,
+      "counts": {
+        "H": 139,
+        "E": 51,
+        "C": 122,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "2ITY": {
+      "pdb_sha256": "c49febda8422da4d8d072f1c45614abd1a6a64c1ad9420e6dc550babfdab9e6d",
+      "ca": 300,
+      "counts": {
+        "H": 139,
+        "E": 40,
+        "C": 121,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "2XP2": {
+      "pdb_sha256": "ae10f08162b356ba9006a8ac2c8e707ad144f73aa5e7b17a4a4c75ef4ed07185",
+      "ca": 285,
+      "counts": {
+        "H": 150,
+        "E": 38,
+        "C": 97,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "3OG7": {
+      "pdb_sha256": "d973c0e5bbf0aa47c7bf42e9e283c8a9901b5e35c595bb089335e73ea4883b0e",
+      "ca": 247,
+      "counts": {
+        "H": 109,
+        "E": 43,
+        "C": 95,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "5DS3": {
+      "pdb_sha256": "92493a3a4e981f51b99fcadcee60ee0954e798f0cd1b60899824a08e88cf6725",
+      "ca": 243,
+      "counts": {
+        "H": 74,
+        "E": 78,
+        "C": 91,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "5L2I": {
+      "pdb_sha256": "f4da5bbe68ec20df0872c37e6199db6d10d1da0f46c18ce8d552107a34359b84",
+      "ca": 260,
+      "counts": {
+        "H": 114,
+        "E": 40,
+        "C": 106,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "1T69": {
+      "pdb_sha256": "91e588c99e1998d347cc6e7f410703759274b8dc9bd8e6198bb5b346d0855fbe",
+      "ca": 358,
+      "counts": {
+        "H": 171,
+        "E": 39,
+        "C": 148,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "3ERT": {
+      "pdb_sha256": "9810b43b6956ef1d85d0e3760a1c24189d58f0ea956820927549b56e7f44b5f3",
+      "ca": 246,
+      "counts": {
+        "H": 166,
+        "E": 9,
+        "C": 71,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "3CS9": {
+      "pdb_sha256": "5399cbff39b3a78b6f957b606d50d5030aa35b7230b2e4896429c60dc87d390d",
+      "ca": 264,
+      "counts": {
+        "H": 139,
+        "E": 43,
+        "C": 82,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "4EY7": {
+      "pdb_sha256": "6bca2109d7b512a576458c3261e597bb5159e8fb43162c5b6c88df71f9fcdbd2",
+      "ca": 530,
+      "counts": {
+        "H": 242,
+        "E": 84,
+        "C": 204,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "2V5Z": {
+      "pdb_sha256": "c1d6b36bd06b4f761d96060108be9edef6adbdbd92aa7c2109587ed5b569a9d8",
+      "ca": 499,
+      "counts": {
+        "H": 232,
+        "E": 90,
+        "C": 177,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "2V0Z": {
+      "pdb_sha256": "c99cab49ef204b3e30d7d0a82d3dca782eb59d60db4b80c442446d67161a535a",
+      "ca": 338,
+      "counts": {
+        "H": 69,
+        "E": 106,
+        "C": 163,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "1O86": {
+      "pdb_sha256": "e9463b24b3389f7072b7b8b70feff64aadfa4600ad266a6f0d8fdfc4d835e573",
+      "ca": 574,
+      "counts": {
+        "H": 421,
+        "E": 24,
+        "C": 129,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "1UZE": {
+      "pdb_sha256": "615e8d1f11a925a335d8199c5e6f8b0a9ab5ec5ec6a22baa7d2db65c5a08c713",
+      "ca": 574,
+      "counts": {
+        "H": 417,
+        "E": 18,
+        "C": 139,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "2P16": {
+      "pdb_sha256": "00ee06bbd8635d732edc7a5acd3ba255d8489976a8a382fd51cf295cdb229905",
+      "ca": 234,
+      "counts": {
+        "H": 34,
+        "E": 74,
+        "C": 126,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "2W26": {
+      "pdb_sha256": "84bbe1aaedf6c060d17141aeee3071af38c62fb8165318d24c7c243e3b50aa91",
+      "ca": 233,
+      "counts": {
+        "H": 33,
+        "E": 76,
+        "C": 124,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "1UDT": {
+      "pdb_sha256": "485a11608fd609ebb380c43a9433730997fdc5808258ba6c9e614d8a60730dc9",
+      "ca": 313,
+      "counts": {
+        "H": 246,
+        "E": 0,
+        "C": 67,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "3DZY": {
+      "pdb_sha256": "68ab810c44bbcbd89d9040b6470d6e1c891946597f8ab6820d67f090d369dadf",
+      "ca": 354,
+      "counts": {
+        "H": 223,
+        "E": 11,
+        "C": 120,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    },
+    "7VSI": {
+      "pdb_sha256": "4cbf2c35a35db6047675dd79e3a5f8e66f4884b34b0b4fee96c290e640279868",
+      "ca": 586,
+      "counts": {
+        "H": 477,
+        "E": 0,
+        "C": 109,
+        "ambiguous": 0,
+        "missingVector": 0
+      }
+    }
+  }
+}

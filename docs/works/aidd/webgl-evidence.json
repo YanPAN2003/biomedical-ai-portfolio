@@ -1,0 +1,216 @@
+{
+  "source": "https://registry.npmjs.org/3dmol/-/3dmol-2.5.5.tgz",
+  "version": "2.5.5",
+  "npm_integrity": "sha512-kqNHouGqq3YfW58174tdERvm0XYTmP0tavQKOqIw1ouc2OJ7epkXEFrtEkVXV0clBZT2Ze2xHRC/qxX0u0qCdw==",
+  "license": "BSD-3-Clause (bundled LICENSE)",
+  "vendor_sha256": {
+    "3Dmol-min.js": "f7cc78921ae72e7623e89cdd111434f58c2efddd2ffda1cd212644b406fb8016",
+    "3Dmol-min.js.LICENSE.txt": "ae3bfc688d0c9687b76e0ecc7fece0b393bcb4acf2aee09e19dda697eaa10b16",
+    "LICENSE": "4c6eaaed856f3f28a3b1a98e74f4a8a71618de7d51ea4155c29f6f793bcef861",
+    "package.json": "2f63f83a80edf5bd6a5564653a531365de38150c94dfb2e270486ebed0970746"
+  },
+  "sources": {
+    "3HS4": {
+      "pdb_source": "https://www.rcsb.org/structure/3HS4",
+      "pdb_sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb",
+      "gzip_sha256": "bb0762abd71d2ebdb4ca468136fed7981143b9c2a593bc83cc80b01445372551",
+      "raw_bytes": 436185,
+      "gzip_bytes": 105489,
+      "ca": 257
+    },
+    "1IEP": {
+      "pdb_source": "https://www.rcsb.org/structure/1IEP",
+      "pdb_sha256": "577386b4b8bc58a570facba0c8a843386842caef5ed7b60106c685d0f68d4218",
+      "gzip_sha256": "b2353d3ec7b0a779ebd231f5976de189ebddcf7a799b5810006fe9a09fab0f56",
+      "raw_bytes": 434565,
+      "gzip_bytes": 103121,
+      "ca": 274
+    },
+    "1X70": {
+      "pdb_source": "https://www.rcsb.org/structure/1X70",
+      "pdb_sha256": "75863a40d896662e3f7f23690f3c72bbd49e26114de5127f85fdb74041c9ce99",
+      "gzip_sha256": "9ee0f038ccbb13b3f559a5605be6ce9a5d1a91fe3bd62fad759ef73d31f165bb",
+      "raw_bytes": 1184382,
+      "gzip_bytes": 278424,
+      "ca": 728
+    },
+    "1HWK": {
+      "pdb_source": "https://www.rcsb.org/structure/1HWK",
+      "pdb_sha256": "1bb6fca0b4aa0e94016bfdcb89250e15e63d083948133e5f5933eaa1294a7eb2",
+      "gzip_sha256": "9d984bd87b22070c4b136b45123df6951c07d41df3a1d8e26e5d86099824604e",
+      "raw_bytes": 1104759,
+      "gzip_bytes": 257104,
+      "ca": 801
+    },
+    "1U72": {
+      "pdb_source": "https://www.rcsb.org/structure/1U72",
+      "pdb_sha256": "3a03a8a1aaadfdc54b0e1e88b537c2c048c04c744c574f36dab6a677f5fa237c",
+      "gzip_sha256": "eba422bae4471d021f82e35af4c3fd20bfa3c9cf84a874f7fd687fdcf9223940",
+      "raw_bytes": 172368,
+      "gzip_bytes": 39067,
+      "ca": 186
+    },
+    "3LN1": {
+      "pdb_source": "https://www.rcsb.org/structure/3LN1",
+      "pdb_sha256": "0276c4466dd9b4d0a23439c7432f789ec8e4d983d7cc7a50cfaaf1c35fa05262",
+      "gzip_sha256": "227b5ce4f0bf5ebc9bcd79af8148236a77f898dfc204bcf9398feb875019dbdb",
+      "raw_bytes": 1651266,
+      "gzip_bytes": 382858,
+      "ca": 552
+    },
+    "1M17": {
+      "pdb_source": "https://www.rcsb.org/structure/1M17",
+      "pdb_sha256": "5b020cd186307d657de80611793554b074f6936a3443d33f81d9b1a58004962e",
+      "gzip_sha256": "74247e77c456f5cf59b60dd2fae9159d3ab60ecaf845e22afdea0d23e51e6b62",
+      "raw_bytes": 252720,
+      "gzip_bytes": 59743,
+      "ca": 312
+    },
+    "2ITY": {
+      "pdb_source": "https://www.rcsb.org/structure/2ITY",
+      "pdb_sha256": "c49febda8422da4d8d072f1c45614abd1a6a64c1ad9420e6dc550babfdab9e6d",
+      "gzip_sha256": "7b6aa5e3e3ec8ed8a8f393a31340bcc315ce1a0788f8afeec55233785351b80d",
+      "raw_bytes": 250452,
+      "gzip_bytes": 57374,
+      "ca": 300
+    },
+    "2XP2": {
+      "pdb_source": "https://www.rcsb.org/structure/2XP2",
+      "pdb_sha256": "ae10f08162b356ba9006a8ac2c8e707ad144f73aa5e7b17a4a4c75ef4ed07185",
+      "gzip_sha256": "87d5973f08147f5bb2090497dfcd2aeb9090aa8fac871297c846214882e978ce",
+      "raw_bytes": 237573,
+      "gzip_bytes": 56582,
+      "ca": 285
+    },
+    "3OG7": {
+      "pdb_source": "https://www.rcsb.org/structure/3OG7",
+      "pdb_sha256": "d973c0e5bbf0aa47c7bf42e9e283c8a9901b5e35c595bb089335e73ea4883b0e",
+      "gzip_sha256": "5ababad2880cc889e8bee1a9a23791a90767a9505411d07d570f808f3ebab6cb",
+      "raw_bytes": 709560,
+      "gzip_bytes": 178665,
+      "ca": 247
+    },
+    "5DS3": {
+      "pdb_source": "https://www.rcsb.org/structure/5DS3",
+      "pdb_sha256": "92493a3a4e981f51b99fcadcee60ee0954e798f0cd1b60899824a08e88cf6725",
+      "gzip_sha256": "8d6d9f0b42b67acf4b9e8264ca6190bab9b0ed0cc73b098232c22813c1a10e31",
+      "raw_bytes": 367578,
+      "gzip_bytes": 90913,
+      "ca": 243
+    },
+    "5L2I": {
+      "pdb_source": "https://www.rcsb.org/structure/5L2I",
+      "pdb_sha256": "f4da5bbe68ec20df0872c37e6199db6d10d1da0f46c18ce8d552107a34359b84",
+      "gzip_sha256": "0f10528bb97b9b20ec65285e681fcd09ce171ad24a941893bea332c5567cf285",
+      "raw_bytes": 214002,
+      "gzip_bytes": 50577,
+      "ca": 260
+    },
+    "1T69": {
+      "pdb_source": "https://www.rcsb.org/structure/1T69",
+      "pdb_sha256": "91e588c99e1998d347cc6e7f410703759274b8dc9bd8e6198bb5b346d0855fbe",
+      "gzip_sha256": "46af3eebda827765ae381f1755a48142b51766c1794689c6c527903e5aa6b334",
+      "raw_bytes": 266490,
+      "gzip_bytes": 62042,
+      "ca": 358
+    },
+    "3ERT": {
+      "pdb_source": "https://www.rcsb.org/structure/3ERT",
+      "pdb_sha256": "9810b43b6956ef1d85d0e3760a1c24189d58f0ea956820927549b56e7f44b5f3",
+      "gzip_sha256": "0c41e3b408fb591f5cb2dde56bba9c50d234cd1e670e3967c53dd66f489a53b7",
+      "raw_bytes": 202986,
+      "gzip_bytes": 47980,
+      "ca": 246
+    },
+    "3CS9": {
+      "pdb_source": "https://www.rcsb.org/structure/3CS9",
+      "pdb_sha256": "5399cbff39b3a78b6f957b606d50d5030aa35b7230b2e4896429c60dc87d390d",
+      "gzip_sha256": "045cfc7263b094f8f682eae812a7b9abc78ff1c917933f8b46255bbdf434c2e1",
+      "raw_bytes": 780354,
+      "gzip_bytes": 183858,
+      "ca": 264
+    },
+    "4EY7": {
+      "pdb_source": "https://www.rcsb.org/structure/4EY7",
+      "pdb_sha256": "6bca2109d7b512a576458c3261e597bb5159e8fb43162c5b6c88df71f9fcdbd2",
+      "gzip_sha256": "365f73dad5c9fe27f3ea88b610d7dea5eca96dc772b014b21a77f9a0338af37e",
+      "raw_bytes": 794610,
+      "gzip_bytes": 190812,
+      "ca": 530
+    },
+    "2V5Z": {
+      "pdb_source": "https://www.rcsb.org/structure/2V5Z",
+      "pdb_sha256": "c1d6b36bd06b4f761d96060108be9edef6adbdbd92aa7c2109587ed5b569a9d8",
+      "gzip_sha256": "91e89d996852304bc1903f3eafd63a8e11c3f17b30e866c2ddf3b284a53f434c",
+      "raw_bytes": 776952,
+      "gzip_bytes": 183411,
+      "ca": 499
+    },
+    "2V0Z": {
+      "pdb_source": "https://www.rcsb.org/structure/2V0Z",
+      "pdb_sha256": "c99cab49ef204b3e30d7d0a82d3dca782eb59d60db4b80c442446d67161a535a",
+      "gzip_sha256": "8859a55c72e61f47a34cf96e15e79c0fa273ff84738d809e9c41a4303e6176ed",
+      "raw_bytes": 542295,
+      "gzip_bytes": 128823,
+      "ca": 338
+    },
+    "1O86": {
+      "pdb_source": "https://www.rcsb.org/structure/1O86",
+      "pdb_sha256": "e9463b24b3389f7072b7b8b70feff64aadfa4600ad266a6f0d8fdfc4d835e573",
+      "gzip_sha256": "01eace68c463466ef9a60ba38cb5d6dd58f952e51ae6a3c5657277514052d918",
+      "raw_bytes": 471501,
+      "gzip_bytes": 111285,
+      "ca": 574
+    },
+    "1UZE": {
+      "pdb_source": "https://www.rcsb.org/structure/1UZE",
+      "pdb_sha256": "615e8d1f11a925a335d8199c5e6f8b0a9ab5ec5ec6a22baa7d2db65c5a08c713",
+      "gzip_sha256": "49fc60b27338e42ac3523d72cd33413d70e7d131c821b3045e5dede029eb6bd3",
+      "raw_bytes": 461781,
+      "gzip_bytes": 108883,
+      "ca": 574
+    },
+    "2P16": {
+      "pdb_source": "https://www.rcsb.org/structure/2P16",
+      "pdb_sha256": "00ee06bbd8635d732edc7a5acd3ba255d8489976a8a382fd51cf295cdb229905",
+      "gzip_sha256": "ccd262b6a26d6de12021393868717ba78b331ce45aa8f5a5c556705eff7058f8",
+      "raw_bytes": 231984,
+      "gzip_bytes": 55213,
+      "ca": 234
+    },
+    "2W26": {
+      "pdb_source": "https://www.rcsb.org/structure/2W26",
+      "pdb_sha256": "84bbe1aaedf6c060d17141aeee3071af38c62fb8165318d24c7c243e3b50aa91",
+      "gzip_sha256": "5c1a8c974c71ac164efd0afd43b14ab0fdfa7e704009d9223bec4e4822652496",
+      "raw_bytes": 246645,
+      "gzip_bytes": 56002,
+      "ca": 233
+    },
+    "1UDT": {
+      "pdb_source": "https://www.rcsb.org/structure/1UDT",
+      "pdb_sha256": "485a11608fd609ebb380c43a9433730997fdc5808258ba6c9e614d8a60730dc9",
+      "gzip_sha256": "d14708cb94265d81a49f07c954bcf0399dd110d047c6ae05ed00f7dff0d9c12a",
+      "raw_bytes": 254016,
+      "gzip_bytes": 60465,
+      "ca": 313
+    },
+    "3DZY": {
+      "pdb_source": "https://www.rcsb.org/structure/3DZY",
+      "pdb_sha256": "68ab810c44bbcbd89d9040b6470d6e1c891946597f8ab6820d67f090d369dadf",
+      "gzip_sha256": "446e0a035a1b1e71d4e0e4800ccc6a08e470829a40fa8a013ee90e668f8d4686",
+      "raw_bytes": 589032,
+      "gzip_bytes": 127046,
+      "ca": 354
+    },
+    "7VSI": {
+      "pdb_source": "https://www.rcsb.org/structure/7VSI",
+      "pdb_sha256": "4cbf2c35a35db6047675dd79e3a5f8e66f4884b34b0b4fee96c290e640279868",
+      "gzip_sha256": "ffaee374634eac89496ef6a08a7d8be88a79dfb2392352a0cef2e11abb5af0d6",
+      "raw_bytes": 426465,
+      "gzip_bytes": 101649,
+      "ca": 586
+    }
+  },
+  "public_archive_count": 25,
+  "compressed_bytes": 3077386
+}
