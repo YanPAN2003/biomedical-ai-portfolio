@@ -4,6 +4,7 @@
 (()=> {
 const schema="atlas-workbook-audit-v1", canonVersion="sorted-json-utf8-v1";
 const STATIONS={
+ "reference-dossier-workflow":{label:["跨工作站参考任务","Reference dossier workflow"],assets:["atlas.json","atlas-provenance.json","identity-evidence.json","reference_dossiers.json","graph-data.json","structure-publications.json","target_evidence.json","mechanism-labels.json","paired-model-qualification.json","workflow-core.js"]},
  "drug-target-structure":{label:["结构工作台","Structure workspace"],assets:["atlas.json","scene.json","target-library.csv"]},
  "physical-validity-audit":{label:["构象物理核验","Physical validity"],assets:["posebusters-audit.json","docking.json"]},
  "reference-comparison":{label:["参考药物比较","Reference comparison"],assets:["compare-data.json","reference_dossiers.json"]},
