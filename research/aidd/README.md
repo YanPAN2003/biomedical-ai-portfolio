@@ -111,3 +111,8 @@ Seven reviewed proteins with six curated, benign reference functions: fluorescen
 ### ATLAS 2.4 · Live molecular property inference
 
 RDKit.js 2026.9.3 WebAssembly (BSD-3-Clause; npm SHA512 receipt) computes 10 descriptors directly from browser SMILES input. The standardized ridge model uses public ESOL records: 622 train, 392 calibration, 103 scaffold-disjoint test, MAE 0.930 log mol/L, nominal 90% half-width 1.615, observed test coverage 88.35%. Browser validation reruns all test features against Python fit outputs. The separate 640-dimensional ChemFMv2 head reuses the exact fused coefficients from the existing ONNX implementation, with 103 independent examples and numerical parity within 1e-4. New input is evaluated client-side without upload; the embedding path requires compatible precomputed features. No biological activity or therapeutic efficacy claim.
+
+
+### Nine live property heads
+
+The exact same pinned RDKit.js runtime computes ten descriptors for 16,024 unique public molecules and 21,248 canonical measured records across nine tasks. Each ridge head is fitted separately on scaffold-disjoint training sets, calibrated with separate scaffold groups, and evaluated against held-out measurements. The live application computes all nine outputs from a new SMILES and displays source units, calibrated nominal intervals, held-out coverage, and flags predictions outside obvious valid ranges. No clipping hides weak extrapolation; no activity or efficacy predictions.
