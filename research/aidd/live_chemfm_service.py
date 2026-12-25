@@ -13,7 +13,7 @@ MODEL=pathlib.Path(os.getenv('ATLAS_CHEMFM_DIR',BASE/'model'))
 HEAD=pathlib.Path(os.getenv('ATLAS_ESOL_HEAD',str(BASE/'service-data'/'esol-head.onnx' if (BASE/'service-data'/'esol-head.onnx').exists() else BASE.parents[1]/'docs'/'works'/'aidd'/'esol-head.onnx')))
 DEVICE=os.getenv('ATLAS_DEVICE','cuda' if torch.cuda.is_available() else 'cpu')
 if DEVICE not in ('cpu','cuda'):raise ValueError('ATLAS_DEVICE must be cpu or cuda')
-LOCK=threading.RLock();ENGINE=None;SESSION=None
+NINE=pathlib.Path(os.getenv('ATLAS_CHEMFM_HEADS',str(BASE/'output'/'chemfm-nine-heads.json' if (BASE/'output'/'chemfm-nine-heads.json').exists() else BASE.parents[1]/'docs'/'works'/'aidd'/'chemfm-nine-heads.json')));LOCK=threading.RLock();ENGINE=None;SESSION=None
 def load():
  global ENGINE,SESSION
  with LOCK:
@@ -57,7 +57,12 @@ def predict(req:Request):
    emb=(h*mask).sum(1)/mask.sum(1).clamp(min=1);vec=emb.float().cpu().numpy()
    if vec.shape!=(1,640) or not np.isfinite(vec).all():raise RuntimeError('Unexpected embedding shape')
    y=float(sess.run(None,{'features':vec.astype(np.float32)})[0].ravel()[0])
-  return {'canonical_smiles':canonical,'embedding_dimension':int(vec.shape[1]),'prediction':y,'unit':'log mol/L','model':'ChemFMv2-20M frozen encoder + validated ESOL ridge ONNX head','device':DEVICE,'elapsed_seconds':round(time.perf_counter()-t,4),'head_sha256':hashlib.sha256(HEAD.read_bytes()).hexdigest(),'embedding':vec[0].tolist()}
+  nine=[]
+  if NINE.exists():
+   heads=json.loads(NINE.read_text(encoding='utf8'))['heads']
+   for key,v in heads.items():
+    pred=float(vec[0].astype(np.float64)@np.asarray(v['weights'],dtype=np.float64)+v['bias']);nine.append({'assay':key,'prediction':pred,'unit':v['unit'],'nominal90':[pred-v['q90'],pred+v['q90']],'heldout_coverage':v['coverage'],'heldout_n':v['holdout_n']})
+  return {'nine_properties':nine,'canonical_smiles':canonical,'embedding_dimension':int(vec.shape[1]),'prediction':y,'unit':'log mol/L','model':'ChemFMv2-20M frozen encoder + validated ESOL ridge ONNX head','device':DEVICE,'elapsed_seconds':round(time.perf_counter()-t,4),'head_sha256':hashlib.sha256(HEAD.read_bytes()).hexdigest(),'embedding':vec[0].tolist()}
  except HTTPException:raise
  except Exception as e:raise HTTPException(500,'Local model initialization or inference failed: '+type(e).__name__)
 if __name__=='__main__':

@@ -1,35 +1,339 @@
 {
   "cases": [
     {
+      "nine_properties": [
+        {
+          "assay": "ESOL",
+          "prediction": 0.7171393656120308,
+          "unit": "log mol/L",
+          "nominal90": [
+            -1.241905319751739,
+            2.6761840509758006
+          ],
+          "heldout_coverage": 0.9190751445086706,
+          "heldout_n": 173
+        },
+        {
+          "assay": "FreeSolv",
+          "prediction": -5.972879420624876,
+          "unit": "kcal/mol",
+          "nominal90": [
+            -15.100412532197142,
+            3.1546536909473897
+          ],
+          "heldout_coverage": 0.9789473684210527,
+          "heldout_n": 95
+        },
+        {
+          "assay": "Lipophilicity",
+          "prediction": 1.718502299879626,
+          "unit": "logD",
+          "nominal90": [
+            0.08802830943925732,
+            3.3489762903199947
+          ],
+          "heldout_coverage": 0.9116564417177914,
+          "heldout_n": 815
+        },
+        {
+          "assay": "Caco2",
+          "prediction": -4.239096720462888,
+          "unit": "log10(cm/s)",
+          "nominal90": [
+            -5.358468168015379,
+            -3.119725272910398
+          ],
+          "heldout_coverage": 0.9171597633136095,
+          "heldout_n": 169
+        },
+        {
+          "assay": "AqSolDB",
+          "prediction": 0.12475222441686817,
+          "unit": "log mol/L",
+          "nominal90": [
+            -2.3867455497072774,
+            2.6362499985410137
+          ],
+          "heldout_coverage": 0.8946406820950061,
+          "heldout_n": 1642
+        },
+        {
+          "assay": "PPBR",
+          "prediction": 9.500043867589667,
+          "unit": "% bound",
+          "nominal90": [
+            -17.09730323934393,
+            36.097390974523265
+          ],
+          "heldout_coverage": 0.879746835443038,
+          "heldout_n": 316
+        },
+        {
+          "assay": "Microsome clearance",
+          "prediction": 8.850076997972245,
+          "unit": "\u00b5L/min/mg",
+          "nominal90": [
+            -82.05298391511369,
+            99.75313791105819
+          ],
+          "heldout_coverage": 0.9205607476635514,
+          "heldout_n": 214
+        },
+        {
+          "assay": "Hepatocyte clearance",
+          "prediction": 128.1423123385839,
+          "unit": "\u00b5L/min/10^6 cells",
+          "nominal90": [
+            38.963601401083906,
+            217.3210232760839
+          ],
+          "heldout_coverage": 0.9132653061224489,
+          "heldout_n": 196
+        },
+        {
+          "assay": "Half-life",
+          "prediction": 74.35663319806139,
+          "unit": "hours",
+          "nominal90": [
+            -51.84416483660658,
+            200.55743123272936
+          ],
+          "heldout_coverage": 0.8907563025210085,
+          "heldout_n": 119
+        }
+      ],
       "canonical_smiles": "CCO",
       "embedding_dimension": 640,
       "prediction": -2.9309163093566895,
       "unit": "log mol/L",
       "model": "ChemFMv2-20M frozen encoder + validated ESOL ridge ONNX head",
       "device": "cpu",
-      "elapsed_seconds": 1.8513,
+      "elapsed_seconds": 1.845,
       "head_sha256": "2ff0a544b88362a856db5118f8460f8ed236405bf2ca9acb20bbe04221aabb36"
     },
     {
+      "nine_properties": [
+        {
+          "assay": "ESOL",
+          "prediction": -3.476290007388886,
+          "unit": "log mol/L",
+          "nominal90": [
+            -5.435334692752656,
+            -1.5172453220251163
+          ],
+          "heldout_coverage": 0.9190751445086706,
+          "heldout_n": 173
+        },
+        {
+          "assay": "FreeSolv",
+          "prediction": 1.757800951709081,
+          "unit": "kcal/mol",
+          "nominal90": [
+            -7.369732159863185,
+            10.885334063281347
+          ],
+          "heldout_coverage": 0.9789473684210527,
+          "heldout_n": 95
+        },
+        {
+          "assay": "Lipophilicity",
+          "prediction": 0.9797502595664169,
+          "unit": "logD",
+          "nominal90": [
+            -0.6507237308739517,
+            2.6102242500067856
+          ],
+          "heldout_coverage": 0.9116564417177914,
+          "heldout_n": 815
+        },
+        {
+          "assay": "Caco2",
+          "prediction": -3.9167700098156457,
+          "unit": "log10(cm/s)",
+          "nominal90": [
+            -5.036141457368136,
+            -2.7973985622631554
+          ],
+          "heldout_coverage": 0.9171597633136095,
+          "heldout_n": 169
+        },
+        {
+          "assay": "AqSolDB",
+          "prediction": -3.0387473321842724,
+          "unit": "log mol/L",
+          "nominal90": [
+            -5.550245106308418,
+            -0.5272495580601269
+          ],
+          "heldout_coverage": 0.8946406820950061,
+          "heldout_n": 1642
+        },
+        {
+          "assay": "PPBR",
+          "prediction": 106.08844376849689,
+          "unit": "% bound",
+          "nominal90": [
+            79.49109666156329,
+            132.68579087543048
+          ],
+          "heldout_coverage": 0.879746835443038,
+          "heldout_n": 316
+        },
+        {
+          "assay": "Microsome clearance",
+          "prediction": 85.18514230450401,
+          "unit": "\u00b5L/min/mg",
+          "nominal90": [
+            -5.717918608581925,
+            176.08820321758995
+          ],
+          "heldout_coverage": 0.9205607476635514,
+          "heldout_n": 214
+        },
+        {
+          "assay": "Hepatocyte clearance",
+          "prediction": 184.85917492383658,
+          "unit": "\u00b5L/min/10^6 cells",
+          "nominal90": [
+            95.68046398633658,
+            274.0378858613366
+          ],
+          "heldout_coverage": 0.9132653061224489,
+          "heldout_n": 196
+        },
+        {
+          "assay": "Half-life",
+          "prediction": -65.00659933740155,
+          "unit": "hours",
+          "nominal90": [
+            -191.20739737206952,
+            61.194198697266415
+          ],
+          "heldout_coverage": 0.8907563025210085,
+          "heldout_n": 119
+        }
+      ],
       "canonical_smiles": "CC(=O)Oc1ccccc1C(=O)O",
       "embedding_dimension": 640,
       "prediction": -1.9833406209945679,
       "unit": "log mol/L",
       "model": "ChemFMv2-20M frozen encoder + validated ESOL ridge ONNX head",
       "device": "cpu",
-      "elapsed_seconds": 0.0104,
+      "elapsed_seconds": 0.0285,
       "head_sha256": "2ff0a544b88362a856db5118f8460f8ed236405bf2ca9acb20bbe04221aabb36"
     },
     {
+      "nine_properties": [
+        {
+          "assay": "ESOL",
+          "prediction": -1.2645120614102896,
+          "unit": "log mol/L",
+          "nominal90": [
+            -3.2235567467740593,
+            0.6945326239534801
+          ],
+          "heldout_coverage": 0.9190751445086706,
+          "heldout_n": 173
+        },
+        {
+          "assay": "FreeSolv",
+          "prediction": -7.840338789505824,
+          "unit": "kcal/mol",
+          "nominal90": [
+            -16.96787190107809,
+            1.2871943220664415
+          ],
+          "heldout_coverage": 0.9789473684210527,
+          "heldout_n": 95
+        },
+        {
+          "assay": "Lipophilicity",
+          "prediction": 1.2508907319860612,
+          "unit": "logD",
+          "nominal90": [
+            -0.3795832584543075,
+            2.88136472242643
+          ],
+          "heldout_coverage": 0.9116564417177914,
+          "heldout_n": 815
+        },
+        {
+          "assay": "Caco2",
+          "prediction": -5.0116546739076,
+          "unit": "log10(cm/s)",
+          "nominal90": [
+            -6.13102612146009,
+            -3.8922832263551097
+          ],
+          "heldout_coverage": 0.9171597633136095,
+          "heldout_n": 169
+        },
+        {
+          "assay": "AqSolDB",
+          "prediction": -1.7630451512922392,
+          "unit": "log mol/L",
+          "nominal90": [
+            -4.274542925416385,
+            0.7484526228319064
+          ],
+          "heldout_coverage": 0.8946406820950061,
+          "heldout_n": 1642
+        },
+        {
+          "assay": "PPBR",
+          "prediction": 76.55622833679865,
+          "unit": "% bound",
+          "nominal90": [
+            49.95888122986506,
+            103.15357544373225
+          ],
+          "heldout_coverage": 0.879746835443038,
+          "heldout_n": 316
+        },
+        {
+          "assay": "Microsome clearance",
+          "prediction": 5.60012286654532,
+          "unit": "\u00b5L/min/mg",
+          "nominal90": [
+            -85.30293804654062,
+            96.50318377963126
+          ],
+          "heldout_coverage": 0.9205607476635514,
+          "heldout_n": 214
+        },
+        {
+          "assay": "Hepatocyte clearance",
+          "prediction": 44.5168187319904,
+          "unit": "\u00b5L/min/10^6 cells",
+          "nominal90": [
+            -44.6618922055096,
+            133.69552966949038
+          ],
+          "heldout_coverage": 0.9132653061224489,
+          "heldout_n": 196
+        },
+        {
+          "assay": "Half-life",
+          "prediction": 131.67280809653778,
+          "unit": "hours",
+          "nominal90": [
+            5.47201006186981,
+            257.87360613120575
+          ],
+          "heldout_coverage": 0.8907563025210085,
+          "heldout_n": 119
+        }
+      ],
       "canonical_smiles": "CC(=O)Nc1ccc(O)cc1",
       "embedding_dimension": 640,
       "prediction": -1.1736648082733154,
       "unit": "log mol/L",
       "model": "ChemFMv2-20M frozen encoder + validated ESOL ridge ONNX head",
       "device": "cpu",
-      "elapsed_seconds": 0.0097,
+      "elapsed_seconds": 0.0411,
       "head_sha256": "2ff0a544b88362a856db5118f8460f8ed236405bf2ca9acb20bbe04221aabb36"
     }
   ],
-  "invalid_input": 422
+  "invalid_input": 422,
+  "model_note": "Original ESOL ONNX output is separate from the nine reference-excluded ChemFM head predictions."
 }

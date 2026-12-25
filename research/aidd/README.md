@@ -131,3 +131,8 @@ A second live model cohort excludes every one of the 25 declared therapeutic-ref
 ## Full local ChemFM encoder
 
 The public site runs RDKit property heads and the standalone ChemFM embedding head in-browser. To run a complete raw-SMILES ChemFMv2 encoder locally, install the listed requirements, run python fetch_chemfm_local.py to retrieve the exact pinned public model snapshot, then run python live_chemfm_service.py. Open http://127.0.0.1:18733 for a bilingual local console. The service binds only to loopback, returns actual 640-dimensional embeddings and predicts aqueous solubility with the same validated ONNX ridge head. The published live-chemfm-test.json records actual CPU inference on ethanol, aspirin and acetaminophen, plus invalid-input rejection. No cloud service or private file upload is required.
+
+
+### Full nine ChemFM property heads
+
+The nine frozen ChemFMv2 ridge heads were fit independently with every declared therapeutic reference scaffold excluded. Numeric fused-coefficient parity was checked on 3,739 full independent held-out rows, with 108 deterministic test feature vectors packaged for in-browser replay. The full local encoder console computes the 640-D vector once and applies all nine reference-excluded heads. The original ONNX ESOL head remains separate and explicitly labeled.
