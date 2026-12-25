@@ -1000,5 +1000,15 @@
   "从高通量序列处理到三维构象评估，综合基因注释稳定性、编号一致性、全局与局部结构精度以及天然残基恢复率，建立面向抗体计算研发的定量评价体系。": "From high-throughput sequence processing to 3D conformational analysis, the evaluation framework integrates germline annotation stability, numbering concordance, global and local structural accuracy, and native residue recovery.",
   "可复现计算与数据溯源": "Reproducible computation and data provenance",
   "通过版本锁定、输入 SHA-256 散列、确定性随机种子与结构化汇总结果，实现数据来源和推理参数完整溯源。结构模型采用 IgFold 序列驱动的原始推理构象；公开交付包含汇总指标、晶体坐标与可复现计算脚本。": "Version-pinned software, SHA-256 input hashes, deterministic seeds, and structured aggregate results support full provenance of datasets and inference settings. Structural evaluation uses unrefined sequence-driven IgFold conformations; deliverables include aggregate metrics, crystal coordinates, and reproducible computational scripts.",
-  "217 万对测序数据质量评估、IgBLAST 与 ANARCII 组库解析、IgFold 构象预测及 ProteinMPNN / AntiFold 逆折叠基准，结合四组晶体结构交互式展示。": "Quality profiling of 2.17 million paired reads, IgBLAST and ANARCII repertoire analytics, IgFold structure prediction, and ProteinMPNN / AntiFold inverse-folding benchmarks, with four interactive crystal references."
+  "217 万对测序数据质量评估、IgBLAST 与 ANARCII 组库解析、IgFold 构象预测及 ProteinMPNN / AntiFold 逆折叠基准，结合四组晶体结构交互式展示。": "Quality profiling of 2.17 million paired reads, IgBLAST and ANARCII repertoire analytics, IgFold structure prediction, and ProteinMPNN / AntiFold inverse-folding benchmarks, with four interactive crystal references.",
+  "AIDD：分子智能研发工作台": "AIDD: Molecular Intelligence Workbench",
+  "AIDD：分子智能研发工作台 ↗": "AIDD: Molecular Intelligence Workbench ↗",
+  "21,248 条规范化实测标签、16,024 个跨源分子，2026 KERMT 图 Transformer、ChemFMv2 LoRA、多任务专家集成、生成质量控制、实验三维构象与已知药物对接、ONNX/FastAPI 部署。": "21,248 canonical measured labels and 16,024 molecules across sources; 2026 KERMT graph transformer, ChemFMv2 LoRA, multitask expert ensembles, generation quality, experimental 3D conformers, known-drug docking and ONNX/FastAPI deployment.",
+  "真实实验蛋白—配体三维结构与计算构象叠合": "Experimental 3D protein–ligand coordinates overlaid with computed conformation",
+  "AI 药物研发 · 主项目": "AI Drug Discovery · Flagship",
+  "打开 AIDD 研发工作台 ↗": "Open the AIDD Workbench ↗",
+  "AIDD 与计算药物研发": "AIDD and computational drug discovery",
+  "分子基础模型、结构预测评价与研发部署": "Molecular foundation models, structural evaluation and deployment",
+  "分子智能研发": "Molecular intelligence",
+  "小分子 AI · 实测数据": "Small-molecule AI · measured data"
 }

@@ -2,6 +2,11 @@
 
 [个人网页](https://yanpan2003.github.io/biomedical-ai-portfolio/?lang=zh) · [English portfolio](https://yanpan2003.github.io/biomedical-ai-portfolio/?lang=en) · [全作品索引](https://yanpan2003.github.io/biomedical-ai-portfolio/works/)
 
+**AIDD Molecular Intelligence Workbench / 分子智能研发工作台** — 9 public measurement tasks, 21,248 canonical measurement records, 16,024 unique molecules; ChemFMv2, NVIDIA KERMT v2 (2026), LoRA, task-gated MMoE, generator quality, 3D conformers, known-drug redocking, independent validation, ONNX/FastAPI. [中文 / Chinese](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/?lang=zh) · [English](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/?lang=en) · [Reproduction](research/aidd/)
+
+[![AIDD experimental protein–ligand and conformer workbench](docs/works/aidd/cover.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/aidd/)
+
+
 [蛋白结构与构象验证](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#structures) · [影像 AI 与部署](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#imaging) · [生物制品表征](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#biologics) · [数据质控与系统验收](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#quality) · [测量系统与器件工程](https://yanpan2003.github.io/biomedical-ai-portfolio/works/#measurement)
 
 [BBBC039 外部显微迁移 / External microscopy transfer](https://yanpan2003.github.io/biomedical-ai-portfolio/works/microscopy-segmentation/external/) · [复跑协议 / Reproduction protocol](research/microscopy-segmentation/EXTERNAL_PROTOCOL.md)

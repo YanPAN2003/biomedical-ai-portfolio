@@ -1,0 +1,81 @@
+# AIDD Molecular Intelligence Workbench / 分子智能研发工作台
+
+[Interactive workbench · 中文/English](../../docs/works/aidd/index.html) · [Machine-readable evidence](../../docs/works/aidd/provenance.json)
+
+## Overview / 项目概述
+
+A reproducible computational-drug-discovery engineering portfolio spanning chemical data governance, molecular foundation models, multicriteria evaluation, multi-task learning, molecular language generation, structural informatics, conformer sampling, known-drug docking, measurement-budget replay, and portable model deployment.
+
+以真实公开分子测量与实验晶体结构为基础，构建涵盖化学信息学、分子语言模型、分子图 Transformer、参数高效微调、多任务门控专家集成、生成质量验证、构象采样与已知药物对接、跨来源验证、测量预算决策以及 ONNX/FastAPI 部署的研究工程平台。
+
+## Computed evidence / 实际计算结果
+
+- **9 datasets, 21,248 task-level canonical measurement records, 16,024 distinct molecules across all tasks.** ESOL (1,117), FreeSolv (642), Lipophilicity (4,200), Caco2 (906), AqSolDB (9,982), PPBR (1,614), microsomal clearance (1,102), hepatocyte clearance (1,020), half-life (665). Identical canonical isomeric SMILES aggregate median measurements; salts and stereochemistry are retained.
+- **Molecular foundation models:** ChemFMv2-20M (2025 preview, pinned model weights); 640-dimensional frozen representations on all nine tasks. NVIDIA NV-KERMT-70M-v2 (released June 2026) graph Transformer: 48,388,830 encoder parameters, 104 weight entries loaded with no missing trainable weights, 800-dimensional four-view mean-pooling, ESOL/FreeSolv/Caco2 evaluated. Official code's RDKit branch used on CPU; only optional accelerator imports are adapted. Graph and language models are treated as separate encoders rather than silently replacing one with the other.
+- **LoRA:** rank 8, alpha 16, q/v projections and regression head, 82,561 trainable parameters (20,363,521 total including adapters/head), 4 epochs; ESOL scaffold MAE 0.811 versus frozen 0.881; FreeSolv 1.683 versus frozen 1.935. Strong Morgan baselines are retained.
+- **Multi-task MMoE:** three independent trained expert-gated networks, 24 epochs each. Globally separated scaffold groups, masked incomplete labels, 3 expert blocks and task-specific gates. Comparison to same-partition independent ridge, Morgan ExtraTrees, and fusion ExtraTrees.
+- **Generation robustness:** 768 unconditional sampling attempts across three temperatures. Default checkpoint config used mismatched special-token IDs (BOS/EOS 1/2), actual tokenizer BOS/EOS 267/265. Corrected IDs and suppressed unused padded vocabulary indices: 753/768 valid RDKit molecules; valid fractions 99.22%, 99.61%, 95.31%. Uniqueness and reference-set coverage are aggregate measurements; reference-set absence is not pretraining or patent novelty.
+- **Structural analysis:** 3HS4 human carbonic anhydrase II, 3 resolved acetazolamide sites. 96 independently embedded & MMFF94s-relaxed conformers compared to all 3 sites; closest symmetry-aware RMSD 0.578, 0.282, 0.456 Å.
+- **Known-drug redocking:** 1IEP imatinib–ABL1, independent ETKDGv3 ligand geometry, Meeko 0.9.0, AutoDock Vina 1.2.7, fixed receptor, 3 random seeds, 14 returned docking poses. Top-ranked receptor-frame RMSDs 0.910, 0.872, 0.868 Å. Pose coordinates and scores are actual computation outputs.
+- **External validation:** ESOL ↔ AqSolDB overlap of 1,099 exact structures. ESOL→AqSolDB contains 2,880 external compounds with unseen scaffolds after exclusion. Reverse-direction fully scaffold-disjoint subset contains only two records; presented descriptively.
+- **Budgeted active learning:** 10 independent repeated initializations; fixed external scaffold-held-out test set; 40 initial labels, 20 labels per acquisition round × 8 rounds. Random, disagreement, disagreement+diversity; observation of similar performance is part of the engineering result.
+- **Deployment:** 640-dimensional frozen-embedding ridge head exported to ONNX (opset 17); 103 held-out feature vectors, maximum absolute sklearn vs ONNX prediction difference 2.86e-6. Ten typed FastAPI evidence/ONNX endpoint checks passed.
+- **Evidence integrity:** 41 per-task scaffold model metrics recomputed from test records; exact partition counts, conformer and docking records, generation and service checks are recorded in the SHA-256 provenance manifest.
+
+## Modules / 技术模块
+
+| Module | Source |
+|---|---|
+| Molecular data, representations, random/scaffold holdouts, split conformal | `benchmark.py` |
+| Parameter-efficient fine-tuning | `lora.py` |
+| 2026 KERMT graph encoder & strict weight validation | `kermt_eval.py` |
+| Multi-task masked mixture of experts, three-seed ensemble | `multitask.py`, `multitask_baselines.py` |
+| Unconditional generation quality & tokenizer audit | `generation.py` |
+| Experimental structure parsing and conformer comparison | `structure.py`, `conformers.py` |
+| Known co-crystal pose reproduction | `docking_eval.py` |
+| Cross-source overlap exclusion and external evaluation | `external.py` |
+| Retrospective measurement-budget experiment | `active_learning.py` |
+| ONNX portable head, typed evidence service, tests | `deployment.py`, `service.py`, `test_service.py` |
+| Evidence packaging and integrity gates | `assemble.py` |
+
+## Evaluation design / 评估设计
+
+Per-task random and Murcko scaffold splits are built separately (fixed seed 20261225). Scaffold grouping includes a shared acyclic class; train, calibration and test have no common group. Ridge regularization and ensemble settings are predeclared. Nominal 90% intervals use an independent residual calibration set, and measured test coverage is reported. The global multi-task partition is different: a deterministic assignment balances measured label availability across scaffold groups. The project distinguishes experimental measurements, predictions, and model benchmarking at their point of interpretation. Unseen downstream scaffolds do not guarantee absence from foundation-model pretraining corpora.
+
+## Run / 复现
+
+1. Install the pinned dependency versions in `requirements.txt` in an isolated Python environment (verified on Windows Python 3.13, CPU).
+2. Run `python fetch_inputs.py` to retrieve fixed inputs and verify their SHA-256 values. Internet connection and Git required; large public checkpoint downloads are approximately 365 MB. Fetching is separated from executing.
+3. From this directory, run:
+   ```sh
+   python benchmark.py
+   python lora.py --epochs 4 --datasets ESOL FreeSolv
+   python kermt_eval.py --datasets ESOL FreeSolv Caco2
+   python multitask.py --epochs 24 --seeds 3
+   python multitask_baselines.py
+   python generation.py --n 256 --default-config
+   python generation.py --n 256
+   python structure.py
+   python conformers.py
+   python docking_eval.py
+   python external.py
+   python active_learning.py --repeats 10 --rounds 8
+   python deployment.py
+   python test_service.py
+   python assemble.py
+   ```
+   The original default-config generation baseline is preserved in the public evidence file. For an exact audit of that failure run, set `--default-config` on generation before the corrected run.
+4. Run the evidence API locally with `python -m uvicorn service:app --host 127.0.0.1 --port 8000`. The API serves registered held-out points and a verified ONNX property head, with a deterministic similarity/coverage review rule. The public static workbench displays corresponding saved results. The source project and UI are separate from original experimental data.
+
+## Source attribution / 数据与模型来源
+
+- [MoleculeNet / DeepChem](https://github.com/deepchem/deepchem), [TDC ADME](https://tdcommons.ai/single_pred_tasks/adme/): public curated measured chemical endpoints. The source snapshot for each table, mirror revision and checksum are in `provenance.json`.
+- [ChemFM](https://github.com/TheLuoFengLab/ChemFM), [ChemFMv2-20M checkpoint](https://huggingface.co/ChemFM/ChemFMv2-20M), fixed revision c4010709f9626a823fca15820f6798e6ce8ad61d.
+- [NVIDIA KERMT v2 model](https://huggingface.co/nvidia/NV-KERMT-70M-v2), [KERMT code](https://github.com/NVIDIA-BioNeMo/KERMT), tag v2.0.0, commit e402473376ace30fa0092dad0578a88bf7f67287. Source code Apache-2.0, model weights governed by their respective license.
+- [RCSB PDB 3HS4](https://www.rcsb.org/structure/3HS4), [RCSB PDB 1IEP](https://www.rcsb.org/structure/1IEP), [RDKit](https://www.rdkit.org/), [Meeko](https://meeko.readthedocs.io/en/develop/tutorial1.html), [AutoDock Vina](https://github.com/ccsb-scripps/AutoDock-Vina).
+- Public portfolio stores code, aggregate metrics, structure coordinates drawn from identified PDB references, and derived evidence. Input datasets, pretrained weights, generated sequences, local feature arrays and binary model artifacts are retrieved or regenerated, not bundled.
+
+Controlled experimental measurements remain the validation reference. Dataset sources and their individual license terms apply.
+
+
+Browser QA was performed with desktop (1440 px) and mobile (390 px) widths, Chinese/English language switching, the three structural sites, model/split switching, test-point review routing, fourteen docking poses, and homepage/catalog navigation. Install Playwright separately, start a local static server at the repository docs directory, and run node test_web.cjs and node test_navigation.cjs (set PORTFOLIO_BASE_URL and BROWSER_CHANNEL as needed).
