@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-12-25T14:33:08.001Z",
+  "runs": [
+    {
+      "width": 1440,
+      "assays": 4,
+      "strata": 3,
+      "checks": 12,
+      "export": true,
+      "workspace_capture": true,
+      "bilingual": true
+    },
+    {
+      "width": 390,
+      "assays": 4,
+      "strata": 3,
+      "checks": 12,
+      "export": true,
+      "workspace_capture": true,
+      "bilingual": true
+    }
+  ]
+}
