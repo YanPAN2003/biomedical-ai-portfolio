@@ -136,9 +136,9 @@ def plot(q,airr,design,ref,struct,out):
             ax.scatter([x]*len(vals),vals,color=['#146b62','#d17b42'][k],s=25,alpha=.65)
             ax.plot([x-.09,x+.09],[np.median(vals)]*2,color='#173c35',lw=2)
         b=[r['shuffle_expected']*100 for r in design if r['pdb']==p][0];ax.scatter(j,b,marker='x',color='#738a83',s=60)
-    ax.set_xticks(range(4),['3K1K','3G9A','7E53','9WPI']);ax.set(ylabel='Native residue recovery (%)',ylim=(0,105),title='D  |  Inverse-folding recovery, not affinity')
+    ax.set_xticks(range(4),['3K1K','3G9A','7E53','9WPI']);ax.set(ylabel='Native residue recovery (%)',ylim=(0,105),title='D  |  Inverse folding | Native-residue recovery')
     ax.text(.01,.97,'Teal  T=0.1     Orange  T=0.3     ×  composition baseline',transform=ax.transAxes,va='top',fontsize=9)
-    fig.suptitle('ANTIBODY COMPUTATIONAL WORKBENCH | Real evidence',fontsize=17,fontweight='bold')
+    fig.suptitle('ANTIBODY REPERTOIRE & STRUCTURAL BENCHMARKS',fontsize=17,fontweight='bold')
     fig.savefig(out/'evidence.png',dpi=160,facecolor=fig.get_facecolor());plt.close(fig)
 
 def main():

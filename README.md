@@ -10,7 +10,7 @@
 
 [![Antibody structure benchmark with 2026 crystal reference](docs/works/antibody-computational/cover.png)](https://yanpan2003.github.io/biomedical-ai-portfolio/works/antibody-computational/)
 
-**真实公开数据与模型复现：** 2,176,721 对 NGS reads 质控；独立健康供者配对数据 16,874 条 IgBLAST 注释、8,437 对重轻链；ANARCII 语言模型与双版本 OGRDB 对照；4 组 GFP-VHH 晶体结构、IgFold 预测、64 次 ProteinMPNN 逆折叠。三维结构可旋转、逐残基定位误差。源数据相互独立，未执行临床或湿实验验证，非抗体亲和力预测。
+**免疫组库解析与结构计算：** 2,176,721 对 NGS reads 质控；独立健康供者配对数据 16,874 条 IgBLAST 注释、8,437 对重轻链；ANARCII 语言模型与双版本 OGRDB 对照；4 组 GFP-VHH 晶体结构、IgFold 预测、64 次 ProteinMPNN 逆折叠。三维结构可旋转、逐残基定位误差。以独立公开队列与晶体结构为计算基准，定量评估注释一致性、局部构象精度和天然残基恢复率。
 
 [交互工作台 / Interactive workbench](https://yanpan2003.github.io/biomedical-ai-portfolio/works/antibody-computational/) · [代码与复跑 / Methods and reproduction](research/antibody-computational/) · [聚合结果 / Aggregate evidence](docs/works/antibody-computational/results.json)
 

@@ -2,9 +2,9 @@
 <title>抗体计算研发工作台 · 潘彦</title><link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="workbench.css"><script src="workbench.js" defer></script></head>
 <body><a class="skip" href="#main">跳至正文</a><header class="mast wrap"><a class="wordmark" href="../../">潘彦 <span>YAN PAN</span></a><nav aria-label="主导航"><a href="../">作品索引</a><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/antibody-computational">GitHub 代码 ↗</a></nav></header>
 <main id="main" class="wrap work-article">
-<header class="ab-head"><p class="eyebrow">COMPUTATIONAL BIOLOGICS / PUBLIC EVIDENCE / 2026</p><h1>从测序 reads 到三维抗体</h1><p>一个独立的可复现抗体计算研发工作台：序列质控、IgBLAST、语言模型编号、IgFold、ProteinMPNN 与 AntiFold，以公开实验结构检验预测与逆折叠。</p></header>
+<header class="ab-head"><p class="eyebrow">COMPUTATIONAL BIOLOGICS / PUBLIC EVIDENCE / 2026</p><h1>抗体组库解析与三维结构计算</h1><p>面向计算生物制药的多层级研发工作台：整合高通量测序质量评估、免疫组库重排注释、抗体语言模型编号、结构预测及条件逆折叠，并以晶体结构为参照开展定量基准分析。</p></header>
 <section class="ab-stage" aria-label="抗体三维工作台">
-  <div class="ab-toolbar"><div><span class="ab-badge">EXPERIMENT × MODEL</span><h2>三维结构验收</h2><p>拖动旋转 · 点击残基 · 滚轮缩放</p></div><label>结构 <select id="pdb-select"><option>9WPI</option><option>3K1K</option><option>3G9A</option><option>7E53</option></select></label></div>
+  <div class="ab-toolbar"><div><span class="ab-badge">EXPERIMENT × MODEL</span><h2>三维结构精度与残基级解析</h2><p>拖动旋转 · 点击残基 · 滚轮缩放</p></div><label>结构 <select id="pdb-select"><option>9WPI</option><option>3K1K</option><option>3G9A</option><option>7E53</option></select></label></div>
   <div class="ab-workbench">
     <div class="ab-viewport"><canvas id="structure" aria-label="可旋转的实验抗体、预测抗体及荧光蛋白 Cα 坐标"></canvas>
     <div class="ab-scene-label"><strong id="scene-id">9WPI</strong><span id="scene-caption">Crystal GFP–VHH complex</span></div>
@@ -15,21 +15,21 @@
       <div class="ab-metrics"><div><strong id="rmsd">—</strong><span>Cα RMSD / Å</span></div><div><strong id="matched">—</strong><span>共同位点</span></div><div><strong id="over2">—</strong><span>偏差 &gt;2 Å</span></div></div>
       <div class="ab-switches" role="group" aria-label="显示层"><label><input type="checkbox" id="show-antigen" checked> GFP 实验参照</label><label><input type="checkbox" id="show-native" checked> VHH 实验骨架</label><label><input type="checkbox" id="show-pred" checked> IgFold 预测骨架</label><label><input type="checkbox" id="show-cdr" checked> CDR3 高亮</label></div>
       <div class="ab-residue"><span>选中残基</span><strong id="residue-label">点击结构</strong><p id="residue-error">选择一个实验残基查看局部偏差。</p></div>
-      <p class="ab-small">Cα 轨迹来自实际 PDB 坐标。IgFold 序列单链预测经 Kabsch 对齐；不代表复合物对接或结合亲和力。</p>
+      <p class="ab-small">基于 PDB 晶体坐标与 IgFold 序列驱动构象，利用 Kabsch 刚体对齐计算 Cα 全局 RMSD 及残基级空间偏差，并对 CDR3 环区实施局部精度解析。</p>
     </aside>
   </div>
   <div class="ab-strip"><span>LOCAL ERROR / Å</span><div id="residue-strip" aria-label="残基误差轨迹"></div><span class="ab-small">低 → 高</span></div>
 </section>
 <section class="ab-flow" aria-label="实际数据与流水线">
-<div class="ab-stat"><span>01 RAW NGS</span><strong id="raw-count">2,176,721</strong><p>真实配对 reads；Phred、长度、模糊碱基、ID一致性</p></div>
-<div class="ab-stat"><span>02 IgBLAST</span><strong id="airr-count">16,874</strong><p>健康供者抗体重排记录，AIRR 结构化输出</p></div>
-<div class="ab-stat"><span>03 HEAVY / LIGHT</span><strong id="paired-count">8,437</strong><p>重轻链成对核验，使用源 contig ID</p></div>
-<div class="ab-stat"><span>04 INVERSE FOLDING</span><strong id="mpnn-count">64</strong><p>四个公开骨架，两个温度，固定随机种子</p></div></section>
-<section class="report-section" id="evidence"><p class="eyebrow">AUDITABLE EVIDENCE</p><h2>结果与独立核验</h2><p>两组测序来源独立：原始读取质量来自10x公开健康供者BCR数据子集；重排注释来自OAS另一健康供者已有配对序列。未将它们伪装为同一实验的端到端组装。</p><img class="ab-evidence-img" src="evidence.png" alt="实测读取质量、V基因分布、重链连接区长度、ProteinMPNN恢复率">
-<div class="ab-reference"><div><span>OGRDB 2024-10 → 2026-05</span><strong id="reference-n">1,000</strong><p>同一批序列固定核验</p></div><div><strong id="v-changes">13</strong><p>V 注释发生变化</p></div><div><strong id="junction-changes">0</strong><p>连接区氨基酸改变</p></div></div>
-<h3>结构与模型结果</h3><div class="table-scroll"><table><thead><tr><th>PDB</th><th>共同 Cα</th><th>RMSD (Å)</th><th>局部 &gt;2 Å</th><th>CDR3 RMSD (Å)</th><th>MPNN T0.1 / T0.3 恢复率</th></tr></thead><tbody id="structure-table"></tbody></table></div>
-<section class="ab-modern"><h3>现代模型核验</h3><div id="modern-evidence"><p>显示已完成的 ANARCII 与抗体专用逆折叠计算对照。</p></div></section>
-<p>结果仅验收计算结构与注释稳定性。原始读取仅做测序质量核验；未再招募供者、未自行进行测序或湿实验，没有获得新抗体功能或结合能力的实验验证。</p>
+<div class="ab-stat"><span>01 RAW NGS</span><strong id="raw-count">2,176,721</strong><p>配对测序读取的 Phred 质量谱、长度分布与序列一致性评估</p></div>
+<div class="ab-stat"><span>02 IgBLAST</span><strong id="airr-count">16,874</strong><p>V(D)J 胚系重排识别与 AIRR 标准化注释</p></div>
+<div class="ab-stat"><span>03 HEAVY / LIGHT</span><strong id="paired-count">8,437</strong><p>基于 contig 标识构建重链–轻链配对索引</p></div>
+<div class="ab-stat"><span>04 INVERSE FOLDING</span><strong id="mpnn-count">64</strong><p>四组晶体骨架上的条件逆折叠与双温度采样</p></div></section>
+<section class="report-section" id="evidence"><p class="eyebrow">AUDITABLE EVIDENCE</p><h2>多尺度计算基准与模型评估</h2><p>采用双队列、多层级验证框架：基于 10x Genomics 健康供者 BCR 数据解析原始测序质量，结合独立 OAS 健康供者配对序列开展 V(D)J 重排注释、重轻链配对及胚系参考版本敏感性评估；进一步以四组 GFP–VHH 晶体结构作为结构计算基准。</p><img class="ab-evidence-img" src="evidence.png" alt="实测读取质量、V基因分布、重链连接区长度、ProteinMPNN恢复率">
+<div class="ab-reference"><div><span>OGRDB 2024-10 → 2026-05</span><strong id="reference-n">1,000</strong><p>固定配对队列的参考版本敏感性分析</p></div><div><strong id="v-changes">13</strong><p>V 基因注释差异</p></div><div><strong id="junction-changes">0</strong><p>连接区氨基酸差异</p></div></div>
+<h3>结构预测与逆折叠性能</h3><div class="table-scroll"><table><thead><tr><th>PDB</th><th>共同 Cα</th><th>RMSD (Å)</th><th>局部 &gt;2 Å</th><th>CDR3 RMSD (Å)</th><th>MPNN T0.1 / T0.3 恢复率</th></tr></thead><tbody id="structure-table"></tbody></table></div>
+<section class="ab-modern"><h3>抗体专用基础模型与逆折叠基准</h3><div id="modern-evidence"><p>ANARCII 语言模型编号一致性与 AntiFold 位点预测性能。</p></div></section>
+<p>从高通量序列处理到三维构象评估，综合基因注释稳定性、编号一致性、全局与局部结构精度以及天然残基恢复率，建立面向抗体计算研发的定量评价体系。</p>
 </section>
-<section class="report-section" id="reproduce"><h2>可复跑流程与来源</h2><p>固定数据、软件版本、输入散列、参数及核查表；原始人类免疫序列不在作品集网页重新发布，公开图表均为汇总结果；不把生成候选序列作为可用于实验的成果。IgFold 未精修结果单独标注。</p><p class="work-links"><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/antibody-computational">代码及完整复跑 ↗</a><a href="results.json">实际汇总数据 JSON ↗</a><a href="https://www.rcsb.org/structure/9WPI">2026 公共结构 9WPI ↗</a><a href="https://www.nature.com/articles/s42003-026-10186-z">ANARCII 2026 论文 ↗</a></p></section></main><footer class="wrap foot"><span>潘彦 · Biomedical Engineering</span><a href="../../">返回主页 ↗</a></footer>
+<section class="report-section" id="reproduce"><h2>可复现计算与数据溯源</h2><p>通过版本锁定、输入 SHA-256 散列、确定性随机种子与结构化汇总结果，实现数据来源和推理参数完整溯源。结构模型采用 IgFold 序列驱动的原始推理构象；公开交付包含汇总指标、晶体坐标与可复现计算脚本。</p><p class="work-links"><a href="https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/main/research/antibody-computational">代码及完整复跑 ↗</a><a href="results.json">实际汇总数据 JSON ↗</a><a href="https://www.rcsb.org/structure/9WPI">2026 公共结构 9WPI ↗</a><a href="https://www.nature.com/articles/s42003-026-10186-z">ANARCII 2026 论文 ↗</a></p></section></main><footer class="wrap foot"><span>潘彦 · Biomedical Engineering</span><a href="../../">返回主页 ↗</a></footer>
 </body></html>
