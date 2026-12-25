@@ -17,7 +17,8 @@ const STATIONS={
  "modality-evidence":{label:["新模态药物证据","New modality evidence"],assets:["modality-data.json","modality-browser-test.json"]},
  "mechanism-evidence":{label:["药品机制与标签","Mechanism and labels"],assets:["mechanism-labels.json","mechanism-browser-test.json"]},
  "model-qualification":{label:["模型资质核查","Model qualification"],assets:["paired-model-qualification.json","browser-adme-ref-excluded.json"]},
- "observed-cell-state":{label:["实测细胞状态","Observed cell state"],assets:["virtual-cell.json"]},
+ "observed-cell-state":{label:["实测细胞状态","Observed cell state"],assets:["virtual-cell.json","virtual-cell-independent-check.json"]},
+ "observed-cell-transfer":{label:["细胞系留出重建","Cell-line holdout reconstruction"],assets:["virtual-cell.json","virtual-cell-transfer.json","virtual-cell-independent-check.json"]},
  "note":{label:["本地笔记","Local note"],assets:[]}
 };
 const isObject=x=>x!==null&&typeof x==="object"&&!Array.isArray(x), isDigest=x=>typeof x==="string"&&/^[0-9a-f]{64}$/.test(x);

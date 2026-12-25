@@ -1,0 +1,27 @@
+{
+  "tested_utc": "2026-12-25T15:40:16.081Z",
+  "results": [
+    {
+      "width": 1440,
+      "mode": "verified real",
+      "bilingual": true,
+      "masked": true,
+      "heatmap": true,
+      "exports": true,
+      "workspace": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "mode": "verified real",
+      "bilingual": true,
+      "masked": true,
+      "heatmap": true,
+      "exports": true,
+      "workspace": true,
+      "overflow": false,
+      "errors": []
+    }
+  ]
+}

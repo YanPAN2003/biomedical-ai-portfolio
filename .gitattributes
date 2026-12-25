@@ -1,2 +1,7 @@
 * text=auto eol=lf
 research/protein-structure-audit/data/* -text
+# Preserve exact published measurement export bytes and publisher README.
+docs/works/aidd/virtual-cell-observed.csv -text
+docs/works/aidd/virtual-cell-holdout.csv -text
+docs/works/aidd/virtual-cell-transfer.csv -text
+research/aidd/virtual-cell/mixseq-README.txt -text

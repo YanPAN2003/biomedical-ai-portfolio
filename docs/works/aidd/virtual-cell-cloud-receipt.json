@@ -1,0 +1,22 @@
+{
+  "prefix_bytes": 113829907,
+  "prefix_sha256": "bac14f136e8e0cda2e8c1885e7cea47593b0cec912af0d66f7c45165315289fb",
+  "tail": {
+    "source": "https://ndownloader.figshare.com/files/20000609",
+    "prefix_bytes": 113829907,
+    "tail_bytes": 178043847,
+    "total": 291873754,
+    "tail_sha256": "b828e6afa31bcc068a772801990648ab78aeb23dc285ebb2aef04b2dc9d2729b",
+    "seconds": 142.742935505
+  },
+  "source_bytes": 291873754,
+  "source_md5": "97b3712228cc1bf474d5b0fa2777c48a",
+  "source_sha256": "6520428924ce4073a8860b4afc34b5393dfea81155f42ff9b436a90b747277ce",
+  "analysis": "actual matrix run completed; cloud chromium wrapper missing binary; browser validation pending Windows Edge",
+  "data_files": {
+    "virtual-cell-holdout.csv": "5d2bcdf72476f68db2e9478b418203c58bf2d74b28f14be96e63811269d682b1",
+    "virtual-cell-observed.csv": "b7c868c635bee82d94135c35f826c20eaa0ae267ec64716d5cc3189c5e502f88",
+    "virtual-cell.json": "d49b678d8d87a9bdc143515ef4dc33b6668068d7a87fa11b34777751d1593f65",
+    "virtual-cell-transfer.json": "9dc50602689504961eaa5e8aa234ca29e1010dd7a033baf60c9d42587002f5ff"
+  }
+}
