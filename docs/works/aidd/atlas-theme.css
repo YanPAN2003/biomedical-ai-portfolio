@@ -1,0 +1,59 @@
+
+/* Theme preference applies only to the research layer. The explorer and actual 3D canvas remain black. */
+:root{--atlas-scene:#0c0d10;--atlas-explore-helix:#83b4df;--atlas-explore-sheet:#c3d8e9;--atlas-explore-coil:#83a9cc;--atlas-protein-c:#c4c9d0;--atlas-protein-n:#91a8e0;--atlas-protein-o:#ea918b;--atlas-protein-s:#dcc079;--atlas-observed:#79b9bf;--atlas-computed:#c79aca;--atlas-pocket:#9f8da2}
+html[data-research-theme="light"]{--task-bg:#f5f6f8;--task-surface:#fff;--task-raised:#f0f2f6;--task-border:#dce0e6;--task-ink:#29323c;--task-muted:#596473;--task-accent:#536a9a;--task-blue:#486da9;--task-green:#45684f;--task-amber:#806333;--task-red:#a14943}
+html[data-research-theme="light"] body[data-mode="work"]{background:#f5f6f8;color:#29323c;color-scheme:light}
+html[data-research-theme="light"] :is(.research-space,.task-shell){background:#f5f6f8;color:#29323c}
+html[data-research-theme="light"] .research-head{background:#fff;border-color:#dce0e5}
+html[data-research-theme="light"] :is(.crumb,.crumb button,.research-actions button){color:#5d6877}
+html[data-research-theme="light"] :is(.crumb b,.task-header h1){color:#242b35}
+html[data-research-theme="light"] :is(.task-header p,.task-header-right,.task-context,.task-subtitle){color:#5b6674}
+html[data-research-theme="light"] :is(.task-header-right button,.task-tabs .task-save){background:#fff;border-color:#cdd4df;color:#4d6490}
+html[data-research-theme="light"] .task-tabs{background:#f4f5f8;border-color:#d9dde4}
+html[data-research-theme="light"] .task-tabs button{color:#677280}
+html[data-research-theme="light"] .task-tabs button[aria-selected=true]{color:#405f9c;border-bottom-color:#6b86b7}
+html[data-research-theme="light"] :is(.attributes,.visualization,.task-primary,.task-attributes,.task-components){background:#fff;border-color:#dce0e6;color:#29323c}
+html[data-research-theme="light"] :is(.panel-title,.task-region-title){background:#fafbfc;color:#29323c;border-color:#dce0e6}
+html[data-research-theme="light"] :is(.attrib-pair,.attrib-single,.component-section){border-color:#e1e4e9}
+html[data-research-theme="light"] :is(.attrib-pair .label,.attrib-head,.attrib-single small,.component-section>small,.component-section p,.component-section .range){color:#566374}
+html[data-research-theme="light"] :is(.attrib-pair b,.attrib-single b,.components h3,.component-section label){color:#29323c}
+html[data-research-theme="light"] .components{background:#fff;border-color:#dce0e6}
+html[data-research-theme="light"] .components h3 button,html[data-research-theme="light"] .view-actions button{color:#697584}
+html[data-research-theme="light"] .view-type button{background:#fff;border-color:#c7d0e1;color:#526d9a}
+html[data-research-theme="light"] .view-type button[aria-pressed=true]{background:#5875b3;color:#fff;border-color:#5875b3}
+html[data-research-theme="light"] :is(.configuration,.results,.project-pop){background:white;color:#29323c;border-color:#dce0e6}
+html[data-research-theme="light"] :is(.configuration p,.results p,.config-row span,.project-pop p){color:#596473}
+html[data-research-theme="light"] :is(.config-row,.results td,.project-pop li){border-color:#e2e6eb;color:#29323c}
+html[data-research-theme="light"] .results th{background:#eef1f5;color:#475465;border-color:#dce0e6}
+html[data-research-theme="light"] .results tr:hover,html[data-research-theme="light"] .results tr[data-active=true]{background:#eef2f8}
+html[data-research-theme="light"] .results button{background:#fff;color:#526d9a;border-color:#c3cede}
+html[data-research-theme="light"] .task-shell :is(input,select,textarea){background:white;color:#29323c;border-color:#c5cdd7}
+html[data-research-theme="light"] .task-shell :is(.task-region-body button,.task-action-list button,.task-action-list a,.task-pane-toggle,.task-region-title button){background:#f3f5f8;color:#3f4d60;border-color:#cbd2dc}
+html[data-research-theme="light"] .task-shell :is(.task-primary-action,button[aria-pressed=true]){background:#dfe7f4!important;color:#405b91!important;border-color:#b4c3dd!important}
+html[data-research-theme="light"] .task-table th{background:#edf0f5;color:#475465;border-color:#dce0e6}
+html[data-research-theme="light"] .task-table td{border-color:#e1e5eb;color:#29323c}
+html[data-research-theme="light"] .task-table tr:hover,html[data-research-theme="light"] .task-table tr[data-selected=true]{background:#eef2f8}
+html[data-research-theme="light"] .task-note{background:#eef1f4;color:#546170;border-color:#d9dfe6}
+html[data-research-theme="light"] .task-menu{background:#fff;color:#29323c;border-color:#d8dde4}
+html[data-research-theme="light"] .task-menu h3,html[data-research-theme="light"] .task-menu button{color:#526071}
+html[data-research-theme="light"] .task-menu button:hover,html[data-research-theme="light"] .task-menu button[aria-current=page]{background:#e8edf5;color:#425d91}
+html[data-research-theme="light"] .task-plot{background:#0c0d10;color:#e4e4e8;border-color:#393d43}
+html[data-research-theme="light"] .task-plot svg text{fill:#d1d4db}
+html[data-research-theme="light"] .task-plot svg .axis{stroke:#83858c}
+html[data-research-theme="light"] .task-shell :is(.task-status[data-kind=good],.task-good){color:#45684f}
+html[data-research-theme="light"] .task-shell :is(.task-status[data-kind=warn],.task-warning){color:#806333}
+html[data-research-theme="light"] .task-shell :is(.task-status[data-kind=error],.task-error){color:#a14943}
+
+/* Final selected mode: light task controls and ordinary scientific plots;
+   the actual molecular and coordinate scenes keep their black background. */
+html[data-research-theme="light"] .task-plot{background:#fbfcfd;color:#303741;border-color:#d6dce4}
+html[data-research-theme="light"] .task-plot svg text{fill:#555f6d}
+html[data-research-theme="light"] .task-plot svg .axis{stroke:#8793a2}
+html[data-research-theme="light"] .task-plot svg .grid{stroke:#d9e0e7}
+html[data-research-theme="light"] :is(.research-structure-host,.ref-view,.intake-coordinates,.work-stage,.work-viewer,.work-diagram){background:#0c0d10!important;color:#e7e8eb!important}
+html[data-research-theme="light"] :is(.ref-view-feedback,.view-status){color:#dfe1e5}
+html[data-research-theme="light"] .research-bar div{background:#e2e6ec}
+html[data-research-theme="light"] .frontier-entry{background:#f7f8fa!important;color:#29323c!important}
+html[data-research-theme="light"] .frontier-entry[aria-pressed=true]{background:#e8edf6!important;border-color:#a2b3d0!important;color:#304e80!important}
+html[data-research-theme="light"] .task-shell .task-tabs .task-pane-toggle[aria-expanded=true]{background:#dfe7f4;color:#405b91;border-color:#b3c1d7}
+html[data-research-theme="light"] .work-diagram{background:#fff!important;color:#343943!important}html[data-research-theme="light"] .work-diagram svg text{stroke:#fff}

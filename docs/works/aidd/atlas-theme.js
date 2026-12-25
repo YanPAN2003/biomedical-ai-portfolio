@@ -1,0 +1,2 @@
+
+(()=>{"use strict";const KEY="atlas-research-theme-v1";let mode="light";try{if(localStorage.getItem(KEY)==="dark")mode="dark"}catch{}function apply(){document.documentElement.dataset.researchTheme=mode}apply();function set(m){mode=m==="light"?"light":"dark";try{localStorage.setItem(KEY,mode)}catch{}apply();return mode}window.AtlasTheme=Object.freeze({mode:()=>mode,set,toggle:()=>set(mode==="dark"?"light":"dark"),label:lang=>mode==="dark"?(lang==="zh"?"浅色":"Light"):(lang==="zh"?"深色":"Dark")});})();

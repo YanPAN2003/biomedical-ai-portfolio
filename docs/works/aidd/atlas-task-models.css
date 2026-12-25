@@ -1,0 +1,25 @@
+/* New model-workstation content. Only shared ATLAS black-gray task variables. */
+.am-control{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--task-muted);min-width:0}.am-control select{max-width:250px;min-width:70px}.am-plot{background:var(--task-bg);min-height:0}.am-plot svg text{font-size:13px;fill:var(--task-muted)}.am-plot svg [data-mq-assay]{cursor:pointer}.am-plot svg [data-mq-assay]:hover rect{fill:#292a2f}.am-plot svg [data-mq-assay]:focus{outline:2px solid var(--task-accent);outline-offset:2px}
+.am-bars{display:grid;gap:14px;margin:16px 0 22px}.am-bar{display:grid;grid-template-columns:minmax(115px,.8fr) minmax(65px,1.8fr) 70px;gap:12px;align-items:center;font-size:12px;color:var(--task-ink)}.am-bar strong{text-align:right;font-variant-numeric:tabular-nums}.am-track{height:17px;background:#25262a;border:1px solid var(--task-border);border-radius:3px;overflow:hidden}.am-track i{height:100%;display:block}
+.am-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.am-stats .task-stat{background:var(--task-raised);padding:11px;border:1px solid var(--task-border);border-radius:3px}.am-legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 14px;color:var(--task-muted);font-size:12px}.am-legend span:before{display:inline-block;content:"";width:9px;height:9px;border-radius:50%;background:var(--series);margin-right:6px}
+.am-hash{font-family:Consolas,monospace;font-size:11px!important;overflow-wrap:anywhere}.am-heat{min-width:640px}.am-heat td{padding:4px 5px}.am-heat button{width:100%;justify-content:center;background:rgba(var(--heatcolor),var(--heat))!important;min-height:32px;white-space:nowrap}.am-heat button[aria-pressed=true]{outline:2px solid var(--task-accent)}
+.am-stackbar{display:flex;min-height:34px;border:1px solid var(--task-border);border-radius:3px;overflow:hidden}.am-stackbar span{min-width:0;display:flex;align-items:center;justify-content:center;color:#151515;font-size:12px;white-space:nowrap;font-weight:600;overflow:hidden}
+@media(max-width:760px){.am-control{font-size:11px;max-width:100%}.am-control select{max-width:165px}.am-plot svg text{font-size:18px}.am-bar{grid-template-columns:98px minmax(55px,1fr) 55px;gap:7px;font-size:11px}.am-track{height:14px}.am-stats{gap:8px}.am-stats .task-stat{padding:8px}.am-stats .task-stat strong{font-size:13px}.am-heat{min-width:610px}}
+@media(max-width:760px){
+body[data-task-models="1"] .task-shell .task-tabs{position:sticky;top:45px;z-index:24;display:flex;flex-wrap:wrap;gap:3px 12px;height:auto;min-height:38px;padding:3px 9px;overflow:visible;align-items:center;background:var(--task-bg)}
+body[data-task-models="1"] .task-shell .task-tabs button{height:auto;min-height:30px;white-space:nowrap;padding:2px 1px;flex:0 0 auto;font-size:12px}
+body[data-task-models="1"] .task-shell .task-tabs .task-pane-toggle{margin-left:0!important}
+body[data-task-models="1"] .task-primary :is(button,select){scroll-margin-top:110px}
+}
+/* Light scientific layer: keep plot semantics and foreground contrast. */
+html[data-research-theme="light"] .am-track{background:var(--task-raised)}
+html[data-research-theme="light"] .am-plot svg [data-mq-assay] rect[fill="#24272c"]{fill:var(--task-raised)}
+html[data-research-theme="light"] .am-plot svg [data-mq-assay]:hover rect{fill:#e3e9f2}
+html[data-research-theme="light"] .am-plot svg [stroke="#a6b5d2"],html[data-research-theme="light"] .am-plot svg [stroke="#b4c5a6"]{stroke:var(--task-green)}
+html[data-research-theme="light"] .am-plot svg [stroke="#a6b5d2"]{stroke:var(--task-blue)}
+html[data-research-theme="light"] .am-plot svg [stroke="#d6b786"]{stroke:var(--task-amber)}
+html[data-research-theme="light"] .am-plot svg circle[fill="#a6b5d2"]{fill:var(--task-blue)}
+html[data-research-theme="light"] .am-plot svg circle[fill="#b4c5a6"]{fill:var(--task-green)}
+html[data-research-theme="light"] .am-plot svg circle[fill="#d6b786"]{fill:var(--task-amber)}
+html[data-research-theme="light"] .am-plot svg circle[fill="#d0be95"]{fill:var(--task-accent)}
+html[data-research-theme="light"] .am-heat button{color:var(--task-ink)}
