@@ -1060,5 +1060,18 @@
   "光学缺陷识别": "Optical defect detection",
   "封面：3D Slicer CT–MR Brain 公开数据，经体数据重建及多平面显示。": "Cover: public 3D Slicer CT–MR Brain data, rendered from the volume with multiplanar display.",
   "返回作品集": "Back to portfolio",
-  "数据来源": "Data source"
+  "数据来源": "Data source",
+  "04 / 多模态智能 · 旗舰项目": "04 / Multimodal Intelligence · Flagship",
+  "多模态 AI 与科研自动化": "Multimodal AI and research automation",
+  "真实钙成像神经细胞与同步多模态信号波形": "Real calcium-imaged neurons and synchronized multimodal signals",
+  "多模态感知 · 科研工作流": "Multimodal perception · Research workflows",
+  "多模态智能科研工作站": "Multimodal Intelligence Research Studio",
+  "若全身是眼，从哪里听声呢？若全身是耳，从哪里闻味呢？ ——《新约·哥林多前书》12:17": "“If the whole body were an eye, where were the hearing? If the whole were hearing, where were the smelling?” — New Testament, 1 Corinthians 12:17 (KJV)",
+  "进入 BioAI Studio": "Enter BioAI Studio",
+  "现有科研案例": "Available research demonstrations",
+  "多模态智能科研工作站 · 迭代中": "Multimodal Intelligence Research Studio · In development",
+  "科研质控与可复现工作流": "Research quality control and reproducible workflows",
+  "科研质控 Agent": "Research quality-control agent",
+  "临床数据与系统验收": "Clinical data and system acceptance",
+  "封面使用真实公开神经钙成像与同步行为信号；采用伪彩显示和独立幅值缩放。数据来源：Allen Institute，Millman & de Vries，DANDI 000039，": "Cover: real public neuronal calcium imaging and synchronized behavioral signals; false-color display and independently scaled traces. Source: Allen Institute, Millman & de Vries, DANDI 000039,"
 }

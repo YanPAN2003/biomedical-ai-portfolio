@@ -40,3 +40,9 @@
 .index-route[data-area="radia"] { border-color:#075d67; background:#e6eeee; }
 .index-route[data-area="radia"] img { object-fit:contain; opacity:1; }
 .index-route[data-area="radia"]::before { background:linear-gradient(0deg,#0d3034ed 5%,#0d30345e 38%,transparent 65%); }
+
+.flagship-section[data-flagship="bioai"] { --flag-color:#674d87; --flag-fill:#eee7f5; }
+.flagship-section[data-flagship="bioai"] .flagship-cover { background:#111019; }
+.index-route[data-area="bioai"] { border-color:#674d87; background:#eee7f5; }
+.index-route[data-area="bioai"] img { object-fit:contain; opacity:1; }
+.index-route[data-area="bioai"]::before { background:linear-gradient(0deg,#30233fed 5%,#30233f5e 38%,transparent 65%); }
