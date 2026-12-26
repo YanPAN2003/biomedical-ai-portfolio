@@ -1035,5 +1035,13 @@
   "交互式信号链、MEMS、PCB、固件、FPGA、图像质量和模型部署等真实运行的工程演示。": "Interactive engineering demonstrations for signal chains, MEMS, PCB, firmware, FPGA, imaging quality and model deployment.",
   "科研与工程原型；未物理流片，未完成整片签核。公开预览保留计算与交互功能，内部构建路径及部分私人归档未公开。": "Research and engineering prototype; not fabricated or fully signed off. The public preview retains computation and interaction; internal build paths and selected private archives are excluded.",
   "我也以我的灵充满了他，使他有智慧，有聪明，有知识，能做各样的工。 ——《旧约·出埃及记》31:3": "“And I have filled him with the spirit of God, in wisdom, and in understanding, and in knowledge, and in all manner of workmanship.” — Old Testament, Exodus 31:3 (KJV)",
-  "PS56-MS130 B1 真实版图：整片与布线细节双视角": "PS56-MS130 B1 actual layout: whole-die and routing-detail views"
+  "PS56-MS130 B1 真实版图：整片与布线细节双视角": "PS56-MS130 B1 actual layout: whole-die and routing-detail views",
+  "01 / AI 药物研发 · 旗舰项目": "01 / AI Drug Discovery · Flagship",
+  "分子智能与计算药物研发": "Molecular intelligence and computational drug discovery",
+  "智能药物研发指挥中心": "Drug Discovery Command Center",
+  "从信号到硅片：精密传感与嵌入式 AI": "From Signal to Silicon: Precision Sensing and Embedded AI",
+  "进入 AIDD ATLAS": "Enter AIDD ATLAS",
+  "代码与复现": "Code and reproduction",
+  "旧版 AIDD ATLAS": "Original AIDD ATLAS",
+  "直接进入工作台": "Open the workbench directly"
 }

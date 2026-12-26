@@ -2,6 +2,7 @@
 
 for (const section of document.querySelectorAll(".direction")) {
     const controls = section.querySelector(".direction-controls");
+    if (!controls) continue;
     const buttons = [...controls.querySelectorAll("button")];
     const panels = [...section.querySelectorAll(".direction-preview")];
 
@@ -37,7 +38,8 @@ for (const section of document.querySelectorAll(".direction")) {
         });
     }
     controls.hidden = false;
-    section.querySelector(".direction-links").hidden = true;
+    const links = section.querySelector(".direction-links");
+    if (links) links.hidden = true;
     showLinkedPreview();
     window.addEventListener("hashchange", showLinkedPreview);
 }

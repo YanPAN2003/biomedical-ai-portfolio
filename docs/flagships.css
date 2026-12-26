@@ -1,0 +1,29 @@
+/* Shared homepage/index flagship template. Each project retains its own palette. */
+.flagship-section { --flag-color:#665332; --flag-fill:#f4eddf; padding:1.35rem 0 1.7rem; border-top:2px solid var(--flag-color); scroll-margin-top:.7rem; }
+.flagship-section[data-flagship="precision"] { --flag-color:#395b7e; --flag-fill:#e4eff6; }
+.flagship-heading { margin-bottom:.75rem; }
+.flagship-heading .flagship-number { margin:0; color:var(--flag-color); font-size:.78rem; font-weight:700; letter-spacing:.055em; }
+.flagship-heading h2 { font:700 clamp(1.4rem,2.7vw,1.95rem)/1.2 var(--serif); letter-spacing:-.015em; margin:.08rem 0 .32rem; }
+.flagship-subtitle { color:var(--muted); font-size:.88rem; line-height:1.45; }
+.flagship-card { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:center; gap:1.05rem; padding:.8rem; border:1px solid #b2c5d7; background:#f8fbfe; border-radius:.5rem; }
+.flagship-cover { margin:0; min-width:0; background:#0a0b0c; border:1px solid #c0cfdd; }
+.flagship-cover img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.flagship-info { min-width:0; }
+.flagship-context { color:var(--flag-color); font-size:.73rem; font-weight:700; line-height:1.4; }
+.flagship-info h3 { font:700 clamp(1.04rem,2.2vw,1.38rem)/1.24 var(--serif); margin:.17rem 0 .42rem; }
+.flagship-info h3 a { text-decoration:none; }
+.flagship-info h3 a:hover { text-decoration:underline; }
+.flagship-quote { margin:.3rem 0; color:var(--ink); font-size:.86rem; line-height:1.55; border-inline-start:2px solid var(--flag-color); padding:.3rem .5rem; background:var(--flag-fill); }
+.flagship-links { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .75rem; font-size:.8rem; margin-top:.55rem; }
+.flagship-links a { color:var(--flag-color); text-underline-offset:.17em; }
+.flagship-links .flagship-entry { display:inline-flex; align-items:center; gap:.2rem; min-height:42px; padding:.15rem .65rem; border-radius:.25rem; background:var(--flag-color); color:#fff; font-weight:700; text-decoration:none; }
+.flagship-links .flagship-entry:hover { text-decoration:underline; }
+.portfolio-identity { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:.5rem 1rem; margin:1.35rem 0 .4rem; }
+.portfolio-identity h1 { font:700 clamp(1.8rem,4vw,2.65rem)/1.2 var(--serif); }
+.portfolio-identity p { color:var(--muted); font-size:.86rem; }
+.portfolio-identity a { color:#214e74; font-size:.8rem; }
+@media(max-width:740px) {
+ .flagship-card { grid-template-columns:1fr; gap:.65rem; padding:.6rem; }
+ .flagship-section { padding:1.05rem 0 1.25rem; }
+ .flagship-links .flagship-entry { min-height:44px; }
+}
