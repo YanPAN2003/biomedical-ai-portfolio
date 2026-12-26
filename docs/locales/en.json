@@ -1043,5 +1043,22 @@
   "进入 AIDD ATLAS": "Enter AIDD ATLAS",
   "代码与复现": "Code and reproduction",
   "旧版 AIDD ATLAS": "Original AIDD ATLAS",
-  "直接进入工作台": "Open the workbench directly"
+  "直接进入工作台": "Open the workbench directly",
+  "03 / 医学影像 AI · 旗舰项目": "03 / Medical Imaging AI · Flagship",
+  "医学影像与智能分析": "Medical imaging and intelligent analysis",
+  "真实 CT 和 MR 切片与三维重建": "Real CT and MR slices and 3D reconstruction",
+  "医学影像 · 真实数据与可复现演示": "Medical imaging · Real data and reproducible demonstrations",
+  "医学影像智能工作站": "Medical Imaging Intelligence Studio",
+  "我在暗中受造，在地的深处被联络，那时我的形体并不向你隐藏。 ——《旧约·诗篇》139:15": "“My substance was not hid from thee, when I was made in secret, and curiously wrought in the lowest parts of the earth.” — Old Testament, Psalm 139:15 (KJV)",
+  "进入 RADIA": "Enter RADIA",
+  "现有影像案例": "Available imaging demonstrations",
+  "医学影像研发入口": "Medical imaging research portal",
+  "医学影像智能工作站 · 迭代中": "Medical Imaging Intelligence Studio · In development",
+  "已开放的影像与算法案例": "Available imaging and algorithm demonstrations",
+  "显微影像分割与推理部署": "Microscopy segmentation and inference deployment",
+  "掩膜空间坐标质控": "Mask spatial-coordinate quality control",
+  "光学缺陷识别": "Optical defect detection",
+  "封面：3D Slicer CT–MR Brain 公开数据，经体数据重建及多平面显示。": "Cover: public 3D Slicer CT–MR Brain data, rendered from the volume with multiplanar display.",
+  "返回作品集": "Back to portfolio",
+  "数据来源": "Data source"
 }

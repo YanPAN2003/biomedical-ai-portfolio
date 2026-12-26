@@ -27,3 +27,16 @@
  .flagship-section { padding:1.05rem 0 1.25rem; }
  .flagship-links .flagship-entry { min-height:44px; }
 }
+
+/* Edge-free covers: no enclosing decorative frame. Original AIDD image is retained;
+   the inset clipping removes only its thin decorative rectangle, not molecule or caption. */
+.flagship-section[data-flagship="radia"] { --flag-color:#075d67; --flag-fill:#e0eeee; }
+.flagship-card { border:0; border-radius:0; }
+.flagship-cover { border:0; }
+.flagship-cover a { display:block; }
+.flagship-section[data-flagship="aidd"] .flagship-cover { background:#08090b; }
+.flagship-section[data-flagship="aidd"] .flagship-cover img { clip-path:inset(2.5% 1.5%); }
+.index-route[data-area="aidd"] img { clip-path:inset(2.5% 1.5%); }
+.index-route[data-area="radia"] { border-color:#075d67; background:#e6eeee; }
+.index-route[data-area="radia"] img { object-fit:contain; opacity:1; }
+.index-route[data-area="radia"]::before { background:linear-gradient(0deg,#0d3034ed 5%,#0d30345e 38%,transparent 65%); }
