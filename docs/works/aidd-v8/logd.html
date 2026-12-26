@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'"><title>ATLAS · LogD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f37;background:#f3f5f4;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header{max-width:1160px;margin:auto;padding:0 24px}header,nav,.row,section{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding-block:19px;border-bottom:1px solid #cdd9d7}nav{font-size:14px}b{letter-spacing:.04em}a{color:#006962;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(25px,3vw,38px);letter-spacing:-.035em;line-height:1.25;margin:8px 0 16px}h2{font-size:18px;margin:0 0 10px}small,p{color:#49646a}p{margin:7px 0}small{font:12px/1.7 ui-monospace,monospace;letter-spacing:.045em}article{padding:30px 0 18px}button,select{font:inherit;color:inherit;background:white;border:1px solid #b5c7c7;padding:7px 12px;border-radius:6px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#007462}.primary{background:#006b5e;color:white}section{align-items:stretch;gap:14px;margin:14px 0}.panel{padding:22px;background:white;border:1px solid #d8e2df;border-radius:10px;flex:1;min-width:0}.wide{flex:1.6}.metric{font:500 35px/1.45 ui-monospace,monospace;color:#006b5e}.bar{background:#e9eeed;height:9px;margin:6px 0 14px}.bar i{display:block;background:#83a3ae;height:100%}.note{border-left:3px solid #bf742a;background:#fff6e9;padding:13px;font-size:14px;margin-top:16px}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font:14px/1.7 ui-monospace,monospace}td,th{padding:7px 10px;border-bottom:1px solid #e3ebea}th{font:13px system-ui;color:#53696e}td:first-child,th:first-child{text-align:left}summary{cursor:pointer;font-weight:600}footer{padding:18px 0 44px;font-size:13px}label{display:grid;gap:4px;font-size:14px;flex:1;min-width:145px}#controls{align-items:end}.scroll{overflow:auto} @media(max-width:740px){section{display:block}.panel{margin-bottom:12px;padding:15px}main,header{padding-inline:14px}nav{gap:11px}.row{gap:10px}header{gap:8px}article{padding-top:20px}}
+
+body{background:#eff3f2}header{max-width:none;background:#132f36;color:white;justify-content:center;gap:4vw}header a{color:#d8ede8}header button{background:transparent;color:white;border-color:#638587;font-size:13px}article{padding:24px 0 8px}h1{margin-bottom:6px}input{font:16px ui-monospace,monospace;width:100%;padding:11px;border:1px solid #94b2b2;border-radius:5px;background:#fafcfc;color:#143c43}#mol{width:164px;height:134px;max-width:100%;margin:auto}#mol svg{max-width:100%;height:100%}#readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:15px 0 6px}#form{display:flex;gap:10px;align-items:end;flex-wrap:wrap}#form label{flex:3}label{font-weight:500}select{width:100%;font-size:14px}#cal{margin-block:12px}.cardrow{display:flex;align-items:center;gap:12px}.cardrow div{flex:1}.cardrow strong{display:block;font-size:24px;font-weight:500}#coverage{margin:14px 0}.bar{position:relative;height:12px;border-radius:3px}.bar:after{content:'';position:absolute;left:90%;top:-4px;height:20px;width:2px;background:#c3692d}.active{background:#def2ea}#fig{padding-block:10px}#fig svg{width:100%}#error{color:#a44325}#guide{border-top:1px solid #d4e0dd;padding-top:10px}#reference{max-width:180px}#tabs{gap:14px}#save:disabled{opacity:.5;cursor:default}#bounds{font:19px ui-monospace,monospace}#save{font-size:13px}footer a{display:inline-block;margin-right:11px}#unit{font-size:13px}
+@media(max-width:760px){header{justify-content:start;gap:10px}#tabs{font-size:13px;gap:10px}.cardrow strong{font-size:21px}.panel{padding:15px}#mol{width:128px}#bounds{font-size:16px}}
+</style>
+<header><b>◈　AIDD ATLAS　/　07</b><nav id="tabs"></nav></header><main id="app">RDKit · LightGBM …</main>
+<script src="rdkit-web/RDKit_minimal.js"></script><script>
+const $=k=>document.getElementById(k),f=x=>x.toFixed(3),pct=x=>(100*x).toFixed(1)+'%',params=new URLSearchParams(location.search)
+let en=params.get('lang')==='en',src='external',mode='source_cqr',query='CCO',last=null,rd,model,refs,release
+const t=(z,e)=>en?e:z
+function predict(mol){
+ const fp=mol.get_morgan_fp(JSON.stringify({radius:2,nBits:1024}))
+ if(!/^[01]{1024}$/.test(fp))throw Error('RDKit fingerprint')
+ const y=model.forest.map(trees=>trees.reduce((v,tree)=>{while(Array.isArray(tree))tree=tree[fp[tree[0]]==='1'?2:1];return v+tree},0))
+ if(!y.every(Number.isFinite))throw Error('Invalid prediction')
+ return [y[0],Math.min(y[1],y[2]),Math.max(y[1],y[2])]
+}
+function interval(k){
+ let [o,m]=k.split('_'),[p,l,h]=last.values,q=o==='raw'?0:model.results.corrections[o][m]
+ return m==='residual'?[p-q,p+q]:[l-q,h+q]
+}
+function options(names,val){return Object.entries(names).map(([k,v])=>'<option value="'+k+'" '+(k===val?'selected':'')+'>'+v+'</option>').join('')}
+function refreshChem(){
+ const box=$('chem')
+ if(!box)return
+ box.innerHTML=''
+ if(!last)return
+ const matched=refs.find(x=>x.canonical===query||x.canonical===last.smiles),rec=matched&&release.references.find(r=>r.id===matched.id)
+ let warn=rec?(rec.in_training?t('训练身份重合','Training identity overlap'):rec.seen_scaffold?t('训练骨架重合','Training scaffold overlap'):t('训练表未见此骨架','Scaffold absent from fine-tuning table')):t('未检查训练重合','Overlap not checked')
+ const run=last
+ if(rec&&!run.chem)run.chem={value:rec.chem,mode:'recorded',pdb:rec.id,identity:rec.in_training,scaffold:rec.seen_scaffold}
+ const value=run.chem
+ box.innerHTML='<div class="row"><b>ChEMeleon V2</b><a href="transfer.html?lang='+(en?'en':'zh')+'">'+t('检验报告 ↗','Validation ↗')+'</a></div>'+
+ (value?'<div class="row"><strong style="font-size:22px">'+f(value.value)+'</strong><small>'+(value.mode==='cpu'?t('本机实算','Local CPU'):t('已计算参考值','Recorded reference')+' · '+rec.id)+'</small></div><p>'+warn+'</p>':'<p>'+(t('将当前输入送入本设备的五项模型。','Use this input in on-device inference.'))+'</p>')+
+ '<button id="infer">'+t('打开五项推理','Open five predictions')+'</button>'
+ $('infer').onclick=()=>{
+  try{sessionStorage.setItem('atlas-v8-transfer',query)}catch{alert(t('请在推理页重新输入 SMILES。','Please re-enter the SMILES on the inference page.'))}
+  location.assign('atlas-task.html?task=live-inference&tab=ChEMeleon&from=logd&lang='+(en?'en':'zh'))
+ }
+}
+function clear(){
+ $('error').textContent='';last=null;refreshChem();$('save').disabled=true;$('mol').innerHTML='';$('point').textContent='—';$('bounds').textContent='—';$('fig').innerHTML=''
+}
+function calculate(){
+ clear();let mol
+ try{
+  query=$('smi').value.trim()
+  if(!query||query.length>500||/[.\s<>]/.test(query))throw Error()
+  mol=rd.get_mol(query)
+  if(!mol||!mol.is_valid()||mol.get_num_atoms()===0)throw Error()
+  const values=predict(mol)
+  const art=mol.get_svg(170,134)
+  // RDKit draws to an isolated SVG image. Input never enters executable HTML.
+  const img=new Image();img.alt='2D';img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art);img.style.maxWidth='100%';$('mol').append(img)
+  last={smiles:mol.get_smiles(),values}
+  $('point').textContent=f(values[0]);$('save').disabled=false;plot();refreshChem()
+ }catch(e){clear();$('error').textContent=t('未得到有效预测。请输入单组分 SMILES（1–500 字符）。','No prediction. Use a single-component SMILES, 1–500 characters.')}finally{if(mol)mol.delete()}
+}
+function plot(){
+ if(!last)return
+ const [a,b]=interval(mode),p=last.values[0],lo=Math.min(a,p)-.3,hi=Math.max(b,p)+.3,x=v=>20+(v-lo)/(hi-lo)*340
+ $('bounds').textContent='['+f(a)+', '+f(b)+']'
+ $('fig').innerHTML='<svg viewBox="0 0 380 38" role="img" aria-label="LogD"><path d="M15 18H365" stroke="#d3e3e1" stroke-width="3"/><path d="M'+x(a)+' 18H'+x(b)+'" stroke="#359384" stroke-width="9" stroke-linecap="round"/><circle cx="'+x(p)+'" cy="18" r="7" fill="#142f39" stroke="white" stroke-width="2"/></svg>'
+}
+function render(){
+ document.documentElement.lang=en?'en':'zh'
+ const L=en?'en':'zh',names={raw_raw:t('原始分位数','Raw quantiles'),source_residual:'Rx · '+t('绝对残差','Absolute residual'),source_cqr:'Rx · CQR',source_group:'Rx · '+t('整组 CQR','Group CQR'),external_residual:'AZ · '+t('绝对残差','Absolute residual'),external_cqr:'AZ · CQR',external_group:'AZ · '+t('整组 CQR','Group CQR')}
+ $('tabs').innerHTML=['atlas-new','budget','audit','decision','atlas-task'].map((page,i)=>'<a id="link'+i+'" href="'+page+'.html?lang='+L+(i===4?'&task=live-inference':'')+'">'+[t('结构图谱','Atlas'),t('预算重放','Budget'),t('缺失审计','Missing data'),t('模型复核','Model audit'),t('更多属性','Properties')][i]+'</a>').join('')+'<a id="transfer" href="transfer.html?lang='+L+'">ChEMeleon</a><a id="blend" href="blend.html?lang='+L+'">'+t('权重与风险','Blend risk')+'</a><button id="language">'+t('EN','中文')+'</button>'
+ $('app').innerHTML='<article><small>01　 /　 '+t('本地属性推理','LOCAL INFERENCE')+'　 ·　 RDKit 2026.09.3　 /　 LightGBM 4.7.0</small><h1>'+t('LogD 预测与区间校准','LogD prediction and calibration')+'</h1><p>'+t('浏览器计算 LightGBM 预测与区间。ChEMeleon 单独显示，区间不共用。','LightGBM runs in the browser. Its intervals do not apply to the separate ChEMeleon estimate.')+'</p></article>'+
+ '<section><div class="panel"><div class="row"><h2>'+t('分子输入','Molecular input')+'</h2><select id="reference" aria-label="Examples"></select></div><div id="form"><label>SMILES<input id="smi" spellcheck="false" autocomplete="off" maxlength="500"></label><button id="run" class="primary">'+t('计算','Run')+'</button></div><div id="error" role="alert"></div><div id="readout"><div id="mol"></div><div><small>LogD</small><div class="metric" id="point"></div><small>'+t('名义 90% 区间','Nominal 90%')+'</small><div id="bounds"></div></div></div><div id="fig"></div><div id="chem" style="padding:12px 14px;background:#edf5f3;border-radius:6px;margin-bottom:12px"></div><label>'+t('校准来源与方法','Calibration source and method')+'<select id="cal">'+options(names,mode)+'</select></label><div class="row"><small>'+t('输入仅在本机处理','Input stays on device')+'</small><button id="save">'+t('导出结果','Export')+' JSON</button></div></div>'+
+ '<div class="panel"><div class="row"><h2>'+t('留出检验','Held-out evaluation')+'</h2><select id="cohort" aria-label="Test cohort">'+options({external:'AstraZeneca · pH 7.4',source:'OpenADMET · ExpansionRx'},src)+'</select></div><div id="coverage"></div><p id="guide">'+t('Rx 与 AZ 分别使用 1,009 和 928 条校准记录。整组方法按每个骨架的最大误差校准。测试集只用于评估。','Rx and AZ use 1,009 and 928 calibration rows. Group calibration uses the maximum score per scaffold. Test rows are for evaluation only.')+'</p></div></section>'+
+ '<div class="panel"><div class="row"><h2>'+t('区间宽度与覆盖率','Width and coverage')+'</h2><small>'+t('区间评分越低越好','Lower interval score is better')+'</small></div><div id="table" class="scroll"></div></div>'+
+ '<footer><details><summary>'+t('数据、算法与适用限制','Sources, methods and limits')+'</summary><p>'+t('3,377 条 ExpansionRx 记录训练三组梯度提升树。Morgan 指纹半径 2、1,024 位。点估计和分位数独立训练，可能不居中。区间适用于对应总体，不保证单个分子或新来源的覆盖率。AZ 没有明确关系符，限量程内部单点值。模型未把 pH 作为输入。','Three boosted models trained on 3,377 ExpansionRx records. Morgan radius 2, 1,024 bits. Point and quantile fits are independent. Population intervals carry no per-molecule or cross-source guarantee. AZ lacks explicit relation flags, so only interior single values were retained. pH is not a model input.')+'</p><a href="https://huggingface.co/datasets/openadmet/openadmet-expansionrx-challenge-data">OpenADMET / ExpansionRx · CC BY 4.0</a><a href="https://www.ebi.ac.uk/chembl/explore/assay/CHEMBL3301363">AstraZeneca / ChEMBL · CC BY-SA 3.0</a><a href="https://arxiv.org/abs/2611.01512">arXiv 2611.01512</a></details></footer>'
+ function evaluate(){
+  const r=model.results[src],a=r.intervals[mode],counts=model.results.arms[src+'_test']
+  $('coverage').innerHTML='<small>'+counts[0]+t(' 条实测 · ',' records · ')+counts[1]+t(' 个骨架',' scaffolds')+' · MAE '+f(r.mae)+'</small><div class="row"><div class="metric">'+pct(a.coverage)+'</div><small>'+t('目标','Target')+' 90%</small></div><div class="bar"><i style="background:#168277;width:'+pct(a.coverage)+'"></i></div><p>95% CI　'+a.ci.map(pct).join(' – ')+'</p><div class="cardrow"><div><small>'+t('平均宽度','Mean width')+'</small><strong>'+f(a.width)+'</strong></div><div><small>'+t('整组覆盖率','Joint coverage')+'</small><strong>'+pct(a.joint)+'</strong></div></div><div class="note">'+(a.coverage<.9?t('记录覆盖率低于目标。','Record coverage below target.'):t('记录覆盖率达到目标。','Record target met.'))+t(' 这些比例来自留出队列，不能当作当前分子的可信概率。',' Cohort rates are not probabilities for this molecule.')+'</div>'
+  $('table').innerHTML='<table><thead><tr>'+[t('方法','Method'),t('记录覆盖','Records'),t('骨架等权','Macro'),t('整组覆盖','Joint'),t('宽度','Width'),t('评分','Score')].map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+Object.entries(r.intervals).map(([k,v])=>'<tr class="'+(mode===k?'active':'')+'"><td>'+names[k]+'</td><td>'+pct(v.coverage)+'</td><td>'+pct(v.macro)+'</td><td>'+pct(v.joint)+'</td><td>'+f(v.width)+'</td><td>'+f(v.score)+'</td></tr>').join('')+'</tbody></table>'
+ }
+ $('smi').value=query;$('smi').oninput=e=>{query=e.target.value;clear();$('reference').value=''}
+ $('smi').onkeydown=e=>{if(e.key==='Enter')calculate()}
+ $('run').onclick=calculate
+ $('reference').add(new Option(t('参考分子','Examples'),''))
+ for(let [i,r] of refs.entries())$('reference').add(new Option(r.id+' · '+(en?r.drug:r.drug_zh||r.drug),i))
+ $('reference').onchange=e=>{if(e.target.value!==''){$('smi').value=refs[e.target.value].canonical;calculate()}}
+ $('cohort').onchange=e=>{src=e.target.value;evaluate()}
+ $('cal').onchange=e=>{mode=e.target.value;evaluate();plot()}
+ $('language').onclick=()=>{en=!en;render()}
+ $('save').onclick=()=>{if(!last)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({model:'ATLAS LogD 05',...last,mode,interval:interval(mode),evaluation:src,cohortMetrics:model.results[src].intervals[mode]},null,2)],{type:'application/json'}));a.download='ATLAS-logD.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),400)}
+ evaluate();calculate()
+}
+async function file(name){let r=await fetch(name);if(!r.ok)throw Error(name);return r}
+Promise.all([file('rdkit-web/RDKit_minimal.wasm').then(r=>r.arrayBuffer()).then(wasmBinary=>initRDKitModule({wasmBinary})),file('logd-model.json').then(r=>r.json()),file('atlas.json').then(r=>r.json()),file('transfer.json').then(r=>r.json())]).then(([a,b,c,d])=>{rd=a;model=b;refs=c.cases;release=d;render()}).catch(e=>{$('app').textContent=t('加载失败，请通过本地服务器打开。','Loading failed. Open through a local web server.')+e.message})
+</script></html>

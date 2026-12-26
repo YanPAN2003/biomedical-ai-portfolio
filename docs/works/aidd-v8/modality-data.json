@@ -1,0 +1,1334 @@
+{
+  "schema": "atlas-approved-modality-evidence-v1",
+  "accessed_utc": "2026-12-25T14:56:56.266162+00:00",
+  "scope": "Selected U.S. drug label indication summaries (not exhaustive), product components and described mechanism. Labels are sampled by exact brand name from the latest five SPL records. Label dates are effective dates, not original approval dates. Components are identities stated by the label, not synthesis instructions. No novel design predictions. Original approval dates are independently verified from Drugs@FDA ORIG submission with AP status and an exact brand product match; they refer to the application, not the current selected label indications.",
+  "records": [
+    {
+      "brand": "ONPATTRO",
+      "modality": "siRNA",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22ONPATTRO%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "222c4646a1989e71f492f3fcf3eeae01592e656d5142798bfa402431b0db4827",
+      "set_id": "e87ec36f-b4b4-49d4-aea4-d4ffb09b0970",
+      "label_id": "254d330d-6f47-45c4-9774-95864ab46941",
+      "version": "11",
+      "effective_date": "20250908",
+      "generic_name": [
+        "PATISIRAN"
+      ],
+      "substance_name": [
+        "PATISIRAN SODIUM"
+      ],
+      "application_number": [
+        "NDA210922"
+      ],
+      "route": [
+        "INTRAVENOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e87ec36f-b4b4-49d4-aea4-d4ffb09b0970",
+      "source_section_sha256": {
+        "indications_and_usage": "7ae0dfd4f00f375a75dca0e495a7179200f436f10d626708a60798df5f1dca62",
+        "mechanism_of_action": "e08f92ba6b715b22af39f9f57c966a29f6edbf1f15883091da752a3f0c1f05cf",
+        "description": "7c8c2fc742a7d3f403edb4da2abf7574666f80619eceb985467b3eee8d737692"
+      },
+      "indication": {
+        "en": "Adult hereditary transthyretin amyloidosis with polyneuropathy.",
+        "zh": "成人遗传性转甲状腺素蛋白淀粉样变性相关多发性神经病。"
+      },
+      "components": {
+        "en": "Patisiran double-stranded siRNA in a lipid complex.",
+        "zh": "脂质复合物制剂中的双链 patisiran siRNA。"
+      },
+      "mechanism": {
+        "en": "RNA interference reduces TTR mRNA and serum TTR; lipid formulation supports hepatocyte delivery.",
+        "zh": "RNA 干扰降低 TTR mRNA 及血清 TTR；脂质制剂用于肝细胞递送。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:07.821904+00:00",
+        "http_status": 200,
+        "title": "DailyMed - ONPATTRO- patisiran injection, lipid complex",
+        "sha256": "32344701f41193c96e5df9efcbd00bb5d4490f457bcd17ad328cd7ed00e51fa1",
+        "set_id": "e87ec36f-b4b4-49d4-aea4-d4ffb09b0970",
+        "updated_date": "September 8, 2025",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA210922%22&limit=1",
+        "application_number": "NDA210922",
+        "checked_utc": "2026-12-25T14:56:41.119734+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210922",
+        "sha256": "298d274ffd18432c99510721eca1a6d7d399c198d4fae08671be0beb9ab0a626",
+        "products": [
+          {
+            "brand_name": "ONPATTRO",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20180810",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "LEQVIO",
+      "modality": "siRNA",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22LEQVIO%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "def6526b9b76b399c980229c9d9b2ba8733ea50a5a4de7ec5a10520e857bce44",
+      "set_id": "6fc0afca-4513-4c35-b594-6544aee29a44",
+      "label_id": "e4109fce-9d82-4800-8eae-fed97097241f",
+      "version": "13",
+      "effective_date": "20260819",
+      "generic_name": [
+        "INCLISIRAN"
+      ],
+      "substance_name": [
+        "INCLISIRAN SODIUM"
+      ],
+      "application_number": [
+        "NDA214012"
+      ],
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fc0afca-4513-4c35-b594-6544aee29a44",
+      "source_section_sha256": {
+        "indications_and_usage": "f992e0dfd9403f274eac7a343a188619a4425ac12c0a0c2669e18b6e82a057a9",
+        "mechanism_of_action": "cdd1c81c1a5f43db6011ba7fd725de0aecfd18c7b7a65a941fc3f9638d63f486",
+        "description": "5f6aaecef41d42bf0eb597d7d6134e60575992b1c0a2106c279bf4fd35e07720"
+      },
+      "indication": {
+        "en": "LDL-C reduction in indicated hypercholesterolemia populations, as an adjunct to diet and exercise.",
+        "zh": "用于标签规定的高胆固醇血症人群，作为饮食及运动的辅助以降低 LDL-C。"
+      },
+      "components": {
+        "en": "Inclisiran sodium siRNA with a GalNAc ligand.",
+        "zh": "含 GalNAc 配体的 inclisiran 钠 siRNA。"
+      },
+      "mechanism": {
+        "en": "Hepatocyte uptake and RNA interference reduce PCSK9 mRNA.",
+        "zh": "经肝细胞摄取、通过 RNA 干扰降低 PCSK9 mRNA。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:07.822662+00:00",
+        "http_status": 200,
+        "title": "DailyMed - LEQVIO- inclisiran injection, solution",
+        "sha256": "3d2c2b7632e1ac021517c68919ad89c2be688b2c74574d8d4354aa8d8b99315e",
+        "set_id": "6fc0afca-4513-4c35-b594-6544aee29a44",
+        "updated_date": "August 19, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA214012%22&limit=1",
+        "application_number": "NDA214012",
+        "checked_utc": "2026-12-25T14:56:41.120254+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214012",
+        "sha256": "3329c9d231f75c947eeee51deab352e99164a29d584c9a872f6c975fe18cf9b5",
+        "products": [
+          {
+            "brand_name": "LEQVIO",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20211222",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "GIVLAARI",
+      "modality": "siRNA",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22GIVLAARI%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "bba90acca28c1309ae0847601cf71bca0e536843965a6f1a6867209a9b9a6870",
+      "set_id": "167e663c-11e1-497b-a3fc-951d65d58eaa",
+      "label_id": "942492a0-de6e-4c31-8b9c-d259f808d821",
+      "version": "14",
+      "effective_date": "20250910",
+      "generic_name": [
+        "GIVOSIRAN SODIUM"
+      ],
+      "substance_name": [
+        "GIVOSIRAN SODIUM"
+      ],
+      "application_number": [
+        "NDA212194"
+      ],
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=167e663c-11e1-497b-a3fc-951d65d58eaa",
+      "source_section_sha256": {
+        "indications_and_usage": "48b51ac05a699be03b3e5cd8ec887687bb12644c723824188a60873059037541",
+        "mechanism_of_action": "14fb4cd1600ce1d0b235fb2cfc2df1ce9d896c31880d7a237c62466aaa65f22c",
+        "description": "fcbbdd53498d130d41006d4f289c1610e8becda7a3d1ec9f8932774493b17781"
+      },
+      "indication": {
+        "en": "Adults with acute hepatic porphyria.",
+        "zh": "成人急性肝卟啉病。"
+      },
+      "components": {
+        "en": "Givosiran siRNA with a GalNAc ligand.",
+        "zh": "含 GalNAc 配体的 givosiran siRNA。"
+      },
+      "mechanism": {
+        "en": "RNA interference lowers hepatic ALAS1 mRNA.",
+        "zh": "RNA 干扰降低肝脏 ALAS1 mRNA。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:57:16.381021+00:00",
+        "http_status": 200,
+        "title": "DailyMed - GIVLAARI- givosiran sodium injection, solution",
+        "sha256": "bbfafbf7e1b62a7131704afe94c283f8b8a02ac26c71c8ad50fdb7e5a5a3b9aa",
+        "set_id": "167e663c-11e1-497b-a3fc-951d65d58eaa",
+        "updated_date": "September 10, 2025",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA212194%22&limit=1",
+        "application_number": "NDA212194",
+        "checked_utc": "2026-12-25T14:56:41.120738+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212194",
+        "sha256": "74db9baeef06391ff44ae8ecc33d2b8949c250776d5ebc85b6afaa965d2889ef",
+        "products": [
+          {
+            "brand_name": "GIVLAARI",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20191120",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "OXLUMO",
+      "modality": "siRNA",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22OXLUMO%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "70bfe33a2f62e2f368fd219c1f22e2af7f7e2ba922c036d6aace5bc0e0100bc3",
+      "set_id": "16985a31-f5e4-4557-9266-fc78d4bc5055",
+      "label_id": "6ef869cb-8ccd-4339-9991-0fab45da1fbd",
+      "version": "9",
+      "effective_date": "20251201",
+      "generic_name": [
+        "LUMASIRAN"
+      ],
+      "substance_name": [
+        "LUMASIRAN SODIUM"
+      ],
+      "application_number": [
+        "NDA214103"
+      ],
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=16985a31-f5e4-4557-9266-fc78d4bc5055",
+      "source_section_sha256": {
+        "indications_and_usage": "c3e4af469b605bb0bc0389c0dec1909829630876d171d14fecc8d1ea0ef1d5d3",
+        "mechanism_of_action": "66b44d5cd59d8ba9c64d6d44b9292fef2efaad0920deebee13c77360b940fc15",
+        "description": "1878118beb5afa2339b6fb10dd48741aa0aed9db74c83bd9067a32e58c5e5d03"
+      },
+      "indication": {
+        "en": "Primary hyperoxaluria type 1 in adults and children to lower urinary and plasma oxalate.",
+        "zh": "成人和儿童原发性高草酸尿症 1 型，以降低尿液及血浆草酸盐。"
+      },
+      "components": {
+        "en": "Lumasiran double-stranded siRNA with GalNAc ligand.",
+        "zh": "含 GalNAc 配体的双链 lumasiran siRNA。"
+      },
+      "mechanism": {
+        "en": "Hepatic HAO1 RNA interference lowers glycolate oxidase expression.",
+        "zh": "肝脏 HAO1 RNA 干扰降低乙醇酸氧化酶表达。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:07.823516+00:00",
+        "http_status": 200,
+        "title": "DailyMed - OXLUMO- lumasiran injection, solution",
+        "sha256": "9c007ff0bdcb72092bc019516969a78a38459ec08056b90df8eac81c69c64310",
+        "set_id": "16985a31-f5e4-4557-9266-fc78d4bc5055",
+        "updated_date": "December 1, 2025",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA214103%22&limit=1",
+        "application_number": "NDA214103",
+        "checked_utc": "2026-12-25T14:56:41.121022+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214103",
+        "sha256": "e122ed29c85df4eb370bcdd22459e649c9ae26678b11bc4eb1cd36ab946e052b",
+        "products": [
+          {
+            "brand_name": "OXLUMO",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20201123",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "AMVUTTRA",
+      "modality": "siRNA",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22AMVUTTRA%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "dcf8497c2d6a97519544dc7281e204ccb51bb9ce83583e079d69d234cb097312",
+      "set_id": "8db0facb-81b6-4006-9239-27dc6409c5d3",
+      "label_id": "1791a81a-d261-4b66-b699-273afe02c380",
+      "version": "8",
+      "effective_date": "20251106",
+      "generic_name": [
+        "VUTRISIRAN"
+      ],
+      "substance_name": [
+        "VUTRISIRAN SODIUM"
+      ],
+      "application_number": [
+        "NDA215515"
+      ],
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8db0facb-81b6-4006-9239-27dc6409c5d3",
+      "source_section_sha256": {
+        "indications_and_usage": "a2a626e96b83ce952eb74f40c2a7a7701fbbff5e2626f3f4a472ccf139f9716e",
+        "mechanism_of_action": "7bcac3bad220539a69299af005df0d7ce0ed74b2aa0208d6ab7a7d28285e5264",
+        "description": "1224b83be7d6887842b2cca7465d49bf812cc02daa8776230837f1ec96fd467e"
+      },
+      "indication": {
+        "en": "Adults with hereditary ATTR polyneuropathy or indicated wild-type or hereditary ATTR cardiomyopathy.",
+        "zh": "成人遗传性 ATTR 多发性神经病，以及标签规定的野生型或遗传性 ATTR 心肌病。"
+      },
+      "components": {
+        "en": "Vutrisiran double-stranded siRNA–GalNAc conjugate.",
+        "zh": "双链 vutrisiran siRNA–GalNAc 偶联物。"
+      },
+      "mechanism": {
+        "en": "RNA interference reduces TTR mRNA and protein.",
+        "zh": "RNA 干扰降低 TTR mRNA 及蛋白。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:13.195888+00:00",
+        "http_status": 200,
+        "title": "DailyMed - AMVUTTRA- vutrisiran injection",
+        "sha256": "009ee821afa27834a0189d5b481742b4e3766a905b3be5176d797a99c08cf9d1",
+        "set_id": "8db0facb-81b6-4006-9239-27dc6409c5d3",
+        "updated_date": "November 6, 2025",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA215515%22&limit=1",
+        "application_number": "NDA215515",
+        "checked_utc": "2026-12-25T14:56:42.524715+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215515",
+        "sha256": "b3b57a3c4ab5941100ced277317809432038953c0b50d1c04e0d0b5826b6b5c0",
+        "products": [
+          {
+            "brand_name": "AMVUTTRA",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20220613",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "SPINRAZA",
+      "modality": "ASO",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22SPINRAZA%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "27280a0736b66450a76bc2557e8ecb2815cb65af6677a937eacb0f4203452649",
+      "set_id": "dd70cd5f-b0fc-4ba4-a5ea-89a34778bd94",
+      "label_id": "cb572584-c0fd-42aa-b6d1-6dd8260028b5",
+      "version": "21",
+      "effective_date": "20260331",
+      "generic_name": [
+        "NUSINERSEN"
+      ],
+      "substance_name": [
+        "NUSINERSEN"
+      ],
+      "application_number": [
+        "NDA209531"
+      ],
+      "route": [
+        "INTRATHECAL"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dd70cd5f-b0fc-4ba4-a5ea-89a34778bd94",
+      "source_section_sha256": {
+        "indications_and_usage": "de365307bae82ec5587b22065c5e6391581127f7eaf235cd4da392fbb877c572",
+        "mechanism_of_action": "465fd69a4f72c0f2f7b67b8109de498c95898fc9e63951dfefefa5ec36b760aa",
+        "description": "f9674b91d60e1fe99de4304cbe0c1bf0a420cf226e856437bd7b86a274196efd"
+      },
+      "indication": {
+        "en": "Spinal muscular atrophy in adult and pediatric patients.",
+        "zh": "成人及儿童脊髓性肌萎缩症。"
+      },
+      "components": {
+        "en": "Modified nusinersen antisense oligonucleotide.",
+        "zh": "经修饰的 nusinersen 反义寡核苷酸。"
+      },
+      "mechanism": {
+        "en": "Promotes SMN2 exon 7 inclusion and production of full-length SMN protein.",
+        "zh": "促进 SMN2 外显子 7 纳入及全长 SMN 蛋白表达。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:13.559853+00:00",
+        "http_status": 200,
+        "title": "DailyMed - SPINRAZA- nusinersen injection, solution",
+        "sha256": "7966e874b895b534c39e069cef624bc79c2deefd417440488036cfb793610ebc",
+        "set_id": "dd70cd5f-b0fc-4ba4-a5ea-89a34778bd94",
+        "updated_date": "March 31, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA209531%22&limit=1",
+        "application_number": "NDA209531",
+        "checked_utc": "2026-12-25T14:56:42.546907+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209531",
+        "sha256": "d702d7990b91b95dc193842d6faeb109486feb4981ee2e6e5c2c33db3ed934c8",
+        "products": [
+          {
+            "brand_name": "SPINRAZA",
+            "marketing_status": "Prescription"
+          },
+          {
+            "brand_name": "SPINRAZA",
+            "marketing_status": "Prescription"
+          },
+          {
+            "brand_name": "SPINRAZA",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20161223",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "QALSODY",
+      "modality": "ASO",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22QALSODY%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "bc82a39b63d25c3b919183e74d4e21c64beb82042e59149986ca15159b2e712d",
+      "set_id": "81356b45-1cb7-4eef-88ea-e44cc18b47c5",
+      "label_id": "fd8c8926-bd3e-49ef-94a1-8a964edc078a",
+      "version": "4",
+      "effective_date": "20261023",
+      "generic_name": [
+        "TOFERSEN"
+      ],
+      "substance_name": [
+        "TOFERSEN"
+      ],
+      "application_number": [
+        "NDA215887"
+      ],
+      "route": [
+        "INTRATHECAL"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81356b45-1cb7-4eef-88ea-e44cc18b47c5",
+      "source_section_sha256": {
+        "indications_and_usage": "073f5f1c88889a523d967be17496d5736064982f3168ee8687bf9f2a543e09cb",
+        "mechanism_of_action": "fe5ff90ecaadeed3cea0004879f9b08eed314d0f367df16abc3936f596fecc4a",
+        "description": "f74ef7019e13699df98a3fc599259ebf27e84643c1911cd4e4111651e596129a"
+      },
+      "indication": {
+        "en": "Adults with ALS and an SOD1 mutation; accelerated approval based on plasma NfL reduction.",
+        "zh": "携带 SOD1 突变的成人肌萎缩侧索硬化症；基于血浆 NfL 降低的加速批准。"
+      },
+      "components": {
+        "en": "Tofersen antisense oligonucleotide.",
+        "zh": "Tofersen 反义寡核苷酸。"
+      },
+      "mechanism": {
+        "en": "Binding to SOD1 mRNA leads to its degradation and reduced SOD1 protein synthesis.",
+        "zh": "结合 SOD1 mRNA 并促进其降解，减少 SOD1 蛋白合成。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:19.041608+00:00",
+        "http_status": 200,
+        "title": "DailyMed - QALSODY- tofersen injection",
+        "sha256": "3fe9254bcc95df7a1d321d8b922831a0859fd5acbbbec6e1e7f01850b8c97238",
+        "set_id": "81356b45-1cb7-4eef-88ea-e44cc18b47c5",
+        "updated_date": "October 23, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA215887%22&limit=1",
+        "application_number": "NDA215887",
+        "checked_utc": "2026-12-25T14:56:43.756351+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215887",
+        "sha256": "b7a0cbd1bd880c3d0447363a77cef8f5f8e24e0e80076bdabd08dbe7d9afede3",
+        "products": [
+          {
+            "brand_name": "QALSODY",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20230425",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "WAINUA",
+      "modality": "ASO",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22WAINUA%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "0329894c9062eaea4ce9a2106d8c7faca946cc18b58752e97a76670e7aa220ab",
+      "set_id": "d7dcb847-71dd-4fff-82d0-d43a465fc096",
+      "label_id": "cea076d0-c827-4c46-9b36-418bf63d5a9d",
+      "version": "20",
+      "effective_date": "20260415",
+      "generic_name": [
+        "EPLONTERSEN"
+      ],
+      "substance_name": [
+        "EPLONTERSEN"
+      ],
+      "application_number": [
+        "NDA217388"
+      ],
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d7dcb847-71dd-4fff-82d0-d43a465fc096",
+      "source_section_sha256": {
+        "indications_and_usage": "fd18e125bc13fc7b847c08893093a743278c2dd63ffebd572aae33acf2cf89e4",
+        "mechanism_of_action": "3259b83a4aec5ef8fe6d2b15efadb530f9104847fa44699fdfbf770ed93a8b99",
+        "description": "cf23e919fde76e38ab0c484bf9be7c23a60c851ea9835d0a58a684305e893b33"
+      },
+      "indication": {
+        "en": "Adults with hereditary ATTR polyneuropathy.",
+        "zh": "成人遗传性 ATTR 多发性神经病。"
+      },
+      "components": {
+        "en": "Eplontersen sodium ASO–GalNAc conjugate.",
+        "zh": "Eplontersen 钠 ASO–GalNAc 偶联物。"
+      },
+      "mechanism": {
+        "en": "Reduces TTR mRNA and protein through an antisense mechanism.",
+        "zh": "通过反义机制降低 TTR mRNA 及蛋白。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:19.685616+00:00",
+        "http_status": 200,
+        "title": "DailyMed - WAINUA- eplontersen injection, solution",
+        "sha256": "09b63459bda79a0f38f18835a951a99d1c99dc91f15007a4f072a701b3533dde",
+        "set_id": "d7dcb847-71dd-4fff-82d0-d43a465fc096",
+        "updated_date": "April 15, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA217388%22&limit=1",
+        "application_number": "NDA217388",
+        "checked_utc": "2026-12-25T14:56:44.284663+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217388",
+        "sha256": "ff257071e1f66b93381ec0c4ce1ea7b53652c1f2899909c27a78c52768c33ffe",
+        "products": [
+          {
+            "brand_name": "WAINUA",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20231221",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "KADCYLA",
+      "modality": "ADC",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22KADCYLA%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "6b4c5f2b1d783f2aa2b1e3971cfe107720dd3805cb2df73e8ca8cc4a2115e336",
+      "set_id": "23f3c1f4-0fc8-4804-a9e3-04cf25dd302e",
+      "label_id": "0e5a7a88-b72b-4130-912e-9155b1b0a932",
+      "version": "36",
+      "effective_date": "20261015",
+      "generic_name": [
+        "ADO-TRASTUZUMAB EMTANSINE"
+      ],
+      "substance_name": [
+        "TRASTUZUMAB EMTANSINE"
+      ],
+      "application_number": [
+        "BLA125427"
+      ],
+      "route": [
+        "INTRAVENOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23f3c1f4-0fc8-4804-a9e3-04cf25dd302e",
+      "source_section_sha256": {
+        "indications_and_usage": "5bf4eb95c59ae97f0926bc68cfd526b26b7a1a55e36c1acd7f28cf8a46d5deab",
+        "mechanism_of_action": "e42ea79af9835234aeee48cf675d40c1e1d5fd2ee92d375fed88c47da24b9fa4",
+        "description": "becfe0a31353dd24bf5cafc19def101d96f81d569ec6c19a7989e4964d8afa91"
+      },
+      "indication": {
+        "en": "Selected previously treated HER2-positive metastatic breast cancer.",
+        "zh": "标签规定的既往治疗后 HER2 阳性转移性乳腺癌。"
+      },
+      "components": {
+        "en": "Trastuzumab antibody and DM1 microtubule inhibitor, covalently linked.",
+        "zh": "曲妥珠单抗与微管抑制剂 DM1 共价偶联。"
+      },
+      "mechanism": {
+        "en": "HER2-directed ADC; the label describes cellular uptake and intracellular DM1 release.",
+        "zh": "HER2 定向 ADC；标签载明细胞摄取及胞内 DM1 释放。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:22.335191+00:00",
+        "http_status": 200,
+        "title": "DailyMed - KADCYLA- ado-trastuzumab emtansine injection, powder, lyophilized, for solution",
+        "sha256": "19ec02223275c4bb5eb92f6510efa60163b641abd7138f7ab37159da72417e52",
+        "set_id": "23f3c1f4-0fc8-4804-a9e3-04cf25dd302e",
+        "updated_date": "October 15, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA125427%22&limit=1",
+        "application_number": "BLA125427",
+        "checked_utc": "2026-12-25T14:56:44.423045+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125427",
+        "sha256": "0562171ddfe3343d7ceacb555c5a51c0a05c9f9fec30e94cc68beb003818f664",
+        "products": [
+          {
+            "brand_name": "KADCYLA",
+            "marketing_status": "Prescription"
+          },
+          {
+            "brand_name": "KADCYLA",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20130222",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "ENHERTU",
+      "modality": "ADC",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22ENHERTU%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "df6b199fadbf16f6f42c9278b9f769396c5fa0c09d4c09c386af3b660ec47b86",
+      "set_id": "7e67e73e-ddf4-4e4d-8b50-09d7514910b6",
+      "label_id": "a4106ba4-f398-4663-980c-2b7195283edd",
+      "version": "28",
+      "effective_date": "20260515",
+      "generic_name": [
+        "FAM-TRASTUZUMAB DERUXTECAN-NXKI"
+      ],
+      "substance_name": [
+        "TRASTUZUMAB DERUXTECAN"
+      ],
+      "application_number": [
+        "BLA761139"
+      ],
+      "route": [
+        "INTRAVENOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6",
+      "source_section_sha256": {
+        "indications_and_usage": "739ad05b75b94ea5dc5ae20ebdf8b719dd527598a4e711c17d4f097ded5a82e5",
+        "mechanism_of_action": "36374e56ce604107628792d1b1088744576ea1591775efba070dc10f7c3f2fbc",
+        "description": "419b54ad897a3bef4a4caa94ee5239e511e1b668b0eecd664a970307d7ba307e"
+      },
+      "indication": {
+        "en": "Selected HER2-positive early breast cancer; additional label-defined oncology indications.",
+        "zh": "标签规定的 HER2 阳性早期乳腺癌及其他肿瘤适应症。"
+      },
+      "components": {
+        "en": "Humanized anti-HER2 IgG1 linked to the DXd topoisomerase I inhibitor.",
+        "zh": "人源化抗 HER2 IgG1 与拓扑异构酶 I 抑制剂 DXd 偶联。"
+      },
+      "mechanism": {
+        "en": "HER2-directed ADC; label describes internalization and intracellular release of DXd.",
+        "zh": "HER2 定向 ADC；标签载明内化及胞内 DXd 释放。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:22.858039+00:00",
+        "http_status": 200,
+        "title": "DailyMed - ENHERTU- fam-trastuzumab deruxtecan-nxki injection, powder, lyophilized, for solution",
+        "sha256": "59dedf4863eb00d153ee4db06bc1ee9ab7534056348f8e27d1129111aad9d09a",
+        "set_id": "7e67e73e-ddf4-4e4d-8b50-09d7514910b6",
+        "updated_date": "May 15, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761139%22&limit=1",
+        "application_number": "BLA761139",
+        "checked_utc": "2026-12-25T14:56:45.086171+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761139",
+        "sha256": "f3de7171bfa894062cd3583f5cf4af5b4461d949d63002b3d3d67657da8e984d",
+        "products": [
+          {
+            "brand_name": "ENHERTU",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20191220",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "ADCETRIS",
+      "modality": "ADC",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22ADCETRIS%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "2d1bf35527dca67c11b3e584b2c96359b37bdc4567d49b6071ab870cb2a22d32",
+      "set_id": "3904f8dd-1aef-3490-e48f-bd55f32ed67f",
+      "label_id": "a695c1a2-3acc-468b-a829-c8761dc041f6",
+      "version": "38",
+      "effective_date": "20251111",
+      "generic_name": [
+        "BRENTUXIMAB VEDOTIN"
+      ],
+      "substance_name": [
+        "BRENTUXIMAB VEDOTIN"
+      ],
+      "application_number": [
+        "BLA125388"
+      ],
+      "route": [
+        "INTRAVENOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3904f8dd-1aef-3490-e48f-bd55f32ed67f",
+      "source_section_sha256": {
+        "indications_and_usage": "929afe81f9bdce69cd038f7cd10802d2eae7a1caf5723a5fdf96873222fffe94",
+        "mechanism_of_action": "9a67e89194f41dfcf221e9a41d990d9b45c66dcac78d3a55db27cb85113fd148",
+        "description": "da3ff7fc4999a421887211ced5ab8451fd6af59ff618195dfb6e6e63240d5316"
+      },
+      "indication": {
+        "en": "Selected classical Hodgkin lymphoma populations, with other label-defined lymphomas.",
+        "zh": "标签规定的经典型霍奇金淋巴瘤人群及其他淋巴瘤。"
+      },
+      "components": {
+        "en": "CD30-directed antibody conjugated to MMAE microtubule inhibitor.",
+        "zh": "CD30 定向抗体与微管抑制剂 MMAE 偶联。"
+      },
+      "mechanism": {
+        "en": "CD30-directed ADC with a microtubule-inhibiting component.",
+        "zh": "CD30 定向 ADC，含微管抑制组分。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:25.659195+00:00",
+        "http_status": 200,
+        "title": "DailyMed - ADCETRIS- brentuximab vedotin injection, powder, lyophilized, for solution",
+        "sha256": "ffeb9c1193ca3cb924c0736bbb05df44f4632870e7bfae2c3a63eb0a88d35dbd",
+        "set_id": "3904f8dd-1aef-3490-e48f-bd55f32ed67f",
+        "updated_date": "November 11, 2025",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA125388%22&limit=1",
+        "application_number": "BLA125388",
+        "checked_utc": "2026-12-25T14:56:45.805219+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125388",
+        "sha256": "63143a02912b54f829d5d42ab0d7c6cda733895284839fab75227f4851851223",
+        "products": [
+          {
+            "brand_name": "ADCETRIS",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20110819",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "TRODELVY",
+      "modality": "ADC",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22TRODELVY%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "280d551f9d73c80a20ab65dc4d2c02da84cdb00cbfbc428a2f40ea03e2a039b7",
+      "set_id": "57a597d2-03f0-472e-b148-016d7169169d",
+      "label_id": "21af8638-c5a5-4354-a3f9-4a2ce86d5fe9",
+      "version": "21",
+      "effective_date": "20261209",
+      "generic_name": [
+        "SACITUZUMAB GOVITECAN"
+      ],
+      "substance_name": [
+        "SACITUZUMAB GOVITECAN"
+      ],
+      "application_number": [
+        "BLA761115"
+      ],
+      "route": [
+        "INTRAVENOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=57a597d2-03f0-472e-b148-016d7169169d",
+      "source_section_sha256": {
+        "indications_and_usage": "d43535134da5eb2fa1c0cdda0060eafa768a18cd9e212c35bcda1b93e9ebaad3",
+        "mechanism_of_action": "b29b8f2406910904157965e68ca5eed8da463832fabe64b67d3f7b179e8061c0",
+        "description": "fd526377f24bf0efd30e6f092a14050964bed50639a87e9cb45f12057261e5c5"
+      },
+      "indication": {
+        "en": "Selected unresectable locally advanced or metastatic triple-negative breast cancer.",
+        "zh": "标签规定的不可切除局部晚期或转移性三阴性乳腺癌。"
+      },
+      "components": {
+        "en": "Sacituzumab anti-Trop-2 antibody linked to SN-38 topoisomerase I inhibitor.",
+        "zh": "抗 Trop-2 抗体 sacituzumab 与拓扑异构酶 I 抑制剂 SN-38 偶联。"
+      },
+      "mechanism": {
+        "en": "Trop-2-directed ADC; label describes cellular uptake and release of SN-38.",
+        "zh": "Trop-2 定向 ADC；标签载明细胞摄取与 SN-38 释放。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:25.668224+00:00",
+        "http_status": 200,
+        "title": "DailyMed - TRODELVY- sacituzumab govitecan powder, for solution",
+        "sha256": "f67c54130a9385a5d3de661f079b68646f2ede2c58ea7afc72b0ea60a04e799e",
+        "set_id": "57a597d2-03f0-472e-b148-016d7169169d",
+        "updated_date": "December 9, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761115%22&limit=1",
+        "application_number": "BLA761115",
+        "checked_utc": "2026-12-25T14:56:46.454307+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761115",
+        "sha256": "22eb316a37fcced38fabc4519f0c06133c4d9c105018ccaf908116604cc72c93",
+        "products": [
+          {
+            "brand_name": "TRODELVY",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20200422",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "KEYTRUDA",
+      "modality": "mAb",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22KEYTRUDA%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "e28216f0ca6f8f4e5e5f9c7f4d3cf583fb3c6e7782a5a05cca25446c386e09d2",
+      "set_id": "9333c79b-d487-4538-a9f0-71b91a02b287",
+      "label_id": "2291b8ec-f403-4671-9dda-da13b1a824f8",
+      "version": "229",
+      "effective_date": "20261016",
+      "generic_name": [
+        "PEMBROLIZUMAB"
+      ],
+      "substance_name": [
+        "PEMBROLIZUMAB"
+      ],
+      "application_number": [
+        "BLA125514"
+      ],
+      "route": [
+        "INTRAVENOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+      "source_section_sha256": {
+        "indications_and_usage": "b66b0d8a40191835b5594db08faf6598f0d74a6447e67f0319de6fd83b48e708",
+        "mechanism_of_action": "1eb8480c84d551b072f3ad2ff2504d7301f5cdd7fe93175b235fd0acbd74971d",
+        "description": "6441b163409052bcac61e639034086765091c36ed7228952f2bb054308c87f6d"
+      },
+      "indication": {
+        "en": "Selected melanoma and non-small-cell lung cancer settings, among other approved cancers.",
+        "zh": "标签规定的黑色素瘤、非小细胞肺癌及其他获批肿瘤适应症。"
+      },
+      "components": {
+        "en": "Humanized pembrolizumab monoclonal IgG4 antibody.",
+        "zh": "人源化 pembrolizumab 单克隆 IgG4 抗体。"
+      },
+      "mechanism": {
+        "en": "Blocks PD-1 interaction with its ligands.",
+        "zh": "阻断 PD-1 与其配体的相互作用。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:27.998072+00:00",
+        "http_status": 200,
+        "title": "DailyMed - KEYTRUDA- pembrolizumab injection, powder, lyophilized, for solution\nKEYTRUDA- pembrolizumab injection, solution",
+        "sha256": "cc606b0b866e61293f4bd60464f70440675a7e07852a919486417d2bc343681f",
+        "set_id": "9333c79b-d487-4538-a9f0-71b91a02b287",
+        "updated_date": "October 16, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA125514%22&limit=1",
+        "application_number": "BLA125514",
+        "checked_utc": "2026-12-25T14:56:48.036956+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125514",
+        "sha256": "60dfb594dbc49c698f38ad38b2dd7d8fb11f1565cdbaa83d86ea442694d4556b",
+        "products": [
+          {
+            "brand_name": "KEYTRUDA",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20140904",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "RITUXAN",
+      "modality": "mAb",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22RITUXAN%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "d99aa62d7d011e77166765f98e495e8d4d2b7723753bb7301e41effa4eb9676e",
+      "set_id": "b172773b-3905-4a1c-ad95-bab4b6126563",
+      "label_id": "ff914d0c-96fd-4afa-8c5f-3fcf3525c21c",
+      "version": "37",
+      "effective_date": "20261113",
+      "generic_name": [
+        "RITUXIMAB"
+      ],
+      "substance_name": [
+        "RITUXIMAB"
+      ],
+      "application_number": [
+        "BLA103705"
+      ],
+      "route": [
+        "INTRAVENOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b172773b-3905-4a1c-ad95-bab4b6126563",
+      "source_section_sha256": {
+        "indications_and_usage": "ad9c6b8ce9be9be869f5c480222b1b1a69e432afe5ac0c76bbaf6bd9592dce2c",
+        "mechanism_of_action": "e3bf10bd296ccae1527100a884a1cee79551d544717ddb64a4822a947b863b16",
+        "description": "d4909603f2ec33ac2725a00f1210ca800594e07d694c22a9d6dc3d350093c879"
+      },
+      "indication": {
+        "en": "Selected CD20-positive B-cell non-Hodgkin lymphoma settings, among other label indications.",
+        "zh": "标签规定的 CD20 阳性 B 细胞非霍奇金淋巴瘤及其他适应症。"
+      },
+      "components": {
+        "en": "Chimeric murine/human rituximab monoclonal IgG1.",
+        "zh": "鼠/人嵌合 rituximab 单克隆 IgG1。"
+      },
+      "mechanism": {
+        "en": "Targets CD20 on B cells and mediates B-cell lysis.",
+        "zh": "靶向 B 细胞 CD20，并介导 B 细胞裂解。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:28.687095+00:00",
+        "http_status": 200,
+        "title": "DailyMed - RITUXAN- rituximab injection, solution",
+        "sha256": "37edf009a68af488ca7d651947c6b8d7e1a5ac47ac8292e16f894241fcb137dd",
+        "set_id": "b172773b-3905-4a1c-ad95-bab4b6126563",
+        "updated_date": "November 13, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA103705%22&limit=1",
+        "application_number": "BLA103705",
+        "checked_utc": "2026-12-25T14:56:48.225806+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=103705",
+        "sha256": "399a0c644b55decb5f7446c01b2d00b09207f59b1ddfe92c6e32a1a351bbabae",
+        "products": [
+          {
+            "brand_name": "RITUXAN",
+            "marketing_status": "Prescription"
+          },
+          {
+            "brand_name": "RITUXAN",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "19971126",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "HERCEPTIN",
+      "modality": "mAb",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22HERCEPTIN%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "d5301f9e10a8eee1e275fc04297e6d0f14e052f879f4f825f63acdfa10308712",
+      "set_id": "492dbdb2-077e-4064-bff3-372d6af0a7a2",
+      "label_id": "c31a8234-2fef-47c7-abe6-5ba901ddd31b",
+      "version": "28",
+      "effective_date": "20261113",
+      "generic_name": [
+        "TRASTUZUMAB"
+      ],
+      "substance_name": [
+        "TRASTUZUMAB"
+      ],
+      "application_number": [
+        "BLA103792"
+      ],
+      "route": [
+        "INTRAVENOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=492dbdb2-077e-4064-bff3-372d6af0a7a2",
+      "source_section_sha256": {
+        "indications_and_usage": "2936700e516971ccaadcee01a871fd67dd414c47b1ffec182dcec593a90d1b56",
+        "mechanism_of_action": "9fe233dc9a25e28351f3f1c308b5f344520569b8756233b4974cb0a48d62a0ad",
+        "description": "ed5bb5e69a51395c575e8d8eb0265fb763ee6f38e6b8f4d1e96eeee37c7fa7fb"
+      },
+      "indication": {
+        "en": "HER2-overexpressing breast cancer and metastatic gastric or gastroesophageal junction adenocarcinoma in adults.",
+        "zh": "成人 HER2 过表达乳腺癌，以及转移性胃或胃食管结合部腺癌。"
+      },
+      "components": {
+        "en": "Humanized trastuzumab IgG1 monoclonal antibody.",
+        "zh": "人源化 trastuzumab IgG1 单克隆抗体。"
+      },
+      "mechanism": {
+        "en": "Binds HER2; the label describes inhibition of HER2-overexpressing cell proliferation and ADCC.",
+        "zh": "结合 HER2；标签载明抑制 HER2 过表达细胞增殖及 ADCC。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:34.735450+00:00",
+        "http_status": 200,
+        "title": "DailyMed - HERCEPTIN- trastuzumab injection, powder, lyophilized, for solution",
+        "sha256": "eb0f3977a303eccda2ba6a9344a9622386b88b9ebe9d6a34249aeb65793fb236",
+        "set_id": "492dbdb2-077e-4064-bff3-372d6af0a7a2",
+        "updated_date": "November 13, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA103792%22&limit=1",
+        "application_number": "BLA103792",
+        "checked_utc": "2026-12-25T14:56:48.266503+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=103792",
+        "sha256": "63203fc3b624556dbc4fc5526f59854b628e93c36b4c59291abd90004d9613cb",
+        "products": [
+          {
+            "brand_name": "HERCEPTIN",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "19980925",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "DUPIXENT",
+      "modality": "mAb",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22DUPIXENT%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "8433c7bd665df3770d7293cd065c7ded3af10eaf424a677b814971b06324708c",
+      "set_id": "595f437d-2729-40bb-9c62-c8ece1f82780",
+      "label_id": "06b9c64b-52b1-490b-b118-bd079e69264e",
+      "version": "60",
+      "effective_date": "20260422",
+      "generic_name": [
+        "DUPILUMAB"
+      ],
+      "substance_name": [
+        "DUPILUMAB"
+      ],
+      "application_number": [
+        "BLA761055"
+      ],
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=595f437d-2729-40bb-9c62-c8ece1f82780",
+      "source_section_sha256": {
+        "indications_and_usage": "f085f1db5f9bbb3e6e49c49c9ac89dc31f0b1eecc478069fbcb7a55c3c566578",
+        "mechanism_of_action": "5fdf7a4e9a763592cba66c2fedfffb6edef2b9d74f8d48bb0aff2339ea0ccaea",
+        "description": "532bb262193dfe24b3f81539428ab34a0ba9827281d1ab085021b33b9549625b"
+      },
+      "indication": {
+        "en": "Selected moderate-to-severe atopic dermatitis populations, among other label-defined conditions.",
+        "zh": "标签规定的中重度特应性皮炎人群及其他适应症。"
+      },
+      "components": {
+        "en": "Human dupilumab monoclonal IgG4 antibody.",
+        "zh": "人源 dupilumab 单克隆 IgG4 抗体。"
+      },
+      "mechanism": {
+        "en": "Binds IL-4Rα and inhibits IL-4 and IL-13 signaling.",
+        "zh": "结合 IL-4Rα 并抑制 IL-4 及 IL-13 信号。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:41.001381+00:00",
+        "http_status": 200,
+        "title": "DailyMed - DUPIXENT- dupilumab injection, solution",
+        "sha256": "fa74d1a088e6364dbb1ed05989e3edf1baa01ac4fabae0c728875c358b305e86",
+        "set_id": "595f437d-2729-40bb-9c62-c8ece1f82780",
+        "updated_date": "April 22, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761055%22&limit=1",
+        "application_number": "BLA761055",
+        "checked_utc": "2026-12-25T14:56:48.285392+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761055",
+        "sha256": "eab51c72d68a3741012e41cb896eddd73e7cf85667bff4274c9e0347588c9001",
+        "products": [
+          {
+            "brand_name": "DUPIXENT",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20170328",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "XOLAIR",
+      "modality": "mAb",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22XOLAIR%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "570dcb8ca702f7184c43a8c10817215080210151b47a87cef9b905fb3a08d3af",
+      "set_id": "7f6a2191-adfb-48b9-9bfa-0d9920479f0d",
+      "label_id": "114d9208-9ec3-4ba0-99aa-719ddd7a56fe",
+      "version": "33",
+      "effective_date": "20261113",
+      "generic_name": [
+        "OMALIZUMAB"
+      ],
+      "substance_name": [
+        "OMALIZUMAB"
+      ],
+      "application_number": [
+        "BLA103976"
+      ],
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f6a2191-adfb-48b9-9bfa-0d9920479f0d",
+      "source_section_sha256": {
+        "indications_and_usage": "6dcd88b25c7bd131c4f78506d7726c090a9020b30087a1484f3aee80ba6c19b8",
+        "mechanism_of_action": "7ecc9f77f6c6d20463b0492526031a728997ff3fee15e4d2fb97c12a8ec0c1c2",
+        "description": "b67f9e54312d1321e02b3cd86bbf46679e7eb3ee7a896953ab2479f5ff8bc0c3"
+      },
+      "indication": {
+        "en": "Selected moderate-to-severe persistent allergic asthma and other label indications.",
+        "zh": "标签规定的中重度持续性过敏性哮喘及其他适应症。"
+      },
+      "components": {
+        "en": "Humanized omalizumab IgG1 monoclonal antibody.",
+        "zh": "人源化 omalizumab IgG1 单克隆抗体。"
+      },
+      "mechanism": {
+        "en": "Binds IgE, inhibiting its interaction with the high-affinity IgE receptor.",
+        "zh": "结合 IgE，抑制其与高亲和力 IgE 受体的相互作用。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:42.272987+00:00",
+        "http_status": 200,
+        "title": "DailyMed - XOLAIR- omalizumab injection, solution\nXOLAIR PFS- omalizumab injection, solution\nXOLAIR- omalizumab injection, solution",
+        "sha256": "5f36f7f3ba3201e793fdfd068addae180f1d38b7966bec47df219780834efbfd",
+        "set_id": "7f6a2191-adfb-48b9-9bfa-0d9920479f0d",
+        "updated_date": "November 13, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA103976%22&limit=1",
+        "application_number": "BLA103976",
+        "checked_utc": "2026-12-25T14:56:50.066375+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=103976",
+        "sha256": "f08abef1e267ed67109c251b3c54050301c099c144875bb2fe9412e2d9df0fc5",
+        "products": [
+          {
+            "brand_name": "XOLAIR",
+            "marketing_status": "Prescription"
+          },
+          {
+            "brand_name": "XOLAIR",
+            "marketing_status": "Prescription"
+          },
+          {
+            "brand_name": "XOLAIR",
+            "marketing_status": "Prescription"
+          },
+          {
+            "brand_name": "XOLAIR",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20030620",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "HEMLIBRA",
+      "modality": "bispecific",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22HEMLIBRA%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "c8a7cc5296bcb90985c6ef38fb3b15c3d316760cf20bf2f436d2eca3e8c6bea3",
+      "set_id": "2483adba-fab6-4d1b-96c5-c195577ed071",
+      "label_id": "47d2d587-504b-45bd-ae47-469c2726a269",
+      "version": "18",
+      "effective_date": "20261113",
+      "generic_name": [
+        "EMICIZUMAB"
+      ],
+      "substance_name": [
+        "EMICIZUMAB"
+      ],
+      "application_number": [
+        "BLA761083"
+      ],
+      "route": [
+        "SUBCUTANEOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2483adba-fab6-4d1b-96c5-c195577ed071",
+      "source_section_sha256": {
+        "indications_and_usage": "619f6a221764cdea9fa4c53df0dc7ff8a7325b3932aa7ef8e7b8c97443860a9c",
+        "mechanism_of_action": "5e096529a89da3b68e4ba1e501272044d5f1f95462a9be634f9ded8dde3f75fc",
+        "description": "8eda5bdcb4aab409838179ad32f5ae82504821a0d72ad3fa2a40e9189571d059"
+      },
+      "indication": {
+        "en": "Routine bleeding prophylaxis in congenital hemophilia A, with or without factor VIII inhibitors.",
+        "zh": "先天性血友病 A 的常规出血预防，适用于有或无凝血因子 VIII 抑制物者。"
+      },
+      "components": {
+        "en": "Humanized emicizumab IgG4 bispecific antibody.",
+        "zh": "人源化 emicizumab IgG4 双特异性抗体。"
+      },
+      "mechanism": {
+        "en": "Bridges activated factor IX and factor X to support the missing factor VIII function.",
+        "zh": "桥接活化凝血因子 IX 与因子 X，以补充缺失的因子 VIII 功能。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:45.333720+00:00",
+        "http_status": 200,
+        "title": "DailyMed - HEMLIBRA- emicizumab injection, solution",
+        "sha256": "356dfbf3a0b7508ec8579642de5d668fa2649a2c01a19a1881b9d7298eb061b3",
+        "set_id": "2483adba-fab6-4d1b-96c5-c195577ed071",
+        "updated_date": "November 13, 2026",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761083%22&limit=1",
+        "application_number": "BLA761083",
+        "checked_utc": "2026-12-25T14:56:50.162849+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761083",
+        "sha256": "d18e53a9f320d5b84fbe07333b6827831e06987a44f9bb43d407219044b7d099",
+        "products": [
+          {
+            "brand_name": "HEMLIBRA",
+            "marketing_status": "Prescription"
+          },
+          {
+            "brand_name": "HEMLIBRA",
+            "marketing_status": "Prescription"
+          },
+          {
+            "brand_name": "HEMLIBRA",
+            "marketing_status": "Prescription"
+          },
+          {
+            "brand_name": "HEMLIBRA",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20171116",
+        "status": "verified"
+      }
+    },
+    {
+      "brand": "RYBREVANT",
+      "modality": "bispecific",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22RYBREVANT%22&limit=5&sort=effective_time%3Adesc",
+      "api_sha256": "5e1c2fb3db8a00142b74da1790a5d510eafa0bac7ddfd48dcfa7dd3a2f5b3fa1",
+      "set_id": "1466c070-9f97-4fa4-a955-6a6b59981fb8",
+      "label_id": "ce70b7e6-860b-49b8-8d74-c2a0f8c88c21",
+      "version": "17",
+      "effective_date": "20251111",
+      "generic_name": [
+        "AMIVANTAMAB-VMJW"
+      ],
+      "substance_name": [
+        "AMIVANTAMAB"
+      ],
+      "application_number": [
+        "BLA761210"
+      ],
+      "route": [
+        "INTRAVENOUS"
+      ],
+      "product_type": [
+        "HUMAN PRESCRIPTION DRUG"
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1466c070-9f97-4fa4-a955-6a6b59981fb8",
+      "source_section_sha256": {
+        "indications_and_usage": "7e8a958158259b1fd162b3b38900af9f9ac2b52bd5caa64df94e1f3ba1af387f",
+        "mechanism_of_action": "7cd9c4cece9ab80adf9a364cddbadd65f5c98ea8480b11c7d2784ae52e98bf2f",
+        "description": "a1e8442fb584cc9b96e31961430dcfa64ee8c846edafb1df83593d47ef0a7f81"
+      },
+      "indication": {
+        "en": "Selected adult locally advanced or metastatic EGFR-mutant non-small-cell lung cancer settings.",
+        "zh": "标签规定的成人局部晚期或转移性 EGFR 突变非小细胞肺癌。"
+      },
+      "components": {
+        "en": "Human IgG1-based amivantamab bispecific antibody.",
+        "zh": "基于人 IgG1 的 amivantamab 双特异性抗体。"
+      },
+      "mechanism": {
+        "en": "Binds EGFR and MET; the label describes disruption of their signaling.",
+        "zh": "结合 EGFR 及 MET；标签载明对其信号传导的干预。"
+      },
+      "dailymed": {
+        "checked_utc": "2026-12-25T14:56:47.011625+00:00",
+        "http_status": 200,
+        "title": "DailyMed - RYBREVANT- amivantamab-vmjw injection",
+        "sha256": "c7620084b7d31e6e6d8dbb2564b8aa01d571165a5f6d6d00ba27ee3e3a88a216",
+        "set_id": "1466c070-9f97-4fa4-a955-6a6b59981fb8",
+        "updated_date": "November 11, 2025",
+        "status": "set_id_verified"
+      },
+      "approval": {
+        "query": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761210%22&limit=1",
+        "application_number": "BLA761210",
+        "checked_utc": "2026-12-25T14:56:50.395647+00:00",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761210",
+        "sha256": "fbc84164464861aa559b9fe39abfcd74b3f963b4d021cc7339fe3103987e034b",
+        "products": [
+          {
+            "brand_name": "RYBREVANT",
+            "marketing_status": "Prescription"
+          }
+        ],
+        "original_approval_date": "20210521",
+        "status": "verified"
+      }
+    }
+  ],
+  "unmatched_queries": [
+    {
+      "brand": "TEGSEDI",
+      "modality": "ASO",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22TEGSEDI%22&limit=5&sort=effective_time%3Adesc",
+      "status": "no qualifying label found in bounded query"
+    },
+    {
+      "brand": "PADCEV",
+      "modality": "ADC",
+      "query": "https://api.fda.gov/drug/label.json?search=openfda.brand_name%3A%22PADCEV%22&limit=5&sort=effective_time%3Adesc",
+      "status": "no qualifying label found in bounded query"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+OpenADMET ChEMeleon V2 baseline, Apache License 2.0
+https://huggingface.co/openadmet/permeability-logd-ppb-chemeleon-baseline/tree/a7dff23bc494191b23555800e6873e6ed33ac1cc
+Converted to ONNX opset 17 for single graphs with dense incidence aggregation. Weights unchanged. Concatenate model-00 through model-03 to reproduce the graph.
+RDKit 2026.09.3 BSD-3-Clause. See ../rdkit-web/LICENSE-RDKit.txt.
+ONNX Runtime Web 1.31.1
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ATLAS V8. Original public explorer and workstation assets by Yan Pan.
+https://github.com/YanPAN2003/biomedical-ai-portfolio/tree/32c094d21137ec19ebd993e4d96e03ade0f3f121/docs/works/aidd
+Earlier credits and licenses remain with their respective assets.
+OpenADMET / Expansion Therapeutics, OpenADMET ExpansionRx Challenge data
+https://huggingface.co/datasets/openadmet/openadmet-expansionrx-challenge-data/tree/6b898ccc43d10d25b230fb09e22a6e30c30022b5
+Krasnov et al., SoluBench https://github.com/levakrasnovs/SoluBench/tree/4ea06a4ef87859c52117cc4afee382402e82584c
+Mobley et al., FreeSolv https://github.com/MobleyLab/FreeSolv/tree/6c7d19b4b565537365ffd22006aa2cd4643200c6
+These three data sources are CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Derived results include filtering, grouping, unit normalization, predictions, errors and validation summaries.
+AstraZeneca / EMBL-EBI ChEMBL assays CHEMBL3301363 and CHEMBL3301364 https://www.ebi.ac.uk/chembl/explore/document/CHEMBL3301361
+Derived AZ data are shared under CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+Changes include filtering, unit conversion, log transformation, removal of identifiers and model evaluation.
+Research-only retrospective evidence. No prospective or clinical validation is implied.

@@ -1,0 +1,13 @@
+"use strict";
+(()=>{const KEY="atlas-workspaces-v1";function id(){return crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2,9)}function fresh(){let p={id:id(),title:"Research workspace",created:new Date().toISOString(),items:[]};return {version:1,active:p.id,projects:[p]}}
+function read(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s?.version===1&&Array.isArray(s.projects)&&s.projects.length&&s.projects.some(p=>p.id===s.active))return s}catch{}return fresh()}
+function write(s){let raw=JSON.stringify(s);if(raw.length>4000000)throw Error("Local workspace exceeds 4 MB; export or remove items");localStorage.setItem(KEY,raw);return s}
+function current(s){return s.projects.find(p=>p.id===s.active)}
+function add(kind,title,payload,source){let s=read(),p=current(s);if(p.items.length>=100)throw Error("Workspace limit: 100 items");let item={id:id(),kind:String(kind).slice(0,60),title:String(title).slice(0,200),captured_at:new Date().toISOString(),source:String(source||location.pathname),payload};p.items.push(item);write(s);return item}
+function create(title){let s=read();if(s.projects.length>=12)throw Error("Workspace limit: 12 projects");let p={id:id(),title:String(title||"Research workspace").slice(0,100),created:new Date().toISOString(),items:[]};s.projects.push(p);s.active=p.id;write(s);return p}
+function select(id){let s=read();if(!s.projects.some(p=>p.id===id))throw Error("Unknown workspace");s.active=id;return write(s)}
+function remove(id){let s=read(),p=current(s);p.items=p.items.filter(x=>x.id!==id);return write(s)}
+function importProject(o){if(!o||!Array.isArray(o.items)||o.items.length>100)throw Error("Invalid ATLAS project file");let s=read();if(s.projects.length>=12)throw Error("Workspace limit: 12");let p={id:id(),title:String(o.title||"Imported workspace").slice(0,100),created:new Date().toISOString(),items:o.items.map(v=>{if(!v||typeof v!=="object"||typeof v.title!=="string")throw Error("Invalid evidence item");return {id:id(),title:v.title.slice(0,200),kind:String(v.kind||"import").slice(0,60),source:String(v.source||"Imported file").slice(0,300),captured_at:String(v.captured_at||"").slice(0,60),payload:v.payload??{}}})};s.projects.push(p);s.active=p.id;write(s);return p}
+function announce(button,fn){try{fn();let prev=button.textContent;button.textContent=document.documentElement.lang==="en"?"Saved locally ✓":"已保存到本地项目 ✓";setTimeout(()=>button.textContent=prev,1800)}catch(e){let prev=button.textContent;button.textContent=e.message;setTimeout(()=>button.textContent=prev,2600)}}
+window.AtlasWorkspace={read,current,add,create,select,remove,importProject,announce};
+})();

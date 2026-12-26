@@ -1,0 +1,419 @@
+{
+  "source": {
+    "revision": "5ab9dd9daee4dd98840ad585455a2b5aa386f5d0",
+    "source": "https://huggingface.co/datasets/openadmet/cyp-challenge-train-test",
+    "retrieved": "2026-12-25T14:30:53.927988+00:00",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "name": "cyp-challenge-TRAIN_inhibition.csv",
+        "url": "https://huggingface.co/datasets/openadmet/cyp-challenge-train-test/resolve/5ab9dd9daee4dd98840ad585455a2b5aa386f5d0/cyp-challenge-TRAIN_inhibition.csv",
+        "sha256": "b8f79addd266fb6f9f4c222c5e4e73d926362328b6a8d2841871a54e46bd2278",
+        "rows": 4905,
+        "columns": [
+          "Molecule_Name",
+          "SMILES",
+          "CYP1A2_pIC50_direct_inhibition",
+          "CYP2C9_pIC50_direct_inhibition",
+          "CYP2D6_pIC50_direct_inhibition",
+          "CYP3A4_pIC50_direct_inhibition",
+          "CYP1A2_pIC50_direct_inhibition_conf_high",
+          "CYP2C9_pIC50_direct_inhibition_conf_high",
+          "CYP2D6_pIC50_direct_inhibition_conf_high",
+          "CYP3A4_pIC50_direct_inhibition_conf_high",
+          "CYP1A2_pIC50_direct_inhibition_conf_low",
+          "CYP2C9_pIC50_direct_inhibition_conf_low",
+          "CYP2D6_pIC50_direct_inhibition_conf_low",
+          "CYP3A4_pIC50_direct_inhibition_conf_low",
+          "CYP1A2_pIC50_direct_inhibition_std",
+          "CYP2C9_pIC50_direct_inhibition_std",
+          "CYP2D6_pIC50_direct_inhibition_std",
+          "CYP3A4_pIC50_direct_inhibition_std"
+        ]
+      },
+      {
+        "name": "cyp-challenge-TEST-UNBLINDED_inhibition.csv",
+        "url": "https://huggingface.co/datasets/openadmet/cyp-challenge-train-test/resolve/5ab9dd9daee4dd98840ad585455a2b5aa386f5d0/cyp-challenge-TEST-UNBLINDED_inhibition.csv",
+        "sha256": "6551eba506c90cf51434bc1764424e928cfa19b45854148d692247b8eb49f74c",
+        "rows": 750,
+        "columns": [
+          "Molecule_Name",
+          "SMILES",
+          "CYP1A2_pIC50_direct_inhibition",
+          "CYP2C9_pIC50_direct_inhibition",
+          "CYP2D6_pIC50_direct_inhibition",
+          "CYP3A4_pIC50_direct_inhibition",
+          "CYP1A2_pIC50_direct_inhibition_conf_high",
+          "CYP2C9_pIC50_direct_inhibition_conf_high",
+          "CYP2D6_pIC50_direct_inhibition_conf_high",
+          "CYP3A4_pIC50_direct_inhibition_conf_high",
+          "CYP1A2_pIC50_direct_inhibition_conf_low",
+          "CYP2C9_pIC50_direct_inhibition_conf_low",
+          "CYP2D6_pIC50_direct_inhibition_conf_low",
+          "CYP3A4_pIC50_direct_inhibition_conf_low",
+          "CYP1A2_pIC50_direct_inhibition_std",
+          "CYP2C9_pIC50_direct_inhibition_std",
+          "CYP2D6_pIC50_direct_inhibition_std",
+          "CYP3A4_pIC50_direct_inhibition_std"
+        ]
+      }
+    ]
+  },
+  "evaluated_utc": "2026-12-25T14:31:43.596402+00:00",
+  "challenge_results": "https://openadmet.org/blindchallenges/",
+  "reference_date": "2026-12-03",
+  "unit": "pIC50 (as reported)",
+  "scope": "Retrospective re-evaluation of the released direct-inhibition test labels; independent frozen train/calibration fit, not a historical challenge submission. No arbitrary compound predictions or model weights are published. Missing labels are not imputed. Metrics are per endpoint. Not the official challenge ranking metric.",
+  "versions": {
+    "rdkit": "2026.09.3",
+    "scikit_learn": "1.10.0"
+  },
+  "method": {
+    "seed": 20261225,
+    "train_calibration": "One 80:20 Murcko-scaffold group split within official training per assay; exact train-test canonical overlaps excluded globally. Acyclic structures grouped together.",
+    "models": "Training median versus fixed Ridge alpha=1 after training-only scaling of ten standard physicochemical descriptors. No test-set model selection.",
+    "interval": "90% split-conformal absolute residual quantile on independent calibration groups; empirical coverage on original official test (no coverage guarantee under shift).",
+    "strata": "Test scaffold appears among fitting records vs does not; descriptive generalization audit.",
+    "endpoint_scope": "Four direct-inhibition assays. Retained finite test values, no claim to replicate organizers confidence-filtered scoring."
+  },
+  "counts": {
+    "source_train_rows": 4905,
+    "source_test_rows": 750,
+    "valid_train_structures": 4905,
+    "valid_test_structures": 750,
+    "exact_train_test_identity_overlap": 0,
+    "removed_train_rows_for_exact_overlap": 0,
+    "train_duplicate_structure_rows": 0,
+    "test_duplicate_structure_rows": 0
+  },
+  "assays": {
+    "CYP1A2": {
+      "source_train_labeled": 1412,
+      "source_test_labeled": 748,
+      "train_fit": 1136,
+      "train_calibration": 276,
+      "official_test_scored_here": 748,
+      "with_confidence_bounds": 748,
+      "bounds_containing_point": 748,
+      "test_missing": 2,
+      "seen_scaffold_test_n": 68,
+      "unseen_scaffold_test_n": 680,
+      "models": {
+        "Training median": {
+          "all_official_test": {
+            "n": 748,
+            "MAE": 1.3031194045347594,
+            "RMSE": 1.622180423160842,
+            "median_absolute_error": 1.0152339725,
+            "coverage_90": 0.7446524064171123,
+            "interval_half_width": 1.9957978240000003
+          },
+          "calibration": {
+            "n": 276,
+            "MAE": 0.784023913134058,
+            "RMSE": 1.1139726583546454,
+            "median_absolute_error": 0.5190833915000002,
+            "coverage_90": 0.9057971014492754,
+            "interval_half_width": 1.9957978240000003
+          },
+          "fit_scaffold_seen": {
+            "n": 68,
+            "MAE": 1.2549204712205881,
+            "RMSE": 1.6009845000111838,
+            "median_absolute_error": 0.9628313435,
+            "coverage_90": 0.7352941176470589,
+            "interval_half_width": 1.9957978240000003
+          },
+          "fit_scaffold_unseen": {
+            "n": 680,
+            "MAE": 1.3079392978661766,
+            "RMSE": 1.624284802886277,
+            "median_absolute_error": 1.0172640750000004,
+            "coverage_90": 0.7455882352941177,
+            "interval_half_width": 1.9957978240000003
+          }
+        },
+        "10-descriptor ridge": {
+          "all_official_test": {
+            "n": 748,
+            "MAE": 1.0409745138351247,
+            "RMSE": 1.2987453954389245,
+            "median_absolute_error": 0.8566183730377479,
+            "coverage_90": 0.7566844919786097,
+            "interval_half_width": 1.5731168593255318
+          },
+          "calibration": {
+            "n": 276,
+            "MAE": 0.7287483478344932,
+            "RMSE": 0.9707888280240324,
+            "median_absolute_error": 0.5516554426153006,
+            "coverage_90": 0.9057971014492754,
+            "interval_half_width": 1.5731168593255318
+          },
+          "fit_scaffold_seen": {
+            "n": 68,
+            "MAE": 1.108813549628428,
+            "RMSE": 1.455078181043017,
+            "median_absolute_error": 0.8755541141716514,
+            "coverage_90": 0.7058823529411765,
+            "interval_half_width": 1.5731168593255318
+          },
+          "fit_scaffold_unseen": {
+            "n": 680,
+            "MAE": 1.0341906102557945,
+            "RMSE": 1.282064082289354,
+            "median_absolute_error": 0.8566183730377479,
+            "coverage_90": 0.7617647058823529,
+            "interval_half_width": 1.5731168593255318
+          }
+        }
+      }
+    },
+    "CYP2C9": {
+      "source_train_labeled": 1285,
+      "source_test_labeled": 750,
+      "train_fit": 1022,
+      "train_calibration": 263,
+      "official_test_scored_here": 750,
+      "with_confidence_bounds": 750,
+      "bounds_containing_point": 750,
+      "test_missing": 0,
+      "seen_scaffold_test_n": 64,
+      "unseen_scaffold_test_n": 686,
+      "models": {
+        "Training median": {
+          "all_official_test": {
+            "n": 750,
+            "MAE": 0.9333425536653333,
+            "RMSE": 1.1738055436453563,
+            "median_absolute_error": 0.7984156765000003,
+            "coverage_90": 0.7293333333333333,
+            "interval_half_width": 1.295512434
+          },
+          "calibration": {
+            "n": 263,
+            "MAE": 0.6023097187566541,
+            "RMSE": 0.8184343699139544,
+            "median_absolute_error": 0.46418039899999997,
+            "coverage_90": 0.9049429657794676,
+            "interval_half_width": 1.295512434
+          },
+          "fit_scaffold_seen": {
+            "n": 64,
+            "MAE": 1.00330846065625,
+            "RMSE": 1.2478367764740532,
+            "median_absolute_error": 0.7078439084999997,
+            "coverage_90": 0.6875,
+            "interval_half_width": 1.295512434
+          },
+          "fit_scaffold_unseen": {
+            "n": 686,
+            "MAE": 0.9268151221093294,
+            "RMSE": 1.1666592852008237,
+            "median_absolute_error": 0.8085375349999997,
+            "coverage_90": 0.7332361516034985,
+            "interval_half_width": 1.295512434
+          }
+        },
+        "10-descriptor ridge": {
+          "all_official_test": {
+            "n": 750,
+            "MAE": 0.7406278001105627,
+            "RMSE": 0.9693353699016323,
+            "median_absolute_error": 0.5797361198147166,
+            "coverage_90": 0.7933333333333333,
+            "interval_half_width": 1.1698486255153973
+          },
+          "calibration": {
+            "n": 263,
+            "MAE": 0.5130130219747078,
+            "RMSE": 0.7080149948607382,
+            "median_absolute_error": 0.34792049799827707,
+            "coverage_90": 0.9049429657794676,
+            "interval_half_width": 1.1698486255153973
+          },
+          "fit_scaffold_seen": {
+            "n": 64,
+            "MAE": 0.8683540777516598,
+            "RMSE": 1.1153452597858589,
+            "median_absolute_error": 0.6683511844699488,
+            "coverage_90": 0.71875,
+            "interval_half_width": 1.1698486255153973
+          },
+          "fit_scaffold_unseen": {
+            "n": 686,
+            "MAE": 0.7287116459283028,
+            "RMSE": 0.9545751511764246,
+            "median_absolute_error": 0.5730163872523488,
+            "coverage_90": 0.8002915451895044,
+            "interval_half_width": 1.1698486255153973
+          }
+        }
+      }
+    },
+    "CYP2D6": {
+      "source_train_labeled": 1493,
+      "source_test_labeled": 748,
+      "train_fit": 1197,
+      "train_calibration": 296,
+      "official_test_scored_here": 748,
+      "with_confidence_bounds": 748,
+      "bounds_containing_point": 748,
+      "test_missing": 2,
+      "seen_scaffold_test_n": 53,
+      "unseen_scaffold_test_n": 695,
+      "models": {
+        "Training median": {
+          "all_official_test": {
+            "n": 748,
+            "MAE": 1.802357892069519,
+            "RMSE": 2.0637826564386583,
+            "median_absolute_error": 2.4126121380000005,
+            "coverage_90": 0.3689839572192513,
+            "interval_half_width": 1.503756267
+          },
+          "calibration": {
+            "n": 296,
+            "MAE": 0.6091316390236485,
+            "RMSE": 0.8854571132775966,
+            "median_absolute_error": 0.3706345620000002,
+            "coverage_90": 0.9054054054054054,
+            "interval_half_width": 1.503756267
+          },
+          "fit_scaffold_seen": {
+            "n": 53,
+            "MAE": 1.7480673924150945,
+            "RMSE": 1.9794250020475406,
+            "median_absolute_error": 1.8661797200000003,
+            "coverage_90": 0.4716981132075472,
+            "interval_half_width": 1.503756267
+          },
+          "fit_scaffold_unseen": {
+            "n": 695,
+            "MAE": 1.8064980308920866,
+            "RMSE": 2.0700746189949695,
+            "median_absolute_error": 2.4221807510000004,
+            "coverage_90": 0.36115107913669064,
+            "interval_half_width": 1.503756267
+          }
+        },
+        "10-descriptor ridge": {
+          "all_official_test": {
+            "n": 748,
+            "MAE": 1.7567828121449187,
+            "RMSE": 2.0065504611670697,
+            "median_absolute_error": 2.1800167033454727,
+            "coverage_90": 0.3689839572192513,
+            "interval_half_width": 1.4832932728434
+          },
+          "calibration": {
+            "n": 296,
+            "MAE": 0.6010989759900919,
+            "RMSE": 0.8475736013410434,
+            "median_absolute_error": 0.40421509762007357,
+            "coverage_90": 0.9054054054054054,
+            "interval_half_width": 1.4832932728434
+          },
+          "fit_scaffold_seen": {
+            "n": 53,
+            "MAE": 1.7391935548644166,
+            "RMSE": 1.9420907885949656,
+            "median_absolute_error": 1.9342973539048067,
+            "coverage_90": 0.3584905660377358,
+            "interval_half_width": 1.4832932728434
+          },
+          "fit_scaffold_unseen": {
+            "n": 695,
+            "MAE": 1.7581241511893315,
+            "RMSE": 2.0113813192528034,
+            "median_absolute_error": 2.2116720372016725,
+            "coverage_90": 0.3697841726618705,
+            "interval_half_width": 1.4832932728434
+          }
+        }
+      }
+    },
+    "CYP3A4": {
+      "source_train_labeled": 2335,
+      "source_test_labeled": 748,
+      "train_fit": 1856,
+      "train_calibration": 479,
+      "official_test_scored_here": 748,
+      "with_confidence_bounds": 748,
+      "bounds_containing_point": 748,
+      "test_missing": 2,
+      "seen_scaffold_test_n": 99,
+      "unseen_scaffold_test_n": 649,
+      "models": {
+        "Training median": {
+          "all_official_test": {
+            "n": 748,
+            "MAE": 1.1452468516229943,
+            "RMSE": 1.383237151560773,
+            "median_absolute_error": 1.0512896884999998,
+            "coverage_90": 0.8729946524064172,
+            "interval_half_width": 2.0717130855000003
+          },
+          "calibration": {
+            "n": 479,
+            "MAE": 0.9242646915542797,
+            "RMSE": 1.1477162751133483,
+            "median_absolute_error": 0.7439697944999999,
+            "coverage_90": 0.9018789144050104,
+            "interval_half_width": 2.0717130855000003
+          },
+          "fit_scaffold_seen": {
+            "n": 99,
+            "MAE": 0.9047214346919189,
+            "RMSE": 1.1675801221442148,
+            "median_absolute_error": 0.6077068664999992,
+            "coverage_90": 0.8787878787878788,
+            "interval_half_width": 2.0717130855000003
+          },
+          "fit_scaffold_unseen": {
+            "n": 649,
+            "MAE": 1.181937169459938,
+            "RMSE": 1.4132440809765783,
+            "median_absolute_error": 1.1327515994999997,
+            "coverage_90": 0.8721109399075501,
+            "interval_half_width": 2.0717130855000003
+          }
+        },
+        "10-descriptor ridge": {
+          "all_official_test": {
+            "n": 748,
+            "MAE": 0.9724608960795426,
+            "RMSE": 1.209616483686784,
+            "median_absolute_error": 0.8407859994061022,
+            "coverage_90": 0.767379679144385,
+            "interval_half_width": 1.4465617557201185
+          },
+          "calibration": {
+            "n": 479,
+            "MAE": 0.6997923919900603,
+            "RMSE": 0.8780924454812848,
+            "median_absolute_error": 0.6036263099353993,
+            "coverage_90": 0.9018789144050104,
+            "interval_half_width": 1.4465617557201185
+          },
+          "fit_scaffold_seen": {
+            "n": 99,
+            "MAE": 0.8370007710733233,
+            "RMSE": 1.0399223551189765,
+            "median_absolute_error": 0.7592326791606294,
+            "coverage_90": 0.8282828282828283,
+            "interval_half_width": 1.4465617557201185
+          },
+          "fit_scaffold_unseen": {
+            "n": 649,
+            "MAE": 0.9931243049787963,
+            "RMSE": 1.2334514893291888,
+            "median_absolute_error": 0.8531673654425207,
+            "coverage_90": 0.7580893682588598,
+            "interval_half_width": 1.4465617557201185
+          }
+        }
+      }
+    }
+  }
+}

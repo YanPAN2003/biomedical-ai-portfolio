@@ -1,0 +1,78 @@
+/* Explicit NASA Eyes route adaptation; untouched legacy pages never load this. */
+body[data-eye-model-page] .eyes-dedicated-container{max-width:none!important;width:100%;margin:0!important;padding:0!important}
+body[data-eye-model-page] .eyes-workspace-shell{padding:86px clamp(18px,4vw,70px) 170px;min-height:100dvh}
+body[data-eye-model-page] .eyes-workspace-main{max-width:1320px;min-height:calc(100dvh - 260px)}
+body[data-eye-model-page] .eyes-page-title{max-width:1320px;font-size:clamp(22px,2.6vw,36px);margin-bottom:22px;line-height:1.25}
+body[data-eye-model-page] .eye-model-scene{margin:0 auto!important;max-width:1180px;min-width:0;width:100%;overflow:visible;border:0;background:none}
+body[data-eye-model-page] .eye-model-scene .panel-head{background:none;border:0;padding:6px 0 17px;gap:10px}
+body[data-eye-model-page] .eye-model-scene .panel-head h2{font-size:clamp(18px,1.9vw,26px);color:#e8f2f9}
+body[data-eye-model-page] .eye-model-scene .panel-head .label{color:#adc8d9}
+body[data-eye-model-page] .eye-model-scene .vc-inner,.eye-model-scene .mq-panel,.eye-model-scene .cf-pad,.eye-model-scene .cy-panel,.eye-model-scene .td-pad{padding:0;min-width:0}
+body[data-eye-model-page] .eye-model-status{margin:0 auto 12px;max-width:1180px;color:#9fc0d8;font-size:12px;line-height:1.5}
+body[data-eye-model-page] .eye-model-context{padding:15px;color:#b6cfdf;line-height:1.6;font-size:13px}
+body[data-eye-model-page] .eye-model-controls,body[data-eye-model-page] .eye-model-modes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;min-width:0;max-width:100%}
+body[data-eye-model-page] .eye-model-modes{padding-bottom:4px;border-bottom:1px solid #57738a}
+body[data-eye-model-page] .eye-model-controls label{font-size:11px;color:#b7cddc;white-space:nowrap}
+body[data-eye-model-page] .eye-model-controls .vc-controls,body[data-eye-model-page] .eye-model-controls .vc-mode,body[data-eye-model-page] .eye-model-controls .cf-controls,body[data-eye-model-page] .eye-model-controls .cf-pair,body[data-eye-model-page] .eye-model-controls .td-controls,body[data-eye-model-page] .eye-model-controls .mq-actions,body[data-eye-model-page] .eye-model-controls .cy-ids{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:0;padding:0;gap:6px;min-width:0}
+body[data-eye-model-page] .eye-model-controls .vc-controls label{min-width:0;display:flex;flex:none;flex-direction:row;align-items:center;gap:5px}
+body[data-eye-model-page] .eye-model-controls .vc-controls select{max-width:220px;width:150px}
+body[data-eye-model-page] .eye-model-controls select{margin:0!important;min-width:0!important;width:auto!important}
+body[data-eye-model-page] .eye-model-controls button{white-space:nowrap}
+body[data-eye-model-page] .eyes-workspace-tools{max-height:34dvh;overflow:auto;scrollbar-width:thin;max-width:calc(100vw - 28px)}
+body[data-eye-model-page] .eyes-workspace-inspector{width:min(460px,calc(100vw - 36px))}
+body[data-eye-model-page] .eyes-workspace-inspector .vc-inner,body[data-eye-model-page] .eyes-workspace-inspector .mq-panel,body[data-eye-model-page] .eyes-workspace-inspector .cf-pad,body[data-eye-model-page] .eyes-workspace-inspector .cy-panel,body[data-eye-model-page] .eyes-workspace-inspector .td-pad{padding:14px;overflow-wrap:anywhere}
+body[data-eye-model-page] .eyes-workspace-inspector .vc-transfer-table,body[data-eye-model-page] .eyes-workspace-inspector .vc-actions,body[data-eye-model-page] .eyes-workspace-inspector .mq-metrics,body[data-eye-model-page] .eyes-workspace-inspector .td-flow{padding:14px;min-width:0;overflow:auto}
+body[data-eye-model-page] .eyes-workspace-inspector .vc-transfer-table h3{margin-top:0;font-size:15px}
+body[data-eye-model-page] .eyes-workspace-inspector .vc-transfer-table table{min-width:590px}
+body[data-eye-model-page] .eyes-workspace-inspector .td-flow,body[data-eye-model-page] .eyes-workspace-inspector .mq-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-eye-model-page] .eye-model-scene .vc-svg,body[data-eye-model-page] .eye-model-scene .cf-geo,body[data-eye-model-page] .eye-model-scene .td-plot{background:transparent;border:0;border-radius:0}
+body[data-eye-model-page="virtual-cell"] .vc-svg svg{width:100%;height:min(55vh,620px);min-height:270px}
+body[data-eye-model-page="virtual-cell"] .vc-map .vc-heat{min-width:650px}
+body[data-eye-model-page="virtual-cell"] .vc-transfer-grid{gap:25px;align-items:start}
+body[data-eye-model-page="virtual-cell"] .vc-detail>div{background:#1d374b;border-color:#526f85}
+body[data-eye-model-page="virtual-cell"] .vc-ci{background:#203c51;border-color:#607d92}
+body[data-eye-model-page="virtual-cell"] .vc-map .vc-scroll{max-height:58vh;overflow:auto}
+body[data-eye-model-page="cofold"] .cf-geo svg{height:min(60vh,620px);width:100%;min-height:220px}
+body[data-eye-model-page="cofold"] .cf-cards{max-width:960px}
+body[data-eye-model-page="model-qualification"] #forest{max-width:1100px;margin:auto}
+body[data-eye-model-page="cyp-blind"] .cy-bar{grid-template-columns:minmax(115px,210px) minmax(100px,1fr) 95px;gap:16px;min-height:42px;font-size:14px}
+body[data-eye-model-page="cyp-blind"] .cy-track{height:22px}
+body[data-eye-model-page="cyp-blind"] .cy-claim{background:#233a4b;border-left:1px solid #d4b58a}
+body[data-eye-model-page="tdi"] .td-plot svg{width:100%;height:min(51vh,530px);min-height:250px}
+body[data-eye-model-page="tdi"] .td-cardgrid{max-width:940px}
+@media(max-width:760px){
+body[data-eye-model-page] .eyes-workspace-shell{padding:75px 12px 235px}
+body[data-eye-model-page] .eyes-workspace-main{min-height:calc(100dvh - 230px)}
+body[data-eye-model-page] .eyes-page-title{font-size:21px;margin-bottom:10px}
+body[data-eye-model-page] .eyes-workspace-tools{max-height:35dvh;padding:5px;width:calc(100vw - 18px);box-sizing:border-box}
+body[data-eye-model-page] .eye-model-controls{gap:4px}
+body[data-eye-model-page] .eye-model-controls label{font-size:10px}
+body[data-eye-model-page] .eye-model-controls select{max-width:125px!important;font-size:11px}
+body[data-eye-model-page] .eyes-workspace-inspector{top:60px;bottom:225px;width:calc(100vw - 20px)}
+body[data-eye-model-page] .eye-model-scene .panel-head h2{font-size:17px}
+body[data-eye-model-page="virtual-cell"] .vc-svg svg{height:auto;min-height:200px}
+body[data-eye-model-page="virtual-cell"] .vc-map .vc-scroll{max-height:55vh}
+body[data-eye-model-page="cofold"] .cf-geo svg{height:auto;min-height:230px}
+body[data-eye-model-page="cyp-blind"] .cy-bar{grid-template-columns:104px 1fr 55px;gap:7px;min-height:36px;font-size:12px}
+body[data-eye-model-page="tdi"] .td-plot svg{height:auto;min-height:200px}
+}
+body[data-eye-model-page] .eyes-workspace-shell{padding-bottom:calc(var(--eye-model-dock,140px) + 55px)}
+body[data-eye-model-page] .eye-model-scene button,body[data-eye-model-page] .eye-model-scene select{scroll-margin-bottom:calc(var(--eye-model-dock,140px) + 55px)}
+body[data-eye-model-page="virtual-cell"] .vc-map .vc-scroll{max-height:max(145px,calc(100dvh - 235px - var(--eye-model-dock,140px)));scroll-padding-bottom:18px}
+@media(max-width:760px){body[data-eye-model-page] .eyes-workspace-shell{padding-bottom:calc(var(--eye-model-dock,185px) + 50px)}body[data-eye-model-page="virtual-cell"] .vc-map .vc-scroll{max-height:max(140px,calc(100dvh - 255px - var(--eye-model-dock,185px)))}}
+
+body[data-eye-model-page="model-qualification"] #forest svg{max-height:max(260px,calc(100dvh - 280px - var(--eye-model-dock,140px)));width:100%;height:auto}
+body[data-eye-model-page="cofold"] .cf-geo svg{height:max(240px,calc(100dvh - 285px - var(--eye-model-dock,140px)));max-height:640px}
+body[data-eye-model-page] .eye-model-context .cf-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){body[data-eye-model-page] .eyes-shared-header{background:#101e2cfa;border-bottom:1px solid #385469}body[data-eye-model-page] .eyes-shared-header #back{font-size:0;white-space:nowrap;min-width:28px;text-align:center}body[data-eye-model-page] .eyes-shared-header #back::before{content:"‹";font-size:28px;line-height:1;color:#e5eff9}body[data-eye-model-page="model-qualification"] #forest svg{max-height:none}body[data-eye-model-page="cofold"] .cf-geo svg{height:auto;min-height:220px}}
+
+body[data-eye-model-page] .eye-mobile-tools-toggle{display:none}
+body[data-eye-model-page="virtual-cell"] .vc-svg svg{height:max(260px,calc(100dvh - 350px - var(--eye-model-dock,140px)));max-height:580px}
+@media(max-width:760px){
+body[data-eye-model-page] .eye-mobile-tools-toggle{display:block;width:100%;color:#d9edf8;font-size:12px;border-top:1px solid #527187!important;border-radius:0!important}
+body[data-eye-model-page] .eyes-workspace-tools[data-compact="true"]{max-height:18dvh}
+body[data-eye-model-page] .eyes-workspace-tools[data-compact="true"]>.eye-model-controls,body[data-eye-model-page] .eyes-workspace-tools[data-compact="true"]>.eyes-workspace-tabs{display:none!important}
+body[data-eye-model-page] .eyes-workspace-tools[data-compact="true"]>.eye-model-modes{border-bottom:0;padding-bottom:0}
+body[data-eye-model-page="virtual-cell"] .vc-svg svg{height:auto;min-height:200px}
+body[data-eye-model-page] .eyes-workspace-inspector{bottom:calc(var(--eye-model-dock,100px) + 24px)}
+}

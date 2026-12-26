@@ -1,0 +1,1 @@
+{"status":"PASS","cases":25,"regulatory_label_matches":23,"dailymed_verified_label_pages":23,"bounded_query_no_matches":2,"tests":["all 25 cases","publication PMID","human target ID","SPL set ID","project capture","JSON export","unresolved label","Chinese language","mobile overflow","no page errors"],"verified_at_utc":"2026-12-25T14:50:33.315123+00:00"}

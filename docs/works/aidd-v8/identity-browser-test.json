@@ -1,0 +1,1998 @@
+{
+  "runs": [
+    {
+      "width": 1440,
+      "total": 138,
+      "passed": 138,
+      "engine": "2026.09.3",
+      "by_class": {
+        "exact": {
+          "total": 75,
+          "passed": 75
+        },
+        "different": {
+          "total": 25,
+          "passed": 25
+        },
+        "invalid": {
+          "total": 25,
+          "passed": 25
+        },
+        "layer-review": {
+          "total": 13,
+          "passed": 13
+        }
+      },
+      "details": [
+        {
+          "reference": "3HS4",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3HS4",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3HS4",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3HS4",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3HS4",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1IEP",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1IEP",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1IEP",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1IEP",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1IEP",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "3LN1",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3LN1",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3LN1",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3LN1",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3LN1",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1M17",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1M17",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1M17",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1M17",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1M17",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2ITY",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2ITY",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2ITY",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2ITY",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2ITY",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "3OG7",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3OG7",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3OG7",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3OG7",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3OG7",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "5DS3",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5DS3",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5DS3",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5DS3",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "5DS3",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "5L2I",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5L2I",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5L2I",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5L2I",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "5L2I",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1T69",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1T69",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1T69",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1T69",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1T69",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "3CS9",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3CS9",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3CS9",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3CS9",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3CS9",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2P16",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2P16",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2P16",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2P16",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2P16",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1UDT",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UDT",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UDT",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UDT",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1UDT",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        }
+      ],
+      "verified_at": "2026-12-25T14:37:32.889Z",
+      "identity_gate": true,
+      "export": true,
+      "workspace_capture": true,
+      "bilingual": true
+    },
+    {
+      "width": 390,
+      "total": 138,
+      "passed": 138,
+      "engine": "2026.09.3",
+      "by_class": {
+        "exact": {
+          "total": 75,
+          "passed": 75
+        },
+        "different": {
+          "total": 25,
+          "passed": 25
+        },
+        "invalid": {
+          "total": 25,
+          "passed": 25
+        },
+        "layer-review": {
+          "total": 13,
+          "passed": 13
+        }
+      },
+      "details": [
+        {
+          "reference": "3HS4",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3HS4",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3HS4",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3HS4",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3HS4",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1IEP",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1IEP",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1IEP",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1IEP",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1IEP",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1X70",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1HWK",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1U72",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "3LN1",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3LN1",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3LN1",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3LN1",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3LN1",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1M17",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1M17",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1M17",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1M17",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1M17",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2ITY",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2ITY",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2ITY",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2ITY",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2ITY",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2XP2",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "3OG7",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3OG7",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3OG7",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3OG7",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3OG7",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "5DS3",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5DS3",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5DS3",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5DS3",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "5DS3",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "5L2I",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5L2I",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5L2I",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "5L2I",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "5L2I",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1T69",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1T69",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1T69",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1T69",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1T69",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3ERT",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "3CS9",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3CS9",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3CS9",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3CS9",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3CS9",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "4EY7",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2V5Z",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2V0Z",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1O86",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1UZE",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2P16",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2P16",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2P16",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2P16",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2P16",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "2W26",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "1UDT",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UDT",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UDT",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "1UDT",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "1UDT",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "3DZY",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "same_representation",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "alternate_traversal_1",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "alternate_traversal_2",
+          "expected": "exact",
+          "observed": "exact",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "stereo_metadata_removed",
+          "expected": "layer-review",
+          "observed": "layer-review",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "different_known_reference",
+          "expected": "different",
+          "observed": "different",
+          "pass": true
+        },
+        {
+          "reference": "7VSI",
+          "kind": "malformed_syntax",
+          "expected": "invalid",
+          "observed": "invalid",
+          "pass": true
+        }
+      ],
+      "verified_at": "2026-12-25T14:37:34.194Z",
+      "identity_gate": true,
+      "export": true,
+      "workspace_capture": true,
+      "bilingual": true
+    }
+  ]
+}
