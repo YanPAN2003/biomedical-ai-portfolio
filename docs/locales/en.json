@@ -1033,5 +1033,7 @@
   "40 帧、5,760 项输出与参考模型一致；数字核详细布线及顶层 I/O 连接已完成验证。": "40 frames and 5,760 outputs matched the reference model; digital core detailed routing and top-level I/O connectivity were verified.",
   "跨层工程工作台": "Cross-layer engineering workbench",
   "交互式信号链、MEMS、PCB、固件、FPGA、图像质量和模型部署等真实运行的工程演示。": "Interactive engineering demonstrations for signal chains, MEMS, PCB, firmware, FPGA, imaging quality and model deployment.",
-  "科研与工程原型；未物理流片，未完成整片签核。公开预览保留计算与交互功能，内部构建路径及部分私人归档未公开。": "Research and engineering prototype; not fabricated or fully signed off. The public preview retains computation and interaction; internal build paths and selected private archives are excluded."
+  "科研与工程原型；未物理流片，未完成整片签核。公开预览保留计算与交互功能，内部构建路径及部分私人归档未公开。": "Research and engineering prototype; not fabricated or fully signed off. The public preview retains computation and interaction; internal build paths and selected private archives are excluded.",
+  "我也以我的灵充满了他，使他有智慧，有聪明，有知识，能做各样的工。 ——《旧约·出埃及记》31:3": "“And I have filled him with the spirit of God, in wisdom, and in understanding, and in knowledge, and in all manner of workmanship.” — Old Testament, Exodus 31:3 (KJV)",
+  "PS56-MS130 B1 真实版图：整片与布线细节双视角": "PS56-MS130 B1 actual layout: whole-die and routing-detail views"
 }
