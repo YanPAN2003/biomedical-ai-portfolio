@@ -18,7 +18,7 @@ else {
    '<span class="film"><img draggable="false" alt="" src="data/'+image+'.webp">'+'</span>'+
    '<span class="caption"><small>'+detail+'</small><strong>'+label+'</strong>'+arrow+'</span></a>'
  ).join('');
- document.body.innerHTML='<header><div class="word">RADIA</div><a class="lang" hreflang="'+(en?'zh':'en')+'" href="?lang='+(en?'zh':'en')+'">'+(en?'简体中文':'English')+ '</a></header>'+
+ document.body.innerHTML='<header><div class="word">RADIA</div><aside class="entry-epigraph">'+t("我在暗中受造，在地的深处被联络，那时我的形体并不向你隐藏。 <cite>— 《旧约·诗篇》139:15</cite>","My substance was not hid from thee, when I was made in secret, and curiously wrought in the lowest parts of the earth. <cite>— Psalm 139:15</cite>")+'</aside><a class="lang" hreflang="'+(en?'zh':'en')+'" href="?lang='+(en?'zh':'en')+'">'+(en?'简体中文':'English')+ '</a></header>'+
  '<main><section class="entry-hero"><div class="hero-film" aria-hidden="true"><div class="hero-ct"><img src="data/art-mri2.webp" alt="" draggable="false"></div><div class="hero-mri"><img src="data/art-mri0.webp" alt="" draggable="false"></div></div><div class="hero-copy"><h1>RADIA</h1><p>'+title+'</p><a class="go" href="./papaya/configured.html?mode=read&lang='+lang+'">'+t('进入工作台','Enter workspace')+arrow+'</a></div></section>'+
  '<nav aria-label="'+t('选择影像进入工作区','Open a workspace from an image')+'">'+hot+'</nav></main>'+
  '<footer><a href="./credits.html?lang='+lang+'">'+t('影像与方法来源','Data & method sources')+' ↗</a></footer>';

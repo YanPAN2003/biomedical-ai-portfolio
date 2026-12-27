@@ -111,3 +111,5 @@ footer{font-size:11px;min-height:48px}
 .qc .film{width:100%;height:100%;top:0;left:0;translate:none;aspect-ratio:auto}
 .qc .film img{width:100%;height:100%;object-fit:contain;object-position:50% 45%;filter:grayscale(1);transform:scale(1.12)}
 .read img{object-fit:contain}
+
+.entry-epigraph{margin:0 14px 0 auto;text-align:right;max-width:min(48vw,540px);color:#b0b6bb;font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0}.entry-epigraph cite{font-style:normal;color:#a3aab0;white-space:nowrap;font-size:.94em}@media(max-width:690px){header{gap:8px;min-height:70px;flex-wrap:wrap;padding-block:6px}.entry-epigraph{order:3;max-width:100%;flex:1 1 100%;margin:0;text-align:right;font-size:10px;line-height:1.35}}
