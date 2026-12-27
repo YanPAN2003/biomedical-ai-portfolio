@@ -1,0 +1,15 @@
+BioAI data and third-party notices
+
+The distributed datasets are derived from:
+Millman, Dan; Vries, Saskia de (2023). Allen Institute – Contrast tuning in mouse visual cortex with calcium imaging (Version 0.230223.1216) [Data set]. DANDI archive.
+https://doi.org/10.48324/dandi.000039/0.230223.1216
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Allen terms: https://alleninstitute.org/legal/terms-of-use
+
+Changes: public mouse recording derivatives (session maximum-intensity projection, measured ROI masks, temporally averaged measurement windows, run speed, signal-derived features), local models, source digests, browser visualization and recorded inference traces. See data/sources.json, data/catalog.json, the Methods and help dialog, and the released source for transformations and validation limits.
+
+ONNX Runtime notices: vendor/LICENSE.txt and vendor/ThirdPartyNotices.txt.
+Manrope and IBM Plex font notices: fonts/Manrope-OFL.txt and fonts/Plex-OFL.txt.
+No human/patient records, camera capture, account credentials, private network services, are included. Upstream viewer files retain their original copyright and license.
+Research and educational demonstration only; no instrument affiliation or endorsement. The browser interface is an independent implementation inspired by documented image, signal, and inference software interaction patterns. The actual ONNX Runtime Web library is distributed under its notices. Netron 9.4.2, MIT, is redistributed in native/netron with its LICENSE and UPSTREAM-METADATA.txt. Integration-only changes disable external IP lookup/telemetry initialization and restrict outbound connections to same-origin. Its original model parser and UI remain native. Neurosift links load only the public DANDI data; see https://github.com/flatironinstitute/neurosift. No endorsement or affiliation with upstream software developers is claimed.
+

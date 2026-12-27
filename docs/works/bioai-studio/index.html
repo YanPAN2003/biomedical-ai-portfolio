@@ -1,14 +1,33 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BioAI Studio | Multimodal Intelligence</title>
-<link rel="stylesheet" href="../../locale.css"><script src="../../locale.js" defer></script>
-<style>
-:root{color-scheme:light;font-family:system-ui,sans-serif;--violet:#674d87;--ink:#282233;--paper:#f1eef4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}header{padding:1.1rem 5vw;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid #d5cbdc}header strong{font:700 1.1rem Georgia,serif;color:var(--violet)}a{color:var(--violet);text-underline-offset:.2em}main{max-width:1300px;margin:auto;padding:2.5rem 5vw 3rem}figure{margin:0}figure img{display:block;width:100%;height:auto;border:0}figcaption{font-size:.8rem;color:#5e5868;margin-top:.6rem;line-height:1.6}.status{margin:1.85rem 0 .35rem;color:var(--violet);font-size:.9rem;font-weight:700}h1{font:700 clamp(1.55rem,3vw,2.25rem)/1.2 Georgia,serif;margin:.55rem 0 .8rem}nav{display:grid;gap:.5rem;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1rem}nav a{padding:1rem .6rem;border-top:2px solid var(--violet);background:#faf9fc;font-weight:650;text-decoration:none}nav a:hover{text-decoration:underline}a:focus-visible{outline:3px solid var(--violet);outline-offset:4px}@media(max-width:720px){main{padding:1rem 4vw 2rem}nav{grid-template-columns:1fr}}
-</style></head>
-<body><header><strong>BioAI Studio · YAN PAN</strong><a href="../../">返回作品集 ↗</a></header>
-<main><figure><img src="cover.jpg" width="1920" height="1080" alt="真实钙成像神经细胞与同步多模态信号波形"><figcaption>封面使用真实公开神经钙成像与同步行为信号；采用伪彩显示和独立幅值缩放。数据来源：Allen Institute，Millman &amp; de Vries，DANDI 000039，<a href="https://doi.org/10.48324/dandi.000039/0.230223.1216">数据来源 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
-<h1>多模态智能科研工作站</h1><p>同步显微成像、神经信号与行为数据，支持模型推理和科研工作流。1.0 私人验收版本已完成。</p><p class="status">公开互动版本待发布</p><p><a href="https://bioai-studio-yanpan.py269386.chatgpt.site">打开工作站（私人验收，仅所有者可访问） ↗</a></p>
-</main></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a15">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="BioAI Studio · Traceable optical imaging, signal analysis and local inference.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self'; frame-src 'self' https://neurosift.app; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>BioAI Studio · 多模态科研工作台</title>
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/manrope.woff2">
+<link rel="stylesheet" href="./observatory.css">
+<link rel="stylesheet" href="./native-tools.css">
+
+</head>
+<body>
+  <div id="observatory"></div><div id="shell" hidden>
+    <header id="header"></header>
+    <div id="native-toolbar" hidden></div>
+    <section id="native-dock" aria-label="Native tool" hidden></section>
+    <main id="content">
+      <div class="wait" role="status">BioAI Studio<span>正在校验视野与信号 · Verifying recording</span></div>
+    </main>
+    <footer id="footer"></footer>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div role="status" aria-live="polite" id="toast"></div>
+  <input type="file" id="report-file" hidden accept=".json,application/json">
+  <script type="module" src="./ui/entry.mjs"></script>
+</body>
+</html>

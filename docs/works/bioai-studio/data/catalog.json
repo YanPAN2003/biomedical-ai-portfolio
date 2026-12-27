@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "sessions": [
+    {
+      "session": "701070416",
+      "line": "Ntsr1-Cre_GN220",
+      "count": 59,
+      "trials": 360,
+      "eligible": 244,
+      "preview": 638,
+      "record": "a735190d4136f4f20f26f79cb2f1220b6160560027ae500033b22cdee5117495",
+      "weights": "ca273c4574a71b1ef7932e8417c6f488a01f12bcfc50d9bdd8520d1db02fe689",
+      "preferred": "neural"
+    },
+    {
+      "session": "788605284",
+      "line": "Cux2-CreERT2",
+      "count": 35,
+      "trials": 588,
+      "eligible": 396,
+      "preview": 1015,
+      "record": "d73c8d91a2182d6e3d14f4ee4fe5755213b9b4f6b5c6cc8ab8a11b8d5c72f548",
+      "weights": "1fbb78c80ae1d12725193de92f4bf488d887db63307bcede93d5a06d1495b7ec",
+      "preferred": "fusion"
+    },
+    {
+      "session": "793874958",
+      "line": "Sst-IRES-Cre",
+      "count": 12,
+      "trials": 588,
+      "eligible": 381,
+      "preview": 881,
+      "record": "7e9a266eae43c69ed44a0182725acf4837122edc575edd46254a0ae4317c3924",
+      "weights": "99f9291030018da956f5c9eb13b1d004fa187bc25c02c8bde0f02877014ff0be",
+      "preferred": "fusion"
+    }
+  ],
+  "router": "ed04bf6de04012000a3f977f7dc6e0a2d552ce58800726661c2c2eb0304149d7",
+  "routing": {
+    "regression": {
+      "n": 64,
+      "correct": 64
+    },
+    "challenge": {
+      "n": 32,
+      "correct": 32
+    }
+  },
+  "benchmark": "d4686a9453b3d0c3df964557ec68f1f4b7814ed28c1e9a70fa338b2875432ab2",
+  "runtime": {
+    "ort-wasm-simd-threaded.mjs": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+    "ort-wasm-simd-threaded.wasm": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+    "ort.wasm.min.mjs": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234"
+  }
+}

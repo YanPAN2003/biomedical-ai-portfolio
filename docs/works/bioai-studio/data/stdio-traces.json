@@ -1,0 +1,2107 @@
+[
+  {
+    "case": "decode",
+    "equivalent": true,
+    "result": {
+      "schema": "bioai.run/1",
+      "traceId": "63a2be6a6c464e98a4c902e7ac399d1d",
+      "transport": {
+        "mode": "mcp",
+        "transport": "stdio",
+        "sdk": "2.4.0",
+        "protocol": "2026-07-28",
+        "tools": [
+          "classify_task",
+          "compare_decoders",
+          "decode_trial",
+          "extract_window",
+          "find_patterns",
+          "inspect_alignment",
+          "inspect_record",
+          "reference"
+        ]
+      },
+      "plan": {
+        "session": "701070416",
+        "trial": 638,
+        "instruction": "解码当前试次的刺激对比度",
+        "route": "auto",
+        "max_parameters": 1024,
+        "max_calls": 8,
+        "timeout_ms": 5000,
+        "top": 5,
+        "dx": 0,
+        "dy": 0,
+        "fault": "none"
+      },
+      "intent": "decode",
+      "status": "REVIEW",
+      "reason": "LOW_MARGIN",
+      "decision": {
+        "route": "neural",
+        "high": false,
+        "score": 0.4639782,
+        "correct": true
+      },
+      "refs": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "trace": [
+        {
+          "id": "E01",
+          "tool": "classify_task",
+          "args": {
+            "instruction": "解码当前试次的刺激对比度"
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "intent": "decode",
+            "reason": "IN_DOMAIN",
+            "score": 0.908213
+          },
+          "durationMs": 109.5772
+        },
+        {
+          "id": "E02",
+          "tool": "inspect_record",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "session": "701070416",
+            "trial": 638,
+            "subject": "678653760",
+            "clock": {
+              "originalUnit": "seconds",
+              "originalMax": 65195,
+              "clockEnd": 2183.31426,
+              "rejectedAsSeconds": 698,
+              "correctedUnit": "frame_index",
+              "minFrames": 59,
+              "maxFrames": 60,
+              "durationRange": [
+                1.96138,
+                1.99488
+              ],
+              "source": "https://docs.dandiarchive.org/example-notebooks/000039/AllenInstitute/Contrast_analysis/",
+              "nFrames": 65452,
+              "fps": 30.07519,
+              "rawRunMissing": 309,
+              "trailingMotionTimestamps": 1,
+              "dropped": [],
+              "calibration": 360,
+              "holdout": 360,
+              "count": 720,
+              "split": 360,
+              "eligible": 244
+            },
+            "sourceSHA256": "b11d20c4b23c2ab54157963b0f21c7b308855e62981a3a5f3dbefca71064e5d5",
+            "recordSHA256": "a735190d4136f4f20f26f79cb2f1220b6160560027ae500033b22cdee5117495",
+            "signalSHA256": "8a39a335c79d838a63d7233ca96487db382722b089a9af86a350040e099a5cd9",
+            "roiCount": 59,
+            "onset": 1929.63378,
+            "start": 57821,
+            "stop": 57881
+          },
+          "durationMs": 115.1455
+        },
+        {
+          "id": "E03",
+          "tool": "inspect_alignment",
+          "args": {
+            "session": "701070416",
+            "dx": 0,
+            "dy": 0
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "shift": [
+              0,
+              0
+            ],
+            "status": "OK",
+            "reference": 0.805005,
+            "mean": 0.805005,
+            "clipped": 0,
+            "accepted": 48,
+            "count": 59,
+            "focus": 0.006335,
+            "scores": [
+              0.972819,
+              0.96689,
+              0.867606,
+              0.960698,
+              0.999509,
+              0.996175,
+              0.341261,
+              0.135785,
+              0.996037,
+              0.986492,
+              0.960971,
+              0.998154,
+              0.900659,
+              0.927298,
+              0.443261,
+              0.967781,
+              0.222513,
+              0.828182,
+              0.997726,
+              0.8408,
+              0.959019,
+              0.886464,
+              0.989553,
+              0.656773,
+              0.845752,
+              0.116384,
+              0.988575,
+              0.893526,
+              0.621015,
+              0.993694,
+              0.767363,
+              0.623855,
+              0.833746,
+              0.886528,
+              0.998419,
+              0.999973,
+              0.994632,
+              0.977474,
+              0.414604,
+              0.992252,
+              0.935647,
+              0.977772,
+              0.660864,
+              0.427674,
+              0.849326,
+              0.491109,
+              0.973397,
+              0.962859,
+              0.975264,
+              0.984178,
+              0.989673,
+              0.898973,
+              0.98966,
+              0.357164,
+              0.113221,
+              0.368394,
+              0.973911,
+              0.827196,
+              0.988803
+            ],
+            "modelSHA256": "a9fa959c09141323dcb40147ab98708e19898710ec5694bd873bef5fbb3cb99c"
+          },
+          "durationMs": 14.1772
+        },
+        {
+          "id": "E04",
+          "tool": "extract_window",
+          "args": {
+            "session": "701070416",
+            "trial": 638,
+            "top": 5
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "trial": 638,
+            "bins": 30,
+            "t": [
+              -0.96418,
+              1.92836
+            ],
+            "speed": -0.00282,
+            "mean": 0.04073,
+            "top": [
+              {
+                "id": "703705465",
+                "index": 29,
+                "response": -0.406274
+              },
+              {
+                "id": "703705652",
+                "index": 7,
+                "response": 0.355268
+              },
+              {
+                "id": "703705720",
+                "index": 44,
+                "response": 0.355248
+              },
+              {
+                "id": "703705503",
+                "index": 35,
+                "response": 0.151149
+              },
+              {
+                "id": "703705660",
+                "index": 58,
+                "response": 0.089836
+              }
+            ],
+            "windowSHA256": "80ba87be877f263628cca9869a26cef67153bfe1b01a0cc05ce4dd505f443d59"
+          },
+          "durationMs": 2.7693
+        },
+        {
+          "id": "E05",
+          "tool": "decode_trial",
+          "args": {
+            "session": "701070416",
+            "trial": 638,
+            "route": "auto",
+            "max_parameters": 1024
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "route": "neural",
+            "fallback": false,
+            "score": 0.4639782,
+            "high": false,
+            "modelSHA256": "0790650bc838e7876377c8aa5ba91da7ea4af6c2a454f5e5a853c5a9376f2514",
+            "parameters": 178,
+            "ms": 0.87509,
+            "bias": -0.157563,
+            "pooledTerm": -0.0,
+            "cellsSum": 0.013225,
+            "top": [
+              {
+                "id": "703705720",
+                "index": 44,
+                "logit": 0.599851
+              },
+              {
+                "id": "703705750",
+                "index": 14,
+                "logit": -0.407796
+              },
+              {
+                "id": "703705515",
+                "index": 50,
+                "logit": 0.287594
+              },
+              {
+                "id": "703705465",
+                "index": 29,
+                "logit": -0.252053
+              },
+              {
+                "id": "703705503",
+                "index": 35,
+                "logit": -0.244568
+              }
+            ]
+          },
+          "durationMs": 3.5293
+        },
+        {
+          "id": "E06",
+          "tool": "reference",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "trial": 638,
+            "contrast": 5,
+            "direction": 225,
+            "target": 0
+          },
+          "durationMs": 2.8608
+        }
+      ],
+      "durationMs": 2166.3617,
+      "resultSHA256": "518fd6dcba4c555afa010b2ccb28742791608eabe5c59c8df50ac7b15650bdf2"
+    }
+  },
+  {
+    "case": "compare",
+    "equivalent": true,
+    "result": {
+      "schema": "bioai.run/1",
+      "traceId": "58d4432e940c47cf984710a81f1c9e52",
+      "transport": {
+        "mode": "mcp",
+        "transport": "stdio",
+        "sdk": "2.4.0",
+        "protocol": "2026-07-28",
+        "tools": [
+          "classify_task",
+          "compare_decoders",
+          "decode_trial",
+          "extract_window",
+          "find_patterns",
+          "inspect_alignment",
+          "inspect_record",
+          "reference"
+        ]
+      },
+      "plan": {
+        "session": "788605284",
+        "trial": 1015,
+        "instruction": "compare all models",
+        "route": "auto",
+        "max_parameters": 1024,
+        "max_calls": 8,
+        "timeout_ms": 5000,
+        "top": 5,
+        "dx": 0,
+        "dy": 0,
+        "fault": "none"
+      },
+      "intent": "compare",
+      "status": "REVIEW",
+      "reason": "DISAGREEMENT",
+      "decision": {
+        "predictions": {
+          "speed": 0.5072938,
+          "population": 0.4481326,
+          "neural": 0.1617878,
+          "fusion": 0.1254286
+        }
+      },
+      "refs": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "trace": [
+        {
+          "id": "E01",
+          "tool": "classify_task",
+          "args": {
+            "instruction": "compare all models"
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "intent": "compare",
+            "reason": "IN_DOMAIN",
+            "score": 0.961603
+          },
+          "durationMs": 7.1878
+        },
+        {
+          "id": "E02",
+          "tool": "inspect_record",
+          "args": {
+            "session": "788605284",
+            "trial": 1015
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "session": "788605284",
+            "trial": 1015,
+            "subject": "765991985",
+            "clock": {
+              "originalUnit": "seconds",
+              "originalMax": 106619,
+              "clockEnd": 3560.29121,
+              "rejectedAsSeconds": 1142,
+              "correctedUnit": "frame_index",
+              "minFrames": 59,
+              "maxFrames": 60,
+              "durationRange": [
+                1.96148,
+                1.99478
+              ],
+              "source": "https://docs.dandiarchive.org/example-notebooks/000039/AllenInstitute/Contrast_analysis/",
+              "nFrames": 106875,
+              "fps": 30.07519,
+              "rawRunMissing": 309,
+              "trailingMotionTimestamps": 0,
+              "dropped": [],
+              "calibration": 588,
+              "holdout": 588,
+              "count": 1176,
+              "split": 588,
+              "eligible": 396
+            },
+            "sourceSHA256": "6469871581ebe04d5515434d7b60c979bcd3f4f828d954550579e238c426417b",
+            "recordSHA256": "d73c8d91a2182d6e3d14f4ee4fe5755213b9b4f6b5c6cc8ab8a11b8d5c72f548",
+            "signalSHA256": "5680a79ea11ff4a1f34878e2e1a7ccdd2fbb46327a20a4a6d10c483d165ef89a",
+            "roiCount": 35,
+            "onset": 3069.4436,
+            "start": 92110,
+            "stop": 92169
+          },
+          "durationMs": 78.6237
+        },
+        {
+          "id": "E03",
+          "tool": "inspect_alignment",
+          "args": {
+            "session": "788605284",
+            "dx": 0,
+            "dy": 0
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "shift": [
+              0,
+              0
+            ],
+            "status": "OK",
+            "reference": 0.829853,
+            "mean": 0.829853,
+            "clipped": 0,
+            "accepted": 30,
+            "count": 35,
+            "focus": 0.000643,
+            "scores": [
+              0.980626,
+              0.957883,
+              0.996447,
+              0.992352,
+              0.999637,
+              0.973272,
+              0.626388,
+              0.998171,
+              0.999728,
+              0.999875,
+              0.999656,
+              0.037945,
+              0.982168,
+              0.999862,
+              0.64941,
+              0.00074,
+              0.842069,
+              0.950869,
+              0.999991,
+              0.999997,
+              0.991738,
+              1.0,
+              0.0,
+              0.977222,
+              0.980185,
+              0.827428,
+              0.413064,
+              0.00274,
+              0.927895,
+              1.0,
+              0.998712,
+              0.99881,
+              0.999882,
+              0.999187,
+              0.940914
+            ],
+            "modelSHA256": "76d3e0f51f9d521ed84c75c06d929c8e39b1d9ab72bb638165a6f7cda4f61333"
+          },
+          "durationMs": 10.8956
+        },
+        {
+          "id": "E04",
+          "tool": "extract_window",
+          "args": {
+            "session": "788605284",
+            "trial": 1015,
+            "top": 5
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "trial": 1015,
+            "bins": 30,
+            "t": [
+              -0.96414,
+              1.89503
+            ],
+            "speed": 4.82789,
+            "mean": 0.041934,
+            "top": [
+              {
+                "id": "789404772",
+                "index": 2,
+                "response": 0.488911
+              },
+              {
+                "id": "789404636",
+                "index": 18,
+                "response": 0.312776
+              },
+              {
+                "id": "789404730",
+                "index": 9,
+                "response": 0.133497
+              },
+              {
+                "id": "789404732",
+                "index": 8,
+                "response": 0.062828
+              },
+              {
+                "id": "789404697",
+                "index": 33,
+                "response": 0.04941
+              }
+            ],
+            "windowSHA256": "50a0f2b092ad47b822f5399eca51394b6517fb5027f1736a44f1c1a3b029b1dc"
+          },
+          "durationMs": 2.9111
+        },
+        {
+          "id": "E05",
+          "tool": "compare_decoders",
+          "args": {
+            "session": "788605284",
+            "trial": 1015,
+            "max_parameters": 1024
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "outputs": [
+              {
+                "route": "speed",
+                "fallback": false,
+                "score": 0.5072938,
+                "high": true,
+                "modelSHA256": "3d7ac86b953962dc2a14b8652c2196ddc5205dd06444a8501bb3047e450e0ab8",
+                "parameters": 5,
+                "ms": 0.7434,
+                "bias": 1.7e-05,
+                "pooledTerm": 0.02916,
+                "cellsSum": 0.0,
+                "top": []
+              },
+              {
+                "route": "population",
+                "fallback": false,
+                "score": 0.4481326,
+                "high": false,
+                "modelSHA256": "3e58c90204716a68f83c40a3e281fd8424a304863a4fccc92bc762a2dff8928e",
+                "parameters": 5,
+                "ms": 0.60703,
+                "bias": 0.006481,
+                "pooledTerm": -0.2147,
+                "cellsSum": 0.0,
+                "top": []
+              },
+              {
+                "route": "neural",
+                "fallback": false,
+                "score": 0.1617878,
+                "high": false,
+                "modelSHA256": "6bc03f29ccc7e364427ee02fe4b894fb8bfdb73b48e537c33f5974de0dd7b235",
+                "parameters": 106,
+                "ms": 0.62249,
+                "bias": 0.101408,
+                "pooledTerm": 0.0,
+                "cellsSum": -1.746394,
+                "top": [
+                  {
+                    "id": "789404772",
+                    "index": 2,
+                    "logit": -0.441635
+                  },
+                  {
+                    "id": "789404730",
+                    "index": 9,
+                    "logit": -0.301286
+                  },
+                  {
+                    "id": "789404697",
+                    "index": 33,
+                    "logit": -0.279579
+                  },
+                  {
+                    "id": "789404732",
+                    "index": 8,
+                    "logit": 0.261968
+                  },
+                  {
+                    "id": "789404661",
+                    "index": 28,
+                    "logit": -0.219486
+                  }
+                ]
+              },
+              {
+                "route": "fusion",
+                "fallback": false,
+                "score": 0.1254286,
+                "high": false,
+                "modelSHA256": "c5772fe3c3fd0e7301f8e2e1427dd5c383dcaeed3f64b85f2cb6a9988a7bea0d",
+                "parameters": 115,
+                "ms": 0.797,
+                "bias": 0.062943,
+                "pooledTerm": -0.339442,
+                "cellsSum": -1.665498,
+                "top": [
+                  {
+                    "id": "789404772",
+                    "index": 2,
+                    "logit": -0.44206
+                  },
+                  {
+                    "id": "789404697",
+                    "index": 33,
+                    "logit": -0.29621
+                  },
+                  {
+                    "id": "789404732",
+                    "index": 8,
+                    "logit": 0.293035
+                  },
+                  {
+                    "id": "789404730",
+                    "index": 9,
+                    "logit": -0.276987
+                  },
+                  {
+                    "id": "789404648",
+                    "index": 12,
+                    "logit": -0.21404
+                  }
+                ]
+              }
+            ],
+            "skipped": []
+          },
+          "durationMs": 6.0582
+        },
+        {
+          "id": "E06",
+          "tool": "reference",
+          "args": {
+            "session": "788605284",
+            "trial": 1015
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "trial": 1015,
+            "contrast": 5,
+            "direction": 45,
+            "target": 0
+          },
+          "durationMs": 2.5715
+        }
+      ],
+      "durationMs": 1317.0297,
+      "resultSHA256": "98d372f243b2becd5bad8beda2622bb50329554a324de4c7acec01a96fa257dd"
+    }
+  },
+  {
+    "case": "retrieval",
+    "equivalent": true,
+    "result": {
+      "schema": "bioai.run/1",
+      "traceId": "656da27e2532493a81885995d78426bc",
+      "transport": {
+        "mode": "mcp",
+        "transport": "stdio",
+        "sdk": "2.4.0",
+        "protocol": "2026-07-28",
+        "tools": [
+          "classify_task",
+          "compare_decoders",
+          "decode_trial",
+          "extract_window",
+          "find_patterns",
+          "inspect_alignment",
+          "inspect_record",
+          "reference"
+        ]
+      },
+      "plan": {
+        "session": "701070416",
+        "trial": 638,
+        "instruction": "查找近邻试次",
+        "route": "auto",
+        "max_parameters": 1024,
+        "max_calls": 8,
+        "timeout_ms": 5000,
+        "top": 5,
+        "dx": 0,
+        "dy": 0,
+        "fault": "none"
+      },
+      "intent": "match",
+      "status": "PASS",
+      "reason": "COMPLETE",
+      "decision": {
+        "matches": [
+          {
+            "trial": 443,
+            "cosine": 0.794454
+          },
+          {
+            "trial": 704,
+            "cosine": 0.734666
+          },
+          {
+            "trial": 664,
+            "cosine": 0.717716
+          },
+          {
+            "trial": 685,
+            "cosine": 0.695437
+          },
+          {
+            "trial": 500,
+            "cosine": 0.680998
+          }
+        ]
+      },
+      "refs": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05"
+      ],
+      "trace": [
+        {
+          "id": "E01",
+          "tool": "classify_task",
+          "args": {
+            "instruction": "查找近邻试次"
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "intent": "match",
+            "reason": "IN_DOMAIN",
+            "score": 0.857041
+          },
+          "durationMs": 5.5744
+        },
+        {
+          "id": "E02",
+          "tool": "inspect_record",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "session": "701070416",
+            "trial": 638,
+            "subject": "678653760",
+            "clock": {
+              "originalUnit": "seconds",
+              "originalMax": 65195,
+              "clockEnd": 2183.31426,
+              "rejectedAsSeconds": 698,
+              "correctedUnit": "frame_index",
+              "minFrames": 59,
+              "maxFrames": 60,
+              "durationRange": [
+                1.96138,
+                1.99488
+              ],
+              "source": "https://docs.dandiarchive.org/example-notebooks/000039/AllenInstitute/Contrast_analysis/",
+              "nFrames": 65452,
+              "fps": 30.07519,
+              "rawRunMissing": 309,
+              "trailingMotionTimestamps": 1,
+              "dropped": [],
+              "calibration": 360,
+              "holdout": 360,
+              "count": 720,
+              "split": 360,
+              "eligible": 244
+            },
+            "sourceSHA256": "b11d20c4b23c2ab54157963b0f21c7b308855e62981a3a5f3dbefca71064e5d5",
+            "recordSHA256": "a735190d4136f4f20f26f79cb2f1220b6160560027ae500033b22cdee5117495",
+            "signalSHA256": "8a39a335c79d838a63d7233ca96487db382722b089a9af86a350040e099a5cd9",
+            "roiCount": 59,
+            "onset": 1929.63378,
+            "start": 57821,
+            "stop": 57881
+          },
+          "durationMs": 114.4508
+        },
+        {
+          "id": "E03",
+          "tool": "inspect_alignment",
+          "args": {
+            "session": "701070416",
+            "dx": 0,
+            "dy": 0
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "shift": [
+              0,
+              0
+            ],
+            "status": "OK",
+            "reference": 0.805005,
+            "mean": 0.805005,
+            "clipped": 0,
+            "accepted": 48,
+            "count": 59,
+            "focus": 0.006335,
+            "scores": [
+              0.972819,
+              0.96689,
+              0.867606,
+              0.960698,
+              0.999509,
+              0.996175,
+              0.341261,
+              0.135785,
+              0.996037,
+              0.986492,
+              0.960971,
+              0.998154,
+              0.900659,
+              0.927298,
+              0.443261,
+              0.967781,
+              0.222513,
+              0.828182,
+              0.997726,
+              0.8408,
+              0.959019,
+              0.886464,
+              0.989553,
+              0.656773,
+              0.845752,
+              0.116384,
+              0.988575,
+              0.893526,
+              0.621015,
+              0.993694,
+              0.767363,
+              0.623855,
+              0.833746,
+              0.886528,
+              0.998419,
+              0.999973,
+              0.994632,
+              0.977474,
+              0.414604,
+              0.992252,
+              0.935647,
+              0.977772,
+              0.660864,
+              0.427674,
+              0.849326,
+              0.491109,
+              0.973397,
+              0.962859,
+              0.975264,
+              0.984178,
+              0.989673,
+              0.898973,
+              0.98966,
+              0.357164,
+              0.113221,
+              0.368394,
+              0.973911,
+              0.827196,
+              0.988803
+            ],
+            "modelSHA256": "a9fa959c09141323dcb40147ab98708e19898710ec5694bd873bef5fbb3cb99c"
+          },
+          "durationMs": 11.702
+        },
+        {
+          "id": "E04",
+          "tool": "extract_window",
+          "args": {
+            "session": "701070416",
+            "trial": 638,
+            "top": 5
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "trial": 638,
+            "bins": 30,
+            "t": [
+              -0.96418,
+              1.92836
+            ],
+            "speed": -0.00282,
+            "mean": 0.04073,
+            "top": [
+              {
+                "id": "703705465",
+                "index": 29,
+                "response": -0.406274
+              },
+              {
+                "id": "703705652",
+                "index": 7,
+                "response": 0.355268
+              },
+              {
+                "id": "703705720",
+                "index": 44,
+                "response": 0.355248
+              },
+              {
+                "id": "703705503",
+                "index": 35,
+                "response": 0.151149
+              },
+              {
+                "id": "703705660",
+                "index": 58,
+                "response": 0.089836
+              }
+            ],
+            "windowSHA256": "80ba87be877f263628cca9869a26cef67153bfe1b01a0cc05ce4dd505f443d59"
+          },
+          "durationMs": 2.5826
+        },
+        {
+          "id": "E05",
+          "tool": "find_patterns",
+          "args": {
+            "session": "701070416",
+            "trial": 638,
+            "top": 5
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "metric": "cosine(response)",
+            "searched": 359,
+            "matches": [
+              {
+                "trial": 443,
+                "cosine": 0.794454
+              },
+              {
+                "trial": 704,
+                "cosine": 0.734666
+              },
+              {
+                "trial": 664,
+                "cosine": 0.717716
+              },
+              {
+                "trial": 685,
+                "cosine": 0.695437
+              },
+              {
+                "trial": 500,
+                "cosine": 0.680998
+              }
+            ]
+          },
+          "durationMs": 2.3262
+        }
+      ],
+      "durationMs": 1332.4113,
+      "resultSHA256": "fbd18e269fec20087dbf536d18a7130980be4c2ec6681880389a881ebb68a430"
+    }
+  },
+  {
+    "case": "recover",
+    "equivalent": true,
+    "result": {
+      "schema": "bioai.run/1",
+      "traceId": "3b8e8806e30a4d01b72aff9062ac72a7",
+      "transport": {
+        "mode": "mcp",
+        "transport": "stdio",
+        "sdk": "2.4.0",
+        "protocol": "2026-07-28",
+        "tools": [
+          "classify_task",
+          "compare_decoders",
+          "decode_trial",
+          "extract_window",
+          "find_patterns",
+          "inspect_alignment",
+          "inspect_record",
+          "reference"
+        ]
+      },
+      "plan": {
+        "session": "701070416",
+        "trial": 638,
+        "instruction": "解码当前试次的刺激对比度",
+        "route": "auto",
+        "max_parameters": 1024,
+        "max_calls": 8,
+        "timeout_ms": 5000,
+        "top": 5,
+        "dx": 0,
+        "dy": 0,
+        "fault": "timeout_once"
+      },
+      "intent": "decode",
+      "status": "REVIEW",
+      "reason": "LOW_MARGIN",
+      "decision": {
+        "route": "neural",
+        "high": false,
+        "score": 0.4639782,
+        "correct": true
+      },
+      "refs": [
+        "E01",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "trace": [
+        {
+          "id": "E01",
+          "tool": "classify_task",
+          "args": {
+            "instruction": "解码当前试次的刺激对比度"
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "intent": "decode",
+            "reason": "IN_DOMAIN",
+            "score": 0.908213
+          },
+          "durationMs": 6.7742
+        },
+        {
+          "id": "E02",
+          "tool": "inspect_record",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 1,
+          "injected": true,
+          "status": "error",
+          "error": "TIMEOUT",
+          "durationMs": 15.193
+        },
+        {
+          "id": "E03",
+          "tool": "inspect_record",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 2,
+          "status": "ok",
+          "output": {
+            "session": "701070416",
+            "trial": 638,
+            "subject": "678653760",
+            "clock": {
+              "originalUnit": "seconds",
+              "originalMax": 65195,
+              "clockEnd": 2183.31426,
+              "rejectedAsSeconds": 698,
+              "correctedUnit": "frame_index",
+              "minFrames": 59,
+              "maxFrames": 60,
+              "durationRange": [
+                1.96138,
+                1.99488
+              ],
+              "source": "https://docs.dandiarchive.org/example-notebooks/000039/AllenInstitute/Contrast_analysis/",
+              "nFrames": 65452,
+              "fps": 30.07519,
+              "rawRunMissing": 309,
+              "trailingMotionTimestamps": 1,
+              "dropped": [],
+              "calibration": 360,
+              "holdout": 360,
+              "count": 720,
+              "split": 360,
+              "eligible": 244
+            },
+            "sourceSHA256": "b11d20c4b23c2ab54157963b0f21c7b308855e62981a3a5f3dbefca71064e5d5",
+            "recordSHA256": "a735190d4136f4f20f26f79cb2f1220b6160560027ae500033b22cdee5117495",
+            "signalSHA256": "8a39a335c79d838a63d7233ca96487db382722b089a9af86a350040e099a5cd9",
+            "roiCount": 59,
+            "onset": 1929.63378,
+            "start": 57821,
+            "stop": 57881
+          },
+          "durationMs": 93.7779
+        },
+        {
+          "id": "E04",
+          "tool": "inspect_alignment",
+          "args": {
+            "session": "701070416",
+            "dx": 0,
+            "dy": 0
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "shift": [
+              0,
+              0
+            ],
+            "status": "OK",
+            "reference": 0.805005,
+            "mean": 0.805005,
+            "clipped": 0,
+            "accepted": 48,
+            "count": 59,
+            "focus": 0.006335,
+            "scores": [
+              0.972819,
+              0.96689,
+              0.867606,
+              0.960698,
+              0.999509,
+              0.996175,
+              0.341261,
+              0.135785,
+              0.996037,
+              0.986492,
+              0.960971,
+              0.998154,
+              0.900659,
+              0.927298,
+              0.443261,
+              0.967781,
+              0.222513,
+              0.828182,
+              0.997726,
+              0.8408,
+              0.959019,
+              0.886464,
+              0.989553,
+              0.656773,
+              0.845752,
+              0.116384,
+              0.988575,
+              0.893526,
+              0.621015,
+              0.993694,
+              0.767363,
+              0.623855,
+              0.833746,
+              0.886528,
+              0.998419,
+              0.999973,
+              0.994632,
+              0.977474,
+              0.414604,
+              0.992252,
+              0.935647,
+              0.977772,
+              0.660864,
+              0.427674,
+              0.849326,
+              0.491109,
+              0.973397,
+              0.962859,
+              0.975264,
+              0.984178,
+              0.989673,
+              0.898973,
+              0.98966,
+              0.357164,
+              0.113221,
+              0.368394,
+              0.973911,
+              0.827196,
+              0.988803
+            ],
+            "modelSHA256": "a9fa959c09141323dcb40147ab98708e19898710ec5694bd873bef5fbb3cb99c"
+          },
+          "durationMs": 11.4406
+        },
+        {
+          "id": "E05",
+          "tool": "extract_window",
+          "args": {
+            "session": "701070416",
+            "trial": 638,
+            "top": 5
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "trial": 638,
+            "bins": 30,
+            "t": [
+              -0.96418,
+              1.92836
+            ],
+            "speed": -0.00282,
+            "mean": 0.04073,
+            "top": [
+              {
+                "id": "703705465",
+                "index": 29,
+                "response": -0.406274
+              },
+              {
+                "id": "703705652",
+                "index": 7,
+                "response": 0.355268
+              },
+              {
+                "id": "703705720",
+                "index": 44,
+                "response": 0.355248
+              },
+              {
+                "id": "703705503",
+                "index": 35,
+                "response": 0.151149
+              },
+              {
+                "id": "703705660",
+                "index": 58,
+                "response": 0.089836
+              }
+            ],
+            "windowSHA256": "80ba87be877f263628cca9869a26cef67153bfe1b01a0cc05ce4dd505f443d59"
+          },
+          "durationMs": 2.6711
+        },
+        {
+          "id": "E06",
+          "tool": "decode_trial",
+          "args": {
+            "session": "701070416",
+            "trial": 638,
+            "route": "auto",
+            "max_parameters": 1024
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "route": "neural",
+            "fallback": false,
+            "score": 0.4639782,
+            "high": false,
+            "modelSHA256": "0790650bc838e7876377c8aa5ba91da7ea4af6c2a454f5e5a853c5a9376f2514",
+            "parameters": 178,
+            "ms": 0.65953,
+            "bias": -0.157563,
+            "pooledTerm": -0.0,
+            "cellsSum": 0.013225,
+            "top": [
+              {
+                "id": "703705720",
+                "index": 44,
+                "logit": 0.599851
+              },
+              {
+                "id": "703705750",
+                "index": 14,
+                "logit": -0.407796
+              },
+              {
+                "id": "703705515",
+                "index": 50,
+                "logit": 0.287594
+              },
+              {
+                "id": "703705465",
+                "index": 29,
+                "logit": -0.252053
+              },
+              {
+                "id": "703705503",
+                "index": 35,
+                "logit": -0.244568
+              }
+            ]
+          },
+          "durationMs": 3.1586
+        },
+        {
+          "id": "E07",
+          "tool": "reference",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "trial": 638,
+            "contrast": 5,
+            "direction": 225,
+            "target": 0
+          },
+          "durationMs": 2.7977
+        }
+      ],
+      "durationMs": 1231.7016,
+      "resultSHA256": "ab66b00a80965896d4e2e4ec1921932043e4e21b6dc3c50b53dc717604e7d2d7"
+    }
+  },
+  {
+    "case": "wrong_units",
+    "equivalent": true,
+    "result": {
+      "schema": "bioai.run/1",
+      "traceId": "abb8fd8469b046ed81002b251bf99a05",
+      "transport": {
+        "mode": "mcp",
+        "transport": "stdio",
+        "sdk": "2.4.0",
+        "protocol": "2026-07-28",
+        "tools": [
+          "classify_task",
+          "compare_decoders",
+          "decode_trial",
+          "extract_window",
+          "find_patterns",
+          "inspect_alignment",
+          "inspect_record",
+          "reference"
+        ]
+      },
+      "plan": {
+        "session": "701070416",
+        "trial": 638,
+        "instruction": "解码当前试次的刺激对比度",
+        "route": "auto",
+        "max_parameters": 1024,
+        "max_calls": 8,
+        "timeout_ms": 5000,
+        "top": 5,
+        "dx": 0,
+        "dy": 0,
+        "fault": "strict_seconds"
+      },
+      "intent": "decode",
+      "status": "HOLD",
+      "reason": "UNIT_CONFLICT",
+      "decision": {
+        "detail": {
+          "rejected": 698
+        }
+      },
+      "refs": [
+        "E01",
+        "E02"
+      ],
+      "trace": [
+        {
+          "id": "E01",
+          "tool": "classify_task",
+          "args": {
+            "instruction": "解码当前试次的刺激对比度"
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "intent": "decode",
+            "reason": "IN_DOMAIN",
+            "score": 0.908213
+          },
+          "durationMs": 5.1328
+        },
+        {
+          "id": "E02",
+          "tool": "inspect_record",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "session": "701070416",
+            "trial": 638,
+            "subject": "678653760",
+            "clock": {
+              "originalUnit": "seconds",
+              "originalMax": 65195,
+              "clockEnd": 2183.31426,
+              "rejectedAsSeconds": 698,
+              "correctedUnit": "frame_index",
+              "minFrames": 59,
+              "maxFrames": 60,
+              "durationRange": [
+                1.96138,
+                1.99488
+              ],
+              "source": "https://docs.dandiarchive.org/example-notebooks/000039/AllenInstitute/Contrast_analysis/",
+              "nFrames": 65452,
+              "fps": 30.07519,
+              "rawRunMissing": 309,
+              "trailingMotionTimestamps": 1,
+              "dropped": [],
+              "calibration": 360,
+              "holdout": 360,
+              "count": 720,
+              "split": 360,
+              "eligible": 244
+            },
+            "sourceSHA256": "b11d20c4b23c2ab54157963b0f21c7b308855e62981a3a5f3dbefca71064e5d5",
+            "recordSHA256": "a735190d4136f4f20f26f79cb2f1220b6160560027ae500033b22cdee5117495",
+            "signalSHA256": "8a39a335c79d838a63d7233ca96487db382722b089a9af86a350040e099a5cd9",
+            "roiCount": 59,
+            "onset": 1929.63378,
+            "start": 57821,
+            "stop": 57881
+          },
+          "durationMs": 68.7198
+        }
+      ],
+      "durationMs": 1053.9871,
+      "resultSHA256": "4f5115a2ebfa333315e51af499a69a8c9be7a84d30e3edaeed9b3dac93c12eab"
+    }
+  },
+  {
+    "case": "mismatch",
+    "equivalent": true,
+    "result": {
+      "schema": "bioai.run/1",
+      "traceId": "da35e4f7f5c24dd784eafe6500073d7c",
+      "transport": {
+        "mode": "mcp",
+        "transport": "stdio",
+        "sdk": "2.4.0",
+        "protocol": "2026-07-28",
+        "tools": [
+          "classify_task",
+          "compare_decoders",
+          "decode_trial",
+          "extract_window",
+          "find_patterns",
+          "inspect_alignment",
+          "inspect_record",
+          "reference"
+        ]
+      },
+      "plan": {
+        "session": "701070416",
+        "trial": 638,
+        "instruction": "解码当前试次的刺激对比度",
+        "route": "auto",
+        "max_parameters": 1024,
+        "max_calls": 8,
+        "timeout_ms": 5000,
+        "top": 5,
+        "dx": 12,
+        "dy": 0,
+        "fault": "none"
+      },
+      "intent": "decode",
+      "status": "HOLD",
+      "reason": "SPATIAL_GATE",
+      "decision": {
+        "detail": {
+          "mean": 0.063579
+        }
+      },
+      "refs": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "trace": [
+        {
+          "id": "E01",
+          "tool": "classify_task",
+          "args": {
+            "instruction": "解码当前试次的刺激对比度"
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "intent": "decode",
+            "reason": "IN_DOMAIN",
+            "score": 0.908213
+          },
+          "durationMs": 5.1843
+        },
+        {
+          "id": "E02",
+          "tool": "inspect_record",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "session": "701070416",
+            "trial": 638,
+            "subject": "678653760",
+            "clock": {
+              "originalUnit": "seconds",
+              "originalMax": 65195,
+              "clockEnd": 2183.31426,
+              "rejectedAsSeconds": 698,
+              "correctedUnit": "frame_index",
+              "minFrames": 59,
+              "maxFrames": 60,
+              "durationRange": [
+                1.96138,
+                1.99488
+              ],
+              "source": "https://docs.dandiarchive.org/example-notebooks/000039/AllenInstitute/Contrast_analysis/",
+              "nFrames": 65452,
+              "fps": 30.07519,
+              "rawRunMissing": 309,
+              "trailingMotionTimestamps": 1,
+              "dropped": [],
+              "calibration": 360,
+              "holdout": 360,
+              "count": 720,
+              "split": 360,
+              "eligible": 244
+            },
+            "sourceSHA256": "b11d20c4b23c2ab54157963b0f21c7b308855e62981a3a5f3dbefca71064e5d5",
+            "recordSHA256": "a735190d4136f4f20f26f79cb2f1220b6160560027ae500033b22cdee5117495",
+            "signalSHA256": "8a39a335c79d838a63d7233ca96487db382722b089a9af86a350040e099a5cd9",
+            "roiCount": 59,
+            "onset": 1929.63378,
+            "start": 57821,
+            "stop": 57881
+          },
+          "durationMs": 64.8939
+        },
+        {
+          "id": "E03",
+          "tool": "inspect_alignment",
+          "args": {
+            "session": "701070416",
+            "dx": 12,
+            "dy": 0
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "shift": [
+              12,
+              0
+            ],
+            "status": "HOLD",
+            "reference": 0.801823,
+            "mean": 0.063579,
+            "clipped": 1,
+            "accepted": 1,
+            "count": 59,
+            "focus": 0.006335,
+            "scores": [
+              0.070731,
+              0.012559,
+              0.020809,
+              0.112804,
+              0.164303,
+              0.019387,
+              0.031287,
+              0.033837,
+              0.086821,
+              0.050683,
+              0.02171,
+              0.064015,
+              0.065826,
+              0.067794,
+              0.029682,
+              0.05407,
+              0.019005,
+              0.030467,
+              0.045192,
+              0.019679,
+              0.037459,
+              0.504986,
+              null,
+              0.010495,
+              0.017283,
+              0.008711,
+              0.016149,
+              0.010441,
+              0.053685,
+              0.103033,
+              0.015157,
+              0.01272,
+              0.089138,
+              0.009721,
+              0.092759,
+              0.125646,
+              0.021369,
+              0.099274,
+              0.032877,
+              0.027914,
+              0.45454,
+              0.023177,
+              0.041424,
+              0.016958,
+              0.136118,
+              0.204405,
+              0.044791,
+              0.016271,
+              0.049503,
+              0.043529,
+              0.022989,
+              0.044933,
+              0.052261,
+              0.025781,
+              0.024631,
+              0.009133,
+              0.015777,
+              0.023387,
+              0.128504
+            ],
+            "modelSHA256": "a9fa959c09141323dcb40147ab98708e19898710ec5694bd873bef5fbb3cb99c"
+          },
+          "durationMs": 56.6024
+        }
+      ],
+      "durationMs": 1139.2838,
+      "resultSHA256": "7bc0a3558e5d041cb402dae1d05c3bfd05cd0445f53c12015d44add9696f4347"
+    }
+  },
+  {
+    "case": "evidence",
+    "equivalent": true,
+    "result": {
+      "schema": "bioai.run/1",
+      "traceId": "74f39a0c47014b01a035dcb950f1835b",
+      "transport": {
+        "mode": "mcp",
+        "transport": "stdio",
+        "sdk": "2.4.0",
+        "protocol": "2026-07-28",
+        "tools": [
+          "classify_task",
+          "compare_decoders",
+          "decode_trial",
+          "extract_window",
+          "find_patterns",
+          "inspect_alignment",
+          "inspect_record",
+          "reference"
+        ]
+      },
+      "plan": {
+        "session": "701070416",
+        "trial": 638,
+        "instruction": "解码当前试次的刺激对比度",
+        "route": "auto",
+        "max_parameters": 1024,
+        "max_calls": 8,
+        "timeout_ms": 5000,
+        "top": 5,
+        "dx": 0,
+        "dy": 0,
+        "fault": "bad_reference"
+      },
+      "intent": "decode",
+      "status": "HOLD",
+      "reason": "INVALID_EVIDENCE",
+      "decision": {
+        "detail": {}
+      },
+      "refs": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E999"
+      ],
+      "trace": [
+        {
+          "id": "E01",
+          "tool": "classify_task",
+          "args": {
+            "instruction": "解码当前试次的刺激对比度"
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "intent": "decode",
+            "reason": "IN_DOMAIN",
+            "score": 0.908213
+          },
+          "durationMs": 6.2221
+        },
+        {
+          "id": "E02",
+          "tool": "inspect_record",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "session": "701070416",
+            "trial": 638,
+            "subject": "678653760",
+            "clock": {
+              "originalUnit": "seconds",
+              "originalMax": 65195,
+              "clockEnd": 2183.31426,
+              "rejectedAsSeconds": 698,
+              "correctedUnit": "frame_index",
+              "minFrames": 59,
+              "maxFrames": 60,
+              "durationRange": [
+                1.96138,
+                1.99488
+              ],
+              "source": "https://docs.dandiarchive.org/example-notebooks/000039/AllenInstitute/Contrast_analysis/",
+              "nFrames": 65452,
+              "fps": 30.07519,
+              "rawRunMissing": 309,
+              "trailingMotionTimestamps": 1,
+              "dropped": [],
+              "calibration": 360,
+              "holdout": 360,
+              "count": 720,
+              "split": 360,
+              "eligible": 244
+            },
+            "sourceSHA256": "b11d20c4b23c2ab54157963b0f21c7b308855e62981a3a5f3dbefca71064e5d5",
+            "recordSHA256": "a735190d4136f4f20f26f79cb2f1220b6160560027ae500033b22cdee5117495",
+            "signalSHA256": "8a39a335c79d838a63d7233ca96487db382722b089a9af86a350040e099a5cd9",
+            "roiCount": 59,
+            "onset": 1929.63378,
+            "start": 57821,
+            "stop": 57881
+          },
+          "durationMs": 76.3082
+        },
+        {
+          "id": "E03",
+          "tool": "inspect_alignment",
+          "args": {
+            "session": "701070416",
+            "dx": 0,
+            "dy": 0
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "shift": [
+              0,
+              0
+            ],
+            "status": "OK",
+            "reference": 0.805005,
+            "mean": 0.805005,
+            "clipped": 0,
+            "accepted": 48,
+            "count": 59,
+            "focus": 0.006335,
+            "scores": [
+              0.972819,
+              0.96689,
+              0.867606,
+              0.960698,
+              0.999509,
+              0.996175,
+              0.341261,
+              0.135785,
+              0.996037,
+              0.986492,
+              0.960971,
+              0.998154,
+              0.900659,
+              0.927298,
+              0.443261,
+              0.967781,
+              0.222513,
+              0.828182,
+              0.997726,
+              0.8408,
+              0.959019,
+              0.886464,
+              0.989553,
+              0.656773,
+              0.845752,
+              0.116384,
+              0.988575,
+              0.893526,
+              0.621015,
+              0.993694,
+              0.767363,
+              0.623855,
+              0.833746,
+              0.886528,
+              0.998419,
+              0.999973,
+              0.994632,
+              0.977474,
+              0.414604,
+              0.992252,
+              0.935647,
+              0.977772,
+              0.660864,
+              0.427674,
+              0.849326,
+              0.491109,
+              0.973397,
+              0.962859,
+              0.975264,
+              0.984178,
+              0.989673,
+              0.898973,
+              0.98966,
+              0.357164,
+              0.113221,
+              0.368394,
+              0.973911,
+              0.827196,
+              0.988803
+            ],
+            "modelSHA256": "a9fa959c09141323dcb40147ab98708e19898710ec5694bd873bef5fbb3cb99c"
+          },
+          "durationMs": 10.7782
+        },
+        {
+          "id": "E04",
+          "tool": "extract_window",
+          "args": {
+            "session": "701070416",
+            "trial": 638,
+            "top": 5
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "trial": 638,
+            "bins": 30,
+            "t": [
+              -0.96418,
+              1.92836
+            ],
+            "speed": -0.00282,
+            "mean": 0.04073,
+            "top": [
+              {
+                "id": "703705465",
+                "index": 29,
+                "response": -0.406274
+              },
+              {
+                "id": "703705652",
+                "index": 7,
+                "response": 0.355268
+              },
+              {
+                "id": "703705720",
+                "index": 44,
+                "response": 0.355248
+              },
+              {
+                "id": "703705503",
+                "index": 35,
+                "response": 0.151149
+              },
+              {
+                "id": "703705660",
+                "index": 58,
+                "response": 0.089836
+              }
+            ],
+            "windowSHA256": "80ba87be877f263628cca9869a26cef67153bfe1b01a0cc05ce4dd505f443d59"
+          },
+          "durationMs": 2.8775
+        },
+        {
+          "id": "E05",
+          "tool": "decode_trial",
+          "args": {
+            "session": "701070416",
+            "trial": 638,
+            "route": "auto",
+            "max_parameters": 1024
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "route": "neural",
+            "fallback": false,
+            "score": 0.4639782,
+            "high": false,
+            "modelSHA256": "0790650bc838e7876377c8aa5ba91da7ea4af6c2a454f5e5a853c5a9376f2514",
+            "parameters": 178,
+            "ms": 0.87811,
+            "bias": -0.157563,
+            "pooledTerm": -0.0,
+            "cellsSum": 0.013225,
+            "top": [
+              {
+                "id": "703705720",
+                "index": 44,
+                "logit": 0.599851
+              },
+              {
+                "id": "703705750",
+                "index": 14,
+                "logit": -0.407796
+              },
+              {
+                "id": "703705515",
+                "index": 50,
+                "logit": 0.287594
+              },
+              {
+                "id": "703705465",
+                "index": 29,
+                "logit": -0.252053
+              },
+              {
+                "id": "703705503",
+                "index": 35,
+                "logit": -0.244568
+              }
+            ]
+          },
+          "durationMs": 3.9416
+        },
+        {
+          "id": "E06",
+          "tool": "reference",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "trial": 638,
+            "contrast": 5,
+            "direction": 225,
+            "target": 0
+          },
+          "durationMs": 2.167
+        }
+      ],
+      "durationMs": 1125.9792,
+      "resultSHA256": "a36e5588d1887e2d886e0f61984c57a47efa194fa2bad59c6e8f887fe64635e5"
+    }
+  },
+  {
+    "case": "budget",
+    "equivalent": true,
+    "result": {
+      "schema": "bioai.run/1",
+      "traceId": "bb08d14119794e85b28fe25acf5a41eb",
+      "transport": {
+        "mode": "mcp",
+        "transport": "stdio",
+        "sdk": "2.4.0",
+        "protocol": "2026-07-28",
+        "tools": [
+          "classify_task",
+          "compare_decoders",
+          "decode_trial",
+          "extract_window",
+          "find_patterns",
+          "inspect_alignment",
+          "inspect_record",
+          "reference"
+        ]
+      },
+      "plan": {
+        "session": "701070416",
+        "trial": 638,
+        "instruction": "解码当前试次的刺激对比度",
+        "route": "auto",
+        "max_parameters": 1024,
+        "max_calls": 2,
+        "timeout_ms": 5000,
+        "top": 5,
+        "dx": 0,
+        "dy": 0,
+        "fault": "none"
+      },
+      "intent": "decode",
+      "status": "HOLD",
+      "reason": "CALL_BUDGET",
+      "decision": {
+        "detail": {}
+      },
+      "refs": [
+        "E01",
+        "E02"
+      ],
+      "trace": [
+        {
+          "id": "E01",
+          "tool": "classify_task",
+          "args": {
+            "instruction": "解码当前试次的刺激对比度"
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "intent": "decode",
+            "reason": "IN_DOMAIN",
+            "score": 0.908213
+          },
+          "durationMs": 5.7943
+        },
+        {
+          "id": "E02",
+          "tool": "inspect_record",
+          "args": {
+            "session": "701070416",
+            "trial": 638
+          },
+          "attempt": 1,
+          "status": "ok",
+          "output": {
+            "session": "701070416",
+            "trial": 638,
+            "subject": "678653760",
+            "clock": {
+              "originalUnit": "seconds",
+              "originalMax": 65195,
+              "clockEnd": 2183.31426,
+              "rejectedAsSeconds": 698,
+              "correctedUnit": "frame_index",
+              "minFrames": 59,
+              "maxFrames": 60,
+              "durationRange": [
+                1.96138,
+                1.99488
+              ],
+              "source": "https://docs.dandiarchive.org/example-notebooks/000039/AllenInstitute/Contrast_analysis/",
+              "nFrames": 65452,
+              "fps": 30.07519,
+              "rawRunMissing": 309,
+              "trailingMotionTimestamps": 1,
+              "dropped": [],
+              "calibration": 360,
+              "holdout": 360,
+              "count": 720,
+              "split": 360,
+              "eligible": 244
+            },
+            "sourceSHA256": "b11d20c4b23c2ab54157963b0f21c7b308855e62981a3a5f3dbefca71064e5d5",
+            "recordSHA256": "a735190d4136f4f20f26f79cb2f1220b6160560027ae500033b22cdee5117495",
+            "signalSHA256": "8a39a335c79d838a63d7233ca96487db382722b089a9af86a350040e099a5cd9",
+            "roiCount": 59,
+            "onset": 1929.63378,
+            "start": 57821,
+            "stop": 57881
+          },
+          "durationMs": 73.0673
+        }
+      ],
+      "durationMs": 1121.3788,
+      "resultSHA256": "2ecfa72035007fd0fd612b3635b7f5346901df81d9ec4cf8fc147d470b0bf3c0"
+    }
+  }
+]

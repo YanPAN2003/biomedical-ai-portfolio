@@ -1,0 +1,12 @@
+{
+  "upstream": "https://github.com/rii-mango/Papaya",
+  "commit": "c371318f9c1447abfc8a3f1a597b15e0dcd8e71a",
+  "build": "1455",
+  "upstream_files_sha256": {
+    "papaya.js": "d675557ad9d9ce47d3d11a60c6e6f12cab2809c7be881d5b0fa1b549bc10b692",
+    "LICENSE": "c33f2d3b547cdb7f50d2f3cec98f68c609c1cac2a7fff778fa2cd5a63b1a0328",
+    "papaya.css": "71517f2cb9a3f55c2c7220b9b68aec6baf5255f15422b994bff0a569b6c2c704",
+    "index.html": "397f23d38a61aa59b4bb835960cc1ea678eede6117817c9c3b8917c09c4ae55f"
+  },
+  "note": "Original Papaya CSS and JavaScript untouched. Only application startup data arguments configured. Same-origin public-source image crops from existing RADIA."
+}

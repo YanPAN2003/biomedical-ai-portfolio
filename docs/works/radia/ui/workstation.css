@@ -1,0 +1,74 @@
+/* Viewer-only clinical-workstation conventions. No third-party artwork, logos or assets.
+   OHIF: series rail, contextual top tools and active viewport;
+   3D Slicer / ITK-SNAP: synchronized orthogonal planes, 2×2 with 3D, data probe and tool options. */
+:root{
+  --base:#0d1115;--surface:#161d23;--raised:#202a32;--hover:#28333d;
+  --line:#34404a;--dim:#a4b2bf;--muted:#cfdae3;--text:#eff3f6;
+  --accent:#9ccad9;--bgaccent:#263d48;--blue:#9ccad9;--black:#010203;
+}
+#mast{background:#10161b;border-bottom:1px solid #34404a}
+#mast .brand{padding:0 15px 0 4px;gap:3px;min-width:0;min-height:36px;color:var(--muted);font:500 14px/1.4 var(--font);letter-spacing:0;border-right:1px solid var(--line)}
+#mast .brand span{display:inline;letter-spacing:0;font-weight:500}
+#mast .brand:hover{color:white}
+#mast nav .btn.on{background:#1c2a33;color:var(--accent)}
+#mast nav .btn.on::after{background:var(--accent)}
+#mast nav .btn{letter-spacing:0}
+#mast .head-right .primary{background:#273d48;border:1px solid #6c93a2;color:#d4eaf2}
+#mast .head-right .primary:hover{background:#36515e;color:#fff}
+#tools,#transport{background:#151d24}
+#tools .tools-scroll .btn.on{border-color:#577e90;color:var(--accent)}
+#tools .tools-scroll .pair-tool:has(.on) .split-btn{background:#273d48}
+#tools .layouts{border-radius:2px;background:#0d1217;padding:2px}
+#tools .layouts .btn{border-radius:2px;gap:4px;min-width:31px}
+#tools .layouts .btn.labeled{padding:0 6px}
+#tools .layouts .btn.on{background:#2b4250;color:#d5edf4}
+#tools .layouts .btn span{font-size:.725rem;font-weight:600}
+#shelf,#inspector{background:#151c22}
+.shelf-head,.panel-head{background:#1d252d;border-bottom:1px solid #34404a}
+.shelf-head strong,.panel-head strong{font-size:.875rem;letter-spacing:.02em}
+.shelf-scroll{gap:4px;padding-top:8px!important}
+.case{background:#11171c;border:1px solid #29343e;border-radius:2px}
+.case .thumb{border-radius:0;border-color:#333e47}
+.case.current{background:#21303a;border-color:#8eb7c7;box-shadow:inset 3px 0 #8eb7c7}
+.case.current .case-label,.case.current .thumb span{color:#dbeaf1}
+.case.current .case-label i{background:#9ccad9}
+.case:hover{background:#28343f}
+.shelf-foot .btn{border:1px solid #52626d;border-radius:2px}
+#image-grid{gap:2px;background:#394651}
+#image-grid .port::after{border-width:1px;border-color:#2e3a42}
+#image-grid .port.active::after{border:2px solid #8dbbcc}
+#image-grid .port-tl{padding:1px 3px;gap:4px}
+#image-grid .plane-name{border-radius:2px}
+#image-grid .plane-name i{width:4px;min-width:4px;height:18px;border-radius:0}
+#image-grid .port-tr .btn{border-radius:2px}
+#image-grid .slice-label{color:#cbd9e2}
+#status{background:#10161b}
+#status .privacy,#probe{color:#b5d8df}
+#transport .cine-toggle{background:#263947}
+#inspector .panel-scroll section{padding-top:14px;padding-bottom:14px;border-bottom-color:#394650}
+#inspector .select select,#inspector .number input{border-radius:2px}
+#inspector .btn{border-radius:3px}
+#inspector .btn.primary{background:#99c6d6;color:#13232b}
+#inspector .btn.primary:hover{background:#c0e2ec;color:#112029}
+#inspector .legend span::before{border-radius:0}
+@container (max-width:1100px){#tools .layouts .btn span{display:none}}
+@media(min-width:1380px){
+  :root{--rail:clamp(152px,11vw,182px);--panel:clamp(285px,21vw,326px);--mast:52px;--bar:45px}
+  body.has-panel:not(.rail-off) #shelf{display:flex;position:relative;inset:auto;z-index:auto;box-shadow:none}
+  body.has-panel:not(.rail-off) .collapsed-menu{display:none}
+  body.has-panel.rail-off #shelf{display:none}
+  body.has-panel.rail-off .collapsed-menu{display:flex}
+  body.has-panel #inspector{box-shadow:none}
+}
+@media(max-width:740px),(max-height:550px) and (max-width:1024px){
+  #mast .brand{padding:0;gap:2px;border:0;min-width:52px;min-height:36px}
+  #mast .brand span{display:inline;font-size:14px}
+  #inspector{border-radius:0}
+  #inspector .panel-head{padding-top:0}
+  #image-grid .port-tl{padding:0;gap:3px}
+  .btn,.plane-name{border-radius:3px}
+}
+@media(max-width:740px) and (orientation:landscape){
+ #mast .brand span{display:inline;font-size:13px}
+}
+

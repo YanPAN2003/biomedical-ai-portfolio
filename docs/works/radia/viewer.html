@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#11161c">
+  <meta name="description" content="RADIA · 医学影像智能工作站 · Local DICOM and NIfTI viewing, classical segmentation and reproducible research workflows.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="./ui/studio.css">
+  <link rel="stylesheet" href="./ui/responsive.css">
+  <link rel="stylesheet" href="./ui/panels.css">
+  <link rel="stylesheet" href="./ui/console.css">
+  <link rel="stylesheet" href="./ui/workstation.css">
+  <link rel="modulepreload" href="./ui/layout.mjs">
+  <link rel="modulepreload" href="./lib/session.mjs">
+  <link rel="modulepreload" href="./ui/slices.mjs">
+  <title>RADIA · 医学影像智能工作站</title>
+  <script src="./vendor/dicomParser.min.js" defer></script>
+  <script type="module" src="./ui/studio.mjs"></script>
+</head>
+<body>
+  <script src="./ui/boot.js"></script>
+  <a class="skip" href="#image-grid">跳到影像区 · Skip to images</a>
+  <header id="mast"></header>
+  <div id="space">
+    <aside id="shelf"></aside>
+    <main id="workspace">
+      <div id="tools"></div>
+      <div id="image-grid" tabindex="-1"></div>
+      <div id="transport"></div>
+    </main>
+    <aside id="inspector" hidden></aside>
+  </div>
+  <footer id="status"></footer>
+  <div id="shade" hidden></div>
+  <div id="pop" popover="auto"></div>
+  <dialog id="dialog" aria-labelledby="dialog-heading"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="busy" role="status" aria-live="polite" hidden></div>
+  <div id="hint" role="tooltip" hidden></div>
+  <input id="files" type="file" hidden multiple>
+  <input id="mask-file" type="file" hidden accept=".nii,.gz">
+  <input id="pair-file" type="file" hidden multiple>
+  <noscript>此工作站需要 JavaScript。 JavaScript is required for local image processing.</noscript>
+</body>
+</html>

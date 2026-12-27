@@ -1,0 +1,65 @@
+[
+  {
+    "file": "3G9A.pdb",
+    "source": "https://files.rcsb.org/download/3G9A.pdb",
+    "bytes": 320598,
+    "sha256": "9f482925e1e76d17ccaba100b0b087a4aa5088ca00d11b0464659bf2f60a2617",
+    "license": "wwPDB CC0-1.0"
+  },
+  {
+    "file": "9WPI.pdb",
+    "source": "https://files.rcsb.org/download/9WPI.pdb",
+    "bytes": 1533573,
+    "sha256": "89b4647287b1ac7ba9e49bd13e7ab9eaf3e4e0a31d9eba254e9f1a270a088066",
+    "license": "wwPDB CC0-1.0"
+  },
+  {
+    "file": "3K1K.pdb",
+    "source": "https://files.rcsb.org/download/3K1K.pdb",
+    "bytes": 529740,
+    "sha256": "08bc37f8bfa6195624759c001940f6974173888f9db13f49ea1ed0daa5bfb6aa",
+    "license": "wwPDB CC0-1.0"
+  },
+  {
+    "file": "7E53.pdb",
+    "source": "https://files.rcsb.org/download/7E53.pdb",
+    "bytes": 486081,
+    "sha256": "a3e2736547f457b7fec77ac6059cd303241f725fce6569e0980f4755b8092ea8",
+    "license": "wwPDB CC0-1.0"
+  },
+  {
+    "file": "BSA_001.hdf5",
+    "source": "https://raw.githubusercontent.com/jbhopkins/bioxtasraw/13b2d501854e9e37706b06ea63c0061a8f3e1876/Tests/data/BSA_001.hdf5",
+    "bytes": 7018893,
+    "sha256": "1594f37412c96bb3c0ea7cc0b235b4e3cc948e1a55bea9eca91f0e86f74bc233",
+    "license": "GPL-3.0 (dist/licenses/GPL-3.0.txt)"
+  },
+  {
+    "file": "bulkshift_example_sample_sheet.xlsx",
+    "source": "https://raw.githubusercontent.com/cran/htrSPRanalysis/220aa4b6ef2876d6984425939af61b2ae8469ed9/inst/extdata/bulkshift_example_sample_sheet.xlsx",
+    "bytes": 3728,
+    "sha256": "7c5747d94b3dad11097a141e8341d5c88fb4ee1e2b98d9f56bc9fda451a1f846",
+    "license": "GPL-3.0-or-later (dist/licenses/GPL-3.0.txt)"
+  },
+  {
+    "file": "bulkshift_example_titration_data.xlsx",
+    "source": "https://raw.githubusercontent.com/cran/htrSPRanalysis/220aa4b6ef2876d6984425939af61b2ae8469ed9/inst/extdata/bulkshift_example_titration_data.xlsx",
+    "bytes": 153942,
+    "sha256": "8c4469e9c0432e818d1e83d412de1a22fb976a3287cc90c31d9e0ad100899929",
+    "license": "GPL-3.0-or-later (dist/licenses/GPL-3.0.txt)"
+  },
+  {
+    "file": "GroEL UniDec.txt",
+    "source": "https://raw.githubusercontent.com/michaelmarty/UniDec/6ab6d990aec7f319f1129bf580166d66299c0783/unidec/bin/Example%20Data/GroEL%20UniDec.txt",
+    "bytes": 112769,
+    "sha256": "90df9ef9462364facaf8d055fed1b001677e153e30c2e66a00556d7ce559585e",
+    "license": "UniDec License (dist/licenses/UniDec.txt)"
+  },
+  {
+    "file": "BSA.txt",
+    "source": "https://raw.githubusercontent.com/michaelmarty/UniDec/6ab6d990aec7f319f1129bf580166d66299c0783/unidec/bin/Example%20Data/BSA.txt",
+    "bytes": 2075150,
+    "sha256": "f933493515b4ef0558ca098750be422109d3c3c3c9a661c91c92e8065f1de384",
+    "license": "UniDec License (dist/licenses/UniDec.txt)"
+  }
+]

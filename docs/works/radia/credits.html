@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+
+<link rel="stylesheet" href="./ui/credits.css">
+<title>影像、方法与许可 · RADIA</title>
+<script type="module" src="./ui/credits.mjs"></script>
+</head>
+<body>
+<header><a href="./" class="brand">RADIA</a><span></span><a id="lang" href="?lang=en" hreflang="en">English</a></header>
+<main>
+<p class="kicker">MEDICAL IMAGING INTELLIGENCE STUDIO</p>
+<h1><span lang="zh-Hans">来源与适用范围</span><span lang="en">Sources & scope</span></h1>
+<p lang="zh-Hans" class="summary">供影像工程研发、教学和算法复核。没有完成临床验证，禁止用于诊疗。所有演示均按输入类型标记，分割输出需要人工检查。下方的署名不代表原作者或机构对本项目的认可。</p>
+<p lang="en" class="summary">For engineering, teaching and algorithm review. No clinical validation. Do not use for diagnosis or patient care. Inspect every segmentation manually. Attribution does not imply endorsement.</p>
+<section>
+<h2><span lang="zh-Hans">数据与参考标注</span><span lang="en">Inputs & reference labels</span></h2>
+<article>
+<h3>ICBM 152 2009c Asym <small>MR · T1 / T2</small></h3>
+<p lang="zh-Hans">McConnell Brain Imaging Centre，McGill University。T1、T2 与脑掩膜是 1 mm MNI 群体模板。T1 和 T2 在 0 至 10,000 区间映射到 8 位灰度。配准示例可移除人为平移。模板上的相似度、重叠率和残差只反映本次模拟。</p>
+<p lang="en">McConnell Brain Imaging Centre, McGill University. Population averages and a brain mask on a 1 mm MNI grid. T1 and T2 intensities from 0 to 10,000 are mapped to 8 bits. A switch removes the synthetic translation used for registration. Scores describe this template experiment only.</p>
+<p class="links"><a href="https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009">McGill MNI</a><a href="https://github.com/templateflow/tpl-MNI152NLin2009cAsym">TemplateFlow</a><a href="./data/MNI-LICENSE.txt">MNI © 1993–2004 Louis Collins</a></p>
+</article>
+<article>
+<h3>BBBC039v1 <small>FL · 696 × 520</small></h3>
+<p lang="zh-Hans">Broad Bioimage Benchmark Collection，Broad Institute。读取官方训练清单第一张培养细胞荧光视野。保留 16 位原灰度，伪彩仅供观察。以标注第一通道非零像素作为二值前景，不做实例计数。间距未标定，量测单位为像素。</p>
+<p lang="en">Broad Bioimage Benchmark Collection, Broad Institute. First field in the official training list. Original 16-bit grayscale with a pseudocolor display. Nonzero values from the first label channel define binary foreground. This is a pixel-level comparison with no instance counting or physical calibration.</p>
+<p class="links"><a href="https://bbbc.broadinstitute.org/BBBC039">BBBC039</a><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a><a href="./data/source-sha256.json">SHA-256</a></p>
+</article>
+<article>
+<h3>R20 <small>SIM</small></h3>
+<p lang="zh-Hans">解析几何体模含半径 20 mm 的球、非对称标志和各向异性体素。分割面板可运行区域生长，或选择等体积错位实验，观察平移对重叠率的影响。</p>
+<p lang="en">An analytic 20 mm radius sphere, asymmetric landmarks and anisotropic voxels. Run region growing or the equal-volume shift experiment in Segment to inspect how spatial offsets change overlap.</p>
+</article>
+</section>
+<section><h2><span lang="zh-Hans">本地计算示例</span><span lang="en">Local computation examples</span></h2>
+<p lang="zh-Hans">公开版包含阈值、区域生长、手工二值掩膜、刚性配准、定量量测及质控。未附带第三方模型权重或个体医学影像。</p>
+<p lang="en">The public edition includes intensity thresholding, region growing, manual binary masks, rigid alignment, measurements and QC. No individual medical image volumes or third-party model weights are bundled.</p></section>
+<section>
+<h2><span lang="zh-Hans">运行时与限制</span><span lang="en">Runtime & limits</span></h2>
+<p lang="zh-Hans">影像导入、切面、量测、配准、分割和导出均在浏览器端进行。工作站只请求自身的静态资源。请仅使用获准且已去标识的影像。请自行核查像素内的烧录文字以及导出物中的图像和坐标。网页不会替你完成医疗数据脱敏。关闭页面会清除会话，切换前可导出结果包。</p>
+<p lang="en">Import, visualization, measurement, registration, segmentation and export run in your browser. The workstation requests its own static assets. Use authorized de-identified images only. Review pixels for burned-in text and inspect exported images and coordinates. The app cannot anonymize clinical data. Closing the tab discards the session. Export before switching.</p>
+<p lang="zh-Hans">支持单帧灰度 DICOM Part 10，限未压缩小端及 RLE 无损。NIfTI-1 限单文件二维或三维标量。斜采集保留原采集平面，剪切和不均匀层距会拒绝。三维纹理可半精度显示，平滑只影响显示。阈值敏感性无法解释为置信区间。刚体配准采用局部搜索，结果需逐面核对。</p>
+<p lang="en">Support covers single-frame monochrome DICOM Part 10 in uncompressed little endian or RLE Lossless, and single-file scalar NIfTI-1 in 2D or 3D. Oblique planes are retained. Shear and uneven spacing are rejected. 3D display may use half-float textures and smoothing. Threshold sensitivity is not a confidence interval. Inspect local-search registration on each plane.</p>
+<p class="links"><a href="./vendor/dicom-parser-LICENSE.txt">dicom-parser 1.8.21 · MIT</a></p>
+<article>
+<h3><span lang="zh-Hans">工作站交互参照</span><span lang="en">Workstation interaction references</span></h3>
+<p lang="zh-Hans">序列浏览与阅片工具采用 OHIF 的成熟交互范式；三切面、四视图和三维、定位同步及数据探针参考 3D Slicer 与 ITK-SNAP 的专业工作流。所有功能均为本项目现有实现，不嵌入以上软件或标识。</p>
+<p lang="en">The series browser and viewer toolbar follow established OHIF interaction conventions; orthogonal slice layouts, 3D views, synchronized navigation and data probe follow 3D Slicer and ITK-SNAP workflows. The features are implemented in this project, not embedded versions of these products.</p>
+<p class="links"><a href="https://docs.ohif.org/user-guide/viewer/toolbar/">OHIF Viewer</a><a href="https://slicer.readthedocs.io/en/latest/user_guide/user_interface.html">3D Slicer</a><a href="https://www.itksnap.org/docs/TutorialSectionViewingImages.html">ITK-SNAP</a></p>
+</article>
+</section>
+<footer>RADIA · 2026 · <span lang="zh-Hans">仅限研究与教学</span><span lang="en">Research & education only</span></footer>
+</main>
+<section><h2>Native viewer · 原生软件</h2><article><p>Papaya build 1455 (Research Imaging Institute, UT Health San Antonio), original browser viewer code, configured with public MNI and BBBC039 input data and a deterministic analytic phantom. Research command strip invokes the portfolio’s own Otsu, rigid registration and phantom ROI computation. Local file import sends no images to an external service. No clinical use. No CT patient volumes or third-party model weights are redistributed in this public edition.</p><p><a href="https://github.com/rii-mango/Papaya/tree/c371318f9c1447abfc8a3f1a597b15e0dcd8e71a">Upstream</a> · <a href="./papaya/LICENSE">License</a> · <a href="./papaya/provenance.json">Provenance</a></p></article></section></body>
+</html>

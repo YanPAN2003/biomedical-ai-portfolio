@@ -1,0 +1,47 @@
+#preview{position:fixed;inset:0;margin:auto;width:min(80vw,670px);max-height:76dvh;object-fit:contain;opacity:.86}
+/* RADIA review 02. Low glare desk, a distinct rail for the volume camera. */
+:root{--base:#090e12;--surface:#11191f;--line:#27323a;--accent:#81e2cf;--bgaccent:#113936;--black:#020405}
+#mast{background:#0c1318}#mast .brand{text-decoration:none;color:#f2f8fa}#mast .brand span{letter-spacing:.17em}
+#mast nav .btn.on{background:#152925}#mast nav .btn.on:after{height:2px}
+#tools,#transport{background:#11191f}#status{background:#0b1015}
+#image-grid{gap:2px;background:#253138}.port.active:after{border-color:#487d78}
+.btn,.plane-name,.layouts,.case{border-radius:5px}
+.startrun img{opacity:.93;max-width:min(660px,90vw);max-height:65dvh;object-fit:contain;filter:none}
+#busy{font-variant-numeric:tabular-nums}
+.orbit{display:flex;align-items:center;gap:4px;order:1;margin-right:auto}
+.orbit .btn{padding:0 15px;min-height:35px;color:#b9d4d6;background:#17262d}
+.orbit .btn:hover{background:#254043;color:white}
+.in-volume .tools-scroll>*:not(.collapsed-menu){display:none}
+.in-volume .layouts{order:2}
+.in-volume #image-grid{background:#020405}
+.in-volume .port:after{border:0}
+.in-volume .port-bl{color:#94e6d6}
+.in-volume .volume-controls{gap:16px}
+.in-volume .volume-controls label{min-width:0}
+@media(min-width:1061px){
+ :root{--mast:52px;--bar:44px;--transport:44px;--status:27px;--rail:clamp(144px,10.6vw,174px)}
+ #mast .brand{font-size:17px}#mast .brand img{width:27px;height:27px}
+ #tools .tools-scroll .btn{min-height:33px}
+ .case .thumb{height:clamp(59px,9.2vh,115px)}
+ .case.current{background:#122d2b;border-color:#41746e}
+ #shelf .shelf-scroll{padding:0 8px}
+ .case-label{font-size:.842rem}
+ .case small{font-size:12px}
+ .shelf-head,.panel-head{height:44px}
+}
+@media(max-width:740px),(max-height:550px) and (max-width:1024px){
+ body{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ #status{height:calc(28px + env(safe-area-inset-bottom))}
+ .in-volume #tools .tools-scroll{display:none}
+ .in-volume #tools .mini-case{max-width:27%}
+ .in-volume .orbit{flex:1;gap:2px;justify-content:flex-end;min-width:0}
+ .orbit .btn,.orbit .btn.labeled{padding:0 4px;min-width:29px;font-size:13px;min-height:39px}
+ .in-volume .volume-controls{gap:5px}
+ .volume-controls .btn.labeled{padding:0 5px;font-size:13px}
+ .in-volume .volume-controls input{min-width:35px}
+ #mast nav .btn.on{background:#15302e}
+ #mast .brand{padding:4px 0}
+ .panel-scroll{overscroll-behavior:contain}
+}
+@media(max-width:375px){.in-volume .mini-case span{display:none}}
+

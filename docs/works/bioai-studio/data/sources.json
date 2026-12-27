@@ -1,0 +1,35 @@
+{
+  "doi": "10.48324/dandi.000039/0.230223.1216",
+  "url": "https://dandiarchive.org/dandiset/000039/0.230223.1216",
+  "citation": "Millman, Dan; Vries, Saskia de (2023) Allen Institute \u2013 Contrast tuning in mouse visual cortex with calcium imaging (Version 0.230223.1216) [Data set]. DANDI archive. https://doi.org/10.48324/dandi.000039/0.230223.1216",
+  "license": [
+    "spdx:CC-BY-4.0"
+  ],
+  "version": "0.230223.1216",
+  "rows": [
+    {
+      "asset": "b20998d8-5244-41ff-ae2e-b9aa306654a4",
+      "path": "sub-760940732/sub-760940732_ses-793874958_behavior+ophys.nwb",
+      "size": 75728376,
+      "subject": "760940732",
+      "session": "793874958",
+      "sha256": "eacb8cc5a45065847b1f929a50801cc2b1f5d1c0dd424a55d8a16018fffa3df5"
+    },
+    {
+      "asset": "4ee255c1-580f-48cb-8cf4-247d46fc7c62",
+      "path": "sub-765991985/sub-765991985_ses-788605284_behavior+ophys.nwb",
+      "size": 199587112,
+      "subject": "765991985",
+      "session": "788605284",
+      "sha256": "6469871581ebe04d5515434d7b60c979bcd3f4f828d954550579e238c426417b"
+    },
+    {
+      "asset": "62cb3376-1465-48ac-8e28-9d63a343ed83",
+      "path": "sub-678653760/sub-678653760_ses-701070416_behavior+ophys.nwb",
+      "size": 211655264,
+      "subject": "678653760",
+      "session": "701070416",
+      "sha256": "b11d20c4b23c2ab54157963b0f21c7b308855e62981a3a5f3dbefca71064e5d5"
+    }
+  ]
+}

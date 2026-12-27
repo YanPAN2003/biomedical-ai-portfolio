@@ -5,3 +5,9 @@ docs/works/aidd/virtual-cell-observed.csv -text
 docs/works/aidd/virtual-cell-holdout.csv -text
 docs/works/aidd/virtual-cell-transfer.csv -text
 research/aidd/virtual-cell/mixseq-README.txt -text
+
+# Keep verified public project asset bytes unchanged.
+docs/works/radia/** -text
+docs/works/precision-studio/** -text
+docs/works/bioai-studio/** -text
+docs/works/biologics-intelligence/** -text

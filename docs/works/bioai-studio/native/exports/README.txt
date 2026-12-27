@@ -1,0 +1,1 @@
+These files are desktop handoffs, not integrated browser viewers. Open projection TIFF in Fiji/ImageJ and use Image > Show Info or Measure. Open trial CSV in PlotJuggler using relative_s as time; add speed_cm_s and a single ROI. No claim of native in-browser capture. The ONNX viewer only inspects graph; benchmark and stdio are unchanged frozen evidence.

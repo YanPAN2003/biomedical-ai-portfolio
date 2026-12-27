@@ -1,0 +1,34 @@
+{
+  "dataset": "DANDI 000039 v0.230223.1216, CC BY 4.0",
+  "doi": "10.48324/dandi.000039/0.230223.1216",
+  "asset": "62cb3376-1465-48ac-8e28-9d63a343ed83",
+  "session": "701070416",
+  "trial": {
+    "trial": 638,
+    "onset": 1929.63378,
+    "start": 57821,
+    "stop": 57881,
+    "contrast": 5,
+    "direction": 225
+  },
+  "projection": "512x512 source derivative, pixel values unchanged",
+  "signals": "30 rows, first column relative_s; speed cm/s; dx/dy px; other columns ROI IDs. Original frozen derivative",
+  "nativeRoutes": {
+    "Fiji": "https://imagej.net/software/fiji/",
+    "PlotJuggler": "https://github.com/PlotJuggler/PlotJuggler"
+  },
+  "sourceHashes": {
+    "projection.u8": {
+      "bytes": 262144,
+      "sha256": "6c88de7debfa5497990fa0b03c9df53bbe928f0865eb57fb5f0cf805d744d91a"
+    },
+    "projection.png": {
+      "bytes": 113450,
+      "sha256": "504d24a555458e8d186afb8955db9f2d8d202ce8ec0eeee4a176bcdb3a3c451d"
+    },
+    "signals.f32": {
+      "bytes": 2721600,
+      "sha256": "8a39a335c79d838a63d7233ca96487db382722b089a9af86a350040e099a5cd9"
+    }
+  }
+}
